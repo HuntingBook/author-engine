@@ -1,0 +1,530 @@
+WEBVTT
+
+1
+00:00:01.500 --> 00:00:02.580
+<v Jonas>In this lecture,</v>
+
+2
+00:00:02.580 --> 00:00:06.030
+let's talk about a brand new rendering strategy
+
+3
+00:00:06.030 --> 00:00:08.400
+that might completely change the way
+
+4
+00:00:08.400 --> 00:00:13.083
+we think about rendering Next.js applications in the future.
+
+5
+00:00:14.370 --> 00:00:16.170
+So at a certain point,
+
+6
+00:00:16.170 --> 00:00:19.050
+the Next.js team came to the realization
+
+7
+00:00:19.050 --> 00:00:21.570
+that most pages in a website
+
+8
+00:00:21.570 --> 00:00:26.570
+actually don't need to be 100% static or 100% dynamic,
+
+9
+00:00:27.420 --> 00:00:30.840
+but rather a mix between these two.
+
+10
+00:00:30.840 --> 00:00:34.950
+So right now, remember, we know that each route
+
+11
+00:00:34.950 --> 00:00:39.690
+in a Next.js app is either static or dynamic.
+
+12
+00:00:39.690 --> 00:00:42.960
+But what if it doesn't have to be that way?
+
+13
+00:00:42.960 --> 00:00:46.860
+For example, imagine a website that is fully static
+
+14
+00:00:46.860 --> 00:00:50.100
+except for the navigation that displays the name
+
+15
+00:00:50.100 --> 00:00:52.740
+of the currently logged in user.
+
+16
+00:00:52.740 --> 00:00:56.730
+So this website will be 100% dynamically rendered,
+
+17
+00:00:56.730 --> 00:01:01.440
+because that username can only be known at request time.
+
+18
+00:01:01.440 --> 00:01:03.480
+But that's a huge waste,
+
+19
+00:01:03.480 --> 00:01:08.370
+because most of each route, except for that username,
+
+20
+00:01:08.370 --> 00:01:11.370
+could be rendered statically at build time,
+
+21
+00:01:11.370 --> 00:01:16.350
+and be delivered via a CDN, making the page a bit faster.
+
+22
+00:01:16.350 --> 00:01:18.450
+And so this is the problem
+
+23
+00:01:18.450 --> 00:01:21.810
+that partial pre-rendering solves.
+
+24
+00:01:21.810 --> 00:01:24.960
+So essentially partial pre-rendering
+
+25
+00:01:24.960 --> 00:01:27.090
+is a new rendering strategy
+
+26
+00:01:27.090 --> 00:01:30.570
+that combines the best parts of both static
+
+27
+00:01:30.570 --> 00:01:34.440
+and dynamic rendering all in the same route.
+
+28
+00:01:34.440 --> 00:01:37.890
+So it's a middle ground between fully static pages
+
+29
+00:01:37.890 --> 00:01:40.410
+and fully dynamic pages.
+
+30
+00:01:40.410 --> 00:01:42.630
+Now it's called pre-rendering
+
+31
+00:01:42.630 --> 00:01:45.900
+because that's basically the same as static,
+
+32
+00:01:45.900 --> 00:01:48.600
+and partial because the pre-rendering
+
+33
+00:01:48.600 --> 00:01:51.930
+only happens for a part of the page.
+
+34
+00:01:51.930 --> 00:01:55.980
+But to make sense of this, let's see how it works.
+
+35
+00:01:55.980 --> 00:01:59.400
+So as a first step, a fully static,
+
+36
+00:01:59.400 --> 00:02:01.230
+so a pre-rendered page
+
+37
+00:02:01.230 --> 00:02:05.100
+is served as fast as possible from a CDN,
+
+38
+00:02:05.100 --> 00:02:07.530
+whenever a user visits the page.
+
+39
+00:02:07.530 --> 00:02:10.530
+This makes the initial loading super fast,
+
+40
+00:02:10.530 --> 00:02:12.330
+and we call this a shell,
+
+41
+00:02:12.330 --> 00:02:16.890
+because it leaves in some holes for the dynamic content.
+
+42
+00:02:16.890 --> 00:02:19.980
+So in this example, on the right hand side,
+
+43
+00:02:19.980 --> 00:02:23.250
+we have these two sections of the static page,
+
+44
+00:02:23.250 --> 00:02:25.290
+that need some dynamic data.
+
+45
+00:02:25.290 --> 00:02:28.950
+And so those are the holes in the static shell.
+
+46
+00:02:28.950 --> 00:02:31.890
+Now, in the meantime, the server starts rendering
+
+47
+00:02:31.890 --> 00:02:35.370
+the dynamic content, which of course takes a bit longer
+
+48
+00:02:35.370 --> 00:02:37.950
+than just sending the static shell,
+
+49
+00:02:37.950 --> 00:02:41.490
+but as soon as some rendering results are available,
+
+50
+00:02:41.490 --> 00:02:45.600
+the server starts streaming the dynamic parts of the page
+
+51
+00:02:45.600 --> 00:02:50.100
+to the client filling the holes that we had left.
+
+52
+00:02:50.100 --> 00:02:53.700
+As a result, we end up with even faster pages
+
+53
+00:02:53.700 --> 00:02:56.580
+that can mostly be delivered from the edge.
+
+54
+00:02:56.580 --> 00:02:58.200
+So from a CDN,
+
+55
+00:02:58.200 --> 00:03:01.620
+even when there are small dynamically rendered parts
+
+56
+00:03:01.620 --> 00:03:03.180
+on the page,
+
+57
+00:03:03.180 --> 00:03:05.790
+this means that pages are no longer forced
+
+58
+00:03:05.790 --> 00:03:08.310
+to be completely dynamically rendered
+
+59
+00:03:08.310 --> 00:03:11.310
+just because one tiny part of the page
+
+60
+00:03:11.310 --> 00:03:13.920
+depends on the incoming request
+
+61
+00:03:13.920 --> 00:03:17.490
+or an uncashed data request.
+
+62
+00:03:17.490 --> 00:03:19.920
+So in this example, we might have something
+
+63
+00:03:19.920 --> 00:03:22.200
+like 80% static content
+
+64
+00:03:22.200 --> 00:03:25.890
+and only 20% dynamically rendered content,
+
+65
+00:03:25.890 --> 00:03:30.660
+making this a great candidate for partial pre-rendering.
+
+66
+00:03:30.660 --> 00:03:34.140
+Now, how do we actually implement this in our app?
+
+67
+00:03:34.140 --> 00:03:37.020
+Well, partial pre-rendering is actually
+
+68
+00:03:37.020 --> 00:03:39.480
+not available in Next.js yet
+
+69
+00:03:39.480 --> 00:03:42.090
+by the time I'm recording this video.
+
+70
+00:03:42.090 --> 00:03:43.740
+So let me just quickly show you
+
+71
+00:03:43.740 --> 00:03:46.440
+how it's gonna work once this feature
+
+72
+00:03:46.440 --> 00:03:48.453
+really ships in the future.
+
+73
+00:03:49.680 --> 00:03:54.060
+So as I just said, as of Next.js version 14,
+
+74
+00:03:54.060 --> 00:03:59.060
+partial pre-rendering or PPR for short is not really usable
+
+75
+00:03:59.970 --> 00:04:03.360
+and should not be used in production right now.
+
+76
+00:04:03.360 --> 00:04:06.570
+However, in the future, in some next version,
+
+77
+00:04:06.570 --> 00:04:08.970
+if you want to use partial pre-rendering,
+
+78
+00:04:08.970 --> 00:04:11.160
+you'll probably have to turn it on
+
+79
+00:04:11.160 --> 00:04:13.260
+in the Next.js config file.
+
+80
+00:04:13.260 --> 00:04:16.320
+So this is an opt-in feature.
+
+81
+00:04:16.320 --> 00:04:18.630
+Now remember how static rendering
+
+82
+00:04:18.630 --> 00:04:22.110
+is the default rendering mechanism in Next.js,
+
+83
+00:04:22.110 --> 00:04:25.230
+and therefore when PPR is enabled,
+
+84
+00:04:25.230 --> 00:04:28.410
+Next.js will still try to statically render
+
+85
+00:04:28.410 --> 00:04:31.590
+as much of each route as possible.
+
+86
+00:04:31.590 --> 00:04:34.020
+And this statically rendered parts
+
+87
+00:04:34.020 --> 00:04:36.390
+will then become the static shell
+
+88
+00:04:36.390 --> 00:04:38.580
+that we talked about earlier.
+
+89
+00:04:38.580 --> 00:04:42.240
+However, some parts of the route might be dynamic.
+
+90
+00:04:42.240 --> 00:04:46.350
+For example, a component that uses the cookies function.
+
+91
+00:04:46.350 --> 00:04:48.540
+Before partial pre-rendering,
+
+92
+00:04:48.540 --> 00:04:51.810
+this would then make the entire route dynamic.
+
+93
+00:04:51.810 --> 00:04:54.060
+But with partial pre-rendering,
+
+94
+00:04:54.060 --> 00:04:56.910
+we can just place that dynamic component
+
+95
+00:04:56.910 --> 00:04:59.610
+into a suspense boundary.
+
+96
+00:04:59.610 --> 00:05:02.160
+So this feature actually leverages
+
+97
+00:05:02.160 --> 00:05:05.130
+a react API that we already know,
+
+98
+00:05:05.130 --> 00:05:08.520
+and so we don't need to learn any new APIs
+
+99
+00:05:08.520 --> 00:05:10.920
+in order to use partial pre-rendering,
+
+100
+00:05:10.920 --> 00:05:13.440
+which is great of course.
+
+101
+00:05:13.440 --> 00:05:17.940
+Again, because we simply use a suspense to tell Next.js
+
+102
+00:05:17.940 --> 00:05:20.550
+that whatever is inside the suspense.
+
+103
+00:05:20.550 --> 00:05:23.580
+So within that boundary is dynamic,
+
+104
+00:05:23.580 --> 00:05:26.580
+and should be therefore dynamically rendered.
+
+105
+00:05:26.580 --> 00:05:30.090
+So basically this is how we define those holes
+
+106
+00:05:30.090 --> 00:05:32.040
+that we talked about earlier.
+
+107
+00:05:32.040 --> 00:05:36.510
+And it makes sense to use a boundary in the form of suspense
+
+108
+00:05:36.510 --> 00:05:40.230
+because it basically prevents the dynamic part,
+
+109
+00:05:40.230 --> 00:05:42.180
+such as reading a header
+
+110
+00:05:42.180 --> 00:05:45.060
+or making a non-cached fetch request
+
+111
+00:05:45.060 --> 00:05:48.120
+from spreading onto the rest of the route,
+
+112
+00:05:48.120 --> 00:05:50.580
+which would make the entire route dynamic,
+
+113
+00:05:50.580 --> 00:05:53.070
+which we might not want.
+
+114
+00:05:53.070 --> 00:05:55.710
+So essentially the suspense boundary
+
+115
+00:05:55.710 --> 00:05:59.160
+isolates the dynamic components or sub trees
+
+116
+00:05:59.160 --> 00:06:01.620
+that will be dynamically rendered.
+
+117
+00:06:01.620 --> 00:06:04.890
+Now, while that dynamic part is rendering,
+
+118
+00:06:04.890 --> 00:06:07.260
+we can provide a static fallback
+
+119
+00:06:07.260 --> 00:06:09.000
+that will be rendered immediately
+
+120
+00:06:09.000 --> 00:06:11.970
+by passing it to the suspense component.
+
+121
+00:06:11.970 --> 00:06:14.130
+Then once the rendering is done,
+
+122
+00:06:14.130 --> 00:06:17.280
+each dynamic part will simply be inserted
+
+123
+00:06:17.280 --> 00:06:21.060
+into the static shell replacing that suspense fallback
+
+124
+00:06:21.060 --> 00:06:23.460
+that we had specified initially.
+
+125
+00:06:23.460 --> 00:06:26.970
+And so that's how you will use partial pre-rendering
+
+126
+00:06:26.970 --> 00:06:31.020
+once it becomes stable and available in Next.js,
+
+127
+00:06:31.020 --> 00:06:35.820
+it's just placing dynamic components into suspenses.
+
+128
+00:06:35.820 --> 00:06:38.910
+So a pretty straightforward to use feature,
+
+129
+00:06:38.910 --> 00:06:43.440
+but one that will really improve performance even further.
+
+130
+00:06:43.440 --> 00:06:46.050
+So make sure to check out the documentation
+
+131
+00:06:46.050 --> 00:06:49.980
+in order to see if this feature might be available for you,
+
+132
+00:06:49.980 --> 00:06:53.703
+and also to learn more details on how to use it in practice.
+

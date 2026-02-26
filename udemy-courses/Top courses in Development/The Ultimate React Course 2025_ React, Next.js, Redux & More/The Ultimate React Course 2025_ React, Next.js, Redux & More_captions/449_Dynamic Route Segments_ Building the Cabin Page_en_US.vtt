@@ -1,0 +1,782 @@
+WEBVTT
+
+1
+00:00:01.320 --> 00:00:03.540
+<v Instructor>So let's now finally build</v>
+
+2
+00:00:03.540 --> 00:00:06.090
+the individual cabin pages.
+
+3
+00:00:06.090 --> 00:00:08.820
+And in order to be able to do that,
+
+4
+00:00:08.820 --> 00:00:10.650
+we need to learn about something called
+
+5
+00:00:10.650 --> 00:00:12.633
+dynamic route segments.
+
+6
+00:00:13.920 --> 00:00:18.180
+So basically, whenever we click on one of these links here,
+
+7
+00:00:18.180 --> 00:00:21.840
+it should take us to the individual cabin page.
+
+8
+00:00:21.840 --> 00:00:25.110
+And so the URL that we built
+
+9
+00:00:25.110 --> 00:00:26.730
+for that, is like this.
+
+10
+00:00:26.730 --> 00:00:30.990
+So cabins slash and then the ID of the cabin.
+
+11
+00:00:30.990 --> 00:00:33.780
+So 91 here, but if we click on this one,
+
+12
+00:00:33.780 --> 00:00:38.490
+then we have 89, or this one here, for example, 90.
+
+13
+00:00:38.490 --> 00:00:40.380
+So how can we do this?
+
+14
+00:00:40.380 --> 00:00:42.420
+Because first of all,
+
+15
+00:00:42.420 --> 00:00:45.930
+of course we do not know these IDs here in advance.
+
+16
+00:00:45.930 --> 00:00:49.110
+And even if we knew, if we had like 20 IDs,
+
+17
+00:00:49.110 --> 00:00:53.280
+then we are not going to create like 20 folders
+
+18
+00:00:53.280 --> 00:00:58.280
+in here as a child route of cabins, right?
+
+19
+00:00:58.470 --> 00:01:00.750
+That wouldn't make any sense.
+
+20
+00:01:00.750 --> 00:01:04.020
+So we are in a situation where we don't know
+
+21
+00:01:04.020 --> 00:01:07.740
+this segment here of the URL in advance.
+
+22
+00:01:07.740 --> 00:01:11.610
+And so this is when we need to use dynamic route segments.
+
+23
+00:01:11.610 --> 00:01:15.720
+And it's called dynamic because really this value here
+
+24
+00:01:15.720 --> 00:01:17.250
+can be anything.
+
+25
+00:01:17.250 --> 00:01:19.320
+It is not predetermined.
+
+26
+00:01:19.320 --> 00:01:21.900
+Instead, this dynamic part here
+
+27
+00:01:21.900 --> 00:01:25.800
+of the route is gonna be filled at request time,
+
+28
+00:01:25.800 --> 00:01:28.110
+or it can also be pre-rendered.
+
+29
+00:01:28.110 --> 00:01:30.063
+But that's for later.
+
+30
+00:01:30.930 --> 00:01:33.900
+All right, so let me now show you
+
+31
+00:01:33.900 --> 00:01:38.490
+how we can implement a dynamic segment.
+
+32
+00:01:38.490 --> 00:01:41.670
+So first of all, it is of course a child segment,
+
+33
+00:01:41.670 --> 00:01:44.220
+so a child route of cabins.
+
+34
+00:01:44.220 --> 00:01:48.813
+And so it needs to be once again a folder inside cabins.
+
+35
+00:01:51.360 --> 00:01:55.620
+So the way we do this is that we use square brackets.
+
+36
+00:01:55.620 --> 00:01:58.590
+And then here, we will use the name
+
+37
+00:01:58.590 --> 00:02:01.620
+that we want to give this part of the URL.
+
+38
+00:02:01.620 --> 00:02:04.530
+So this here is the ID of the cabin.
+
+39
+00:02:04.530 --> 00:02:08.940
+And so let's call this the cabin ID.
+
+40
+00:02:08.940 --> 00:02:11.160
+Then close the square brackets.
+
+41
+00:02:11.160 --> 00:02:13.380
+And well, I think I created
+
+42
+00:02:13.380 --> 00:02:17.460
+a file-der, (chuckles) file accidentally.
+
+43
+00:02:17.460 --> 00:02:19.923
+Not a folder, also not a file-der.
+
+44
+00:02:21.840 --> 00:02:25.440
+Now, okay, so now we have this folder right here,
+
+45
+00:02:25.440 --> 00:02:26.550
+which is a new route.
+
+46
+00:02:26.550 --> 00:02:31.263
+And then as always, in there we need a Page.js.
+
+47
+00:02:32.310 --> 00:02:34.530
+Which doesn't export anything.
+
+48
+00:02:34.530 --> 00:02:36.723
+So we should get like an error here.
+
+49
+00:02:37.920 --> 00:02:40.053
+Or well, still that 404.
+
+50
+00:02:41.010 --> 00:02:44.250
+And so let's now grab the code here from cabin page.
+
+51
+00:02:44.250 --> 00:02:46.470
+So just this one here.
+
+52
+00:02:46.470 --> 00:02:49.170
+So here we actually have some placeholder data
+
+53
+00:02:49.170 --> 00:02:51.393
+because otherwise we would get some errors.
+
+54
+00:02:52.230 --> 00:02:54.730
+So let's actually grab everything here
+
+55
+00:02:55.590 --> 00:02:57.963
+and then paste that here.
+
+56
+00:02:58.860 --> 00:03:00.160
+So let's see what we have.
+
+57
+00:03:01.140 --> 00:03:03.390
+We have a few icons.
+
+58
+00:03:03.390 --> 00:03:05.730
+And then basically, we include
+
+59
+00:03:05.730 --> 00:03:09.450
+a bunch of different variables here,
+
+60
+00:03:09.450 --> 00:03:12.030
+which we're grabbing from this cabin object.
+
+61
+00:03:12.030 --> 00:03:14.250
+Which is for now this placeholder.
+
+62
+00:03:14.250 --> 00:03:16.980
+So in the beginning, this will be exactly the same page
+
+63
+00:03:16.980 --> 00:03:20.070
+for all of them, but of course what we're gonna do then
+
+64
+00:03:20.070 --> 00:03:22.863
+is to load in this data dynamically.
+
+65
+00:03:24.360 --> 00:03:29.010
+So let's just save this, and here we go.
+
+66
+00:03:29.010 --> 00:03:32.550
+Now we don't have the correct styling here yet.
+
+67
+00:03:32.550 --> 00:03:35.343
+Once again, but let's worry about that later.
+
+68
+00:03:36.570 --> 00:03:40.030
+Okay, so what matters now is that we can click
+
+69
+00:03:41.040 --> 00:03:42.420
+on any of these links,
+
+70
+00:03:42.420 --> 00:03:46.740
+and then we will get taken to this page.
+
+71
+00:03:46.740 --> 00:03:49.320
+But as I was saying, of course, we do not want to use
+
+72
+00:03:49.320 --> 00:03:50.790
+this placeholder data,
+
+73
+00:03:50.790 --> 00:03:54.870
+but instead, fetch the actual cabin data.
+
+74
+00:03:54.870 --> 00:03:59.620
+So for that, we again have a pre-written function here
+
+75
+00:04:00.990 --> 00:04:02.400
+in data service.
+
+76
+00:04:02.400 --> 00:04:06.060
+And so here, what we want is this
+
+77
+00:04:06.060 --> 00:04:08.370
+get cabin function right here.
+
+78
+00:04:08.370 --> 00:04:13.200
+Now of course, this will need the cabin ID of the cabin
+
+79
+00:04:13.200 --> 00:04:15.120
+that we want to fetch, right?
+
+80
+00:04:15.120 --> 00:04:19.083
+And so, we need the way of actually getting that ID.
+
+81
+00:04:20.130 --> 00:04:22.983
+So let's actually start with that first.
+
+82
+00:04:23.850 --> 00:04:26.730
+So the way this works is that any page,
+
+83
+00:04:26.730 --> 00:04:29.340
+or even a layout for that matter,
+
+84
+00:04:29.340 --> 00:04:32.970
+that is associated with a dynamic route segment,
+
+85
+00:04:32.970 --> 00:04:35.730
+which is clearly the case in this page,
+
+86
+00:04:35.730 --> 00:04:40.730
+gets access to a params argument.
+
+87
+00:04:40.860 --> 00:04:43.050
+Or actually, a params prop.
+
+88
+00:04:43.050 --> 00:04:46.593
+So we need to structure this as if it was a prop.
+
+89
+00:04:48.420 --> 00:04:51.570
+And so, here we get this params.
+
+90
+00:04:51.570 --> 00:04:53.583
+Well, let's log this to the console.
+
+91
+00:04:54.900 --> 00:04:56.430
+Params like this.
+
+92
+00:04:56.430 --> 00:04:58.077
+I'm not sure what's happening here,
+
+93
+00:04:58.077 --> 00:05:01.050
+but this is from way back apparently.
+
+94
+00:05:01.050 --> 00:05:02.910
+Let's go all the way down here.
+
+95
+00:05:02.910 --> 00:05:06.750
+And immediately we get here,
+
+96
+00:05:06.750 --> 00:05:08.490
+this params logged to the console.
+
+97
+00:05:08.490 --> 00:05:11.640
+And so, what we see is that here we get this cabin ID,
+
+98
+00:05:11.640 --> 00:05:15.060
+which is exactly the name that we gave to this folder.
+
+99
+00:05:15.060 --> 00:05:18.780
+So name that we gave to this dynamic route segment.
+
+100
+00:05:18.780 --> 00:05:23.340
+So here it was called just ID for example, or CID.
+
+101
+00:05:23.340 --> 00:05:26.013
+Then that would be the name here in this object.
+
+102
+00:05:27.570 --> 00:05:30.390
+All right, and so now it's very simple,
+
+103
+00:05:30.390 --> 00:05:33.180
+we just need to use that to get
+
+104
+00:05:33.180 --> 00:05:34.203
+the single cabin.
+
+105
+00:05:35.640 --> 00:05:40.170
+So cabin, and so this now needs to become, again,
+
+106
+00:05:40.170 --> 00:05:41.763
+an a-sync function.
+
+107
+00:05:42.660 --> 00:05:45.090
+And then here we can just use 'await'
+
+108
+00:05:45.090 --> 00:05:48.300
+in this nice server component.
+
+109
+00:05:48.300 --> 00:05:51.330
+So hopefully, you're starting to get used to be able
+
+110
+00:05:51.330 --> 00:05:56.070
+to use this nice syntax of a sync await
+
+111
+00:05:56.070 --> 00:05:57.813
+in a regular React Component.
+
+112
+00:05:59.220 --> 00:06:03.450
+Okay, and now here, again, we need to pass in D,
+
+113
+00:06:03.450 --> 00:06:08.073
+ID, which we simply get from params dot cabin ID.
+
+114
+00:06:09.600 --> 00:06:10.893
+No longer need this.
+
+115
+00:06:11.730 --> 00:06:15.630
+And we can also get rid of this placeholder data,
+
+116
+00:06:15.630 --> 00:06:16.650
+give it a safe.
+
+117
+00:06:16.650 --> 00:06:18.480
+And now here we should get the cabin
+
+118
+00:06:18.480 --> 00:06:21.393
+associated with the ID of 91.
+
+119
+00:06:23.495 --> 00:06:24.780
+And there it is.
+
+120
+00:06:24.780 --> 00:06:27.690
+Beautiful, so let's go back here.
+
+121
+00:06:27.690 --> 00:06:29.760
+Let's click on four.
+
+122
+00:06:29.760 --> 00:06:34.760
+And notice how we had that loading indicator there again.
+
+123
+00:06:34.890 --> 00:06:38.250
+And if you look closely, so let's do that again,
+
+124
+00:06:38.250 --> 00:06:41.130
+you will notice that it has also that text.
+
+125
+00:06:41.130 --> 00:06:44.250
+And so that's exactly this loading indicator right here
+
+126
+00:06:44.250 --> 00:06:46.890
+with the loading cabin data.
+
+127
+00:06:46.890 --> 00:06:47.940
+Let's check that again.
+
+128
+00:06:47.940 --> 00:06:50.610
+And there it is, right?
+
+129
+00:06:50.610 --> 00:06:54.060
+And so, as I mentioned before, the reason for that
+
+130
+00:06:54.060 --> 00:06:57.330
+is that this Loading.js file will apply
+
+131
+00:06:57.330 --> 00:06:59.370
+to the current route segment.
+
+132
+00:06:59.370 --> 00:07:03.300
+So that's cabin plus all of the child segments.
+
+133
+00:07:03.300 --> 00:07:05.100
+So all the child routes as well.
+
+134
+00:07:05.100 --> 00:07:08.370
+As long as they do not have their own Loading.js.
+
+135
+00:07:08.370 --> 00:07:10.230
+So of course if we wanted, we could create
+
+136
+00:07:10.230 --> 00:07:12.540
+yet another one in here.
+
+137
+00:07:12.540 --> 00:07:15.480
+And so then that's the one that would be applied.
+
+138
+00:07:15.480 --> 00:07:19.290
+But in this case, it actually makes sense to have this one.
+
+139
+00:07:19.290 --> 00:07:21.720
+So, which says loading cabin data,
+
+140
+00:07:21.720 --> 00:07:24.183
+because that's actually quite correct here.
+
+141
+00:07:25.080 --> 00:07:28.740
+Now just one more thing, if we go again to one of the pages
+
+142
+00:07:28.740 --> 00:07:30.273
+that we already went to,
+
+143
+00:07:32.700 --> 00:07:34.140
+maybe we didn't go to this one.
+
+144
+00:07:34.140 --> 00:07:36.813
+So let's go to cabin five again.
+
+145
+00:07:37.920 --> 00:07:39.780
+Well, actually I thought
+
+146
+00:07:39.780 --> 00:07:42.330
+that we would see some caching going on here,
+
+147
+00:07:42.330 --> 00:07:44.550
+but I guess since we're in development mode,
+
+148
+00:07:44.550 --> 00:07:46.503
+that doesn't really work.
+
+149
+00:07:47.370 --> 00:07:50.460
+But that also doesn't really matter here right now.
+
+150
+00:07:50.460 --> 00:07:53.643
+We're gonna talk more about caching later on.
+
+151
+00:07:55.350 --> 00:07:59.733
+For now, let's just fix this image right here,
+
+152
+00:08:01.080 --> 00:08:06.080
+using again, the built-in image component
+
+153
+00:08:06.090 --> 00:08:10.860
+that for some reason, Next.js or VS code here
+
+154
+00:08:10.860 --> 00:08:13.293
+doesn't automatically import for us.
+
+155
+00:08:16.650 --> 00:08:20.730
+And so yeah, now we will get exactly the same problem
+
+156
+00:08:20.730 --> 00:08:23.970
+as before where we do need to specify
+
+157
+00:08:23.970 --> 00:08:28.970
+the height, or we can just use fill.
+
+158
+00:08:29.370 --> 00:08:31.470
+And if we use fill, then remember
+
+159
+00:08:31.470 --> 00:08:36.360
+that we need to do that whole technique
+
+160
+00:08:36.360 --> 00:08:39.660
+with object cover.
+
+161
+00:08:39.660 --> 00:08:41.160
+So that's why we already have here
+
+162
+00:08:41.160 --> 00:08:44.220
+this parent dev with the relative class.
+
+163
+00:08:44.220 --> 00:08:46.650
+So since we had already done this multiple times,
+
+164
+00:08:46.650 --> 00:08:50.733
+here, we don't need to do the whole thing again and again.
+
+165
+00:08:51.720 --> 00:08:54.750
+Okay, so that looks really nice,
+
+166
+00:08:54.750 --> 00:08:56.940
+really cool design, I think.
+
+167
+00:08:56.940 --> 00:09:00.480
+And yeah, I hope you feel the same.
+
+168
+00:09:00.480 --> 00:09:03.780
+So if you ever add this to your portfolio,
+
+169
+00:09:03.780 --> 00:09:06.450
+maybe then I'm sure this will look really,
+
+170
+00:09:06.450 --> 00:09:08.013
+really great there.
+
+171
+00:09:09.030 --> 00:09:11.130
+So just check if it works for all of them.
+
+172
+00:09:12.270 --> 00:09:13.683
+Yeah, beautiful.
+
+173
+00:09:14.520 --> 00:09:19.520
+And so that's actually all we had to learn in this lecture.
+
+174
+00:09:19.770 --> 00:09:22.440
+So just as a quick recap,
+
+175
+00:09:22.440 --> 00:09:27.440
+basically each of these pages here has its own ID.
+
+176
+00:09:27.540 --> 00:09:31.230
+And so this part here is unknown at runtime.
+
+177
+00:09:31.230 --> 00:09:34.320
+And so therefore we need to use a dynamic segment,
+
+178
+00:09:34.320 --> 00:09:36.840
+which works for every possible case.
+
+179
+00:09:36.840 --> 00:09:38.550
+And so that's why we use
+
+180
+00:09:38.550 --> 00:09:41.160
+the square brackets convention here.
+
+181
+00:09:41.160 --> 00:09:45.000
+And then this name that we give the folder here.
+
+182
+00:09:45.000 --> 00:09:48.210
+So that's the name of the dynamic route, cabin ID.
+
+183
+00:09:48.210 --> 00:09:50.820
+Then in the page that's associated to that,
+
+184
+00:09:50.820 --> 00:09:53.520
+that value is read from the URL here
+
+185
+00:09:53.520 --> 00:09:56.700
+and placed into params dot cabin ID.
+
+186
+00:09:56.700 --> 00:09:59.160
+And so that's how we can then fetch the data
+
+187
+00:09:59.160 --> 00:10:01.320
+specific for this page.
+
+188
+00:10:01.320 --> 00:10:03.210
+And we did something similar earlier
+
+189
+00:10:03.210 --> 00:10:05.250
+when we used React Router.
+
+190
+00:10:05.250 --> 00:10:09.660
+So when we did a client-rendered application as well.
+
+191
+00:10:09.660 --> 00:10:12.210
+But there of course, it worked a little bit different.
+
+192
+00:10:12.210 --> 00:10:14.580
+Because here it's all about conventions.
+
+193
+00:10:14.580 --> 00:10:18.660
+And so here you need to learn that this is how it works.
+
+194
+00:10:18.660 --> 00:10:20.790
+But I think it's pretty straightforward,
+
+195
+00:10:20.790 --> 00:10:22.790
+and you're gonna need this all the time.
+

@@ -1,0 +1,276 @@
+<v ->We're doing great progress in building our website,</v>
+so let's keep it up.
+By now, start building the cabin's overview page,
+and also, to build the about page
+with some more responsive images.
+All right, so we no longer need this one.
+So let's open up
+the cabins page.
+So this is basically the cabins overview page,
+which will display all the cabins,
+like one cart for each cabin,
+and then the user will be able to click on that,
+which will then take the user to a single cabin page,
+which we're gonna implement a bit later.
+So let's now, just like before,
+come to our starter page.
+So here that is then cabins pages.
+So here let's,
+actually grab the entire function.
+We can close that, and just replace this page here.
+Okay.
+Let's maybe reload that, and beautiful.
+So we have some nice texture, nicely styled heading.
+And you see that also we have like for now,
+an empty array of cabins,
+which we should change of course, in the future.
+So down here we are then,
+also going to render one cabin cart,
+as I was just saying earlier, for each cabin.
+And let's also, immediately add that as well.
+So this one right here, the cabin cart,
+let's add that to our components.
+So it also needs the image, but let's do that later,
+because right now, we are not rendering anything here.
+Here, let's just import that,
+and there we go.
+Now, for some reason the automatic import here
+doesn't use the alias, so let's do that manually,
+or we could have just left it like that as well.
+So for now, this is gonna be our cabins page.
+Okay, and now finally, the abouts page.
+So not sure why there is some error here.
+Nature, well, that's not...
+Or maybe this, maybe we should use
+like this symbol right here.
+Why not?
+So I hadn't seen that before.
+That didn't happen apparently when I first built this,
+but nice, okay.
+Yeah, looks the same way.
+And so now, let's grab the code for the about page.
+We're gonna spend a bit more time
+because here we have some images again,
+or here we have lots of these.
+Let's replace all them with that symbol,
+maybe some more, yes, there.
+All right.
+And now I'll just grab again the entire page.
+So in the about page, I'm going to replace this function.
+Does it have the export?
+Yes, it does. So let's give it a save.
+And nice,
+let's make this a bit smaller, maybe just
+so we can see a bit better
+what the layout is supposed to look like.
+So here we have, again, two images,
+and
+if we inspect
+these elements, we will see that they are again, very huge.
+So you see 1.1 megabyte,
+and they are 2,000 pixels wide.
+Even though right now, we don't need
+really that many pixels.
+And so let's again,
+use
+the
+image component.
+So image.
+Now, of course, we need to import that properly,
+image from,
+next.image.
+All right, but here, we are missing the
+width property.
+Now at this point, we can no longer
+see the page that we had here below,
+but what we want is to actually
+forward those images to be also responsive.
+Maybe, if we remove this, well not really.
+Let's just go back here quickly
+because then we can see that what we want is, for example,
+when this gets smaller, we want the image
+to scale accordingly.
+So that means that we don't have a fixed height
+and width here once again,
+but instead, this image here should always
+occupy this column.
+Belief here we are using a grid or something.
+Yeah, so each of these rows here
+is
+a
+grid.
+You can see that very easily.
+Yeah, so it's a grid.
+And this diff here occupies two columns of that grid.
+So then the image occupies that entire width,
+no matter what the size of the column is.
+So that's some predefined style
+that is probably coming from Tailwinds.
+Yeah, so that's this max width of 100%,
+so that's why that's happening.
+But now, if we replace that image
+with
+the
+image from Next.js,
+then again, we need to specify that height and width,
+which we do not want.
+And so we're gonna need to find a way around that,
+which is actually a pretty important part
+or a pretty important technique that we need
+to know when we want to use the image component
+because this kind of thing happens all the time.
+And so let me show you how we can achieve that effect.
+So basically, maintaining the effect we have
+right now, but while still using
+the Next.js image component.
+So first of all, we need to
+again statically import the image here.
+So that's gonna be the first thing to do.
+So import, let's say, image one
+because we have two of them
+from
+and then at
+public.
+And this one is called,
+it's actually called, about
+one.jpeg.
+And let's duplicate this here
+for the next time.
+And so here we use just that,
+image one.
+And then here we are back.
+Now actually, this already works now without us having
+to do anything else.
+So we inspect this here again,
+then we see that behind the scenes,
+that image component, it's still
+renders to a regular IMG.
+So this image HTML attack
+and so then we still get that max width of 100%.
+And so actually this image is now still responsive
+without us having to do anything else.
+So see that?
+Now the thing is that this only works
+because we are able to statically import the image here.
+So what we did up here in the top,
+but that is actually not always possible
+because sometimes we get an image URL from somewhere else,
+for example, from a database.
+So that's exactly what's gonna happen
+actually with the cabin images.
+And so,
+let's pretend that here we also cannot do that.
+So that here we also need to leave the source like this.
+And so in that case, we need to
+either set the dimensions
+or we need to use the fill
+prop that we used in the previous lecture.
+So here, let's leave it like this so it works
+because again, we imported this image statically.
+And so the next JS is able
+to figure out the dimensions by itself.
+But if we do it like here,
+so just specifying the source like this,
+then that's not going to work.
+So let me show you that second version here,
+pretending that we cannot do this.
+So pretending that we got this image here,
+from a database for example.
+All right.
+So we're missing the width property, as I was just saying,
+but we don't want to specify it because it should be fluid.
+So fluid responsive image.
+So instead we say
+fill.
+So let's see what happens then
+and then it fills the entire view port.
+So that's of course not what we want
+and so now we need to apply that technique.
+So basically what we do is what we did also on the homepage.
+So that image needs to be inside some container,
+and we then basically specify the size of that container
+and make the image here
+fit that container.
+So using again, object fit set to cover.
+So let's do that.
+First we need to specify here
+the setting the parent to relative.
+So still loading apparently.
+Well but in any case,
+this is only gonna work if we set object cover...
+object fit
+set to cover.
+So that's object
+cover in Tailwind.
+But then we also need
+to actually give this parent here a size.
+So right now,
+we cannot really see that.
+So here we see that it has a height of zero.
+So let's specify the size right here.
+But again, we don't want to specify actual sizes.
+So instead, let's do the aspect ratio here.
+So let's do aspect square,
+which will simply set the aspect ratio to one.
+And so then here we go.
+So this is basically the technique.
+So we have an image that we don't want
+to give any dimensions.
+And so instead we place those dimensions here
+on the parent element.
+So placing that image inside a parent.
+And then we give this one here dimensions in this case
+by using the aspect ratio,
+which is a very important and overlooked CSS property.
+And then we have this image here,
+simply cover this diff right here.
+And we could also use some other size here.
+So there are aspect, I think video or something.
+It's probably 16 by 9.
+So then the image gets that size
+and it stays of course, then still responsive,
+which was our whole goal in the beginning.
+But here, our images are square.
+So let's leave this like that.
+Okay,
+finally, let's also again specify the placeholder
+set to not blue, but blur.
+Ah, yeah but, again we cannot do that.
+Actually, I told you that in the previous lecture,
+we can only do this with statically imported images.
+So as I said, it's pretty confusing
+using this image component.
+But once you get the hang,
+so once you like practice this a few times,
+it gets easier.
+So on this image here, we can still do that,
+and still here it will work.
+So here for a split second, you saw the blur,
+but if you're using this in production
+with a real web server, then this will probably show
+for a bit more time and it's gonna be really helpful.
+So instead of having just a blank
+or a a blue background here,
+then the user can already see that something is there.
+And there is also no layout shift,
+which is a very important metric actually for Google.
+So for, again, search engine optimization.
+Now, right?
+Then here, that's also specified quality,
+which again, we are not able to do this one
+because it hasn't been imported beforehand.
+Okay but I still wanted to leave these two here.
+So this is the version that we can do
+to have a responsive image in case we can import it,
+which is the case for any image
+that we have on our computer like this.
+And here we're pretending that we cannot do that.
+And so here we have to use this technique again,
+where this year acts as a container,
+and then
+we have that container basically be covered
+with that image.
+Now, right?
+So very important technique.
+So keep this one in mind
+because we're gonna need it again later.

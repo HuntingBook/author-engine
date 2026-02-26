@@ -1,0 +1,438 @@
+WEBVTT
+
+1
+00:00:01.590 --> 00:00:04.620
+<v Lecturer>Let's now fix the problem of stale data</v>
+
+2
+00:00:04.620 --> 00:00:07.953
+in our user interface that we saw earlier.
+
+3
+00:00:09.840 --> 00:00:13.950
+As we just discussed, whenever we update the data right here
+
+4
+00:00:13.950 --> 00:00:17.370
+and then navigate around and come back here,
+
+5
+00:00:17.370 --> 00:00:21.270
+then the old, stale data will still be shown
+
+6
+00:00:21.270 --> 00:00:23.670
+instead of the updated one.
+
+7
+00:00:23.670 --> 00:00:24.930
+So let's do that again,
+
+8
+00:00:24.930 --> 00:00:27.750
+and remember that we have Belgium here.
+
+9
+00:00:27.750 --> 00:00:30.180
+Now let's change this to Brazil,
+
+10
+00:00:30.180 --> 00:00:32.313
+and this is the national ID now,
+
+11
+00:00:33.600 --> 00:00:36.180
+so this should have been updated by now.
+
+12
+00:00:36.180 --> 00:00:38.910
+So let's come, for example, here to Home,
+
+13
+00:00:38.910 --> 00:00:40.620
+then back to Guest Profile.
+
+14
+00:00:40.620 --> 00:00:42.090
+And again, we have that problem
+
+15
+00:00:42.090 --> 00:00:45.060
+where we still have Belgium and this one.
+
+16
+00:00:45.060 --> 00:00:47.220
+Now, if we wait a little bit more
+
+17
+00:00:47.220 --> 00:00:50.490
+and keep moving around back and forth,
+
+18
+00:00:50.490 --> 00:00:55.170
+then probably after 30 seconds we will get the fresh data.
+
+19
+00:00:55.170 --> 00:00:58.920
+Again, because this data is now still in the route,
+
+20
+00:00:58.920 --> 00:01:00.690
+so in the browser cache,
+
+21
+00:01:00.690 --> 00:01:03.720
+and it's gonna stay there for 30 seconds,
+
+22
+00:01:03.720 --> 00:01:07.173
+which is the duration of the cache for dynamic pages.
+
+23
+00:01:09.030 --> 00:01:13.410
+We waited a little bit. As we go back now, then let's see.
+
+24
+00:01:13.410 --> 00:01:15.570
+And indeed now we have Brazil.
+
+25
+00:01:15.570 --> 00:01:18.300
+Again, because like a minute or half a minute
+
+26
+00:01:18.300 --> 00:01:20.940
+had passed here while I was talking.
+
+27
+00:01:20.940 --> 00:01:23.460
+But of course that's not what we want.
+
+28
+00:01:23.460 --> 00:01:28.080
+Instead, what we do want is that the data always stays fresh
+
+29
+00:01:28.080 --> 00:01:30.120
+in our user interface.
+
+30
+00:01:30.120 --> 00:01:31.740
+And so, what this means
+
+31
+00:01:31.740 --> 00:01:34.830
+is that we need to revalidate the cache.
+
+32
+00:01:34.830 --> 00:01:36.390
+So we need to clear the cache
+
+33
+00:01:36.390 --> 00:01:39.840
+and then refill it with the fresh data.
+
+34
+00:01:39.840 --> 00:01:41.280
+Now, we learned previously
+
+35
+00:01:41.280 --> 00:01:45.210
+that there are two types, basically, of revalidation.
+
+36
+00:01:45.210 --> 00:01:48.060
+First, we can use time-based revalidation
+
+37
+00:01:48.060 --> 00:01:50.490
+where the cache will revalidate
+
+38
+00:01:50.490 --> 00:01:53.010
+after a certain defined time.
+
+39
+00:01:53.010 --> 00:01:56.760
+And then there is manual, on-demand validation,
+
+40
+00:01:56.760 --> 00:02:00.780
+which we use when we want to basically clear the cache
+
+41
+00:02:00.780 --> 00:02:04.890
+and refetch the data right away, so whenever we need it.
+
+42
+00:02:04.890 --> 00:02:07.530
+And that's exactly what we want here.
+
+43
+00:02:07.530 --> 00:02:11.160
+So basically, here in the end, after all of this,
+
+44
+00:02:11.160 --> 00:02:14.790
+so after the data has been updated on Superbase,
+
+45
+00:02:14.790 --> 00:02:17.580
+we then want to revalidate or cache.
+
+46
+00:02:17.580 --> 00:02:21.120
+So we want all the data that belongs to this route here
+
+47
+00:02:21.120 --> 00:02:24.870
+to be revalidated, no matter what data it is
+
+48
+00:02:24.870 --> 00:02:26.340
+and where it come from.
+
+49
+00:02:26.340 --> 00:02:27.480
+And so for that,
+
+50
+00:02:27.480 --> 00:02:32.480
+we can use the built-in revalidate path function.
+
+51
+00:02:35.730 --> 00:02:38.100
+Yeah, more like this, with the E.
+
+52
+00:02:38.100 --> 00:02:41.583
+And so we just need to pass in the path.
+
+53
+00:02:42.990 --> 00:02:45.990
+Now, we could pass in just account,
+
+54
+00:02:45.990 --> 00:02:48.390
+and then all the data for all the routes
+
+55
+00:02:48.390 --> 00:02:52.140
+that are below account would actually be refetched.
+
+56
+00:02:52.140 --> 00:02:55.560
+So all the data for reservations, for home,
+
+57
+00:02:55.560 --> 00:02:58.620
+and for guest profile would then be refetched,
+
+58
+00:02:58.620 --> 00:03:01.170
+so would be cleared, and then refetched.
+
+59
+00:03:01.170 --> 00:03:03.660
+So that's what revalidation is.
+
+60
+00:03:03.660 --> 00:03:06.930
+However, that's a bit too much because it doesn't make sense
+
+61
+00:03:06.930 --> 00:03:09.330
+to also revalidate the reservations.
+
+62
+00:03:09.330 --> 00:03:12.270
+And so here we just place the entire URL
+
+63
+00:03:12.270 --> 00:03:17.270
+where we are right now, so, /account, /profile.
+
+64
+00:03:18.120 --> 00:03:20.100
+And now of course we need to import this.
+
+65
+00:03:20.100 --> 00:03:23.550
+Let's see if we now get the automatic import,
+
+66
+00:03:23.550 --> 00:03:26.583
+and for some reason we don't, so let's do it manually again.
+
+67
+00:03:28.410 --> 00:03:33.233
+So import, revalidatePath from:,
+
+68
+00:03:36.237 --> 00:03:39.690
+and now it should be next/cache.
+
+69
+00:03:39.690 --> 00:03:41.070
+Not sure about that one
+
+70
+00:03:41.070 --> 00:03:46.070
+because usually it should happen automatically, the import,
+
+71
+00:03:46.260 --> 00:03:47.093
+but let's see.
+
+72
+00:03:48.030 --> 00:03:50.400
+Let's say now we're using Bulgaria,
+
+73
+00:03:50.400 --> 00:03:52.850
+again with some completely different number here,
+
+74
+00:03:54.090 --> 00:03:57.100
+and apparently that function we imported
+
+75
+00:03:58.500 --> 00:04:00.420
+from the wrong place.
+
+76
+00:04:00.420 --> 00:04:03.240
+But actually, this is the right package.
+
+77
+00:04:03.240 --> 00:04:08.040
+But I guess here we need, this is like a named import.
+
+78
+00:04:08.040 --> 00:04:10.050
+So usually it's always like this,
+
+79
+00:04:10.050 --> 00:04:13.140
+always with the curly braces.
+
+80
+00:04:13.140 --> 00:04:17.070
+And yeah, the code here should be correct.
+
+81
+00:04:17.070 --> 00:04:21.180
+So let's try that again, just a reload.
+
+82
+00:04:21.180 --> 00:04:25.020
+And yeah, noticed how the previous time we updated,
+
+83
+00:04:25.020 --> 00:04:28.290
+actually the data was correctly updated.
+
+84
+00:04:28.290 --> 00:04:32.460
+So only the part that failed was the revalidation.
+
+85
+00:04:32.460 --> 00:04:37.460
+But now let's try Canada this time. Let's update.
+
+86
+00:04:38.880 --> 00:04:42.690
+All right. And notice how immediately the flag changed.
+
+87
+00:04:42.690 --> 00:04:44.850
+And so that's already a good sign.
+
+88
+00:04:44.850 --> 00:04:47.190
+That means that the data was fetched again.
+
+89
+00:04:47.190 --> 00:04:48.990
+And so now we got a new flag,
+
+90
+00:04:48.990 --> 00:04:52.050
+and then that will get immediately re-rendered.
+
+91
+00:04:52.050 --> 00:04:55.890
+And so that means that if we now go here, somewhere else,
+
+92
+00:04:55.890 --> 00:05:00.810
+and then come back, then the fresh data is always displayed.
+
+93
+00:05:00.810 --> 00:05:01.830
+Beautiful.
+
+94
+00:05:01.830 --> 00:05:03.840
+So that's why it is so important
+
+95
+00:05:03.840 --> 00:05:08.190
+to revalidate the cache each time, or not each time,
+
+96
+00:05:08.190 --> 00:05:11.910
+but at least many times that we do a server action.
+
+97
+00:05:11.910 --> 00:05:14.760
+At least if the data that has been updated
+
+98
+00:05:14.760 --> 00:05:18.180
+should afterwards be visible on the screen.
+
+99
+00:05:18.180 --> 00:05:22.290
+So if, for example, this was like a contact form
+
+100
+00:05:22.290 --> 00:05:25.560
+and the form would be hidden after the data had been sent,
+
+101
+00:05:25.560 --> 00:05:28.350
+then of course there would be no need to revalidate
+
+102
+00:05:28.350 --> 00:05:31.830
+because that information would no longer be shown
+
+103
+00:05:31.830 --> 00:05:33.330
+on the screen anyway.
+
+104
+00:05:33.330 --> 00:05:34.170
+But in this case,
+
+105
+00:05:34.170 --> 00:05:38.160
+we want the updated data to be here for later,
+
+106
+00:05:38.160 --> 00:05:40.950
+and so then we need to revalidate the cache.
+
+107
+00:05:40.950 --> 00:05:43.290
+And of course we're gonna do that a few more times
+
+108
+00:05:43.290 --> 00:05:45.780
+throughout the section, and so by the end of it,
+
+109
+00:05:45.780 --> 00:05:49.953
+you'll know how, when, and why to revalidate.
+

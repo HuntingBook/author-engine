@@ -1,0 +1,357 @@
+<v Tutor>So let's now implement the feature</v>
+where guests can delete their upcoming reservations
+if they want to.
+So again, that should be possible
+whenever the user clicks here on delete.
+Now I already created a delete reservation component
+right here, and so make sure
+that you also got this one in your starter files.
+So right now this is just a button
+and this component receives the booking ID of the booking
+that we want to delete as a prop.
+And so that booking is passed in right here
+already as the ID.
+And that ID in turn is coming from here.
+So here again, this page here is a bunch
+of reservation cards.
+So each of these is a reservation card which receives
+a booking, which we then immediately destructure
+and one of the properties that we get is the ID.
+So that's what we then call the booking ID as we pass it
+into this delete reservation component.
+All right?
+And so it is from here that we now want
+to delete a reservation
+and we want to do so once again by creating a server action.
+Now remember how we learned at the beginning of the section
+how we can create server actions into different places.
+And I think I have mentioned that multiple times already,
+but here for now at least, this is a server component.
+And so we could, if we wanted, just do this.
+So function, delete,
+reservation like this,
+and then here we could have oral code.
+And then very important in this case, we need
+to actually add the use server directive at the top
+of this function.
+And so only by doing this,
+this function will then become a server action.
+And that's very important
+because by default,
+we cannot know if this delete reservation
+will really be a client or a server component.
+So it doesn't have the use client directive here at the top,
+but if this was imported by a client component,
+then this whole thing here,
+this whole delete reservation would also
+be a client component.
+And so we need to make sure
+that a server action always stays on the server.
+So that's why we always need the use server directive
+in a server action that is defined inside a component.
+Now, in this case, we actually don't want that
+because we want to keep all our actions in
+that nice central place and also
+because this will have to become a client component.
+So, but anyway, let's now actually write
+that server action.
+And so here we just do export, delete,
+or actually export async function.
+And then we already have the name of delete reservation.
+All right, now let's start again
+by checking if the user is actually authenticated.
+And so we do this part right here.
+So checking if there is a session,
+and if not, we just throw an error.
+But if there is a session, then we can just move on
+to actually deleting the reservation.
+Now, how will we actually do that?
+So how will we know which reservation should be deleted?
+Well, for that, we will need the ID of this reservation.
+So how do we get that?
+Well, first of all, remember from the first lecture
+of this section
+that we can invoke server actions from different places.
+So in different ways, basically.
+The way that we did it here in the guest profile form,
+so right here in
+update profile form.
+So here all we did was to pass the server action
+as the action prop of a form.
+And so then the form would take care
+of automatically passing in all the form data
+into the function.
+However, this time we will actually not have a form
+and instead call this server action from this button.
+And so we will have to basically manually pass in
+the data that we need here.
+And what we do need is of course the booking ID.
+Booking ID.
+And again, we're kind of mixing here the words reservation
+with booking even though they're kind of the same thing.
+But well, here I'm calling it deleting reservation
+because that's what we see in the ui.
+But booking ID is actually really the data
+that we have in the database.
+So let's just call it booking ID.
+But if it's less confusing for you, you can
+of course also just call these reservation IDs, right?
+So we're gonna have the booking ID in here.
+And so let's now move on to actually deleting the booking.
+And so for that, let's again come to our data services.
+And down here we already have a function for that update
+and delete booking.
+And once again, all I'm gonna do is to just grab this
+and copy it into the server action.
+So we are not interested here in this function itself.
+So let's take that.
+And here we don't even need the data,
+so let's just grab the error if there is one.
+And then finally here, we actually want the booking ID.
+Just get rid of these curly braces.
+So to make the code a bit cleaner,
+and yeah, this should be it for now at least.
+Now what we need to do is
+to actually get this booking ID in here.
+So let's come back to the component.
+And so let's now add the on click prop
+because again, this time we're not gonna use a form,
+but really just invoke the server action directly
+from a button click.
+Now this click or this handling of a click does
+of course require JavaScript,
+and therefore this code needs to be run on the client.
+And so in other words,
+we need to use the use client directive now.
+So that's why we also couldn't even declare the server
+action right in this component, even if we wanted to.
+Now, right now here, let's create an anonymous function
+so that we can grab delete reservation here
+and then pass in that booking ID.
+All right, and this looks all good to me,
+so let's try it out.
+Okay, so let's delete this one here and we get no error.
+So maybe it worked.
+Just notice that of course this data stayed right here
+because nowhere in our code we told it to go away, right?
+But if we now manually reload this, then indeed it is gone.
+So our code is working,
+but what is not working is that the UI
+actually gets updated.
+So how do we actually update the UI?
+Can you think about how we're gonna do that?
+Maybe we need some state
+and then update the state so that the UI
+then re-renders as a result.
+Well, that's hugely not how it works in Next.js.
+Remember that Instead, what we want is
+to revalidate the cache.
+So it's always the same thing when we do some server action
+and we then want the result of that action
+to be reflected in the UI,
+all we do is to re-fetch the data.
+So we clear the cache, get the fresh data,
+and then that fresh data will be rendered here.
+In this case, that fresh data would no longer include
+that deleted cabin or actually the deleted reservation.
+And so then that would simply no longer appear.
+So no state is involved or anything like that.
+But really most of the time what we do is
+to revalidate the cache.
+So this is an extremely, extremely important concept
+that you need to keep in mind.
+Now, let's just maybe get another reservation here,
+because now the one that we had is gone
+we don't want to end up without any reservation.
+So just grab this first one here,
+do it like this, and then let's also change the dates again
+and actually let's do this one.
+So that's this one right here.
+And so we should now see that new one.
+Nice.
+And so now let's then implement revalidation
+and then delete another one, and then we will see if
+our UI updates as a result of the server action.
+So let's do that revalidate path here again.
+So always usually at the end of the server action.
+And then here it is count slash reservations.
+And so now all the data that is associated to this route
+with this path right here will be revalidated.
+And if we had multiple pieces of data
+that were fetched on this route,
+then all of them would be revalidated.
+So this is how it works with revalidate path.
+As an alternative, there's also revalidate tag, which works
+by basically adding a tag to some pieces of data
+that is fetched, and then we can revalidate only that piece
+of data by passing in the tag.
+But I think in my opinion, this one here is more useful
+and easier, also in this case
+because we're actually fetching the data with superb base,
+not with a fetch function.
+And so this way, and so then it is actually impossible
+or at least a lot harder to define a tag there.
+So this was just to tell you
+that this is not the only way we can do
+on demand revalidation,
+but I think it's the most useful one.
+Alright, so let's check this out again,
+let's reload then let's click here and wait for it
+and bam, it's gone.
+Nice.
+All that would be missing here is some loading indicator so
+that we know that currently this is being deleted
+in the background, but let's worry about that later.
+I guess in the next lecture.
+For now, I actually want
+to show you something really cool.
+Well, actually we should get another cabin here
+because we're gonna run out of cabins
+because now I want to perform a network request here.
+Maybe we can use one of these.
+And actually, yeah, this one, so this is the post request
+that was just made as I deleted that last cabin.
+And now what I want to do is
+to copy this one here this time, not as a fetch,
+but as a cURL or I don't know to say it.
+Let's just call it cURL.
+So what I want you to do,
+and I'm not sure if this is gonna work on Windows,
+but if you have a Mac
+or I guess Linux, then you just paste that in here.
+So I guess my terminal is too small
+and now we cannot see everything that I passed in.
+Okay, so I want you to see the whole command here.
+So a post request was made to this URL here,
+and we already saw that earlier when we actually checked out
+what happens behind the scenes.
+And so the URL here is this,
+but then Next.js uniquely identifies each action
+with this ID here.
+So this then basically becomes the API endpoint
+that has been created.
+Now, want to turn your attention
+to this last part right here, which says data raw.
+So data raw is this 201,
+and this 201 here is actually the booking ID
+of the booking that I just deleted.
+Now what this means is that if there was any malicious user
+that would be locked into application,
+they could actually right now delete any booking
+that they wanted, not just their own bookings.
+All they'd have to do is to grab that code,
+so this request code, and then change the ID down here
+and then run this command.
+And so that would then actually right now delete
+any other reservation that we have.
+And let's actually check that here.
+So let's...
+So let me select one that is not important.
+Let me see here.
+So one that is of course not belonging to me.
+So let's maybe select this 617.
+And of course you should just use the ID of one
+of your bookings, or you don't even have to do this at all.
+You can just watch what is gonna happen.
+So again, 617, we can now just replace that here.
+617, and notice this cookie right here.
+So this part here has to do with authentication.
+And so because of this,
+we will actually be authenticated on the server.
+So this request
+that we're doing here is basically exactly the same
+as if it was coming from this page.
+So that's why this is gonna work in the first place.
+But again, we're now using this booking
+with the ID of 617,
+which again does not have my own guest ID, of course,
+my guest ID is 544.
+So I should only be allowed to delete these two,
+but not the booking with the ID 617.
+But let's run this.
+And we get back a whole bunch of stuff,
+but let's look at that in a second.
+For now, let's refresh.
+And it already did that.
+And you see that 617 is indeed gone.
+So anyone is indeed able to delete any booking
+that they want right now.
+And so we need to really, really fix that.
+So this is the kind of things that you need to keep in mind
+whenever you're doing backend development, which is again,
+what we're doing right now.
+Now, just as a side note,
+what we get back here is indeed another RSC payload.
+We can identify this here
+with these numbers at the beginning.
+And yeah, then we have all this different stuff,
+which most of it is actually React elements.
+So again, you can check this out if you want,
+but let's just close this
+and now do that extra protection here
+that we just talked about.
+So basically only allowing this guest
+to delete their own reservations.
+So the way we're gonna implement this is
+to get all the bookings by the user
+and then check if the ID
+that has been passed in is actually a booking of the user.
+And if not, well then we just throw in new error.
+So let's do that.
+Guest bookings.
+And we already have all the functions for that,
+so we already used them before.
+So await get bookings,
+which is exactly the same functions that we used to get all
+of this here in the first place.
+And so this again requires the guest ID.
+So that's at session.user.guestid.
+And now let's grab all the IDs.
+So guest booking IDs, let's say
+that's just guest bookings and map over it.
+And from each booking, we just want to grab the ID.
+So this here will then be an ID
+or actually an array, which contains all the IDs
+of all the bookings that this guest,
+so that this currently logged in user has made.
+And so now we can just check if this guest
+bookings ID includes.
+So if it does actually not include the past in booking ID,
+then that means
+that the past in booking ID was not from a booking
+performed by this user.
+And so in this case, let's throw an error.
+Throw new error.
+You are not allowed
+to delete this booking.
+Okay, so let's try this again.
+So I will just copy again this cURL
+or whatever it's called, open up the terminal,
+paste that in there.
+Let's make it bigger.
+And so again, these two are mines.
+This time I'm gonna attempt to delete 608,
+which should now no longer be allowed.
+So 608.
+And indeed this looks very different.
+And here we see you're not allowed to delete this booking.
+So that means that there has been some error
+and it's refreshing already.
+And indeed this booking now stays here,
+so it has not been deleted.
+Great.
+So it's working,
+and I will not test this now with this other one
+because then we have no more bookings left.
+Nice.
+So again, please make sure to review the flow
+of this server action here, especially
+with the verification in the end
+and also taking special attention
+that this time we actually call the server action right
+from the unclick handler and not from a form action.
+All right?
+So that's it for this lecture.
+Then in the next one, we will finally also add
+yet another loading indicator here.
+And so stay tuned for that one.

@@ -1,0 +1,454 @@
+<v Instructor>Let's now perform</v>
+a small, interesting experiment
+in which we manually implement
+a very, very bare bones version
+of server side rendering.
+So using a simple NODE.JS server
+and some ReactDOM APIs.
+Now this lecture won't be required for you
+to understand Next.js,
+but I think that it's pretty helpful
+to do a small exercise like this
+so that we get a good idea of the different parts
+that are involved in a typical server side rendered app.
+This way when we do use server-side rendering
+in Next.js later,
+it won't look so much like a magical thing,
+but rather like something that we can actually understand.
+But again, if you want, you can just skip this lecture
+and jump straight into Next.js.
+That's not a problem at all.
+But if you do like to understand
+how things work at a fundamental level,
+then let's write some code.
+And as always,
+let's start by creating a brand new folder on our desktop
+and grabbing these starter files.
+So I'm call this one here, 20,
+and then manual SSR,
+which stands for server side rendering.
+So then here we have a folder with the same name
+and we can just get these simple two starter files there.
+Let's close that, paste that here,
+and then I'm just gonna grab this folder
+and open it up in VS code as always.
+Let's close this guy right here.
+And so these are our starter files,
+but let's actually leave them for later
+and start by creating a new file called server.js.
+So we're going to implement server side rendering.
+And so in this file right here,
+we're gonna start by basically creating
+or starting a new NODE.JS web server.
+So basically this is a NODE.JS project,
+and so we should start by creating or package.JSON.
+So let's open up the integrated terminal right here.
+So if you've never written any NODE.JS,
+that's no problem at all.
+You can just follow what we do here.
+So this is pretty simple stuff actually.
+You don't need to know anything about NODE.JS.
+But anyway, let's just initialize our project here
+very easily by writing NPM in it.
+And so here we can just hit enter through all this.
+And so that will then generate or package.JSON file.
+So that's nothing new.
+Let's just clean that up.
+And in case for some reason that that didn't work,
+that only means that you don't have NODE.JS installed,
+which would be pretty strange,
+but you can just verify that by writing node-v.
+So this should then give you a version
+and you should have at least 19
+or 20 I would say, for a feature
+that we're gonna need later.
+All right, but anyway, now let's actually create
+that web server that I was talking about earlier.
+So for that,
+let's start by importing the create server function.
+And here we're actually going to use the common JS syntax,
+so not the typical ESM modules that were already used
+to at this point.
+So instead we need to use here the require function.
+And so that comes from the built-in HTTP node module.
+All right, and then here we can use that function.
+So create server
+and into that we pass in a callback function.
+So let's just do an arrow here
+and that arrow function gets access to the request
+and to the response objects.
+Then next up, let's use that response object
+and the end method on there,
+which we can use to send something
+to the client requesting this.
+So let's do our typical hello world here.
+And then in the end, we need to store the result
+of this function here into some variable,
+which we're gonna call server here
+because on this server here we can then call
+the listing method, which basically then starts the server.
+So here we first pass in the port
+and 8,000 is a pretty standard.
+And then here's a callback, which is just a function
+that will get called as soon as the server has started up.
+So let's say listening
+for requests on port 8,000.
+So that should be already it
+as the bare bones version of this server.
+So then we can run this file
+simply by typing node server.js.
+So of course we need to make sure
+that we are in the right folder.
+So this one right here.
+And then there we call the node command with or file.
+And so now we can start listening here on local host 8,000.
+And then indeed we get our hello world back.
+Now let's improve this here a little bit
+because let's say here we added a different URL
+and we added something here,
+then we would still get the same response.
+But here we only want to get this basically for the root.
+So only really for this URL.
+So we can get basically the path name here.
+So let's store that in path name.
+And then that is only request object.
+And we're going to need the pars function,
+which was just required here.
+So make sure you import the pars function from path
+and then into that
+you pass request DRL, then through.
+And then from that you take the path name property.
+And here I'm not really explaining
+how all of this works, right?
+So we're just together writing the code here just
+to make this example work.
+So let's call it path name here.
+So again, this is nothing that you need to really understand
+or memorize how it works.
+All we want to do is to create a very simple example
+of a server side rendered application.
+But anyway here now we get the path name,
+and so here we can check if we are at the root.
+So basically if we have just this,
+so in this case we want to send this one
+and it's really rest end here, not sent, right?
+And then let's also check
+what happened if we had another one.
+So path name equals
+let's say test.
+Then here, let's send just something else.
+And what we can also do is that if none
+of these CRR matched,
+then we just send something else like the URL can
+not be found.
+So let's try that again.
+So we have our hello world, then our test,
+and we see that nothing happened here.
+So why is that?
+Well, a NODE.JS, as soon as we run a file here,
+that file is then basically running.
+So when we do some changes to that file here,
+the server will not get restarted with this new version.
+So with this new code right here.
+So what we have here running,
+so the server that is running right now
+is still the one that we created and started initially.
+So here what we have to do is to finish, so with control C,
+we enter and then we can run the same command again.
+However, that sounds like a lot of work, right?
+Having to do this all the time.
+So back in the day we would use a tool called Nodemon
+to automatically restart the server
+whenever some of the files in a project were changed.
+But now as long as you have node version 20,
+I believe, that is already built in.
+So that functionality is built into node itself.
+So you just have to write here
+after the node command, --
+and then watch.
+And so that will then watch the file
+that follows the command.
+So in this case, server.js for changes.
+And so let's try this here now,
+and we get that the URL cannot be found.
+So the reason for that is that actually pars needs
+to be imported, not from path, but from URL.
+So this is actually to analyze the URL.
+And so now indeed on test,
+we get this right here on the home.
+So basically the root path, we get this,
+and in any other one we will just get this URL
+cannot be found, nice.
+So with this, we have a very,
+very simple web server running already
+with two routes already.
+And now the next step is to send an actual HTML file,
+so not just some text as we are doing here.
+So let's create an index dot HTML,
+then let's write the exclamation mark,
+which will just scaffold this empty document.
+Let's just write again the hello world here.
+So just to check,
+let's see the page source here.
+And as we see, we only really get this string basically,
+but now what we're gonna do is here in server,
+we are going to read that index HTML.file,
+and then we will send that one along instead of the string.
+So let's for that,
+use the read files and then the sync version.
+So that should then automatically import
+this function right here from the FS package,
+which is actually correct.
+So there's always a synchronous and an asynchronous version.
+So in this case, since this code here will only run once,
+it's perfectly fine to just use the synchronous version
+and it will then be easier
+to just store the result into a variable.
+And so here, let's use a template string
+and then build nodes.
+DIR name variable.
+So that's two underscores.
+Then directory name,
+which as the name says is just the current directory.
+And then from there we grab index.HTML.
+And then as a second argument,
+we also need to pass in the encoding.
+So that's just UTF eight.
+And as I mentioned earlier, then we can just store
+this here into a variable.
+Let's call that HTML template.
+Save that here.
+And now we're gonna send that along.
+So HTML template
+and an order for this to work,
+since we're now actually sending HTML,
+we should also set a header on the response.
+So for that we can do res. right head.
+And here the first one is an HTTP status code.
+So let's do 200. Okay, and then here, the header itself.
+So that's gonna be inside this object.
+And then here we do the content.
+Yeah, like this.
+So the content type will be set to text HTML.
+And so now if we reload this,
+then we get the exact same text,
+but now it looks more like a website,
+and if we expect or inspect the page source,
+then we get exactly that HTML document that we saw earlier.
+Nice.
+However, of course, this is not what we want to send,
+not this content.
+And so now this is
+where we get into the server side rendering of React.
+So what we want to actually send is the React code
+that we have right here.
+So in the starter file we have this array here.
+Then we have a home function, which is actually a component
+because we are returning this JSX right here.
+So this is clearly some JSX.
+So it has like these HTML elements,
+and then this HTML syntax right here,
+or JSX syntax actually.
+Then here we have some state even.
+And then here another component.
+So you can analyze this code here,
+but what I'm gonna do is to grab it now
+because I want to keep this again really simple.
+We'll just copy it from here
+and paste it right into the server.
+Let's maybe place that right here.
+And so now once I save this, we will have a problem,
+because of course JSX is not valid JavaScript code.
+So JavaScript cannot understand any of this code here.
+So it'll immediately think correctly actually
+that this is not a right code.
+So here we have that.
+So the unexpected token, it starts exactly here.
+So again, this is not JavaScript code.
+And so in order to fix that,
+we now need to install a couple of viable plugins.
+So this is really the tricky and a bit weird part here,
+but that's what is required in order
+to basically keep this JSX code right along
+our NODE.JS JavaScript code.
+So let's NPM install
+as dev dependencies.
+So -D, so babble
+/core, so it's gonna be four packages,
+babble slash preset n,
+then babble slash
+preset React.
+And finally babble slash register.
+Here's just another typo.
+So let's wait for this.
+And then after this is done,
+we also need to actually install the React library
+and the ReactDOM libraries.
+So here we see that these four have been added.
+And so now next up let's also NPM install React
+and also ReactDOM.
+So these are not deaf dependencies,
+but actual dependencies.
+And so here, there are.
+So this is one of the strange parts that we have to do.
+Now, let's close this.
+Let's actually also finish this one here,
+because now in order to make this work,
+we need to create another file right here.
+So let's call this one start,
+because this is the one which we will
+also basically call here.
+So this is the one we will run with the node command.
+And so here, let's just type this code here without
+a need to understand it.
+So here we are now going to use
+that Babel register right here that we just installed,
+which we basically use to now call the resulting function
+to register JSX files.
+So here we use extensions
+and then an array with .js
+and another element with .JSX.
+So that's the first part.
+And then after basically these JSX files
+have been registered,
+we can now then here require the server.js file
+that we have been working on.
+So all the files that we require now from this module
+right here can now contain JSX.
+So server.js has JSX here,
+and so that's why we registered it here,
+but we cannot use JSX right here.
+It needs to be inside a module that we require. All right?
+So that's a bit confusing here,
+but that's what we have to do.
+So if we just reload here,
+then everything will be back to working.
+All right, so this is basically
+all the boilerplate that we needed.
+So you could also just have copy pasted this year, I guess,
+from some store code,
+but I really wanted to show you the hallway,
+so even setting up the server ourselves.
+But now again comes the magic part,
+which is where we are now going
+to server side render these components here as HTML.
+And so for that we need the render
+to string function from ReactDOM.
+So let's import that render to string
+and require that from ReactDOM/server.
+So let's just search for that here.
+So just to show you
+that you could of course also check out here
+the documentation for this ReactDOM function.
+All right, so basically here we can already see
+how we use it.
+So we're going to call it with some component,
+a React component like this in there.
+And then we can just store that into some variable.
+And that variable will then be the server side rendered
+or really just the rendered HTML.
+So let's do that here.
+Let's call this one rendered HTML
+and then render to string.
+And the component that we want
+is the home component.
+So again, we have three components.
+This one here loops over the pizzas,
+and for each of them it renders a menu item component.
+And then each menu item component also renders a counter.
+All right?
+So that's just what we do here
+because remember that in this file we can now write JSX.
+Okay? And that's actually it.
+So let's see.
+And we have a buck or at least some problem here.
+So React is not defined.
+Now, of course, yeah, we also need to import React itself.
+So just import the entire React library because
+otherwise JSX will actually still not
+be understood here in this file.
+So we still need the React library also.
+And they just noticed that
+of course this rendered HTML
+will still not be sent to the browser.
+So to the client, because here we are still just sending
+the HTML template, but here we now want the rendered HTML.
+So let's try this again. And beautiful.
+So the encoding looks a bit weird here for some reason.
+So this here I think are supposed to be emojis,
+but nevermind about that.
+So that's no problem.
+What matters is that we did render these React components
+here on the server and sent them using our web server
+to the client.
+And of course, if we inspect this page source here,
+well then we get of course all the HTML in one line.
+But really here we can see all of it.
+Now the problem is that the HTML template that we had
+before was actually quite useful.
+So we still want basically all of this stuff here
+around the HTML that we want
+to render from the React components.
+So what we're gonna do is to place some string here.
+So let's do a div with the idea of root,
+and then let's just do like some placeholder here.
+So let's say content.
+And then what we're gonna do is
+to still read this template here,
+and then we're simply gonna replace this content
+with our server side rendered React.
+So let's go back here. This one we no longer need.
+And so let's create a new variable here.
+Let's just call it HTML.
+And so let's take our HTML template string,
+and on there we can call the replace method.
+And so we want to replace that placeholder content
+that we just placed there with the rendered HTML.
+So this is the rendered React.
+So we could even call that actually rendered React.
+And then here we sent the HTML.
+And then if we reload this, yeah,
+now we actually also get our emojis.
+So because now we have some real HTML code in it
+has here this encoding.
+So then our emojis work just fine.
+Beautiful.
+So with this, we have now
+a very simple server site rendered React app, right?
+Well, not really,
+because watch what happens when we click
+on these buttons here.
+So if we check the the component here,
+we see that this counter actually has a button
+which should increase the count
+and then display it here each time that it's clicked,
+but nothing happens.
+There is no interactivity at all.
+And if we check out the code, this actually makes sense.
+So this is just static HTML.
+So the numbers like the plus one from the button
+at the span,
+they are just rendered here,
+but there's no JavaScript anywhere to be seen,
+which could actually increase the value here
+as the button is clicked, right?
+And so that's exactly the big issue
+with server side rendered React,
+which again simply renders the whole thing as HTML
+or basically just as a string,
+but that JavaScript will of course not be there.
+So like how could these
+React hooks like you state be in the HTML?
+It can't, right?
+And so that's why this page here is not interactive at all.
+So how can we fix that?
+How can we actually make these buttons interactive again?
+Well, that's what we're going to learn in the next lecture
+where we're gonna talk about the topic of hydration.
+So that's another fundamental aspect
+of server-side rendering.
+And so I hope to see you in the next lecture
+where we will learn all about that
+so that after that we can come back here to our project
+and make it also interactive.
+So see you there soon.

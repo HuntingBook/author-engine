@@ -1,0 +1,338 @@
+<v Jonas>Let's start this part five,</v>
+which is all about full-stack React
+and server-side rendering with Next.js
+by understanding what server-side rendering actually is
+and when we should use it.
+And in fact, let's start this lecture with some context
+by reviewing what we talked about
+at the very beginning of the course,
+where we discussed the rise
+of single-page applications
+and client-side rendering.
+So back then we learned
+that in the old days of PHP and WordPress,
+websites were always rendered on the server
+and then sent to the browser,
+so to the client.
+But then, as web applications needed to become
+more and more dynamic and interactive,
+we moved into a more modern era
+where the rendering of the application or webpage
+shifted from the server to the client.
+And it's in this modern era
+where we got many frameworks and libraries,
+like Angular, Svelte, Vue,
+and of course, React.
+Now, we're definitely still in this era,
+and we'll keep rendering on the client
+for many types of applications,
+but we're now definitely seeing a shift
+back to server-side rendering
+for certain types of apps.
+And this new modern trend is fueled
+by full-stack React frameworks
+like Next.js or Remix,
+but also by other full-stack frameworks
+like Nuxt, SvelteKit, or SolidStart.
+Now, these are very different
+from an old PHP or WordPress site
+because they combine different aspects
+of both server-side and client-side rendering.
+So basically, Next.js
+and these other frameworks are taking everything
+that we've learned over the years
+from server-side and client-side rendering
+and are blending the best of both worlds
+in order to give us, developers, amazing tools
+to build modern apps and websites.
+Okay.
+And so, now with this review out of the way,
+let's actually compare client-side
+and server-side rendering
+in a bit more detail.
+So in client-side rendering,
+the page that the user requested,
+so basically, the HTML markup
+is rendered on the client using JavaScript.
+So it's generated on the client,
+which is the user's computer.
+And this is what we've been doing
+throughout the entire course
+using the React library, right?
+Now, on the other hand, in server-side rendering,
+the HTML is generated upfront on a web server,
+and the server then sends
+the already generated website
+to the client whenever it's requested.
+So in this scenario,
+we shifted the work of rendering
+from the users to the developer's computer,
+or at least a computer
+that the developer controls.
+Now, as we mentioned in the previous slide,
+there are many ways of doing server-side rendering,
+like using WordPress, PHP,
+and of course, modern full-stack frameworks like Next.js,
+which is the one that we're gonna learn
+throughout these next few sections.
+But for now,
+let's keep this discussion framework-agnostic
+and simply talk about some pros and cons
+and not about what technology
+we're actually going to use.
+So the main problem with client-side rendering
+is the fact that it leads to slow initial page loads
+because the JavaScript bundle
+that's required to render the app
+might be quite large
+and must be completely downloaded
+before anything else can happen on the page.
+On top of that,
+most apps require some kind of data,
+which can only start to be fetched
+after the components have already mounted,
+so after they have been rendered on the client.
+So there is this
+so-called request waterfall going on,
+which will typically slow down the entire experience,
+and which is one of the main criticisms
+of client-side rendering
+and single-page applications.
+Now, the upside of this is, of course,
+a highly interactive user experience.
+That's because,
+after the initial page load has been finished,
+the entire app has already been downloaded
+except maybe for some new data.
+And so this then leads
+to the single-page application feel
+that we know and love.
+Now, on the other hand,
+server-side rendering will give our users
+much faster initial page loads,
+and that's for two important reasons.
+First, a lot less JavaScript needs to be downloaded
+for the app to work
+because the client doesn't need any JavaScript
+in order to render the HTML.
+It has already been rendered on the server, right?
+And second, and even more importantly,
+the data necessary for each page
+will be downloaded on the server
+right before the HTML is even generated.
+And this data is then incorporated into the page
+that gets sent to the browser.
+Now, as a result of this,
+server-rendered websites
+tend to be less interactive
+because navigating from page to page
+may require the server to render
+a new page each time,
+which is gonna lead
+to full page reloads in the browser.
+However, modern frameworks, such as Next.js
+are blurring these lines as we'll see,
+because they allow us, developers,
+to build server-side rendered pages
+that can also hydrate on the client
+in order to become interactive later.
+Finally, let's also talk about SEO
+or Search Engine Optimization.
+This is where server-side rendering really shines
+because pre-generated content is much easier
+for search engines like Google to index.
+On the flip side,
+in client-side rendering,
+the content is not rendered
+until after the JavaScript is executed
+and data is fetched.
+Therefore, search engines might find a blank page
+when they try to index the site,
+which is problematic if SEO is a concern.
+Now, this is getting better actually.
+But in projects where SEO is super important,
+server-side rendering should definitely be chosen.
+And that's the case
+in all websites or applications
+that are mostly content-driven.
+So it's in projects like e-commerce platforms,
+blogs, news sites, or marketing websites
+where server-side rendering
+is definitely a great choice.
+Again, because in websites like these,
+SEO plays a crucial role
+in getting users onto the site.
+But what about client-side rendering?
+Well, that's the perfect strategy
+for when we want to build
+highly interactive single-page applications,
+like we've been doing so far in this course.
+Ideally, these should be apps
+where SEO doesn't matter at all.
+For example, The Wild Oasis app
+that we built earlier
+is like a tool
+that's only used internally within a company.
+So it's basically behind a login
+and not accessible to everyone,
+which means that SEO is not a concern.
+So this fictional Wild Oasis company
+really doesn't care about
+search engine rankings for this tool at all.
+And so, a regular single-page app is perfect here.
+Now, to complete this part
+about server-side rendering,
+we need to quickly touch on the fact
+that there are actually two types
+of server-side rendering,
+static and dynamic.
+So in static rendering,
+also known as Static Site Generation,
+the HTML is generated at build time.
+Or in other words,
+once the developer is finished developing the site,
+they export it into static HTML, CSS,
+and JavaScript files,
+which can then be deployed onto a web server.
+But this web server will then
+not regenerate the markup all the time.
+It will simply send what was generated once
+by the developer in the beginning.
+On the other hand,
+we have dynamic rendering,
+where the server does actually generate new HTML
+each time a new request hits the server.
+So basically, it'll generate new pages for each user,
+which is great when the underlying data changes often.
+Now, this approach is what some people consider
+to be the only true server-side rendering.
+So some developers stated
+only this kind of rendering
+is actually server-side rendering.
+For me, personally,
+since both are clearly not generated on the client,
+I consider them both server-side rendering.
+And Next.js also uses this same classification.
+But in any case,
+we'll learn more about all of this later.
+This is such an important concept in Next.js
+that there is actually a separate lecture
+on static and dynamic rendering later.
+Now, okay.
+And now just to finish,
+let's review everything that we learned
+about client and server-side rendering
+by looking at a typical timeline
+of how a webpage is generated in each scenario.
+So starting with client-side rendering,
+as always, we're gonna have some interaction
+between server and client.
+So in client-side rendering,
+once the user requests a page,
+all the server has to offer
+is essentially just an empty page.
+Now, that page might have some CSS attached to it,
+and of course, the JavaScript bundle as well,
+which can be quite heavy
+because it'll contain the entire app logic.
+So it's all this
+that the server then sends to the client.
+Now, after the JavaScript bundle
+has finally been downloaded and executed,
+the app notices that it needs to fetch some data.
+So, what do we do?
+Well, we just render a quick spinner
+and the user waits for the data
+to be fetched from the server.
+For example, from an API endpoint.
+Now here, it's important to emphasize
+that this might not be the same server
+as the one where our page is hosted,
+but that doesn't matter in this diagram.
+What matters is that in this situation,
+we have yet another client-server interaction
+no matter what server that is.
+But anyway, at some point the data will arrive.
+And it's at that point that the application
+will re-render itself with that new data.
+And it's only at this point in time
+that we can say
+that we have our initial page load,
+which is just another term
+for the very important metric
+of Largest Contentful Paint,
+or content paint for short.
+So this is the time
+that it takes for the page
+to show all the relevant content to the user.
+There's also the first paint metric,
+which means that just something
+has been painted onto the screen,
+no matter what it is.
+But this metric is a bit less important.
+All right, and now let's see
+how this compares to server-side rendering.
+We already talked about this.
+And so if you want,
+you can pause the video here
+and think for yourself
+how this diagram is gonna look like.
+But anyway, in this case,
+once a request comes in,
+the server starts
+by fetching all the relevant data for the page,
+just like we mentioned earlier.
+The server then takes the data,
+generates the page,
+and sends the whole finished product to the client.
+So this time,
+when the page first reaches the client,
+it already has all the content
+that the user is interested in.
+Therefore, this is where
+the content paint happens in this case.
+So much, much earlier
+than in client-side rendering.
+And that's why we said
+that with server-side rendering,
+the initial page load is much faster.
+All right, so there are three main takeaways from this.
+First, in server-side rendering,
+it's the server who initiates the data fetching,
+so before the page or app is even rendered.
+Second, as the name server-side rendering says,
+the render part does indeed move
+from the client to the server.
+And third, because of all this,
+the Largest Contentful Paint
+typically happens much earlier
+than in client-side rendering,
+which is one more reason
+why server-side rendering
+is so useful in content-heavy sites
+where users don't want to wait
+for all the content to appear.
+Now, okay.
+But now you might be wondering,
+"What about interactivity?"
+Well, that's an excellent question.
+The answer is that the website
+that is sent to the client
+in this scenario of server-side rendering,
+typically will still include a JavaScript bundle.
+So this bundle gets downloaded
+and executed just like before,
+and then a process called hydration happens.
+And we're gonna talk about hydration in a minute,
+but basically, hydration is the process
+where static HTML becomes interactive
+by adding JavaScript to it.
+Okay, and that's it.
+This was a long, in-depth lecture,
+but I think a very important one
+to properly set the stage,
+so before we actually start diving into Next.js.
+But before we do that,
+let's actually perform a small
+but very interesting experiment
+in the next video.

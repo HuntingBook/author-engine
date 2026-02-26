@@ -1,0 +1,1430 @@
+WEBVTT
+
+1
+00:00:01.140 --> 00:00:03.300
+<v Tutor>So let's now implement the feature</v>
+
+2
+00:00:03.300 --> 00:00:07.170
+where guests can delete their upcoming reservations
+
+3
+00:00:07.170 --> 00:00:08.343
+if they want to.
+
+4
+00:00:09.750 --> 00:00:11.940
+So again, that should be possible
+
+5
+00:00:11.940 --> 00:00:15.480
+whenever the user clicks here on delete.
+
+6
+00:00:15.480 --> 00:00:19.020
+Now I already created a delete reservation component
+
+7
+00:00:19.020 --> 00:00:21.900
+right here, and so make sure
+
+8
+00:00:21.900 --> 00:00:25.560
+that you also got this one in your starter files.
+
+9
+00:00:25.560 --> 00:00:27.960
+So right now this is just a button
+
+10
+00:00:27.960 --> 00:00:32.490
+and this component receives the booking ID of the booking
+
+11
+00:00:32.490 --> 00:00:35.880
+that we want to delete as a prop.
+
+12
+00:00:35.880 --> 00:00:38.790
+And so that booking is passed in right here
+
+13
+00:00:38.790 --> 00:00:40.740
+already as the ID.
+
+14
+00:00:40.740 --> 00:00:45.740
+And that ID in turn is coming from here.
+
+15
+00:00:45.870 --> 00:00:48.780
+So here again, this page here is a bunch
+
+16
+00:00:48.780 --> 00:00:51.090
+of reservation cards.
+
+17
+00:00:51.090 --> 00:00:54.300
+So each of these is a reservation card which receives
+
+18
+00:00:54.300 --> 00:00:57.210
+a booking, which we then immediately destructure
+
+19
+00:00:57.210 --> 00:01:00.990
+and one of the properties that we get is the ID.
+
+20
+00:01:00.990 --> 00:01:05.490
+So that's what we then call the booking ID as we pass it
+
+21
+00:01:05.490 --> 00:01:08.133
+into this delete reservation component.
+
+22
+00:01:09.810 --> 00:01:10.830
+All right?
+
+23
+00:01:10.830 --> 00:01:13.680
+And so it is from here that we now want
+
+24
+00:01:13.680 --> 00:01:16.320
+to delete a reservation
+
+25
+00:01:16.320 --> 00:01:20.883
+and we want to do so once again by creating a server action.
+
+26
+00:01:21.960 --> 00:01:26.130
+Now remember how we learned at the beginning of the section
+
+27
+00:01:26.130 --> 00:01:29.910
+how we can create server actions into different places.
+
+28
+00:01:29.910 --> 00:01:33.630
+And I think I have mentioned that multiple times already,
+
+29
+00:01:33.630 --> 00:01:37.260
+but here for now at least, this is a server component.
+
+30
+00:01:37.260 --> 00:01:41.010
+And so we could, if we wanted, just do this.
+
+31
+00:01:41.010 --> 00:01:42.783
+So function, delete,
+
+32
+00:01:44.557 --> 00:01:48.867
+reservation like this,
+
+33
+00:01:48.867 --> 00:01:51.393
+and then here we could have oral code.
+
+34
+00:01:52.560 --> 00:01:55.560
+And then very important in this case, we need
+
+35
+00:01:55.560 --> 00:01:59.550
+to actually add the use server directive at the top
+
+36
+00:01:59.550 --> 00:02:00.960
+of this function.
+
+37
+00:02:00.960 --> 00:02:03.120
+And so only by doing this,
+
+38
+00:02:03.120 --> 00:02:06.240
+this function will then become a server action.
+
+39
+00:02:06.240 --> 00:02:07.710
+And that's very important
+
+40
+00:02:07.710 --> 00:02:09.150
+because by default,
+
+41
+00:02:09.150 --> 00:02:11.850
+we cannot know if this delete reservation
+
+42
+00:02:11.850 --> 00:02:15.420
+will really be a client or a server component.
+
+43
+00:02:15.420 --> 00:02:19.050
+So it doesn't have the use client directive here at the top,
+
+44
+00:02:19.050 --> 00:02:22.560
+but if this was imported by a client component,
+
+45
+00:02:22.560 --> 00:02:23.970
+then this whole thing here,
+
+46
+00:02:23.970 --> 00:02:26.430
+this whole delete reservation would also
+
+47
+00:02:26.430 --> 00:02:27.990
+be a client component.
+
+48
+00:02:27.990 --> 00:02:29.820
+And so we need to make sure
+
+49
+00:02:29.820 --> 00:02:33.090
+that a server action always stays on the server.
+
+50
+00:02:33.090 --> 00:02:36.510
+So that's why we always need the use server directive
+
+51
+00:02:36.510 --> 00:02:40.470
+in a server action that is defined inside a component.
+
+52
+00:02:40.470 --> 00:02:43.200
+Now, in this case, we actually don't want that
+
+53
+00:02:43.200 --> 00:02:45.960
+because we want to keep all our actions in
+
+54
+00:02:45.960 --> 00:02:48.510
+that nice central place and also
+
+55
+00:02:48.510 --> 00:02:52.110
+because this will have to become a client component.
+
+56
+00:02:52.110 --> 00:02:56.280
+So, but anyway, let's now actually write
+
+57
+00:02:56.280 --> 00:02:57.990
+that server action.
+
+58
+00:02:57.990 --> 00:03:02.583
+And so here we just do export, delete,
+
+59
+00:03:03.450 --> 00:03:08.450
+or actually export async function.
+
+60
+00:03:08.520 --> 00:03:12.663
+And then we already have the name of delete reservation.
+
+61
+00:03:14.400 --> 00:03:16.710
+All right, now let's start again
+
+62
+00:03:16.710 --> 00:03:20.520
+by checking if the user is actually authenticated.
+
+63
+00:03:20.520 --> 00:03:22.860
+And so we do this part right here.
+
+64
+00:03:22.860 --> 00:03:24.660
+So checking if there is a session,
+
+65
+00:03:24.660 --> 00:03:27.480
+and if not, we just throw an error.
+
+66
+00:03:27.480 --> 00:03:30.810
+But if there is a session, then we can just move on
+
+67
+00:03:30.810 --> 00:03:34.320
+to actually deleting the reservation.
+
+68
+00:03:34.320 --> 00:03:36.570
+Now, how will we actually do that?
+
+69
+00:03:36.570 --> 00:03:41.250
+So how will we know which reservation should be deleted?
+
+70
+00:03:41.250 --> 00:03:46.250
+Well, for that, we will need the ID of this reservation.
+
+71
+00:03:46.260 --> 00:03:48.840
+So how do we get that?
+
+72
+00:03:48.840 --> 00:03:52.380
+Well, first of all, remember from the first lecture
+
+73
+00:03:52.380 --> 00:03:53.820
+of this section
+
+74
+00:03:53.820 --> 00:03:57.840
+that we can invoke server actions from different places.
+
+75
+00:03:57.840 --> 00:04:00.750
+So in different ways, basically.
+
+76
+00:04:00.750 --> 00:04:04.293
+The way that we did it here in the guest profile form,
+
+77
+00:04:05.490 --> 00:04:07.480
+so right here in
+
+78
+00:04:08.490 --> 00:04:11.100
+update profile form.
+
+79
+00:04:11.100 --> 00:04:14.640
+So here all we did was to pass the server action
+
+80
+00:04:14.640 --> 00:04:17.460
+as the action prop of a form.
+
+81
+00:04:17.460 --> 00:04:19.230
+And so then the form would take care
+
+82
+00:04:19.230 --> 00:04:22.710
+of automatically passing in all the form data
+
+83
+00:04:22.710 --> 00:04:23.853
+into the function.
+
+84
+00:04:24.990 --> 00:04:28.560
+However, this time we will actually not have a form
+
+85
+00:04:28.560 --> 00:04:32.130
+and instead call this server action from this button.
+
+86
+00:04:32.130 --> 00:04:35.820
+And so we will have to basically manually pass in
+
+87
+00:04:35.820 --> 00:04:37.140
+the data that we need here.
+
+88
+00:04:37.140 --> 00:04:40.443
+And what we do need is of course the booking ID.
+
+89
+00:04:41.700 --> 00:04:42.533
+Booking ID.
+
+90
+00:04:43.500 --> 00:04:46.980
+And again, we're kind of mixing here the words reservation
+
+91
+00:04:46.980 --> 00:04:50.070
+with booking even though they're kind of the same thing.
+
+92
+00:04:50.070 --> 00:04:53.730
+But well, here I'm calling it deleting reservation
+
+93
+00:04:53.730 --> 00:04:56.250
+because that's what we see in the ui.
+
+94
+00:04:56.250 --> 00:04:59.370
+But booking ID is actually really the data
+
+95
+00:04:59.370 --> 00:05:01.170
+that we have in the database.
+
+96
+00:05:01.170 --> 00:05:02.910
+So let's just call it booking ID.
+
+97
+00:05:02.910 --> 00:05:05.070
+But if it's less confusing for you, you can
+
+98
+00:05:05.070 --> 00:05:09.963
+of course also just call these reservation IDs, right?
+
+99
+00:05:11.070 --> 00:05:14.730
+So we're gonna have the booking ID in here.
+
+100
+00:05:14.730 --> 00:05:18.030
+And so let's now move on to actually deleting the booking.
+
+101
+00:05:18.030 --> 00:05:21.123
+And so for that, let's again come to our data services.
+
+102
+00:05:22.200 --> 00:05:26.610
+And down here we already have a function for that update
+
+103
+00:05:26.610 --> 00:05:28.350
+and delete booking.
+
+104
+00:05:28.350 --> 00:05:33.060
+And once again, all I'm gonna do is to just grab this
+
+105
+00:05:33.060 --> 00:05:35.640
+and copy it into the server action.
+
+106
+00:05:35.640 --> 00:05:38.703
+So we are not interested here in this function itself.
+
+107
+00:05:40.410 --> 00:05:41.673
+So let's take that.
+
+108
+00:05:44.250 --> 00:05:48.240
+And here we don't even need the data,
+
+109
+00:05:48.240 --> 00:05:51.330
+so let's just grab the error if there is one.
+
+110
+00:05:51.330 --> 00:05:55.863
+And then finally here, we actually want the booking ID.
+
+111
+00:05:58.080 --> 00:06:00.720
+Just get rid of these curly braces.
+
+112
+00:06:00.720 --> 00:06:03.570
+So to make the code a bit cleaner,
+
+113
+00:06:03.570 --> 00:06:08.190
+and yeah, this should be it for now at least.
+
+114
+00:06:08.190 --> 00:06:09.450
+Now what we need to do is
+
+115
+00:06:09.450 --> 00:06:12.363
+to actually get this booking ID in here.
+
+116
+00:06:13.410 --> 00:06:15.750
+So let's come back to the component.
+
+117
+00:06:15.750 --> 00:06:20.310
+And so let's now add the on click prop
+
+118
+00:06:20.310 --> 00:06:23.130
+because again, this time we're not gonna use a form,
+
+119
+00:06:23.130 --> 00:06:26.190
+but really just invoke the server action directly
+
+120
+00:06:26.190 --> 00:06:29.010
+from a button click.
+
+121
+00:06:29.010 --> 00:06:32.400
+Now this click or this handling of a click does
+
+122
+00:06:32.400 --> 00:06:34.320
+of course require JavaScript,
+
+123
+00:06:34.320 --> 00:06:37.710
+and therefore this code needs to be run on the client.
+
+124
+00:06:37.710 --> 00:06:39.870
+And so in other words,
+
+125
+00:06:39.870 --> 00:06:43.050
+we need to use the use client directive now.
+
+126
+00:06:43.050 --> 00:06:46.140
+So that's why we also couldn't even declare the server
+
+127
+00:06:46.140 --> 00:06:49.563
+action right in this component, even if we wanted to.
+
+128
+00:06:50.640 --> 00:06:53.790
+Now, right now here, let's create an anonymous function
+
+129
+00:06:53.790 --> 00:06:58.790
+so that we can grab delete reservation here
+
+130
+00:06:58.980 --> 00:07:02.823
+and then pass in that booking ID.
+
+131
+00:07:03.990 --> 00:07:07.320
+All right, and this looks all good to me,
+
+132
+00:07:07.320 --> 00:07:09.033
+so let's try it out.
+
+133
+00:07:11.880 --> 00:07:16.350
+Okay, so let's delete this one here and we get no error.
+
+134
+00:07:16.350 --> 00:07:17.583
+So maybe it worked.
+
+135
+00:07:18.420 --> 00:07:22.260
+Just notice that of course this data stayed right here
+
+136
+00:07:22.260 --> 00:07:26.760
+because nowhere in our code we told it to go away, right?
+
+137
+00:07:26.760 --> 00:07:31.760
+But if we now manually reload this, then indeed it is gone.
+
+138
+00:07:31.830 --> 00:07:33.450
+So our code is working,
+
+139
+00:07:33.450 --> 00:07:36.600
+but what is not working is that the UI
+
+140
+00:07:36.600 --> 00:07:39.120
+actually gets updated.
+
+141
+00:07:39.120 --> 00:07:42.030
+So how do we actually update the UI?
+
+142
+00:07:42.030 --> 00:07:45.180
+Can you think about how we're gonna do that?
+
+143
+00:07:45.180 --> 00:07:47.010
+Maybe we need some state
+
+144
+00:07:47.010 --> 00:07:49.650
+and then update the state so that the UI
+
+145
+00:07:49.650 --> 00:07:52.110
+then re-renders as a result.
+
+146
+00:07:52.110 --> 00:07:55.890
+Well, that's hugely not how it works in Next.js.
+
+147
+00:07:55.890 --> 00:07:59.370
+Remember that Instead, what we want is
+
+148
+00:07:59.370 --> 00:08:01.500
+to revalidate the cache.
+
+149
+00:08:01.500 --> 00:08:05.220
+So it's always the same thing when we do some server action
+
+150
+00:08:05.220 --> 00:08:08.580
+and we then want the result of that action
+
+151
+00:08:08.580 --> 00:08:10.500
+to be reflected in the UI,
+
+152
+00:08:10.500 --> 00:08:13.620
+all we do is to re-fetch the data.
+
+153
+00:08:13.620 --> 00:08:16.650
+So we clear the cache, get the fresh data,
+
+154
+00:08:16.650 --> 00:08:20.150
+and then that fresh data will be rendered here.
+
+155
+00:08:20.150 --> 00:08:23.550
+In this case, that fresh data would no longer include
+
+156
+00:08:23.550 --> 00:08:27.390
+that deleted cabin or actually the deleted reservation.
+
+157
+00:08:27.390 --> 00:08:30.600
+And so then that would simply no longer appear.
+
+158
+00:08:30.600 --> 00:08:33.450
+So no state is involved or anything like that.
+
+159
+00:08:33.450 --> 00:08:36.330
+But really most of the time what we do is
+
+160
+00:08:36.330 --> 00:08:38.340
+to revalidate the cache.
+
+161
+00:08:38.340 --> 00:08:41.850
+So this is an extremely, extremely important concept
+
+162
+00:08:41.850 --> 00:08:44.220
+that you need to keep in mind.
+
+163
+00:08:44.220 --> 00:08:48.360
+Now, let's just maybe get another reservation here,
+
+164
+00:08:48.360 --> 00:08:50.880
+because now the one that we had is gone
+
+165
+00:08:50.880 --> 00:08:54.900
+we don't want to end up without any reservation.
+
+166
+00:08:54.900 --> 00:08:56.793
+So just grab this first one here,
+
+167
+00:08:59.730 --> 00:09:03.870
+do it like this, and then let's also change the dates again
+
+168
+00:09:03.870 --> 00:09:06.693
+and actually let's do this one.
+
+169
+00:09:15.450 --> 00:09:19.983
+So that's this one right here.
+
+170
+00:09:20.940 --> 00:09:23.943
+And so we should now see that new one.
+
+171
+00:09:25.830 --> 00:09:26.910
+Nice.
+
+172
+00:09:26.910 --> 00:09:30.300
+And so now let's then implement revalidation
+
+173
+00:09:30.300 --> 00:09:34.020
+and then delete another one, and then we will see if
+
+174
+00:09:34.020 --> 00:09:37.593
+our UI updates as a result of the server action.
+
+175
+00:09:38.730 --> 00:09:43.083
+So let's do that revalidate path here again.
+
+176
+00:09:44.640 --> 00:09:48.390
+So always usually at the end of the server action.
+
+177
+00:09:48.390 --> 00:09:53.167
+And then here it is count slash reservations.
+
+178
+00:09:55.140 --> 00:09:58.980
+And so now all the data that is associated to this route
+
+179
+00:09:58.980 --> 00:10:02.460
+with this path right here will be revalidated.
+
+180
+00:10:02.460 --> 00:10:04.620
+And if we had multiple pieces of data
+
+181
+00:10:04.620 --> 00:10:06.330
+that were fetched on this route,
+
+182
+00:10:06.330 --> 00:10:08.970
+then all of them would be revalidated.
+
+183
+00:10:08.970 --> 00:10:12.510
+So this is how it works with revalidate path.
+
+184
+00:10:12.510 --> 00:10:16.830
+As an alternative, there's also revalidate tag, which works
+
+185
+00:10:16.830 --> 00:10:20.640
+by basically adding a tag to some pieces of data
+
+186
+00:10:20.640 --> 00:10:24.750
+that is fetched, and then we can revalidate only that piece
+
+187
+00:10:24.750 --> 00:10:26.880
+of data by passing in the tag.
+
+188
+00:10:26.880 --> 00:10:30.870
+But I think in my opinion, this one here is more useful
+
+189
+00:10:30.870 --> 00:10:32.880
+and easier, also in this case
+
+190
+00:10:32.880 --> 00:10:35.910
+because we're actually fetching the data with superb base,
+
+191
+00:10:35.910 --> 00:10:38.550
+not with a fetch function.
+
+192
+00:10:38.550 --> 00:10:42.660
+And so this way, and so then it is actually impossible
+
+193
+00:10:42.660 --> 00:10:46.140
+or at least a lot harder to define a tag there.
+
+194
+00:10:46.140 --> 00:10:47.610
+So this was just to tell you
+
+195
+00:10:47.610 --> 00:10:49.770
+that this is not the only way we can do
+
+196
+00:10:49.770 --> 00:10:51.480
+on demand revalidation,
+
+197
+00:10:51.480 --> 00:10:54.750
+but I think it's the most useful one.
+
+198
+00:10:54.750 --> 00:10:57.330
+Alright, so let's check this out again,
+
+199
+00:10:57.330 --> 00:11:01.770
+let's reload then let's click here and wait for it
+
+200
+00:11:01.770 --> 00:11:04.380
+and bam, it's gone.
+
+201
+00:11:04.380 --> 00:11:05.220
+Nice.
+
+202
+00:11:05.220 --> 00:11:09.180
+All that would be missing here is some loading indicator so
+
+203
+00:11:09.180 --> 00:11:11.880
+that we know that currently this is being deleted
+
+204
+00:11:11.880 --> 00:11:15.420
+in the background, but let's worry about that later.
+
+205
+00:11:15.420 --> 00:11:17.250
+I guess in the next lecture.
+
+206
+00:11:17.250 --> 00:11:18.780
+For now, I actually want
+
+207
+00:11:18.780 --> 00:11:21.243
+to show you something really cool.
+
+208
+00:11:23.940 --> 00:11:26.040
+Well, actually we should get another cabin here
+
+209
+00:11:26.040 --> 00:11:28.120
+because we're gonna run out of cabins
+
+210
+00:11:29.220 --> 00:11:33.900
+because now I want to perform a network request here.
+
+211
+00:11:33.900 --> 00:11:37.200
+Maybe we can use one of these.
+
+212
+00:11:37.200 --> 00:11:40.200
+And actually, yeah, this one, so this is the post request
+
+213
+00:11:40.200 --> 00:11:43.980
+that was just made as I deleted that last cabin.
+
+214
+00:11:43.980 --> 00:11:45.840
+And now what I want to do is
+
+215
+00:11:45.840 --> 00:11:49.590
+to copy this one here this time, not as a fetch,
+
+216
+00:11:49.590 --> 00:11:54.240
+but as a cURL or I don't know to say it.
+
+217
+00:11:54.240 --> 00:11:55.473
+Let's just call it cURL.
+
+218
+00:11:56.670 --> 00:11:58.383
+So what I want you to do,
+
+219
+00:11:59.400 --> 00:12:03.780
+and I'm not sure if this is gonna work on Windows,
+
+220
+00:12:03.780 --> 00:12:05.370
+but if you have a Mac
+
+221
+00:12:05.370 --> 00:12:09.273
+or I guess Linux, then you just paste that in here.
+
+222
+00:12:10.500 --> 00:12:13.380
+So I guess my terminal is too small
+
+223
+00:12:13.380 --> 00:12:17.913
+and now we cannot see everything that I passed in.
+
+224
+00:12:20.987 --> 00:12:25.290
+Okay, so I want you to see the whole command here.
+
+225
+00:12:25.290 --> 00:12:28.647
+So a post request was made to this URL here,
+
+226
+00:12:28.647 --> 00:12:33.570
+and we already saw that earlier when we actually checked out
+
+227
+00:12:33.570 --> 00:12:35.130
+what happens behind the scenes.
+
+228
+00:12:35.130 --> 00:12:37.020
+And so the URL here is this,
+
+229
+00:12:37.020 --> 00:12:41.070
+but then Next.js uniquely identifies each action
+
+230
+00:12:41.070 --> 00:12:42.240
+with this ID here.
+
+231
+00:12:42.240 --> 00:12:45.630
+So this then basically becomes the API endpoint
+
+232
+00:12:45.630 --> 00:12:47.370
+that has been created.
+
+233
+00:12:47.370 --> 00:12:49.170
+Now, want to turn your attention
+
+234
+00:12:49.170 --> 00:12:53.220
+to this last part right here, which says data raw.
+
+235
+00:12:53.220 --> 00:12:57.330
+So data raw is this 201,
+
+236
+00:12:57.330 --> 00:13:01.260
+and this 201 here is actually the booking ID
+
+237
+00:13:01.260 --> 00:13:04.140
+of the booking that I just deleted.
+
+238
+00:13:04.140 --> 00:13:08.310
+Now what this means is that if there was any malicious user
+
+239
+00:13:08.310 --> 00:13:10.560
+that would be locked into application,
+
+240
+00:13:10.560 --> 00:13:14.700
+they could actually right now delete any booking
+
+241
+00:13:14.700 --> 00:13:17.940
+that they wanted, not just their own bookings.
+
+242
+00:13:17.940 --> 00:13:21.360
+All they'd have to do is to grab that code,
+
+243
+00:13:21.360 --> 00:13:26.280
+so this request code, and then change the ID down here
+
+244
+00:13:26.280 --> 00:13:27.840
+and then run this command.
+
+245
+00:13:27.840 --> 00:13:32.130
+And so that would then actually right now delete
+
+246
+00:13:32.130 --> 00:13:34.233
+any other reservation that we have.
+
+247
+00:13:35.430 --> 00:13:37.410
+And let's actually check that here.
+
+248
+00:13:37.410 --> 00:13:38.360
+So let's...
+
+249
+00:13:39.750 --> 00:13:42.783
+So let me select one that is not important.
+
+250
+00:13:44.280 --> 00:13:45.393
+Let me see here.
+
+251
+00:13:47.340 --> 00:13:49.950
+So one that is of course not belonging to me.
+
+252
+00:13:49.950 --> 00:13:53.760
+So let's maybe select this 617.
+
+253
+00:13:53.760 --> 00:13:56.880
+And of course you should just use the ID of one
+
+254
+00:13:56.880 --> 00:14:00.360
+of your bookings, or you don't even have to do this at all.
+
+255
+00:14:00.360 --> 00:14:03.210
+You can just watch what is gonna happen.
+
+256
+00:14:03.210 --> 00:14:07.952
+So again, 617, we can now just replace that here.
+
+257
+00:14:07.952 --> 00:14:12.450
+617, and notice this cookie right here.
+
+258
+00:14:12.450 --> 00:14:14.970
+So this part here has to do with authentication.
+
+259
+00:14:14.970 --> 00:14:16.290
+And so because of this,
+
+260
+00:14:16.290 --> 00:14:19.803
+we will actually be authenticated on the server.
+
+261
+00:14:20.640 --> 00:14:21.660
+So this request
+
+262
+00:14:21.660 --> 00:14:24.810
+that we're doing here is basically exactly the same
+
+263
+00:14:24.810 --> 00:14:27.330
+as if it was coming from this page.
+
+264
+00:14:27.330 --> 00:14:30.870
+So that's why this is gonna work in the first place.
+
+265
+00:14:30.870 --> 00:14:33.300
+But again, we're now using this booking
+
+266
+00:14:33.300 --> 00:14:35.433
+with the ID of 617,
+
+267
+00:14:36.690 --> 00:14:40.410
+which again does not have my own guest ID, of course,
+
+268
+00:14:40.410 --> 00:14:42.333
+my guest ID is 544.
+
+269
+00:14:43.320 --> 00:14:45.960
+So I should only be allowed to delete these two,
+
+270
+00:14:45.960 --> 00:14:49.563
+but not the booking with the ID 617.
+
+271
+00:14:51.000 --> 00:14:52.023
+But let's run this.
+
+272
+00:14:54.300 --> 00:14:57.750
+And we get back a whole bunch of stuff,
+
+273
+00:14:57.750 --> 00:15:00.450
+but let's look at that in a second.
+
+274
+00:15:00.450 --> 00:15:02.700
+For now, let's refresh.
+
+275
+00:15:02.700 --> 00:15:03.990
+And it already did that.
+
+276
+00:15:03.990 --> 00:15:07.953
+And you see that 617 is indeed gone.
+
+277
+00:15:09.210 --> 00:15:13.320
+So anyone is indeed able to delete any booking
+
+278
+00:15:13.320 --> 00:15:15.000
+that they want right now.
+
+279
+00:15:15.000 --> 00:15:17.760
+And so we need to really, really fix that.
+
+280
+00:15:17.760 --> 00:15:20.190
+So this is the kind of things that you need to keep in mind
+
+281
+00:15:20.190 --> 00:15:24.090
+whenever you're doing backend development, which is again,
+
+282
+00:15:24.090 --> 00:15:26.310
+what we're doing right now.
+
+283
+00:15:26.310 --> 00:15:27.780
+Now, just as a side note,
+
+284
+00:15:27.780 --> 00:15:32.010
+what we get back here is indeed another RSC payload.
+
+285
+00:15:32.010 --> 00:15:33.900
+We can identify this here
+
+286
+00:15:33.900 --> 00:15:36.330
+with these numbers at the beginning.
+
+287
+00:15:36.330 --> 00:15:39.150
+And yeah, then we have all this different stuff,
+
+288
+00:15:39.150 --> 00:15:42.270
+which most of it is actually React elements.
+
+289
+00:15:42.270 --> 00:15:45.390
+So again, you can check this out if you want,
+
+290
+00:15:45.390 --> 00:15:47.130
+but let's just close this
+
+291
+00:15:47.130 --> 00:15:49.590
+and now do that extra protection here
+
+292
+00:15:49.590 --> 00:15:51.960
+that we just talked about.
+
+293
+00:15:51.960 --> 00:15:54.540
+So basically only allowing this guest
+
+294
+00:15:54.540 --> 00:15:57.093
+to delete their own reservations.
+
+295
+00:15:57.990 --> 00:16:00.120
+So the way we're gonna implement this is
+
+296
+00:16:00.120 --> 00:16:02.730
+to get all the bookings by the user
+
+297
+00:16:02.730 --> 00:16:04.590
+and then check if the ID
+
+298
+00:16:04.590 --> 00:16:09.180
+that has been passed in is actually a booking of the user.
+
+299
+00:16:09.180 --> 00:16:12.183
+And if not, well then we just throw in new error.
+
+300
+00:16:13.410 --> 00:16:15.333
+So let's do that.
+
+301
+00:16:16.230 --> 00:16:19.110
+Guest bookings.
+
+302
+00:16:19.110 --> 00:16:21.750
+And we already have all the functions for that,
+
+303
+00:16:21.750 --> 00:16:24.210
+so we already used them before.
+
+304
+00:16:24.210 --> 00:16:28.383
+So await get bookings,
+
+305
+00:16:29.760 --> 00:16:32.910
+which is exactly the same functions that we used to get all
+
+306
+00:16:32.910 --> 00:16:34.955
+of this here in the first place.
+
+307
+00:16:34.955 --> 00:16:39.720
+And so this again requires the guest ID.
+
+308
+00:16:39.720 --> 00:16:43.480
+So that's at session.user.guestid.
+
+309
+00:16:46.860 --> 00:16:49.470
+And now let's grab all the IDs.
+
+310
+00:16:49.470 --> 00:16:54.017
+So guest booking IDs, let's say
+
+311
+00:16:54.017 --> 00:16:58.983
+that's just guest bookings and map over it.
+
+312
+00:17:01.680 --> 00:17:05.133
+And from each booking, we just want to grab the ID.
+
+313
+00:17:06.420 --> 00:17:10.830
+So this here will then be an ID
+
+314
+00:17:10.830 --> 00:17:13.800
+or actually an array, which contains all the IDs
+
+315
+00:17:13.800 --> 00:17:17.400
+of all the bookings that this guest,
+
+316
+00:17:17.400 --> 00:17:20.730
+so that this currently logged in user has made.
+
+317
+00:17:20.730 --> 00:17:25.560
+And so now we can just check if this guest
+
+318
+00:17:25.560 --> 00:17:30.560
+bookings ID includes.
+
+319
+00:17:30.570 --> 00:17:35.570
+So if it does actually not include the past in booking ID,
+
+320
+00:17:36.810 --> 00:17:38.010
+then that means
+
+321
+00:17:38.010 --> 00:17:42.210
+that the past in booking ID was not from a booking
+
+322
+00:17:42.210 --> 00:17:44.340
+performed by this user.
+
+323
+00:17:44.340 --> 00:17:47.400
+And so in this case, let's throw an error.
+
+324
+00:17:47.400 --> 00:17:50.523
+Throw new error.
+
+325
+00:17:51.840 --> 00:17:54.540
+You are not allowed
+
+326
+00:17:54.540 --> 00:17:57.940
+to delete this booking.
+
+327
+00:18:01.768 --> 00:18:04.268
+Okay, so let's try this again.
+
+328
+00:18:05.190 --> 00:18:09.240
+So I will just copy again this cURL
+
+329
+00:18:09.240 --> 00:18:13.110
+or whatever it's called, open up the terminal,
+
+330
+00:18:13.110 --> 00:18:14.910
+paste that in there.
+
+331
+00:18:14.910 --> 00:18:16.503
+Let's make it bigger.
+
+332
+00:18:17.430 --> 00:18:20.910
+And so again, these two are mines.
+
+333
+00:18:20.910 --> 00:18:24.510
+This time I'm gonna attempt to delete 608,
+
+334
+00:18:24.510 --> 00:18:27.360
+which should now no longer be allowed.
+
+335
+00:18:27.360 --> 00:18:29.253
+So 608.
+
+336
+00:18:30.930 --> 00:18:33.150
+And indeed this looks very different.
+
+337
+00:18:33.150 --> 00:18:36.750
+And here we see you're not allowed to delete this booking.
+
+338
+00:18:36.750 --> 00:18:39.300
+So that means that there has been some error
+
+339
+00:18:39.300 --> 00:18:41.730
+and it's refreshing already.
+
+340
+00:18:41.730 --> 00:18:44.640
+And indeed this booking now stays here,
+
+341
+00:18:44.640 --> 00:18:46.623
+so it has not been deleted.
+
+342
+00:18:47.640 --> 00:18:48.600
+Great.
+
+343
+00:18:48.600 --> 00:18:50.130
+So it's working,
+
+344
+00:18:50.130 --> 00:18:53.040
+and I will not test this now with this other one
+
+345
+00:18:53.040 --> 00:18:56.043
+because then we have no more bookings left.
+
+346
+00:18:57.060 --> 00:18:57.930
+Nice.
+
+347
+00:18:57.930 --> 00:19:00.840
+So again, please make sure to review the flow
+
+348
+00:19:00.840 --> 00:19:03.210
+of this server action here, especially
+
+349
+00:19:03.210 --> 00:19:05.190
+with the verification in the end
+
+350
+00:19:05.190 --> 00:19:07.710
+and also taking special attention
+
+351
+00:19:07.710 --> 00:19:11.220
+that this time we actually call the server action right
+
+352
+00:19:11.220 --> 00:19:15.963
+from the unclick handler and not from a form action.
+
+353
+00:19:16.833 --> 00:19:18.060
+All right?
+
+354
+00:19:18.060 --> 00:19:20.220
+So that's it for this lecture.
+
+355
+00:19:20.220 --> 00:19:22.650
+Then in the next one, we will finally also add
+
+356
+00:19:22.650 --> 00:19:25.140
+yet another loading indicator here.
+
+357
+00:19:25.140 --> 00:19:27.423
+And so stay tuned for that one.
+

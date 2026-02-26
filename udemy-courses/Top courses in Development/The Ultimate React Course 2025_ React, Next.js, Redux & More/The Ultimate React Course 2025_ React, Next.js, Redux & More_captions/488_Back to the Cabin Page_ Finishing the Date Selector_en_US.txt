@@ -1,0 +1,249 @@
+<v Jonas>All right, so to finish this project,</v>
+let's now finally allow our potential guests
+to reserve a cabin.
+And we're gonna do that two parts
+where in this first part
+we're going to finish the date selector component.
+So, let's go do that now.
+So, I'm already here at a single cabin page.
+So, in this case, cabin number two.
+And so down here,
+this is where we're gonna do the reservation.
+Here on the left side we have the date selector,
+which I already have here open.
+And then here is the reservation form,
+which we're gonna then finish in the next lecture.
+So, here we have still some stuff to do.
+For example, we still have all these variables here
+that are important.
+Like all these values here, they're all set to 23,
+but of course we want to actually get them from the data
+that we're getting into the date selector.
+So, the settings and those we are already using
+and the cabin data itself.
+Also the book dates, but more about those in a second.
+So, let's grab some of the data from the cabin.
+So, the regular price, the discount
+and that's it for now, I guess.
+So, those are these two right here.
+And now from them,
+we can compute the number of nights and the cabin price.
+So, the number of nights,
+so num nights is equal.
+And so here we're going to use another one
+of the nice functions of date, F and S.
+And that's difference in days.
+So, exactly this one.
+And we have even different ones.
+So, even more advanced one,
+like difference in business days,
+calendar days, and so on.
+But let's just use this simple one.
+And so here what we're gonna do
+is the range that we already have.
+So, remember that the range
+is basically the dates that get selected.
+And so these we get from the use reservation hook,
+which we set up way back.
+So, this has to do with context
+and we can quickly check that out.
+So, basically we are storing the range
+and the set range function here in the context
+and are then providing that data to these two components.
+We cannot see them anymore, so let's get rid of that.
+So here that's range.two and range.from.
+Now, okay, so again, we're sharing this range data,
+and the range is just the two selected dates,
+which is range.two, which is the second one,
+and range.from which is the first one.
+And so that data, of course,
+we're gonna need also here in this form.
+And so that's why we share it in the context.
+And now finally, we have the cabin price.
+And so that one is gonna be the number of nights,
+times the regular price minus the discount,
+regular price minus discount.
+And so with that,
+we have the actual data that we need nicely computed
+and that data is indeed necessary down here.
+So, for computing the price and displaying the discount.
+And then later here, the total price as well.
+So, after we have some range selected, let's do that.
+And so indeed, now we have here the number of nights
+and the total, which is just these 15 times 325.
+And all that conditional rendering
+is already set up down here if you want to check that out.
+Can also clear the range here.
+And yeah, so this part is done.
+Now, next up, maybe you have wondered earlier
+why we're passing in the booked dates
+into the dates selector.
+Well, the idea is that we block all the dates
+that have already been booked,
+so that they cannot be booked again.
+So, that makes sense, right?
+And actually,
+I already have a reservation set up that is booked
+on a few days here in May,
+but right now we could still select them,
+because they're not disabled.
+So, for disabling some dates,
+we can select or we can specify the disabled prop.
+And so in this typical component,
+the way this works is that we pass in a callback function
+and that callback will always receive the current date.
+So, we can then return true or false,
+whether we want that date to be blocked or not.
+So, let's do this and let's start in a very easy way.
+So, let's say that a date is in the past.
+So, today it is April 23rd actually,
+but we can still select all of these dates
+that are in the past.
+So, we can see here both that this is today.
+And so the first thing that we want
+is to just disable all these past dates.
+Well, for that we can again use a date
+from date F and S we can use is past,
+make sure to correctly import it.
+And so if the current date is in the past,
+then this will return true.
+And so then this current date will become disabled.
+So, let's keep to the save.
+And after some time you'll notice
+that all these dates are now disabled, including today.
+So, I guess that makes sense
+that we also cannot reserve for today.
+But now we want more than this.
+We also want some dates that are already booked.
+So, let's do that and I'll just write the code here
+and explain as I go.
+So, dealing with dates is always a pretty hard thing to do
+and you don't always need it.
+And so let's just quickly do that here.
+So, here the idea
+is that we also want to return through here,
+whenever these booked dates include the current date.
+So, whenever the current date is already booked,
+that's what that means.
+Now, we cannot just do includes,
+because these dates might have different formats.
+And so we need to use some date F and S function again.
+And so what we're gonna do here
+is using these sum array method.
+And so that will return true,
+whenever one of the conditions
+or one of the elements of the array actually returns true.
+So, let's just write that here.
+So, here we can use is same day.
+So, basically for comparing dates
+and check whether they are exactly the same.
+So, we just compare the date,
+which that current date that we get here,
+let's give that a save just to see if it worked.
+And beautiful.
+So, these four days were indeed already part of a booking.
+And so now they are no longer selectable.
+So, let's actually log these to the console,
+just so we can see.
+So, booked dates and here they are.
+So, that's May 6th, seven, eight and nine.
+So, exactly those four.
+And so what we did here was to loop over that array.
+And then with the sum method,
+what it does is that whenever this year is true,
+once the entire thing here will become true.
+And so then if we return true,
+the current date will be disabled.
+All right, so no longer need this.
+And if this wasn't 100% clear, that's no big deal.
+This is just some business logic
+that we have to write for this specific case,
+but you'll probably never again need to do this.
+All right, now remember that
+if we select a range of dates in one cabin,
+that will actually also move over to other cabins,
+because those dates are saved in the context.
+So, let's just move to another cabin here
+and select some dates and notice how these are grayed out.
+So, I'll actually select one that starts at May five.
+So, let's go here.
+It's taking some time,
+because it is basically rebuilding these pages here.
+So, let's go here.
+And here we don't have any reserve dates.
+So, let's select this whole week.
+Notice how also these dates around get grayed out,
+because we have a minimum of the booking length
+that comes from the settings.
+So here, let's select this whole week,
+so these six nights and then let's go back
+and see what happens.
+So, here we get this reminder.
+Remember again, because the data is in the context
+and now here we have these dates selected.
+Even though they include these ones
+that should not be selectable, right?
+So, the six, seven, eight and nine, they are already booked,
+and so they shouldn't be selectable like this.
+So, in order to fix that,
+let's basically create a new range
+that we then display here.
+And if it contains one of the dates that is already booked,
+then we will set that to an empty range.
+So, let's do that here.
+So, let's display range for example.
+And here we're going to use a function
+that I already provided to you.
+Once again, because dealing with dates is pretty hard.
+So, I didn't want to write all of this.
+So, this one here is already booked, takes a range
+and then takes an array with some dates.
+And so if the range contains one of these booked dates,
+then it will return true.
+So again, we're passing in a range
+and we're checking if it is already booked.
+So, if some booking is overlapping with that range.
+So, overlapping is the word that makes sense here.
+So, it's already booked,
+the range that we get with the booked dates.
+So, if that is the case, then we want an empty range.
+So, then the display range will become empty
+and otherwise we just keep going
+with the normal range that we already had.
+So, let's the news that display range
+in the number of nights
+and that's why it needs to appear here before.
+And most importantly here,
+instead of the range we also use the display range.
+So, let's give it a save.
+And then these selected dates here should disappear.
+So, they haven't been cleared.
+So, if we go like to, for example cabin number three,
+they will still be there.
+So, here there are, because in this cabin,
+these dates haven't been booked yet.
+But again, in cabin number two, that is the case.
+And so then we get an empty range here shown.
+All right, and now finally,
+let's see what happens
+if we try to also do that selection here.
+So, clicking here and now let's say here.
+Well, in that case, that doesn't work.
+And so that's actually exactly what we want to happen.
+And so we don't even need to manually implement
+that functionality.
+So, it makes sense that if we're selecting a range
+and there are some disabled ones in the middle,
+that then the range doesn't work.
+Of course, in the other direction, it does still work.
+But if we clear that again and then try it here,
+selecting again some dates in the middle that are disabled,
+then that doesn't work
+and it immediately resets the range again.
+Beautiful.
+So, we're done with this part right here.
+So, this was a little bit of tedious setup,
+but now with all of this in place,
+we're ready to tackle this part
+and really implement the final stretch of this application.
+So, see you there in a minute.

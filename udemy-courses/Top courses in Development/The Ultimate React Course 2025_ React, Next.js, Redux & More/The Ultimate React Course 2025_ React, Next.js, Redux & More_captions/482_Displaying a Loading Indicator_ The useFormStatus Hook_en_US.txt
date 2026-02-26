@@ -1,0 +1,148 @@
+<v ->Now to finish this part,</v>
+let's now add a loading indicator
+to let the user know that the form is currently submitting.
+So right now, when we click this button here,
+the data is updated in the background,
+but we don't know about that.
+So we don't know that something is happening
+or when it is done happening.
+And so what we want to do, which is a typical thing,
+is to just change the text here
+and maybe also gray out the button.
+So, how can we do that?
+I mean, how can we let this form here now?
+Or actually this button that's in the form,
+how can we let this button know that this action
+that we passed here is doing some work,
+so that it's performing an asynchronous action?
+Well, it's not as straightforward as it might seem.
+And so therefore, in order to do this,
+React gave us a new hook.
+And actually, this new hook is part of ReactDOM
+and not just React.
+And this new hook is called useFormStatus.
+Now, what's very important
+and also a bit strange about this hook,
+is that it must be used in a component
+that's rendered inside a form.
+So not inside a component that simply contains a form.
+So again, this component here contains a form, right?
+And so here, we can not use that new hook,
+so that useFormStatus.
+And this one is actually so new
+that it cannot even be auto imported here.
+So if you check this out here in the React documentation,
+you will see that it's still experimental.
+But let's hope, and I'm pretty sure,
+that it will actually become of React at some point,
+probably React version 19.
+And so again, this is a brand new React hook
+that you're learning about here,
+which will make it soon into the official React.
+But Next.js has already adopted this hook here
+and so, we can just use it.
+Again, keep in mind
+that we cannot just use it here in a component
+that contains the form.
+So in this situation, if the hook was here,
+it wouldn't know about the status of this form.
+So, whether it is currently submitting
+or doing some asynchronous work or not.
+Instead, what we need to do is to place this component here
+inside a component that is rendered inside the form.
+Now, since the element where we want
+to display the form status is this button here,
+let's then create a new button for
+calling basically, this hook.
+So, let's grab it.
+And then down here, let's create that new component.
+So a function, a button.
+Then let's call this here.
+And for now, let's just call the result here X,
+and let's instead go import this here at the top,
+so that we no longer get that error.
+So again, this is not a React hook, but a ReactDOM hook.
+So it's still made by the React team,
+but it works for the DOM.
+So let's see if reloading fixes that error and yeah.
+All right, so let's then grab
+this code here of the button.
+So let's only get this code right here,
+and then simply return that here.
+And so for now, if we call this here,
+nothing's gonna change visually.
+All right, we simply exported that code here
+into its own component,
+but now this component is indeed rendered by the form.
+And so, it is in this component
+that we can now use the useFormStatus hook.
+So this hook here will now basically know about the status
+of the form, and it will return as multiple values
+in an object that we can then destructure.
+So, we can get the pending status.
+So, telling us whether the form is currently pending
+or not, where pending means
+that some asynchronous work is being done.
+Then we can also get access to the form data,
+the method, and the action itself.
+However, these last three,
+I don't really see why they are helpful.
+So I think only really this pending status here
+is important and so let's just use that
+to conditionally render this text right here.
+So let's say, if pending and so that will simply be true
+whenever the server action that's associated
+to the form is currently working,
+so when it's doing it's asynchronous work,
+then pending is true.
+And so then, let's say here updating like this.
+And if not, then we say update profile.
+And besides that, we can also,
+as we already did so many times,
+use the disabled prop here
+and simply set it to pending.
+And so then we have a few Tailwind styles
+which will apply in that case.
+So the background color and the text color will change
+whenever the button is disabled.
+And so, this should be working at this point.
+Let's change this to something else, China.
+Nice.
+And as soon as the button is back again,
+then the flag changes.
+And if we move around the page
+and then come back here,
+we will see that the data has indeed
+also been revalidated in the cache.
+Nice.
+So, this is how we basically get the information
+about whether a form is currently submitting or not.
+So if the server action is doing its work or not.
+So again, we need to create a new component basically,
+which needs to be rendered inside the form.
+It cannot be in a component that has the form,
+but it needs to be like this.
+So in a component that is rendered inside the form.
+Now, I haven't dived deep enough into this
+to understand why it is this way,
+but well, this is how it is.
+Now, one thing that's important
+is that since this is a React hook
+or actually a ReactDOM hook, but that's not the point.
+So since this is a hook, this button here
+needs to be a client component.
+Now, in this case, we already have
+the use client directive here at the top anyway.
+And so, all the components here will be client components,
+but if this was a server component,
+this update profile form, so if we didn't have this,
+then we would have to export this button here
+into its own file
+and then place the use client directive
+at the top of that file, all right?
+So just wanted to make sure that
+that was also crystal clear,
+so that this needed to be always a client component.
+All right? So make sure to review how and why this works.
+So I hope it all made sense
+and then let's move on.

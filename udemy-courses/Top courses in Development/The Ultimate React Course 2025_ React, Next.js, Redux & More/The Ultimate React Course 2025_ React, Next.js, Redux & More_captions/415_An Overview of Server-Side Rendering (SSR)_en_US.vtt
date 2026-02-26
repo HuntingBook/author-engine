@@ -1,0 +1,1354 @@
+WEBVTT
+
+1
+00:00:00.960 --> 00:00:03.780
+<v Jonas>Let's start this part five,</v>
+
+2
+00:00:03.780 --> 00:00:06.600
+which is all about full-stack React
+
+3
+00:00:06.600 --> 00:00:09.720
+and server-side rendering with Next.js
+
+4
+00:00:09.720 --> 00:00:14.220
+by understanding what server-side rendering actually is
+
+5
+00:00:14.220 --> 00:00:17.070
+and when we should use it.
+
+6
+00:00:17.070 --> 00:00:21.900
+And in fact, let's start this lecture with some context
+
+7
+00:00:21.900 --> 00:00:24.210
+by reviewing what we talked about
+
+8
+00:00:24.210 --> 00:00:26.670
+at the very beginning of the course,
+
+9
+00:00:26.670 --> 00:00:28.620
+where we discussed the rise
+
+10
+00:00:28.620 --> 00:00:30.840
+of single-page applications
+
+11
+00:00:30.840 --> 00:00:32.703
+and client-side rendering.
+
+12
+00:00:33.540 --> 00:00:35.940
+So back then we learned
+
+13
+00:00:35.940 --> 00:00:40.110
+that in the old days of PHP and WordPress,
+
+14
+00:00:40.110 --> 00:00:43.770
+websites were always rendered on the server
+
+15
+00:00:43.770 --> 00:00:46.140
+and then sent to the browser,
+
+16
+00:00:46.140 --> 00:00:48.120
+so to the client.
+
+17
+00:00:48.120 --> 00:00:51.300
+But then, as web applications needed to become
+
+18
+00:00:51.300 --> 00:00:54.480
+more and more dynamic and interactive,
+
+19
+00:00:54.480 --> 00:00:57.150
+we moved into a more modern era
+
+20
+00:00:57.150 --> 00:01:00.660
+where the rendering of the application or webpage
+
+21
+00:01:00.660 --> 00:01:04.560
+shifted from the server to the client.
+
+22
+00:01:04.560 --> 00:01:06.870
+And it's in this modern era
+
+23
+00:01:06.870 --> 00:01:09.870
+where we got many frameworks and libraries,
+
+24
+00:01:09.870 --> 00:01:13.200
+like Angular, Svelte, Vue,
+
+25
+00:01:13.200 --> 00:01:16.110
+and of course, React.
+
+26
+00:01:16.110 --> 00:01:19.620
+Now, we're definitely still in this era,
+
+27
+00:01:19.620 --> 00:01:22.170
+and we'll keep rendering on the client
+
+28
+00:01:22.170 --> 00:01:24.720
+for many types of applications,
+
+29
+00:01:24.720 --> 00:01:27.990
+but we're now definitely seeing a shift
+
+30
+00:01:27.990 --> 00:01:30.150
+back to server-side rendering
+
+31
+00:01:30.150 --> 00:01:32.790
+for certain types of apps.
+
+32
+00:01:32.790 --> 00:01:35.910
+And this new modern trend is fueled
+
+33
+00:01:35.910 --> 00:01:38.340
+by full-stack React frameworks
+
+34
+00:01:38.340 --> 00:01:41.010
+like Next.js or Remix,
+
+35
+00:01:41.010 --> 00:01:44.190
+but also by other full-stack frameworks
+
+36
+00:01:44.190 --> 00:01:48.690
+like Nuxt, SvelteKit, or SolidStart.
+
+37
+00:01:48.690 --> 00:01:51.030
+Now, these are very different
+
+38
+00:01:51.030 --> 00:01:54.600
+from an old PHP or WordPress site
+
+39
+00:01:54.600 --> 00:01:57.240
+because they combine different aspects
+
+40
+00:01:57.240 --> 00:02:01.470
+of both server-side and client-side rendering.
+
+41
+00:02:01.470 --> 00:02:03.690
+So basically, Next.js
+
+42
+00:02:03.690 --> 00:02:07.230
+and these other frameworks are taking everything
+
+43
+00:02:07.230 --> 00:02:09.420
+that we've learned over the years
+
+44
+00:02:09.420 --> 00:02:12.660
+from server-side and client-side rendering
+
+45
+00:02:12.660 --> 00:02:16.020
+and are blending the best of both worlds
+
+46
+00:02:16.020 --> 00:02:19.740
+in order to give us, developers, amazing tools
+
+47
+00:02:19.740 --> 00:02:23.100
+to build modern apps and websites.
+
+48
+00:02:23.100 --> 00:02:23.970
+Okay.
+
+49
+00:02:23.970 --> 00:02:27.330
+And so, now with this review out of the way,
+
+50
+00:02:27.330 --> 00:02:30.060
+let's actually compare client-side
+
+51
+00:02:30.060 --> 00:02:31.740
+and server-side rendering
+
+52
+00:02:31.740 --> 00:02:33.303
+in a bit more detail.
+
+53
+00:02:34.500 --> 00:02:36.810
+So in client-side rendering,
+
+54
+00:02:36.810 --> 00:02:39.270
+the page that the user requested,
+
+55
+00:02:39.270 --> 00:02:42.360
+so basically, the HTML markup
+
+56
+00:02:42.360 --> 00:02:46.950
+is rendered on the client using JavaScript.
+
+57
+00:02:46.950 --> 00:02:49.770
+So it's generated on the client,
+
+58
+00:02:49.770 --> 00:02:52.350
+which is the user's computer.
+
+59
+00:02:52.350 --> 00:02:54.180
+And this is what we've been doing
+
+60
+00:02:54.180 --> 00:02:55.890
+throughout the entire course
+
+61
+00:02:55.890 --> 00:02:59.550
+using the React library, right?
+
+62
+00:02:59.550 --> 00:03:03.090
+Now, on the other hand, in server-side rendering,
+
+63
+00:03:03.090 --> 00:03:07.920
+the HTML is generated upfront on a web server,
+
+64
+00:03:07.920 --> 00:03:09.690
+and the server then sends
+
+65
+00:03:09.690 --> 00:03:11.910
+the already generated website
+
+66
+00:03:11.910 --> 00:03:15.330
+to the client whenever it's requested.
+
+67
+00:03:15.330 --> 00:03:17.310
+So in this scenario,
+
+68
+00:03:17.310 --> 00:03:19.740
+we shifted the work of rendering
+
+69
+00:03:19.740 --> 00:03:23.550
+from the users to the developer's computer,
+
+70
+00:03:23.550 --> 00:03:25.110
+or at least a computer
+
+71
+00:03:25.110 --> 00:03:27.540
+that the developer controls.
+
+72
+00:03:27.540 --> 00:03:30.570
+Now, as we mentioned in the previous slide,
+
+73
+00:03:30.570 --> 00:03:34.170
+there are many ways of doing server-side rendering,
+
+74
+00:03:34.170 --> 00:03:35.643
+like using WordPress, PHP,
+
+75
+00:03:36.810 --> 00:03:41.810
+and of course, modern full-stack frameworks like Next.js,
+
+76
+00:03:41.970 --> 00:03:44.160
+which is the one that we're gonna learn
+
+77
+00:03:44.160 --> 00:03:46.950
+throughout these next few sections.
+
+78
+00:03:46.950 --> 00:03:47.850
+But for now,
+
+79
+00:03:47.850 --> 00:03:51.180
+let's keep this discussion framework-agnostic
+
+80
+00:03:51.180 --> 00:03:54.150
+and simply talk about some pros and cons
+
+81
+00:03:54.150 --> 00:03:56.490
+and not about what technology
+
+82
+00:03:56.490 --> 00:03:58.440
+we're actually going to use.
+
+83
+00:03:58.440 --> 00:04:01.830
+So the main problem with client-side rendering
+
+84
+00:04:01.830 --> 00:04:06.060
+is the fact that it leads to slow initial page loads
+
+85
+00:04:06.060 --> 00:04:07.950
+because the JavaScript bundle
+
+86
+00:04:07.950 --> 00:04:10.260
+that's required to render the app
+
+87
+00:04:10.260 --> 00:04:11.940
+might be quite large
+
+88
+00:04:11.940 --> 00:04:14.400
+and must be completely downloaded
+
+89
+00:04:14.400 --> 00:04:18.390
+before anything else can happen on the page.
+
+90
+00:04:18.390 --> 00:04:19.740
+On top of that,
+
+91
+00:04:19.740 --> 00:04:22.710
+most apps require some kind of data,
+
+92
+00:04:22.710 --> 00:04:24.960
+which can only start to be fetched
+
+93
+00:04:24.960 --> 00:04:27.960
+after the components have already mounted,
+
+94
+00:04:27.960 --> 00:04:31.170
+so after they have been rendered on the client.
+
+95
+00:04:31.170 --> 00:04:32.430
+So there is this
+
+96
+00:04:32.430 --> 00:04:35.730
+so-called request waterfall going on,
+
+97
+00:04:35.730 --> 00:04:39.540
+which will typically slow down the entire experience,
+
+98
+00:04:39.540 --> 00:04:42.210
+and which is one of the main criticisms
+
+99
+00:04:42.210 --> 00:04:44.250
+of client-side rendering
+
+100
+00:04:44.250 --> 00:04:46.353
+and single-page applications.
+
+101
+00:04:47.340 --> 00:04:50.040
+Now, the upside of this is, of course,
+
+102
+00:04:50.040 --> 00:04:53.430
+a highly interactive user experience.
+
+103
+00:04:53.430 --> 00:04:54.510
+That's because,
+
+104
+00:04:54.510 --> 00:04:57.870
+after the initial page load has been finished,
+
+105
+00:04:57.870 --> 00:05:00.960
+the entire app has already been downloaded
+
+106
+00:05:00.960 --> 00:05:03.300
+except maybe for some new data.
+
+107
+00:05:03.300 --> 00:05:04.740
+And so this then leads
+
+108
+00:05:04.740 --> 00:05:07.170
+to the single-page application feel
+
+109
+00:05:07.170 --> 00:05:08.823
+that we know and love.
+
+110
+00:05:09.810 --> 00:05:11.490
+Now, on the other hand,
+
+111
+00:05:11.490 --> 00:05:14.460
+server-side rendering will give our users
+
+112
+00:05:14.460 --> 00:05:17.160
+much faster initial page loads,
+
+113
+00:05:17.160 --> 00:05:20.130
+and that's for two important reasons.
+
+114
+00:05:20.130 --> 00:05:23.790
+First, a lot less JavaScript needs to be downloaded
+
+115
+00:05:23.790 --> 00:05:25.410
+for the app to work
+
+116
+00:05:25.410 --> 00:05:28.620
+because the client doesn't need any JavaScript
+
+117
+00:05:28.620 --> 00:05:31.050
+in order to render the HTML.
+
+118
+00:05:31.050 --> 00:05:35.280
+It has already been rendered on the server, right?
+
+119
+00:05:35.280 --> 00:05:38.310
+And second, and even more importantly,
+
+120
+00:05:38.310 --> 00:05:41.070
+the data necessary for each page
+
+121
+00:05:41.070 --> 00:05:43.170
+will be downloaded on the server
+
+122
+00:05:43.170 --> 00:05:47.100
+right before the HTML is even generated.
+
+123
+00:05:47.100 --> 00:05:50.460
+And this data is then incorporated into the page
+
+124
+00:05:50.460 --> 00:05:53.190
+that gets sent to the browser.
+
+125
+00:05:53.190 --> 00:05:55.110
+Now, as a result of this,
+
+126
+00:05:55.110 --> 00:05:56.910
+server-rendered websites
+
+127
+00:05:56.910 --> 00:05:59.250
+tend to be less interactive
+
+128
+00:05:59.250 --> 00:06:01.830
+because navigating from page to page
+
+129
+00:06:01.830 --> 00:06:04.140
+may require the server to render
+
+130
+00:06:04.140 --> 00:06:06.330
+a new page each time,
+
+131
+00:06:06.330 --> 00:06:07.260
+which is gonna lead
+
+132
+00:06:07.260 --> 00:06:10.980
+to full page reloads in the browser.
+
+133
+00:06:10.980 --> 00:06:14.460
+However, modern frameworks, such as Next.js
+
+134
+00:06:14.460 --> 00:06:17.730
+are blurring these lines as we'll see,
+
+135
+00:06:17.730 --> 00:06:20.310
+because they allow us, developers,
+
+136
+00:06:20.310 --> 00:06:22.800
+to build server-side rendered pages
+
+137
+00:06:22.800 --> 00:06:25.350
+that can also hydrate on the client
+
+138
+00:06:25.350 --> 00:06:28.680
+in order to become interactive later.
+
+139
+00:06:28.680 --> 00:06:32.370
+Finally, let's also talk about SEO
+
+140
+00:06:32.370 --> 00:06:34.980
+or Search Engine Optimization.
+
+141
+00:06:34.980 --> 00:06:38.610
+This is where server-side rendering really shines
+
+142
+00:06:38.610 --> 00:06:42.150
+because pre-generated content is much easier
+
+143
+00:06:42.150 --> 00:06:45.780
+for search engines like Google to index.
+
+144
+00:06:45.780 --> 00:06:46.980
+On the flip side,
+
+145
+00:06:46.980 --> 00:06:48.750
+in client-side rendering,
+
+146
+00:06:48.750 --> 00:06:51.120
+the content is not rendered
+
+147
+00:06:51.120 --> 00:06:54.390
+until after the JavaScript is executed
+
+148
+00:06:54.390 --> 00:06:56.370
+and data is fetched.
+
+149
+00:06:56.370 --> 00:06:59.970
+Therefore, search engines might find a blank page
+
+150
+00:06:59.970 --> 00:07:02.070
+when they try to index the site,
+
+151
+00:07:02.070 --> 00:07:06.450
+which is problematic if SEO is a concern.
+
+152
+00:07:06.450 --> 00:07:09.180
+Now, this is getting better actually.
+
+153
+00:07:09.180 --> 00:07:13.110
+But in projects where SEO is super important,
+
+154
+00:07:13.110 --> 00:07:16.620
+server-side rendering should definitely be chosen.
+
+155
+00:07:16.620 --> 00:07:17.940
+And that's the case
+
+156
+00:07:17.940 --> 00:07:20.520
+in all websites or applications
+
+157
+00:07:20.520 --> 00:07:23.100
+that are mostly content-driven.
+
+158
+00:07:23.100 --> 00:07:26.700
+So it's in projects like e-commerce platforms,
+
+159
+00:07:26.700 --> 00:07:30.450
+blogs, news sites, or marketing websites
+
+160
+00:07:30.450 --> 00:07:32.220
+where server-side rendering
+
+161
+00:07:32.220 --> 00:07:34.770
+is definitely a great choice.
+
+162
+00:07:34.770 --> 00:07:37.800
+Again, because in websites like these,
+
+163
+00:07:37.800 --> 00:07:40.230
+SEO plays a crucial role
+
+164
+00:07:40.230 --> 00:07:42.633
+in getting users onto the site.
+
+165
+00:07:43.500 --> 00:07:46.980
+But what about client-side rendering?
+
+166
+00:07:46.980 --> 00:07:49.590
+Well, that's the perfect strategy
+
+167
+00:07:49.590 --> 00:07:51.420
+for when we want to build
+
+168
+00:07:51.420 --> 00:07:54.930
+highly interactive single-page applications,
+
+169
+00:07:54.930 --> 00:07:58.920
+like we've been doing so far in this course.
+
+170
+00:07:58.920 --> 00:08:00.990
+Ideally, these should be apps
+
+171
+00:08:00.990 --> 00:08:04.350
+where SEO doesn't matter at all.
+
+172
+00:08:04.350 --> 00:08:06.780
+For example, The Wild Oasis app
+
+173
+00:08:06.780 --> 00:08:08.220
+that we built earlier
+
+174
+00:08:08.220 --> 00:08:09.720
+is like a tool
+
+175
+00:08:09.720 --> 00:08:13.500
+that's only used internally within a company.
+
+176
+00:08:13.500 --> 00:08:16.470
+So it's basically behind a login
+
+177
+00:08:16.470 --> 00:08:18.990
+and not accessible to everyone,
+
+178
+00:08:18.990 --> 00:08:22.830
+which means that SEO is not a concern.
+
+179
+00:08:22.830 --> 00:08:26.010
+So this fictional Wild Oasis company
+
+180
+00:08:26.010 --> 00:08:27.780
+really doesn't care about
+
+181
+00:08:27.780 --> 00:08:31.290
+search engine rankings for this tool at all.
+
+182
+00:08:31.290 --> 00:08:35.790
+And so, a regular single-page app is perfect here.
+
+183
+00:08:35.790 --> 00:08:37.650
+Now, to complete this part
+
+184
+00:08:37.650 --> 00:08:39.420
+about server-side rendering,
+
+185
+00:08:39.420 --> 00:08:41.910
+we need to quickly touch on the fact
+
+186
+00:08:41.910 --> 00:08:44.130
+that there are actually two types
+
+187
+00:08:44.130 --> 00:08:45.840
+of server-side rendering,
+
+188
+00:08:45.840 --> 00:08:48.870
+static and dynamic.
+
+189
+00:08:48.870 --> 00:08:51.090
+So in static rendering,
+
+190
+00:08:51.090 --> 00:08:54.120
+also known as Static Site Generation,
+
+191
+00:08:54.120 --> 00:08:57.990
+the HTML is generated at build time.
+
+192
+00:08:57.990 --> 00:08:59.190
+Or in other words,
+
+193
+00:08:59.190 --> 00:09:02.670
+once the developer is finished developing the site,
+
+194
+00:09:02.670 --> 00:09:06.360
+they export it into static HTML, CSS,
+
+195
+00:09:06.360 --> 00:09:08.010
+and JavaScript files,
+
+196
+00:09:08.010 --> 00:09:11.340
+which can then be deployed onto a web server.
+
+197
+00:09:11.340 --> 00:09:13.470
+But this web server will then
+
+198
+00:09:13.470 --> 00:09:16.740
+not regenerate the markup all the time.
+
+199
+00:09:16.740 --> 00:09:20.010
+It will simply send what was generated once
+
+200
+00:09:20.010 --> 00:09:21.963
+by the developer in the beginning.
+
+201
+00:09:22.800 --> 00:09:23.850
+On the other hand,
+
+202
+00:09:23.850 --> 00:09:25.920
+we have dynamic rendering,
+
+203
+00:09:25.920 --> 00:09:29.640
+where the server does actually generate new HTML
+
+204
+00:09:29.640 --> 00:09:32.880
+each time a new request hits the server.
+
+205
+00:09:32.880 --> 00:09:37.320
+So basically, it'll generate new pages for each user,
+
+206
+00:09:37.320 --> 00:09:41.220
+which is great when the underlying data changes often.
+
+207
+00:09:41.220 --> 00:09:44.610
+Now, this approach is what some people consider
+
+208
+00:09:44.610 --> 00:09:48.180
+to be the only true server-side rendering.
+
+209
+00:09:48.180 --> 00:09:50.130
+So some developers stated
+
+210
+00:09:50.130 --> 00:09:52.350
+only this kind of rendering
+
+211
+00:09:52.350 --> 00:09:55.350
+is actually server-side rendering.
+
+212
+00:09:55.350 --> 00:09:56.970
+For me, personally,
+
+213
+00:09:56.970 --> 00:10:01.140
+since both are clearly not generated on the client,
+
+214
+00:10:01.140 --> 00:10:03.930
+I consider them both server-side rendering.
+
+215
+00:10:03.930 --> 00:10:08.700
+And Next.js also uses this same classification.
+
+216
+00:10:08.700 --> 00:10:10.020
+But in any case,
+
+217
+00:10:10.020 --> 00:10:13.290
+we'll learn more about all of this later.
+
+218
+00:10:13.290 --> 00:10:16.950
+This is such an important concept in Next.js
+
+219
+00:10:16.950 --> 00:10:19.200
+that there is actually a separate lecture
+
+220
+00:10:19.200 --> 00:10:22.743
+on static and dynamic rendering later.
+
+221
+00:10:24.450 --> 00:10:25.410
+Now, okay.
+
+222
+00:10:25.410 --> 00:10:27.150
+And now just to finish,
+
+223
+00:10:27.150 --> 00:10:29.580
+let's review everything that we learned
+
+224
+00:10:29.580 --> 00:10:32.730
+about client and server-side rendering
+
+225
+00:10:32.730 --> 00:10:35.130
+by looking at a typical timeline
+
+226
+00:10:35.130 --> 00:10:40.050
+of how a webpage is generated in each scenario.
+
+227
+00:10:40.050 --> 00:10:43.560
+So starting with client-side rendering,
+
+228
+00:10:43.560 --> 00:10:46.500
+as always, we're gonna have some interaction
+
+229
+00:10:46.500 --> 00:10:49.770
+between server and client.
+
+230
+00:10:49.770 --> 00:10:52.110
+So in client-side rendering,
+
+231
+00:10:52.110 --> 00:10:54.540
+once the user requests a page,
+
+232
+00:10:54.540 --> 00:10:56.850
+all the server has to offer
+
+233
+00:10:56.850 --> 00:11:00.330
+is essentially just an empty page.
+
+234
+00:11:00.330 --> 00:11:04.530
+Now, that page might have some CSS attached to it,
+
+235
+00:11:04.530 --> 00:11:07.680
+and of course, the JavaScript bundle as well,
+
+236
+00:11:07.680 --> 00:11:09.270
+which can be quite heavy
+
+237
+00:11:09.270 --> 00:11:13.080
+because it'll contain the entire app logic.
+
+238
+00:11:13.080 --> 00:11:14.730
+So it's all this
+
+239
+00:11:14.730 --> 00:11:18.720
+that the server then sends to the client.
+
+240
+00:11:18.720 --> 00:11:20.700
+Now, after the JavaScript bundle
+
+241
+00:11:20.700 --> 00:11:24.210
+has finally been downloaded and executed,
+
+242
+00:11:24.210 --> 00:11:28.560
+the app notices that it needs to fetch some data.
+
+243
+00:11:28.560 --> 00:11:30.900
+So, what do we do?
+
+244
+00:11:30.900 --> 00:11:33.810
+Well, we just render a quick spinner
+
+245
+00:11:33.810 --> 00:11:36.120
+and the user waits for the data
+
+246
+00:11:36.120 --> 00:11:38.280
+to be fetched from the server.
+
+247
+00:11:38.280 --> 00:11:41.370
+For example, from an API endpoint.
+
+248
+00:11:41.370 --> 00:11:43.680
+Now here, it's important to emphasize
+
+249
+00:11:43.680 --> 00:11:46.710
+that this might not be the same server
+
+250
+00:11:46.710 --> 00:11:49.500
+as the one where our page is hosted,
+
+251
+00:11:49.500 --> 00:11:52.320
+but that doesn't matter in this diagram.
+
+252
+00:11:52.320 --> 00:11:55.950
+What matters is that in this situation,
+
+253
+00:11:55.950 --> 00:11:59.640
+we have yet another client-server interaction
+
+254
+00:11:59.640 --> 00:12:02.280
+no matter what server that is.
+
+255
+00:12:02.280 --> 00:12:06.300
+But anyway, at some point the data will arrive.
+
+256
+00:12:06.300 --> 00:12:09.360
+And it's at that point that the application
+
+257
+00:12:09.360 --> 00:12:13.080
+will re-render itself with that new data.
+
+258
+00:12:13.080 --> 00:12:16.200
+And it's only at this point in time
+
+259
+00:12:16.200 --> 00:12:17.310
+that we can say
+
+260
+00:12:17.310 --> 00:12:20.370
+that we have our initial page load,
+
+261
+00:12:20.370 --> 00:12:21.990
+which is just another term
+
+262
+00:12:21.990 --> 00:12:24.030
+for the very important metric
+
+263
+00:12:24.030 --> 00:12:26.730
+of Largest Contentful Paint,
+
+264
+00:12:26.730 --> 00:12:29.580
+or content paint for short.
+
+265
+00:12:29.580 --> 00:12:31.080
+So this is the time
+
+266
+00:12:31.080 --> 00:12:33.060
+that it takes for the page
+
+267
+00:12:33.060 --> 00:12:36.960
+to show all the relevant content to the user.
+
+268
+00:12:36.960 --> 00:12:39.930
+There's also the first paint metric,
+
+269
+00:12:39.930 --> 00:12:42.540
+which means that just something
+
+270
+00:12:42.540 --> 00:12:44.760
+has been painted onto the screen,
+
+271
+00:12:44.760 --> 00:12:46.740
+no matter what it is.
+
+272
+00:12:46.740 --> 00:12:50.700
+But this metric is a bit less important.
+
+273
+00:12:50.700 --> 00:12:52.530
+All right, and now let's see
+
+274
+00:12:52.530 --> 00:12:56.460
+how this compares to server-side rendering.
+
+275
+00:12:56.460 --> 00:12:58.320
+We already talked about this.
+
+276
+00:12:58.320 --> 00:12:59.760
+And so if you want,
+
+277
+00:12:59.760 --> 00:13:01.470
+you can pause the video here
+
+278
+00:13:01.470 --> 00:13:02.880
+and think for yourself
+
+279
+00:13:02.880 --> 00:13:05.493
+how this diagram is gonna look like.
+
+280
+00:13:06.420 --> 00:13:09.120
+But anyway, in this case,
+
+281
+00:13:09.120 --> 00:13:11.010
+once a request comes in,
+
+282
+00:13:11.010 --> 00:13:12.330
+the server starts
+
+283
+00:13:12.330 --> 00:13:15.870
+by fetching all the relevant data for the page,
+
+284
+00:13:15.870 --> 00:13:18.450
+just like we mentioned earlier.
+
+285
+00:13:18.450 --> 00:13:21.000
+The server then takes the data,
+
+286
+00:13:21.000 --> 00:13:22.590
+generates the page,
+
+287
+00:13:22.590 --> 00:13:27.360
+and sends the whole finished product to the client.
+
+288
+00:13:27.360 --> 00:13:28.740
+So this time,
+
+289
+00:13:28.740 --> 00:13:31.530
+when the page first reaches the client,
+
+290
+00:13:31.530 --> 00:13:33.750
+it already has all the content
+
+291
+00:13:33.750 --> 00:13:35.910
+that the user is interested in.
+
+292
+00:13:35.910 --> 00:13:37.680
+Therefore, this is where
+
+293
+00:13:37.680 --> 00:13:40.470
+the content paint happens in this case.
+
+294
+00:13:40.470 --> 00:13:42.540
+So much, much earlier
+
+295
+00:13:42.540 --> 00:13:45.180
+than in client-side rendering.
+
+296
+00:13:45.180 --> 00:13:46.740
+And that's why we said
+
+297
+00:13:46.740 --> 00:13:48.660
+that with server-side rendering,
+
+298
+00:13:48.660 --> 00:13:51.843
+the initial page load is much faster.
+
+299
+00:13:52.710 --> 00:13:57.390
+All right, so there are three main takeaways from this.
+
+300
+00:13:57.390 --> 00:13:59.820
+First, in server-side rendering,
+
+301
+00:13:59.820 --> 00:14:03.390
+it's the server who initiates the data fetching,
+
+302
+00:14:03.390 --> 00:14:07.470
+so before the page or app is even rendered.
+
+303
+00:14:07.470 --> 00:14:11.220
+Second, as the name server-side rendering says,
+
+304
+00:14:11.220 --> 00:14:13.800
+the render part does indeed move
+
+305
+00:14:13.800 --> 00:14:16.710
+from the client to the server.
+
+306
+00:14:16.710 --> 00:14:19.560
+And third, because of all this,
+
+307
+00:14:19.560 --> 00:14:21.780
+the Largest Contentful Paint
+
+308
+00:14:21.780 --> 00:14:24.060
+typically happens much earlier
+
+309
+00:14:24.060 --> 00:14:26.160
+than in client-side rendering,
+
+310
+00:14:26.160 --> 00:14:27.540
+which is one more reason
+
+311
+00:14:27.540 --> 00:14:29.280
+why server-side rendering
+
+312
+00:14:29.280 --> 00:14:32.760
+is so useful in content-heavy sites
+
+313
+00:14:32.760 --> 00:14:34.740
+where users don't want to wait
+
+314
+00:14:34.740 --> 00:14:37.440
+for all the content to appear.
+
+315
+00:14:37.440 --> 00:14:38.273
+Now, okay.
+
+316
+00:14:38.273 --> 00:14:40.837
+But now you might be wondering,
+
+317
+00:14:40.837 --> 00:14:43.860
+"What about interactivity?"
+
+318
+00:14:43.860 --> 00:14:46.470
+Well, that's an excellent question.
+
+319
+00:14:46.470 --> 00:14:48.510
+The answer is that the website
+
+320
+00:14:48.510 --> 00:14:50.220
+that is sent to the client
+
+321
+00:14:50.220 --> 00:14:53.370
+in this scenario of server-side rendering,
+
+322
+00:14:53.370 --> 00:14:57.660
+typically will still include a JavaScript bundle.
+
+323
+00:14:57.660 --> 00:14:59.940
+So this bundle gets downloaded
+
+324
+00:14:59.940 --> 00:15:02.520
+and executed just like before,
+
+325
+00:15:02.520 --> 00:15:06.360
+and then a process called hydration happens.
+
+326
+00:15:06.360 --> 00:15:09.570
+And we're gonna talk about hydration in a minute,
+
+327
+00:15:09.570 --> 00:15:12.900
+but basically, hydration is the process
+
+328
+00:15:12.900 --> 00:15:16.380
+where static HTML becomes interactive
+
+329
+00:15:16.380 --> 00:15:18.663
+by adding JavaScript to it.
+
+330
+00:15:19.530 --> 00:15:21.660
+Okay, and that's it.
+
+331
+00:15:21.660 --> 00:15:25.080
+This was a long, in-depth lecture,
+
+332
+00:15:25.080 --> 00:15:27.300
+but I think a very important one
+
+333
+00:15:27.300 --> 00:15:29.550
+to properly set the stage,
+
+334
+00:15:29.550 --> 00:15:34.080
+so before we actually start diving into Next.js.
+
+335
+00:15:34.080 --> 00:15:35.940
+But before we do that,
+
+336
+00:15:35.940 --> 00:15:38.340
+let's actually perform a small
+
+337
+00:15:38.340 --> 00:15:41.160
+but very interesting experiment
+
+338
+00:15:41.160 --> 00:15:42.483
+in the next video.
+

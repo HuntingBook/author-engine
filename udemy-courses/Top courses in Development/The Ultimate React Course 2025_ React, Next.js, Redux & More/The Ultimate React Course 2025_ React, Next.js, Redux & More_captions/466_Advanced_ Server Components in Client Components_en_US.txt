@@ -1,0 +1,190 @@
+<v Instructor>All right, so we had a few examples now</v>
+where we needed client components in server components,
+and that's by far, the more common option,
+but we can also do it the other way around,
+which is rendering server components in client components.
+And this is a lot more counterintuitive
+and also a lot more advanced,
+but at this point we can do it.
+So let's go here to our guest area
+and then to the guest profile.
+So here we have this selector,
+which has all the countries in the world
+and so let's take a look at where that actually comes from.
+So let's open up here, account then profile and page.JS.
+And let's scroll a little bit here.
+And so here we have this select country component.
+So this select country is already in our components folder.
+And so this is how it works.
+So it's an async function which calls
+this get countries function here,
+which in itself does a fetch request to this URL right here.
+So basically a very simple function that simply gets
+all the country's data from the country's API
+that we actually used in this course earlier,
+or maybe in my JavaScript course.
+So many courses, I don't even remember the projects anymore.
+But what matters here is that it gets these countries,
+it also gets these flags here,
+which we're gonna take a look at later.
+So it builds these flags, and then it just creates
+this select element which then contains again,
+all of these different countries.
+So that's where they come from.
+So this, of course, needs to be a server component.
+So the select country and right now,
+that's no problem at all because of course, this page,
+so this guest profile page is also a server component.
+But now let's say that for some reason this form here
+needs some state, and actually a bit later in the course,
+that will actually be the case.
+And so what we're gonna do now is to take this form
+and place it into a client component.
+So this entire form, let's cut that from here
+and let's create a new component called
+"update profile form.JS".
+And again, the RFC snippet,
+let's paste that here.
+Then of course here, we need to import
+that component from here,
+and we can then also remove that import in this page.
+And also these need to move over, as well, like this.
+And yeah, let's say now we need, again, some state here,
+let's say a count and set count,
+and we're gonna change this again later,
+I guess in the next,
+or in one of the next sections.
+And all right and so if we want to use state here,
+of course, this needs to become a client component,
+so use client, but now maybe you start to see the problem.
+We have a client component that here tries to import
+and then render this server component.
+And as we learned in the first lecture of this section,
+this is not gonna work like this.
+This is gonna create some problems, but let's check it out.
+So let's first try it and then afterwards try to solve it.
+So update profile form, let's just import it here,
+and see what happens and there we go.
+Something went wrong.
+Maybe here we get a bit more information.
+So just superbase is required.
+So this is not really helpful.
+Let's see another one here.
+So that's basically the same.
+And so the reason for this is that now our code
+is attempting to run the create client on the client.
+So on the browser, and there, of course,
+this environment variable here is not available.
+So it is trying to run this on the client indeed,
+because we are now importing a client component
+or actually a server component.
+So again, we're in this client component right here,
+which is attempting to import
+and also use a server component.
+And it needs to be a server component
+because it is fetching some data.
+I mean, it is not explicitly a server component.
+So we have no use server like this.
+I mean, we actually do,
+but that's for server actions, not for server components.
+So more about that later.
+But we didn't tell React that this here
+is a server component.
+So if we weren't fetching any data here,
+then we could actually render that component right here.
+But we do need to fetch this data
+because we don't want to change the component.
+So we don't want to get this fetching of the data
+out of here.
+So let's imagine as it says here,
+that our colleague built this component on our team.
+And so we should not change this component right here.
+And since it has data fetching,
+and it is even an async await function, this means
+that it needs to run on the server and not on the client.
+But right now, of course, since it is
+below the server client boundary, by default,
+it will just become now a client component.
+So how do we fix this?
+Well, remember from the first lecture of this section
+that the only way in which we can render a server component
+in a client component is by passing it as a prop.
+And so let's do that.
+So we'll just grab this from here, remove the import
+because this is the one that's causing the problem.
+And so let's then pass it here as a prop,
+and let's actually pass it as a children prop.
+So like this.
+Okay?
+Then let's import it here in the server component.
+And so this is why this is going to work now
+because we're now importing a server component
+inside another server component.
+And so this component will then run here.
+So it will already create the component instance,
+and only that instance,
+this already executed component basically
+is then being passed into the client component,
+which is this one.
+And that's no problem at all.
+Again, because all the work in here has already happened.
+So the data fetching has happened on the server,
+all the JSX has run and so basically this just becomes
+a React element and so then that React element
+is what's gonna be passed into the client component.
+And that again, is no problem at all.
+That works just fine.
+All right and now here all we need to do, well,
+where was it now actually?
+I guess it was here.
+And so here all we have to do, well,
+actually not like this.
+It needs to be lowercase, and we need to accept that here
+and also remove it from the wrong import, give it a save,
+and then let's see the magic happening.
+And now the nationality is not defined.
+So let's see.
+Okay, we have some default country here,
+so we're gonna fix all this once we actually build the form
+and actually have the correct guest logged in.
+And so for now, let's just also copy this here.
+So again, we're gonna fix all of this later.
+The point here was just to show you this other way around,
+so the opposite of what we had been doing earlier.
+So again, this time what we're doing is essentially passing
+a server component, which is this one,
+into a client component, which is this one.
+And again, we're doing this now by passing it as a prop.
+This is the only way in which this is allowed.
+And if we reload this now, then beautiful,
+this will now work just fine.
+And if we inspect our component tree,
+then we should see this component right here in the end.
+But that select country component is nowhere to be seen.
+Again, because it is not a client component.
+All we did was render it on the server
+and then once it was already rendered,
+so once the countries had been fetched
+and the React elements had been generated,
+only then we passed it into the client component.
+And here we can actually see that.
+So here are these children, even though we cannot
+see all of it, right?
+But basically this symbol, this stuff right here,
+this can tell us already that this is some React element
+that had been passed in.
+Now all right?
+So if this was confusing to you, then please make sure
+to review that first theory lecture of this section
+and also analyze exactly again what we did here.
+So as I mentioned in the beginning, this is not something
+that is very, very common,
+but it is important that you know about this technique
+and also that you understand it
+because really understanding this is what will make you
+a great next JS developer.
+All right, so let's close all of this up.
+We're gonna come back to this later,
+but now in the next lecture, let's actually come back
+to these individual cabin pages right here
+and start working on the reservation part.

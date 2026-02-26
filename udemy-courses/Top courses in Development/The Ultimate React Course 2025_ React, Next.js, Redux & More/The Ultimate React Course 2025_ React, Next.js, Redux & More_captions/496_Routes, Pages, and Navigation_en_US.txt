@@ -1,0 +1,125 @@
+<v Instructor>Let's start by learning</v>
+how we can set up routes and pages in the Pages Router.
+So, the way in which we create new routes
+and pages here in the pages folder works in a different way
+than previously in the App Router.
+So in the App Router, we would create a new folder
+for a new route
+and then create a new page.js inside the folder, right?
+However, here all we need to do to create a new route is
+to create a new file and then give it the name of the route.
+So basically, the file name here will become the name
+of the route, and then from this file,
+we simply export a page component.
+So, let's again do a cabins page.
+And so all we have to do is cabins.js,
+and then from here we just return some component.
+We can call that whatever we want.
+Let's use the Pages Router convention,
+which is not mandatory, but it's just how people do it.
+So we just call it here, the name of the route as well.
+So the component can be named whatever we want again.
+So it could be called page, but let's just call it cabins.
+So let's just for now render a cabins page here.
+And here, let's make this all a bit bigger,
+and let's see what happens when we try to navigate there.
+And indeed, we get cabins page. Nice.
+So a bit different of a way of creating routes,
+but this one works just as fine.
+So you could easily get used to this way as well, right?
+Maybe it's even easier.
+You don't even have to create any folders.
+So let's do some more pages here and routes.
+So basically, you set up routes and pages all at once.
+So let's then do also the about page, so about.js.
+Let's say about, and then here,
+this should actually be uppercase.
+And so now let's try to navigate between these routes.
+So for that, we can come here to index.js,
+which is basically the root route in a folder.
+So if we go just here to the root URL,
+then what will be rendered here is this index.js.
+So this is basically our homepage right here.
+So let's now try to navigate between these pages.
+And the way that works
+is actually exactly the same as before.
+So we still use the Next.js link component.
+And then we just have to set up or specify the href here.
+So let's say one for cabins,
+and then let's do another one here,
+of course, for the about page.
+Now, okay, so as we click here, we get again
+that nice single page application field
+that we already had in the App Router as well.
+So it routes and navigates beautifully to the cabins page
+and here to the about page.
+Now, what if we wanted actually nested routes?
+So having something like test
+and then maybe about, like this.
+Well, that's where now folders come into play.
+So with folders we can then create these nested segments.
+So, and then we can create actually
+some more index.js files here, or at least one.
+So if we have just index.js here,
+and here, let's just write test root.
+So we will get rid of all of this a bit later.
+So let's see.
+And so here we get now test root.
+So basically having a folder and then index.js in there
+is exactly the same thing as just having the file here.
+Again, because this test folder here
+will create a new segment, this one here,
+and then index.js will simply become the root route
+of that segment,
+exactly like index.js is the root here
+in the root folder, right?
+But then we could of course have more in here.
+So we could do hello.js,
+and then let's just type "Hello test!"
+And so how do you think we would access this one?
+Well, we have the test segment right there,
+and then we have the hello segment, basically,
+this part of the route which has been created by hello.js.
+And so then we get "Hello test," which is exactly this.
+All right, so let's close all of this here.
+And this was just a test, like the folder name says.
+So let's delete this part here.
+This was just to show you how to set up nested routes.
+So this part is not important for our application here.
+Now, I just wanted to say a few words
+about one of the main differences here
+of this Pages Router, which is, of course, the fact
+that our application now no longer uses
+the React server components model at all.
+So it's the new App Router which implements
+that new architecture.
+But in the old Pages Router, we do not have access to that.
+So basically, here we're back to regular React now,
+where all the components are now client components.
+We no longer have any server components.
+This means that we can now always use Hooks anywhere.
+So in all of these pages here, for example,
+since they are no longer server components,
+we could just use React Hooks here.
+So that's now not a problem at all.
+So all of these components
+will simply be server site rendered once,
+and then the HTML is sent to the browser,
+and it's hydrated.
+So just like we already know.
+So all of this makes the Pages Router
+actually significantly more simple.
+Also, because we don't have stuff like streaming
+or suspense and like all of that stuff,
+we don't have to think about half of the things
+that we have in the App Router.
+Also caching comes to mind.
+So all of that is simplified here
+because it didn't exist back then
+when the pages folder was first introduced,
+basically when Next.js was created a few years ago.
+But anyway, if you want to learn all the differences
+between these two routers, I have a whole slide
+about that in the Next.js intro lecture a few sections ago.
+And with that being said, let's now move on
+to learn how to implement dynamic routes.

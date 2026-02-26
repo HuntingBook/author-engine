@@ -1,0 +1,277 @@
+<v Instructor>Welcome to the last lecture of this section</v>
+in which we're now going to connect that form
+with the API route that we just built.
+So let's come here to contact.js.
+So they're both called like that now,
+but that's not a problem.
+So here we have our form.
+And so let's now create an onSubmit handler.
+So onSubmit, let's just call handleSubmit.
+So we need to create that function,
+function handleSubmit.
+All right, now the way we have always handled forms
+throughout the entire course
+was to create one state variable
+for each of these input fields, right?
+And so this would then make them controlled elements.
+However, let me now show you another very elegant way
+of handling forms without using all that state.
+So in React, and the traditional approach
+has always been, again, to store all of this data and state
+so that React is always in full control of the UI.
+But if we don't want to go through all that work,
+that is, of course, not 100% mandatory.
+And so again, I'm now gonna show you another way.
+So whenever this form is submitted
+in the handleSubmit function,
+that function will get past the submit event.
+And so we can use that submit event
+to actually get all the data of the fields
+that belong to the form.
+So first of all, we need to do prevent default,
+because otherwise the page will get reloaded,
+and we do not want that.
+Then we lose the single-page application field.
+And so now comes the magic.
+So we're going to create a new form data
+using the form data API
+that we talked about a few times already.
+So this is a native web API
+that we can simply take advantage of here,
+and we can pass in e.target.
+And so e.target is simply the form that has been submitted,
+so the target element of the event
+that has been fired on submission.
+And so here we can now store that,
+call it formData like this.
+But we're actually not done yet,
+because we now need to basically read all the data
+out of this formData.
+So let's then call that contactData.
+And so for that we need to use Object.fromEntries
+and then do formData.entries.
+So this is a bit confusing,
+a bit strange that it works this way,
+but well, this is how it works, (chuckling)
+there's no way around it.
+So let's lock this to the console here just to test.
+So here, let's actually check the form a little bit.
+So we see that all of these are required
+and also that they have a full name or actually a name prop.
+And so these names here
+is what's going to appear as the field names
+or the property names of the form data object
+that we're gonna see there later.
+So this is an email.
+It's also required, this is required as well.
+And the message is actually not required,
+let's make it so.
+Now let's just place here some email.
+Here we have multiple of these possible subjects,
+and nice, so very easy way of getting all the data, right?
+So all without having to add four state variables
+and all of these on change handlers
+and all of that extra work.
+All right, and so, let's add some comments here.
+So Prepare data, let's maybe add some more space here.
+It's getting very tight.
+And then let's make the actual POST request.
+So here from our front end,
+let's now make the POST request to the server,
+so to this API endpoint that runs on our next JS server.
+So again, this is basically the way
+that we communicate now with our front end,
+so with our React components.
+And so this is the way that we interact with the server
+right from our front end React components.
+So let's just use the native fetch function,
+and then here we do it to a /api/contact.
+And so this will then automatically figure out
+that this here is the API endpoint that we want to hit.
+Now let's pass in that object of options
+where we can indeed specified method.
+And so this is how our API endpoint will then work.
+So it will know that this is a post request,
+and then it will also get the body.
+And so for that, we need to just JSON.stringify
+or contactData.
+All right, and that is actually it.
+Let's move this part from here.
+And then notice
+how I already created three pieces of state here.
+So we have the isSubmitting
+and then the success and message state.
+So let's use the isSubmitting here.
+And so before we do the fetch request,
+we do set isSubmitting to true,
+and afterwards we set it back to false.
+And so this way, we can then add a loading indicator here
+like graying this out, for example.
+So let's actually do that.
+So down here in the button,
+let's make it disabled when it's submitting,
+so isSubmitting,
+and then here some conditional rendering as always.
+So isSubmitting, then let's say sending,
+and otherwise, we get the usual text of sent message.
+So let's go back up,
+and we might think that we're done, but actually not.
+So right here we're still using this dummy data.
+So let's now get rid of this
+and of course, get the actual data.
+So that's at req.body,
+but now this is just the JSON that we sent along,
+and so we need to convert this back to an object
+with JSON.parse.
+So again, pretty standard stuff right there,
+but with this, we should now be ready to try this.
+So let's see.
+Well, not really, let's reload.
+Test at something.
+I think this actually needs to be a valid address,
+otherwise Chrome is going to complain.
+Well, here nothing seems to be happening,
+but let's check our super base,
+which for some reason, I closed.
+And so actually here we have these two form submissions
+that we just made.
+So our API is working,
+and also we're making the right fronted request here.
+Maybe just something here is wrong.
+Ah, and of course, I know what is wrong.
+So this fetch is simply doing its request,
+but then it moves right on to the next line.
+So we need to, of course, await this
+and also make it an async function.
+All right, and so now while this fetch here is running,
+the code will actually wait.
+And so during that time isSubmitting will be true.
+And afterwards only once the request is finished,
+it will be set to false again.
+Now let's also store the response here
+so that we then later can also do something with the message
+and the status code that we get.
+So again, we actually get back this whole object like this.
+And yeah, so let's do something with that.
+So maybe let's say here Set state
+and here Get result.
+So from that result,
+let's just destructure success and message.
+And so, as always,
+we need to also await response.JSON.
+Again, pretty standard stuff that I'm sure you already know.
+So let's now store these two success and message into state.
+So setMessage set to message
+and setSuccess to the success.
+And so this will then re-render the UI
+as soon as this request here is done.
+And then if we were successful,
+we can actually hide this form
+and simply display our success message.
+So that's something pretty standard as well,
+which I'm sure you have seen.
+So when you submit a form and it has been successful,
+then afterwards you can no longer see it.
+So let's do that here.
+Wrapping the whole thing into a JavaScript block, so to say.
+And so, let's say if we have success,
+we can be really explicit if we want.
+So if success is true,
+then let's render something, like a paragraph,
+and if not, then render this form.
+And so here, let's add some simple styling.
+Let's do text=center and also make it larger,
+so text=lg,
+and well, I guess we need to try this again.
+So right now, success is, of course, false
+because that's the initial state right here.
+And so then the form will be shown.
+Now actually, we need to also display
+something in the paragraph.
+And so that's going to be the message.
+So that's what we specified the message for
+right here on the server.
+So this here will then be a display
+so we don't have to specify that on the front end again.
+So try that one more time,
+that something,
+and now the button is working,
+and beautiful, "Thank you for your message."
+So as always, we can check out the component tree,
+which is something we haven't done yet.
+Just notice how this componentry looks so much cleaner
+and it's so much less confusing
+than the one in the App Router.
+But in any case, notice how here have
+these different pieces of state.
+And so if we turn these on and off,
+we can see the different states in the UI
+without having to submit the form over and over again.
+So we could make this false.
+Again, there's not so much space here.
+And then like this, we could make the button say Sending.
+And finally what I want to do, if there is no success,
+then I want to just display some error message
+here at the end.
+So no success just means that there has been an error.
+So let's do that right here actually before the button.
+And so here let's say we have no success
+and we also have a message.
+So in that case,
+we want to render a paragraph with that message,
+and otherwise we just render an empty paragraph.
+And so the reason for that
+is that I always want this button here
+floated to the right.
+Now it says thanks for your message,
+which doesn't make a lot of sense, (chuckling)
+but that's just because we have success here set to false.
+And at the same time, there is also a message.
+And so it is false in the beginning
+because that's the default state, right?
+But then there's also no message.
+So that's why nothing is then displayed there.
+Only if this is false and there is a message,
+then this error message here will be displayed,
+so never that success message.
+This we only get once we see true there.
+Now, to test this, let's maybe change this here again,
+because we already saw earlier
+that that will give us an error.
+So let's see, let's close this down at whatever.
+Let's send, and so now, we get,
+"Could not send your message, please try again."
+And our fields are also not cleared.
+Nice, so let's set this back to contact,
+and now we try again, and beautiful,
+we should get our new submission here
+and all the other ones as well.
+Yeah, here we go.
+So with this we have the last page offer application
+working as well.
+And so with this,
+we finish this application and this section as well.
+I hope you found it interesting
+to compare the old Pages Router with a new approach
+that we have been using before in the App Router.
+They are indeed completely different,
+while this one here is a lot simpler.
+I hope you got that point, because in these few lectures,
+we basically covered most of the important things
+that you need to know.
+Of course, we were pretty fast here
+because we already had so much knowledge from before,
+for example, what the different rendering strategies are,
+but still what we have to learn
+in order to build a nice working next JS app
+is a lot less than in the App Router.
+And so if you ever find yourself in maintaining a project
+that still uses the Pages Router,
+I hope that after this short section,
+you will feel completely comfortable in doing so.
+So that was, of course, the main goal of this section,
+not that you start building
+your own new next JS apps with this Router.
+But anyway, I hope you had fun with this one.
+And hopefully, we see each other again soon.
+So take care, and have a good time.

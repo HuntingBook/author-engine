@@ -1,0 +1,92 @@
+<v Jonas>Let's now check out the difference</v>
+between static and dynamic rendering in practice
+by analyzing how the different routes
+in or out are actually rendered by Next.js.
+So, remember from the previous lecture
+that it's basically Next.js who decides
+how each of our routes are rendered.
+So whether each of the routes
+is going to be a dynamic route or a static route.
+Now to see how each route is actually rendered,
+we need to build the site, basically using the built command
+that Next.js provides to us.
+So we can check that out here in packag.json
+and so this is the one we've been using so far,
+but there's also the build command.
+So let's finish or quit what we have here
+and then instead run NPM,
+run,
+build.
+Now before you actually run this, maybe you want
+to take a minute and try to analyze this by yourself
+and trying to figure out how each route
+is gonna be rendered without checking these results.
+So that would be a good exercise
+of reviewing the previous lecture,
+but I'm just gonna run the command here.
+This is probably gonna take a little bit of time.
+We should also get some warnings here,
+but actually no. Let's see.
+Let's make this bigger, actually.
+Let's give ourselves some more space
+and so here is where we run that command.
+So we get all the ESLint warnings here,
+so some images that we should convert
+to the image component and then here we have a list
+of all of the routes in our page
+and then down here we can see that the ones
+with the small circle here are statically rendered.
+So remember that static is the same, basically,
+as pre-rendered as static content
+and then these ones with the Lambda here,
+they are dynamic routes,
+so they are server side-rendered on demand.
+So, right now, all of the routes here
+except this one here are static.
+Now, why is this one here a dynamic route?
+Can you guess why that is?
+Well, the answer is that it has this dynamic segment,
+so this cabin ID cannot be known
+by Next.js at build time.
+So Next.js doesn't know which possible IDs
+the user could visit on our page.
+So right here.
+Well, now we can actually not reach the site anymore
+because we quit the process there,
+but you get the point.
+Like Next.js has no way of pre-rendering this page,
+so it doesn't know that maybe this here could be
+a possible ID, so therefore it will not run this URL here
+and pre-render the HTML aesthetic content, right?
+I mean, there is a way in which we can tell it
+which IDs might actually exist
+and we're gonna do that in the next lecture,
+but for now, there is no way in which, again,
+Next.js can know all the possible IDs
+that it could then replace here in the URL
+and then pre-render.
+All right?
+And so that's why Next.js selects,
+again, this route with the dynamic segment
+as being a dynamic route, okay?
+And we have no other one
+because we're not using cookies yet
+or we're not using any headers
+or any search paras until now.
+So we're gonna use some of these things later
+and so by then we can actually run this again
+to check out how our routes look like then,
+so to see how they're gonna be rendered in those scenarios,
+but for now, it's just very simple,
+but I just wanted to show you
+that this is how we can exactly analyze that,
+but in practice, you don't need to worry too much about this
+because when you deploy the app to Vercel, for example,
+all of this stuff will just happen automatically
+and behind the scenes.
+Now, all right?
+Now, as I just hinted at earlier,
+there is actually a way
+of telling Next.js about all the possible IDs here
+and so let's move on to the next video
+and see exactly how we can do that.

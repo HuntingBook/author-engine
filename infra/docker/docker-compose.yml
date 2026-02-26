@@ -1,0 +1,201 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: mlbook-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mlbook}
+      POSTGRES_USER: ${POSTGRES_USER:-mlbook}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mlbook}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-mlbook} -d ${POSTGRES_DB:-mlbook}']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks: [mlbook]
+
+  pgbouncer:
+    image: edoburu/pgbouncer:1.24.1
+    container_name: mlbook-pgbouncer
+    profiles: ['pooler']
+    environment:
+      DB_USER: ${POSTGRES_USER:-mlbook}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-mlbook}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB:-mlbook}
+      POOL_MODE: transaction
+      MAX_CLIENT_CONN: 500
+      DEFAULT_POOL_SIZE: 50
+      AUTH_TYPE: trust
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - '6432:5432'
+    networks: [mlbook]
+
+  redis:
+    image: redis:7-alpine
+    container_name: mlbook-redis
+    command: redis-server --save 60 1 --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks: [mlbook]
+
+  minio:
+    image: minio/minio:RELEASE.2025-01-20T14-49-07Z
+    container_name: mlbook-minio
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minio123}
+    command: server /data --console-address ':9001'
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - minio_data:/data
+    networks: [mlbook]
+
+  orchestrator-api:
+    build:
+      context: ../../
+      dockerfile: apps/orchestrator/Dockerfile
+    container_name: mlbook-orchestrator
+    env_file:
+      - path: ../../.env.example
+        required: true
+      - path: ../../.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-mlbook}:${POSTGRES_PASSWORD:-mlbook}@${POSTGRES_HOST:-postgres}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-mlbook}
+      REDIS_URL: redis://redis:6379/0
+      SOURCE_ROOT: /udemy-courses
+    ports:
+      - '8080:8080'
+    volumes:
+      - ${UDEMY_COURSES_PATH:-../../udemy-courses}:/udemy-courses:ro
+      - exports_data:/tmp/exports
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks: [mlbook]
+
+  worker:
+    build:
+      context: ../../
+      dockerfile: apps/worker/Dockerfile
+    command:
+      - sh
+      - -lc
+      - |
+        set -e
+        C="$${WORKER_CONCURRENCY:-4}"
+        RUN_ID="$${HOSTNAME:-worker}"
+        i=1
+        while [ "$$i" -le "$$C" ]; do
+          rq worker generation_high export generation generation_low --url redis://redis:6379/0 --name "mlbook-worker-$${RUN_ID}-$$i" &
+          i=$$(( $$i + 1 ))
+        done
+        wait
+    env_file:
+      - path: ../../.env.example
+        required: true
+      - path: ../../.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-mlbook}:${POSTGRES_PASSWORD:-mlbook}@${POSTGRES_HOST:-postgres}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-mlbook}
+      REDIS_URL: redis://redis:6379/0
+      SOURCE_ROOT: /udemy-courses
+    volumes:
+      - ${UDEMY_COURSES_PATH:-../../udemy-courses}:/udemy-courses:ro
+      - exports_data:/tmp/exports
+    depends_on:
+      orchestrator-api:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks: [mlbook]
+
+  scheduler:
+    build:
+      context: ../../
+      dockerfile: apps/worker/Dockerfile
+    container_name: mlbook-scheduler
+    command: python /app/scheduler.py
+    environment:
+      ORCHESTRATOR_URL: http://orchestrator-api:8080
+      SCAN_INTERVAL_SECONDS: 300
+    depends_on:
+      orchestrator-api:
+        condition: service_started
+    networks: [mlbook]
+
+  web:
+    build:
+      context: ../../
+      dockerfile: apps/web/Dockerfile
+    container_name: mlbook-web
+    environment:
+      ORCHESTRATOR_BASE_URL: http://orchestrator-api:8080
+      NEXT_PUBLIC_ORCHESTRATOR_BASE_URL: http://localhost:8080
+    ports:
+      - '3000:3000'
+    depends_on:
+      orchestrator-api:
+        condition: service_started
+    networks: [mlbook]
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.118.0
+    container_name: mlbook-otel
+    command: ['--config=/etc/otel/config.yaml']
+    volumes:
+      - ./otel/config.yaml:/etc/otel/config.yaml:ro
+    ports:
+      - '4317:4317'
+    networks: [mlbook]
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: mlbook-prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=${PROM_RETENTION_TIME:-7d}'
+      - '--storage.tsdb.retention.size=${PROM_RETENTION_SIZE:-2GB}'
+      - '--storage.tsdb.wal-compression'
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - '9090:9090'
+    networks: [mlbook]
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    container_name: mlbook-grafana
+    ports:
+      - '3100:3000'
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    depends_on: [prometheus]
+    networks: [mlbook]
+
+networks:
+  mlbook:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
+  exports_data:
+  grafana_data:
+  prometheus_data:

@@ -1,0 +1,109 @@
+<v Lecturer>Let's now fix the problem of stale data</v>
+in our user interface that we saw earlier.
+As we just discussed, whenever we update the data right here
+and then navigate around and come back here,
+then the old, stale data will still be shown
+instead of the updated one.
+So let's do that again,
+and remember that we have Belgium here.
+Now let's change this to Brazil,
+and this is the national ID now,
+so this should have been updated by now.
+So let's come, for example, here to Home,
+then back to Guest Profile.
+And again, we have that problem
+where we still have Belgium and this one.
+Now, if we wait a little bit more
+and keep moving around back and forth,
+then probably after 30 seconds we will get the fresh data.
+Again, because this data is now still in the route,
+so in the browser cache,
+and it's gonna stay there for 30 seconds,
+which is the duration of the cache for dynamic pages.
+We waited a little bit. As we go back now, then let's see.
+And indeed now we have Brazil.
+Again, because like a minute or half a minute
+had passed here while I was talking.
+But of course that's not what we want.
+Instead, what we do want is that the data always stays fresh
+in our user interface.
+And so, what this means
+is that we need to revalidate the cache.
+So we need to clear the cache
+and then refill it with the fresh data.
+Now, we learned previously
+that there are two types, basically, of revalidation.
+First, we can use time-based revalidation
+where the cache will revalidate
+after a certain defined time.
+And then there is manual, on-demand validation,
+which we use when we want to basically clear the cache
+and refetch the data right away, so whenever we need it.
+And that's exactly what we want here.
+So basically, here in the end, after all of this,
+so after the data has been updated on Superbase,
+we then want to revalidate or cache.
+So we want all the data that belongs to this route here
+to be revalidated, no matter what data it is
+and where it come from.
+And so for that,
+we can use the built-in revalidate path function.
+Yeah, more like this, with the E.
+And so we just need to pass in the path.
+Now, we could pass in just account,
+and then all the data for all the routes
+that are below account would actually be refetched.
+So all the data for reservations, for home,
+and for guest profile would then be refetched,
+so would be cleared, and then refetched.
+So that's what revalidation is.
+However, that's a bit too much because it doesn't make sense
+to also revalidate the reservations.
+And so here we just place the entire URL
+where we are right now, so, /account, /profile.
+And now of course we need to import this.
+Let's see if we now get the automatic import,
+and for some reason we don't, so let's do it manually again.
+So import, revalidatePath from:,
+and now it should be next/cache.
+Not sure about that one
+because usually it should happen automatically, the import,
+but let's see.
+Let's say now we're using Bulgaria,
+again with some completely different number here,
+and apparently that function we imported
+from the wrong place.
+But actually, this is the right package.
+But I guess here we need, this is like a named import.
+So usually it's always like this,
+always with the curly braces.
+And yeah, the code here should be correct.
+So let's try that again, just a reload.
+And yeah, noticed how the previous time we updated,
+actually the data was correctly updated.
+So only the part that failed was the revalidation.
+But now let's try Canada this time. Let's update.
+All right. And notice how immediately the flag changed.
+And so that's already a good sign.
+That means that the data was fetched again.
+And so now we got a new flag,
+and then that will get immediately re-rendered.
+And so that means that if we now go here, somewhere else,
+and then come back, then the fresh data is always displayed.
+Beautiful.
+So that's why it is so important
+to revalidate the cache each time, or not each time,
+but at least many times that we do a server action.
+At least if the data that has been updated
+should afterwards be visible on the screen.
+So if, for example, this was like a contact form
+and the form would be hidden after the data had been sent,
+then of course there would be no need to revalidate
+because that information would no longer be shown
+on the screen anyway.
+But in this case,
+we want the updated data to be here for later,
+and so then we need to revalidate the cache.
+And of course we're gonna do that a few more times
+throughout the section, and so by the end of it,
+you'll know how, when, and why to revalidate.

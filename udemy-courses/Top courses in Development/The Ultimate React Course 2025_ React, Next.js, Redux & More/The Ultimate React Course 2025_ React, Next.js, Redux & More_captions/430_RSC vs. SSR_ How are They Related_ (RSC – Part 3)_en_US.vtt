@@ -1,0 +1,910 @@
+WEBVTT
+
+1
+00:00:01.590 --> 00:00:04.530
+<v Jonas>So, to finish our deep understanding</v>
+
+2
+00:00:04.530 --> 00:00:06.720
+of React server components,
+
+3
+00:00:06.720 --> 00:00:10.230
+let's now bring the concept of server-side rendering
+
+4
+00:00:10.230 --> 00:00:13.290
+in Next.js back into the picture,
+
+5
+00:00:13.290 --> 00:00:17.100
+because it's actually somewhat related to the idea
+
+6
+00:00:17.100 --> 00:00:19.710
+of React server components.
+
+7
+00:00:19.710 --> 00:00:23.160
+So, server-side rendering and React server components
+
+8
+00:00:23.160 --> 00:00:25.140
+are not the same thing,
+
+9
+00:00:25.140 --> 00:00:27.870
+but they do interact with each other.
+
+10
+00:00:27.870 --> 00:00:32.160
+And in this lecture, we're gonna find out how.
+
+11
+00:00:32.160 --> 00:00:34.440
+And let's once again start
+
+12
+00:00:34.440 --> 00:00:37.230
+with a quick refresh of the basics,
+
+13
+00:00:37.230 --> 00:00:41.190
+this time of the basics of server-side rendering
+
+14
+00:00:41.190 --> 00:00:43.890
+or SSR for short.
+
+15
+00:00:43.890 --> 00:00:48.540
+And here, we're actually talking about SSR at runtime.
+
+16
+00:00:48.540 --> 00:00:53.370
+So, where HTML is generated for each incoming request,
+
+17
+00:00:53.370 --> 00:00:56.790
+which is also called dynamic SSR.
+
+18
+00:00:56.790 --> 00:01:01.620
+But anyway, when we want to render HTML from a React App
+
+19
+00:01:01.620 --> 00:01:06.620
+on the server, we start as always from a component tree.
+
+20
+00:01:07.020 --> 00:01:10.530
+This tree will then be rendered to the virtual DOM,
+
+21
+00:01:10.530 --> 00:01:12.000
+which we'll skip here
+
+22
+00:01:12.000 --> 00:01:12.840
+and from there,
+
+23
+00:01:12.840 --> 00:01:16.950
+to HTML ready to be shipped to the client.
+
+24
+00:01:16.950 --> 00:01:19.470
+So, to the user's browser.
+
+25
+00:01:19.470 --> 00:01:23.310
+So, in essence, we can say that SSR means,
+
+26
+00:01:23.310 --> 00:01:25.800
+just take this React component tree,
+
+27
+00:01:25.800 --> 00:01:30.800
+render it as HTML and send that HTML to the browser.
+
+28
+00:01:31.080 --> 00:01:35.190
+Now, besides that HTML, the React bundle,
+
+29
+00:01:35.190 --> 00:01:39.570
+which contains React itself plus the component tree,
+
+30
+00:01:39.570 --> 00:01:42.840
+will also need to be sent to the browser
+
+31
+00:01:42.840 --> 00:01:46.860
+so that the HTML can then be hydrated.
+
+32
+00:01:46.860 --> 00:01:50.790
+And remember how hydration simply means adding back
+
+33
+00:01:50.790 --> 00:01:55.140
+the interactivity to the HTML so that in the end,
+
+34
+00:01:55.140 --> 00:01:58.050
+we have not just a plain static websites
+
+35
+00:01:58.050 --> 00:02:01.770
+but actually an interactive React App.
+
+36
+00:02:01.770 --> 00:02:05.610
+It's an app like any other React Application
+
+37
+00:02:05.610 --> 00:02:08.880
+with the only difference that the DOM has been generated
+
+38
+00:02:08.880 --> 00:02:12.180
+on the server and not the client.
+
+39
+00:02:12.180 --> 00:02:14.880
+And so we can summarize this step
+
+40
+00:02:14.880 --> 00:02:17.550
+as also send the React code
+
+41
+00:02:17.550 --> 00:02:20.283
+to make the HTML interactive again.
+
+42
+00:02:21.240 --> 00:02:24.030
+So, that's the bare bones fundamentals
+
+43
+00:02:24.030 --> 00:02:26.040
+of server-side rendering,
+
+44
+00:02:26.040 --> 00:02:31.040
+so that now we can ask the question, what about RSC?
+
+45
+00:02:31.290 --> 00:02:34.410
+So how does server-side rendering work
+
+46
+00:02:34.410 --> 00:02:37.680
+when we're using React server components?
+
+47
+00:02:37.680 --> 00:02:39.240
+Well, first of all,
+
+48
+00:02:39.240 --> 00:02:41.520
+let's establish that RSC
+
+49
+00:02:41.520 --> 00:02:45.540
+is not the same thing as server-side rendering.
+
+50
+00:02:45.540 --> 00:02:48.180
+In fact, they are completely different
+
+51
+00:02:48.180 --> 00:02:50.550
+and separate technologies.
+
+52
+00:02:50.550 --> 00:02:53.340
+So, the goal of React server components
+
+53
+00:02:53.340 --> 00:02:57.810
+is not to replace SSR, but to complement it.
+
+54
+00:02:57.810 --> 00:03:00.570
+So, to work together with it.
+
+55
+00:03:00.570 --> 00:03:04.920
+So, since both technologies have the words server in them,
+
+56
+00:03:04.920 --> 00:03:09.240
+it makes sense that they can and should be combined.
+
+57
+00:03:09.240 --> 00:03:12.030
+And in practice, as we already know,
+
+58
+00:03:12.030 --> 00:03:16.050
+this needs to be done by a framework like Next.js,
+
+59
+00:03:16.050 --> 00:03:18.510
+which is the one we're learning right now.
+
+60
+00:03:18.510 --> 00:03:22.620
+So, when a framework combines server-side rendering
+
+61
+00:03:22.620 --> 00:03:24.900
+with React server components,
+
+62
+00:03:24.900 --> 00:03:28.200
+SSR works in the exact same way
+
+63
+00:03:28.200 --> 00:03:30.840
+as described in the previous slide
+
+64
+00:03:30.840 --> 00:03:33.930
+as if we were using traditional React,
+
+65
+00:03:33.930 --> 00:03:36.630
+without server components at all.
+
+66
+00:03:36.630 --> 00:03:41.040
+This means that both server components and client components
+
+67
+00:03:41.040 --> 00:03:43.590
+are initially rendered on the server
+
+68
+00:03:43.590 --> 00:03:46.110
+when we're using server-side rendering
+
+69
+00:03:46.110 --> 00:03:49.140
+with React server components.
+
+70
+00:03:49.140 --> 00:03:53.280
+But wait, that sounds very strange, right?
+
+71
+00:03:53.280 --> 00:03:57.810
+Why would client components also be rendered on the server?
+
+72
+00:03:57.810 --> 00:04:01.170
+Isn't the server only for server components?
+
+73
+00:04:01.170 --> 00:04:04.320
+Well, those are all excellent questions.
+
+74
+00:04:04.320 --> 00:04:07.650
+And so now it's time to clear the biggest confusion
+
+75
+00:04:07.650 --> 00:04:11.550
+that people have with React server components.
+
+76
+00:04:11.550 --> 00:04:12.930
+So, to start,
+
+77
+00:04:12.930 --> 00:04:17.773
+let's bring back our diagram of how rendering works in RSC
+
+78
+00:04:18.990 --> 00:04:23.010
+and immediately we can notice that both the server part
+
+79
+00:04:23.010 --> 00:04:24.690
+and the client part
+
+80
+00:04:24.690 --> 00:04:28.920
+are being executed right here on the server.
+
+81
+00:04:28.920 --> 00:04:30.750
+But that's no problem at all,
+
+82
+00:04:30.750 --> 00:04:34.020
+because these are not necessarily the web server
+
+83
+00:04:34.020 --> 00:04:37.800
+and web browser client in the traditional sense.
+
+84
+00:04:37.800 --> 00:04:40.350
+And so here lies the big confusion
+
+85
+00:04:40.350 --> 00:04:42.810
+that many React developers have.
+
+86
+00:04:42.810 --> 00:04:46.200
+They think that the server and server-side rendering
+
+87
+00:04:46.200 --> 00:04:49.260
+and the server in React server component
+
+88
+00:04:49.260 --> 00:04:51.720
+are the exact same thing.
+
+89
+00:04:51.720 --> 00:04:56.040
+However, they are not, they can be the same thing,
+
+90
+00:04:56.040 --> 00:04:58.230
+but they don't have to be.
+
+91
+00:04:58.230 --> 00:05:02.520
+That's why I marked them here with the React icon.
+
+92
+00:05:02.520 --> 00:05:05.640
+So, the React server and React client
+
+93
+00:05:05.640 --> 00:05:08.430
+are simply two different environments,
+
+94
+00:05:08.430 --> 00:05:11.820
+two different parts of the RSD protocol.
+
+95
+00:05:11.820 --> 00:05:14.670
+So, of this entire architecture,
+
+96
+00:05:14.670 --> 00:05:17.220
+the React server doesn't even need to be
+
+97
+00:05:17.220 --> 00:05:19.110
+an actual web server.
+
+98
+00:05:19.110 --> 00:05:20.460
+In the RSD model,
+
+99
+00:05:20.460 --> 00:05:24.990
+a server is just a computer different from the browser.
+
+100
+00:05:24.990 --> 00:05:28.560
+So, a computer that the developer has access to
+
+101
+00:05:28.560 --> 00:05:30.660
+and can run code on.
+
+102
+00:05:30.660 --> 00:05:32.730
+This means that in theory,
+
+103
+00:05:32.730 --> 00:05:36.000
+React server components don't actually require
+
+104
+00:05:36.000 --> 00:05:37.830
+a running web server.
+
+105
+00:05:37.830 --> 00:05:40.500
+Instead, server and client components,
+
+106
+00:05:40.500 --> 00:05:44.580
+could just be rendered once at build time in a process
+
+107
+00:05:44.580 --> 00:05:47.550
+that we call static site generation.
+
+108
+00:05:47.550 --> 00:05:49.920
+The developer could even read files
+
+109
+00:05:49.920 --> 00:05:52.560
+from their own file system during this process,
+
+110
+00:05:52.560 --> 00:05:55.290
+because they are on their own computer
+
+111
+00:05:55.290 --> 00:05:58.740
+or in other words on the React server.
+
+112
+00:05:58.740 --> 00:06:01.650
+But again, that's just in theory,
+
+113
+00:06:01.650 --> 00:06:06.650
+because usually RSC is indeed coupled with SSR
+
+114
+00:06:06.870 --> 00:06:09.180
+as we're describing in this slide.
+
+115
+00:06:09.180 --> 00:06:11.370
+I just want to quickly make the point
+
+116
+00:06:11.370 --> 00:06:15.480
+that a traditional web server is not required.
+
+117
+00:06:15.480 --> 00:06:17.310
+Now, in a similar spirit,
+
+118
+00:06:17.310 --> 00:06:19.560
+the React client also doesn't need
+
+119
+00:06:19.560 --> 00:06:22.380
+to be a traditional web browser.
+
+120
+00:06:22.380 --> 00:06:26.040
+The React client is simply the part of the protocol
+
+121
+00:06:26.040 --> 00:06:29.970
+that basically consumes the rendered React App.
+
+122
+00:06:29.970 --> 00:06:32.640
+And in the case of server-side rendering
+
+123
+00:06:32.640 --> 00:06:37.640
+that consuming means to render the app not as DOM elements,
+
+124
+00:06:37.830 --> 00:06:39.447
+but as HTML.
+
+125
+00:06:39.447 --> 00:06:43.323
+And so let's replace that here in our diagram.
+
+126
+00:06:44.280 --> 00:06:48.570
+Okay, so just to quickly summarize this point,
+
+127
+00:06:48.570 --> 00:06:53.570
+SSR works just like before without server components.
+
+128
+00:06:54.000 --> 00:06:58.200
+SSR is still just take the entire componentry,
+
+129
+00:06:58.200 --> 00:07:03.150
+render it as HTML and then send it to the browser.
+
+130
+00:07:03.150 --> 00:07:07.740
+The difference is that now both client and server components
+
+131
+00:07:07.740 --> 00:07:11.820
+are rendered on the web server that Next.js provides
+
+132
+00:07:11.820 --> 00:07:13.680
+in the two different environments
+
+133
+00:07:13.680 --> 00:07:16.620
+on the React server components protocol,
+
+134
+00:07:16.620 --> 00:07:19.950
+the React server and the React client.
+
+135
+00:07:19.950 --> 00:07:23.070
+Both of these environments run on the server
+
+136
+00:07:23.070 --> 00:07:24.810
+on the initial render,
+
+137
+00:07:24.810 --> 00:07:29.580
+and therefore the output is not DOM notes, but HTML,
+
+138
+00:07:29.580 --> 00:07:33.420
+which is then sent to the browser as always
+
+139
+00:07:33.420 --> 00:07:35.250
+And if we think about this,
+
+140
+00:07:35.250 --> 00:07:38.880
+it makes sense that client components are also rendered
+
+141
+00:07:38.880 --> 00:07:41.580
+on the server on the first render.
+
+142
+00:07:41.580 --> 00:07:45.690
+Because before React server components even existed,
+
+143
+00:07:45.690 --> 00:07:48.930
+all components were basically client components
+
+144
+00:07:48.930 --> 00:07:51.450
+and they would all render on the server,
+
+145
+00:07:51.450 --> 00:07:54.510
+during server-side rendering, right?
+
+146
+00:07:54.510 --> 00:07:58.440
+And so it makes sense that the same continues to happen now
+
+147
+00:07:58.440 --> 00:08:00.840
+with RSC in place.
+
+148
+00:08:00.840 --> 00:08:04.290
+So, server-side rendering will still simply render,
+
+149
+00:08:04.290 --> 00:08:08.550
+all components on the server on the initial render.
+
+150
+00:08:08.550 --> 00:08:11.190
+Now, okay and with all that knowledge,
+
+151
+00:08:11.190 --> 00:08:14.460
+we can abstract this idea of React server
+
+152
+00:08:14.460 --> 00:08:16.920
+and React client away now
+
+153
+00:08:16.920 --> 00:08:20.850
+and just end up with a diagram that's very similar
+
+154
+00:08:20.850 --> 00:08:22.890
+to what we had initially.
+
+155
+00:08:22.890 --> 00:08:27.450
+It's simply the entire component tree being rendered to HTML
+
+156
+00:08:27.450 --> 00:08:30.300
+and shipped off to the browser.
+
+157
+00:08:30.300 --> 00:08:33.240
+Now, after the HTML has been sent,
+
+158
+00:08:33.240 --> 00:08:36.090
+the React bundle also needs to be sent,
+
+159
+00:08:36.090 --> 00:08:38.310
+just like we saw before.
+
+160
+00:08:38.310 --> 00:08:40.950
+This will contain the React library itself,
+
+161
+00:08:40.950 --> 00:08:42.960
+plus the components code,
+
+162
+00:08:42.960 --> 00:08:45.390
+so that components can later be rendered
+
+163
+00:08:45.390 --> 00:08:48.270
+or hydrated on the client.
+
+164
+00:08:48.270 --> 00:08:49.620
+Now, in practice,
+
+165
+00:08:49.620 --> 00:08:52.860
+since there is streaming and code splitting involved,
+
+166
+00:08:52.860 --> 00:08:55.470
+these will be many different chunks
+
+167
+00:08:55.470 --> 00:08:57.720
+which will be requested by the client
+
+168
+00:08:57.720 --> 00:09:00.960
+as they become necessary over time.
+
+169
+00:09:00.960 --> 00:09:04.140
+Finally, as we learned in the previous lecture,
+
+170
+00:09:04.140 --> 00:09:08.730
+rendering the server components produces the RSC payload,
+
+171
+00:09:08.730 --> 00:09:12.630
+which contains not only the rendered server components,
+
+172
+00:09:12.630 --> 00:09:15.000
+but also props that have been passed
+
+173
+00:09:15.000 --> 00:09:17.610
+from server to client components.
+
+174
+00:09:17.610 --> 00:09:20.880
+Plus for each client component, the URL,
+
+175
+00:09:20.880 --> 00:09:23.610
+that corresponds to one of the chunks
+
+176
+00:09:23.610 --> 00:09:25.530
+that we just talked about.
+
+177
+00:09:25.530 --> 00:09:26.790
+And of course,
+
+178
+00:09:26.790 --> 00:09:30.720
+that entire payload is also sent to the client,
+
+179
+00:09:30.720 --> 00:09:34.680
+so that React has access to the entire componentry,
+
+180
+00:09:34.680 --> 00:09:39.150
+including server components and not just the HTML.
+
+181
+00:09:39.150 --> 00:09:41.100
+And this is once again,
+
+182
+00:09:41.100 --> 00:09:44.130
+exactly what we discussed in the previous video,
+
+183
+00:09:44.130 --> 00:09:46.770
+where you also learned that this is important
+
+184
+00:09:46.770 --> 00:09:49.380
+in order to preserve state in a browser
+
+185
+00:09:49.380 --> 00:09:53.190
+as server components get rendered later.
+
+186
+00:09:53.190 --> 00:09:56.850
+The RSC payload is also necessary together
+
+187
+00:09:56.850 --> 00:10:01.590
+with the React bundle or chunks to hydrate the HTML.
+
+188
+00:10:01.590 --> 00:10:05.340
+So, to make the HTML interactive again.
+
+189
+00:10:05.340 --> 00:10:08.580
+Now since only client components are interactive,
+
+190
+00:10:08.580 --> 00:10:13.013
+of course, only client components get hydrated, okay?
+
+191
+00:10:13.890 --> 00:10:15.750
+And then from there on,
+
+192
+00:10:15.750 --> 00:10:19.080
+we have a normal React App in our browser,
+
+193
+00:10:19.080 --> 00:10:22.350
+but one that follows the RSE architecture
+
+194
+00:10:22.350 --> 00:10:26.220
+and behaves as we studied in earlier lectures.
+
+195
+00:10:26.220 --> 00:10:27.960
+So, server-side rendering
+
+196
+00:10:27.960 --> 00:10:31.230
+is only relevant for the initial render.
+
+197
+00:10:31.230 --> 00:10:36.230
+And so after that, RSC works just as we learned before.
+
+198
+00:10:36.300 --> 00:10:38.520
+So, after the initial render,
+
+199
+00:10:38.520 --> 00:10:42.750
+the React server is actually the same as the web server
+
+200
+00:10:42.750 --> 00:10:44.730
+where Next.js is running
+
+201
+00:10:44.730 --> 00:10:49.050
+and the React client is the same as the user's browser.
+
+202
+00:10:49.050 --> 00:10:53.340
+So, then whenever a server component gets rendered,
+
+203
+00:10:53.340 --> 00:10:58.340
+a new RSC payload is generated and sent to the client,
+
+204
+00:10:58.470 --> 00:11:00.870
+so to the actual user's browser,
+
+205
+00:11:00.870 --> 00:11:05.370
+ready to be merged into the already existing React tree.
+
+206
+00:11:05.370 --> 00:11:06.450
+And so this way,
+
+207
+00:11:06.450 --> 00:11:10.920
+the existing UI state can always be preserved.
+
+208
+00:11:10.920 --> 00:11:15.920
+All right, now, if you got your head spinning with all this,
+
+209
+00:11:16.050 --> 00:11:17.340
+don't worry.
+
+210
+00:11:17.340 --> 00:11:18.330
+The good news
+
+211
+00:11:18.330 --> 00:11:21.060
+is that you don't need to know any of this
+
+212
+00:11:21.060 --> 00:11:25.620
+in order to use server components in Next.js.
+
+213
+00:11:25.620 --> 00:11:28.350
+The only thing that you really do need to know
+
+214
+00:11:28.350 --> 00:11:31.050
+from this video is that both client
+
+215
+00:11:31.050 --> 00:11:34.620
+and server components are executed on the server,
+
+216
+00:11:34.620 --> 00:11:37.140
+on the initial server-side render.
+
+217
+00:11:37.140 --> 00:11:41.370
+But from there on, as the app is interactive in the browser,
+
+218
+00:11:41.370 --> 00:11:45.030
+server components only run on the actual web server
+
+219
+00:11:45.030 --> 00:11:49.350
+and client components only run on the actual client,
+
+220
+00:11:49.350 --> 00:11:51.798
+so the actual web browser.
+
+221
+00:11:51.798 --> 00:11:56.070
+Okay, so feel free to take a break now,
+
+222
+00:11:56.070 --> 00:11:59.160
+after these two pretty complicated lectures
+
+223
+00:11:59.160 --> 00:12:02.010
+to make sure to digest everything.
+
+224
+00:12:02.010 --> 00:12:03.750
+And then once you're done,
+
+225
+00:12:03.750 --> 00:12:06.360
+we're now ready to really start working
+
+226
+00:12:06.360 --> 00:12:09.090
+on the Wild Oasis website.
+
+227
+00:12:09.090 --> 00:12:12.363
+So, I hope to see you soon in the next section.
+

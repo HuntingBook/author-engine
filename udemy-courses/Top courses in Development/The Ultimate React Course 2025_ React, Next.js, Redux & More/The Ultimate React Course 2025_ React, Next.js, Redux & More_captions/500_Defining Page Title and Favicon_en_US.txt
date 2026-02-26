@@ -1,0 +1,102 @@
+<v Instructor>Now let's make our website a little bit nicer</v>
+by adding a title and also a favicon.
+So notice right now how by default the page title
+is just a URL, which looks of course really, really bad.
+And so let's add back that title.
+Now you might think that we add the title
+in that custom document.js that we deleted here earlier
+because that's what set up that HTML skeleton.
+Remember that?
+However, that's not where we should actually do that.
+But instead, if we want to set a global title for our page
+and also a favicon, we should do so again right here
+in this custom _app.
+Now, the way in which we do this is actually pretty weird,
+so let me show it to you.
+So what we do here is to use the Next.js head component
+and we need to return it here alongside this div.
+So we need to create a fragment here.
+Let's grab that, place it at the end.
+So like this, nothing changes,
+but also besides this, we're now also going to use
+the head component.
+So that's next/head that you need to import.
+And now here we can write any of the HTML elements
+that we would typically write in the head.
+So we can just specify our title like this,
+so just as if we were writing HTML.
+So this kind of stuff like specifying a title and a favicon
+is a lot more manual here in the pages router
+than in the app router where all we had to do
+was to export some metadata object and we were done.
+But here, well, this is how it works.
+So let's just say The Wild Oasis, give it a save,
+and there it is, nice.
+And of course it will appear on all the pages,
+but there's also a way to overwrite this.
+But let's do that in a minute.
+For now, let's also specify the favicon,
+which we need to do with the link tag.
+And then rel set to icon, and then the href.
+Then we can close this.
+And then here we can simply specify any file
+from our public folder.
+So that's gonna be our logo.png,
+and nice, there it is.
+And again, by having this color, you can now identify
+that this is the one from the pages folder
+and the original one is the app folder or app route.
+Now, right, so these are the global favicons and titles,
+but now let's say that we wanted a custom title
+in one of these pages.
+Let's say here, like this Cabins.
+So the way we do this is to just specify
+the head again in that page.
+So let's copy this title here because it's gonna be similar.
+And then let's come here to Cabins.
+And well, here we didn't actually write
+the rest of the content yet,
+so let's do it in the About page.
+So here we already have our entire markup.
+And so let's again wrap this here in a fragment.
+So we always need to return that head
+at the same level as the rest of the content.
+And then again, that head component now, right?
+And now here, let's write About,
+and I think this was the pattern
+that we used in the other app previously.
+So the name of the route then slash
+and then The Wild Oasis again.
+The difference is that before we had the easier way
+of creating this pattern,
+but here we have to write The Wild Oasis manually again.
+And so if we come here now, then we get About,
+I think we have two slashes,
+but that's also not a big difference.
+Now, right, so if you want, you can now do the same
+for the other three pages, for Contact Us,
+Cabins and this one, but I'm just gonna leave it like this.
+Or actually let's go to the Cabins page like this
+and then do it here as well.
+So just copying this, create our fragment again.
+So this is really a bit annoying as you can see.
+So this metadata API that we have in the app router
+is just one of the many, many advantages
+that that router has.
+So now what I wanted to do
+is to place this here also in the title.
+So basically getting a custom title for each of these pages,
+while later we're actually gonna want,
+not the cabin ID, but the cabin name,
+but for now let's make it like this.
+So basically having a dynamic title,
+which is also now gonna depend here of course on the URL.
+Now here, not sure what's happening there.
+Well, apparently VS Code thinks that this is a comment,
+but it's not, so no problem there.
+And yeah, so again, you can now do this for the other pages,
+but I will just stop here
+and simply move right on to the next lecture.
+And so now it's gonna get really serious
+because we're gonna start fetching data
+and placing that data into our page.

@@ -1,0 +1,622 @@
+<v Jonas>Now it's time to answer</v>
+one big and important question.
+How can we share state between the client and the server?
+Now we already know that we can pass data
+from the server to the client,
+but how can we pass data from the client
+back to the server?
+Well, let's find out by building a filter component.
+And this is gonna be a full pact,
+but extremely important lecture for you
+with a lot of different new concepts.
+And so let's go.
+So let's say that we want a filter here
+in our cabin's overview page
+to allow users to filter by the cabin capacity,
+which is here the number of guests.
+So we might have a filter for small cabins
+like only these two with two guests.
+Then maybe these here are some medium ones
+like four and six guests,
+and then eight and 10 guests might be a large cabin.
+So a filter only rendering these two large cabins.
+Now, in order to implement this,
+we will require some kind of interactivity,
+or in other words,
+we're gonna have to implement a client component
+where the user can click
+and which will somehow register the filter
+that the user wants to apply.
+But then we get back to that big question,
+how do we then share the state,
+and in this case,
+the state of which filter has been applied
+from the client to the server component
+that actually renders these cabins here?
+And again, it is very easy
+to basically share state from server to client.
+We just need to send it or pass it as a prop.
+But the other way around is not so straightforward.
+So again, sharing some state
+that we register on the client to the server.
+Now the most obvious and easiest,
+and I would say best way of doing that is
+to store the state right in the URL.
+So basically what we're gonna do is
+as the user clicks on the filter,
+that will then add the filter term to the URL.
+And then in the server component,
+we can read that data from the URL and filter accordingly.
+All right, and let's actually start
+with the part on the server.
+So here we're going to then build a URL
+with a search parameter or a search query,
+for example, let's say
+capacity and set it to small.
+Now of course for now, nothing changes here
+because we're not reading this data,
+but this is what the URL is gonna look like, all right?
+And so we now have a way in Next.js
+of getting this data here into a page.
+So we can't actually get it
+right into any server component that we want,
+but we can only read it really in pages.
+And so here I am already on the Cabin's page,
+which is able to receive that data as a prop.
+So we already saw the params prop here in this page,
+but besides that, there's also the searchParams.
+So let's just log that to the console for now.
+And of course, since we're on the server,
+this is going to appear in this terminal right here.
+And so immediately we get capacity set to small,
+which is exactly what we have here in the URL.
+And so this is a great way of sharing state
+between the client and the server.
+All we need to do is to implement some way
+of getting the data actually to the URL
+and then of reading the data from the URL in the server.
+And so that's already what we're doing here.
+And again, this searchParams is only available on the page.
+So really only in page.js, not in server components.
+So therefore we're just gonna store that filter right here.
+So, the value,
+so let's do searchParams
+and then let's read the capacity from the UL like this.
+So at optional chaining,
+because of course if there's no filter at all,
+then this will not exist.
+And so then let's actually also define a fallback
+and let's set that to all.
+And so then we're gonna have small, medium, large and all.
+So this is what's gonna happen in this situation right here.
+Well, we only get here the empty capacity
+because we didn't log the filter.
+But yeah, so this will then become all
+because searchParams doesn't even exist.
+All right, but let's go back here.
+And so now the way in which we do this is
+to just pass this filter
+to the server component that needs the data.
+So just using props like we're already used to.
+So we accept that here.
+And then in this component we just filter
+the cabins that we get from the server accordingly.
+So we're actually still gonna grab all the cabins
+using this function here,
+and then only once we receive them we will filter them.
+So this is a bit of a waste, but no problem at all.
+Now, in order to do this filter,
+we could do some crazy turneries or something like that,
+but sometimes it's best to just create some variable
+like displayedCabins here
+and then assign that using some if else statements.
+So let's start here.
+Let's say filter equals all.
+In this case,
+displayedCabins will just become all the cabins,
+so just the cabins that we already have.
+All right, let's do another one.
+And so basically we're gonna do one for all of them
+since these are mutually exclusive.
+So then displayedCabins will become
+cabins.filter, .maxCapacity.
+And so let's say they're less or equal three.
+So one, two or three guests is small.
+And then let's just copy paste this twice.
+Let's do medium and large.
+So let's do this one here.
+So if the capacity is greater or equal eight,
+then we say it's a large cabin.
+And then for medium, let's say,
+so it needs to be between these two,
+so it needs to be greater than three
+or let's say greater equal four,
+it's a bit more explicit
+and it also needs to be cabin.maxCapacity
+less or equal seven.
+And so then here we exchange cabins with displayedCabins.
+And so this will then already work probably,
+and indeed it does.
+So let's just test this manually
+because for now of course we don't have
+the client side powered yet.
+So we don't have the filter component here,
+which will then allow us to set this URL directly
+by clicking on some buttons, now, okay?
+Then we have the four and six ones,
+then we have the large ones, then let's try all.
+And yeah, we have all of them.
+And if we have just nothing here,
+then that will also show all, beautiful.
+So the server part is largely done here.
+So just to recap, we just grabbed that part from the URL,
+like this one right here, using the searchParams prop,
+which every single page also gets.
+So just like the normal params, we also get searchParams.
+Now one important thing about this is
+that this searchParams can of course
+also not be known at runtime, right?
+What this means is that
+whenever we make use of the searchParams,
+the page can no longer be statically rendered.
+So right now, this cabin's overview page
+will now always be dynamically rendered,
+meaning that what we have here,
+so this revalidate, this now no longer takes any effect
+because this only applies to statically generated pages,
+which makes sense, right?
+So there's no need to revalidate a page
+that is dynamic anyway.
+But I'll just leave this here
+because this is in the end
+just a learning project anyway.
+So this is really relevant
+in case you don't use searchParams or anything else
+that switches the page to dynamic rendering.
+And so that's why we learned all of this here earlier.
+But now as we move on in the project,
+we make this page here effectively dynamic.
+And yeah, again, this here then doesn't apply anymore,
+but I will leave it there
+because it was useful before, all right?
+So the server part is done.
+So we are now able to read data from the URL
+and act accordingly.
+And now all we need to do is to get that data
+into the URL in the first place.
+And so that needs to happen on the client.
+Let's create a brand new component here.
+So no pre-written code this time.
+And we can immediately start with the use client directive
+'cause we already know
+that we're gonna need some interactivity.
+And then let's use this rfc snippet
+that I showed you earlier to the scaffold the component.
+And then here we have a div,
+let's just add some styles here.
+I'm gonna add a border, a border-primary-800,
+and also make this a flex container
+'cause now in here is where we're gonna have
+all of our buttons.
+So a button for all cabins.
+Let's just add some style here also
+before we duplicate it.
+So some petting in the X and Y direction.
+Then we'll also want some hover effect.
+So we just say hover background,
+and then we want the primary color of 700.
+All right, so let's duplicate this,
+here let's say one
+and then this mdash symbol here,
+three guests.
+And let's do this a few more times.
+So then four to eight guests,
+or maybe four to seven
+and eight to 12.
+So this is the JSX for this component.
+So let's go ahead and grab that here
+and right here, right before the list of cabins.
+And so here we get our filter component,
+give that a save and there we go.
+So this looks all pretty nice already.
+Let's just wrap this here in a div
+so we can add some styles there.
+So let's make this a flex container
+and justify it to the end.
+And also some margin to the bottom I guess makes sense.
+All right, so that looks a lot nicer,
+but of course as we click here now nothing happens.
+And so now it's time to add that interactivity,
+which was the whole reason why we made this
+a client component in the first place.
+So let's add a handler function here.
+Let's call this the handleFilter.
+And so this will then receive a filter term
+which we then pass in here as we click on the button.
+So let's do that here.
+So onClick and let's call handleFilter.
+And so this first one is for all.
+Of course need to close down here.
+And there we go.
+So now we're going to use exactly the same terms
+that we had right here in the server component.
+So all, small, medium, and large, right?
+So then those are exactly the ones
+that we're gonna place in the URL.
+So just grab this here a few more times.
+So this one is the small one.
+Then here we have the medium one,
+and finally the large one.
+So just to check this,
+let's see if we get already the correct term.
+So here we get all, small, medium, and large, beautiful.
+And so now all we need to do is
+to get this data into the URL.
+And that's actually a bit more complex
+than it might appear on the surface,
+but let's do it step by step.
+Now first of all, we're gonna use a web API
+that is called URLSearchParams.
+So this one has nothing to do with Next.js,
+but it's actually a web API that provides a few methods
+that we can use to manipulate the URL query parameters.
+So this is especially useful
+when there are many parameters in the URL
+because it makes it really easy
+to interact with all of them.
+So in this case, we only have one, so only the capacity,
+but it's still useful to learn about this method.
+So then this becomes kind of a recipe
+that you just always have to follow in the future.
+So we can create a variable, let's call it params,
+and then we use that web API by calling
+new URLSearchParams.
+Now here we now need to actually pass in
+those current params.
+So in this case, that would be exactly this.
+So how do we get that data here?
+I mean this is of course no longer a server component
+and neither is it a page.
+And so we have no way of doing this.
+So on the server we get this data with the searchParams,
+but on the server we need to do it in another way.
+And so, or actually on the client.
+So on the client, we need to do it in another way.
+And here the equivalent way is
+to use the useSearchParams hook.
+So another custom hook that has been provided by Next.js
+and make sure that it correctly imports
+from next/navigation.
+So everything here needs to come from /.navigation
+and not next /route or router, I believe.
+So there were some equivalents in the old pages router,
+but here in the app router,
+it needs to come from this package.
+So next/navigation,
+and then we can save this here into some variable.
+And so this is what we now pass here
+into this URLSearchParams API.
+And so now on this params
+that resulted from that new web API,
+we can do all kinds of things.
+We can set different parameters,
+we can delete them and so on.
+And so now what we want to do is to set the capacity
+to the filter term that we got, all right?
+But this basically only does it internally.
+So this essentially only builds the URL,
+but it doesn't navigate to it.
+So it doesn't change it here in the URL bar.
+So that's a different step.
+And so for that we can use the replace function,
+which is provided to us by the useRouter hook.
+So yet another custom hook and well, I told you
+that this was gonna be a little bit confusing.
+So let's call this router and useRouter
+again from next navigation.
+So here's what I was talking about earlier,
+there's one in next/router
+and one in /.navigation,
+but in the app router, we need to use this one, all right?
+And so it is basically this custom hook here,
+which is gonna allow us to do programmatic navigation
+between routes in Next.js.
+So remember that there was something similar
+also in React Router
+that we learned about earlier, all right?
+So in each of these libraries or framework,
+there is always a declarative way of navigating
+and that's using the Link component
+and a programmatic way,
+so an imperative way of navigating.
+And so that's the one that we'll be using here.
+And so that is router.replace.
+And now here we need to actually construct the entire URL
+where we want to move to.
+Now part of that is the params that we just built.
+So we can do params and .toString.
+And again, I know this is a bit confusing,
+but this will just become a recipe
+that you can always follow in the future, all right?
+So this then basically converts
+all the parameters to a string,
+but we're still missing basically this part of the URL.
+So the pathname itself.
+And so once again,
+we need to grab that from a custom hook.
+So this one we actually already used I believe
+in one of the earlier components.
+So that's usePathname.
+And so we just placed that here as well.
+So pathname then here is that question mark,
+which is also here in the URL.
+And then here are the parameters.
+Now as a second argument here, we can pass in an object
+with these scroll property set to false.
+So this one is optional and it will ensure that
+the page is not gonna scroll back up to the top,
+which makes sense in this case.
+All right, and with this, we are already working
+or we are already ready for testing if this works.
+So let's see what happens if we click here
+and I think it did work.
+Yeah, beautiful.
+The URL is updated, we get the new cabins here
+and this works just great.
+Let's just reload here
+and while in this case you cannot really see it,
+but it takes some time for the new cabins here to appear.
+Let me just do the artificial slowdown here.
+So in getting the cabins, just turn that back on.
+So then we can see here the the slider
+for a little bit or the spinner.
+But notice that as we click here,
+it still takes some time for the cabins to load,
+but we actually see no spinner anymore.
+So let's do that again.
+So as I click here, it will take two seconds,
+but in the meantime, nothing happens.
+While this time it was actually faster,
+maybe it did some preloading here.
+But if we just reload this again, maybe now we click here,
+then you see it takes two seconds until the data appears.
+And in the meantime we get no visual feedback
+that the data is being loaded in the background,
+which is really not ideal.
+So why is that?
+Why are we not seeing or getting a new loading spinner?
+And actually we did already talk about this way back
+and I'm sure you're not gonna remember that,
+but that's not problem at all as it's been a long time
+and there's just so much stuff to learn.
+But anyway, the reason that a spinner is not rendered
+in the meantime is that a navigation in Next.js is
+always wrapped in a React transition.
+And in a transition, the suspense will not hide the content
+that has already been rendered earlier.
+So that's just the default behavior
+of suspense that we're seeing here.
+Again, because the Next.js automatically wraps
+these page transitions or navigations,
+which in fact they are.
+So we're getting a new URL.
+And so we are indeed doing a navigation.
+And so in that case, since it is wrapped in a transition,
+suspense will not hide the already rendered content,
+it will just wait and swap it out
+as soon as the new content comes in.
+But luckily for us, we can actually fix this.
+So let's come here where the suspense actually is.
+And the way in which we fix that is
+by passing in a unique key.
+So I think I also mentioned that earlier,
+maybe even in the suspense lecture,
+but I actually don't remember at this point.
+But what matters is that here we pass in the key prop.
+So just like we do when we render a list of something
+so that each item in the list gets a unique key.
+So what is unique for each of these filter options here?
+Well, it's exactly that value that we get from the filter.
+So this one here, right?
+And so all we have to do is to pass in this here
+and not because the suspense needs the filter,
+of course this is just because the filter will be unique.
+And so whenever this value changes here,
+then the fallback will be shown again
+whenever the component inside is suspending.
+So let's check that out
+and it's already doing something and beautiful.
+So this is a lot closer to what users expect to happen
+when some data is actually loading.
+So again, sometimes it's instantaneous
+and that's because some caching is
+actually happening during development.
+Yeah, but this is exactly the behavior
+that we were looking for.
+So let's just deactivate this here again
+because it's not that slow thankfully.
+And with debt done,
+the only thing that is left to do is to also mark
+the current filter here as active,
+which I think is a pretty important feature as well.
+So let's just go back there.
+Here, the CabinList, we can already close I believe.
+And so now let's just first of all
+read the current value from the searchParams.
+So let's do filter,
+or let's call it activeFilter equals searchParams.get.
+So this is just the way this searchParams
+that we get from useSearchParams work.
+So we cannot just do .capacity, but we do it like this.
+So .getCapacity.
+And if that doesn't exist,
+then we use this knowledge coalescing operator
+as I think it's called to just give it a fallback.
+So in case we don't have anything in the URL, okay?
+And now we can just conditionally apply
+some more styles right here.
+However, that will actually create a lot of repetitive code.
+And so I think it's a good idea
+to abstract this button away into its own component.
+So let's just quickly do that,
+create a new component right here.
+So function Button, which of course
+will also become a client component.
+So it's also created inside this file
+which uses the use client directive.
+So let's just grab one of these buttons here
+and then we just pass in everything we need
+in order to make the button unique.
+So that's going to be the filter,
+the handleFilter prop,
+and then also the activeFilter.
+Okay, so this handleFilter is just
+a function that we pass in.
+So that's this one here.
+The filter will be just a search term.
+And to make this a bit easier to understand,
+let's just use this here immediately.
+So Button, then let's copy this part here as well.
+So this is gonna be the children then.
+And then here, let's pass in the filter.
+So that filter is gonna be large, so just like this.
+Then handleFilter,
+which is just the handleFilter function
+that we already created.
+Of course here we don't need any of that.
+And finally, the activeFilter
+that we also already created, all right?
+So this was just so we know
+what we actually get and how we use it.
+So here, this is then gonna become the children,
+and here we have the filter term itself.
+And then here, let's add that conditional styling
+that I mentioned earlier.
+So whenever in one button,
+the filter is equal to the activeFilter,
+then let's just add some more styles here.
+And those styles is to change the background
+to a primary of 700
+and the text also to a much lighter color like this.
+And then also the other case.
+And yeah,
+now we just need to replace
+all of our buttons with this one.
+So I'm just gonna duplicate this here a bunch of times,
+basically redoing everything that we had done,
+but it's just a few minutes here.
+So All cabins.
+Then next we have small,
+which is two to four if I remember correctly.
+Next time or next one we have medium,
+which is four to seven.
+So here that's actually three.
+And then we have large, so that one we already had.
+So all, small, medium and large that looks correct.
+So we can get rid of these other ones.
+Let's just manually reload here.
+Well, what's happening here?
+Oh, we're not returning anything,
+so that's not ideal, and nice, beautiful.
+So this was a lot of work, a lot of moving parts
+and a lot of important new concepts.
+And so let's now just recap.
+So we were looking for sharing state
+between the client and the server.
+And in this particular case we wanted
+to basically have some state here
+regarding the number of guests that should be a filter
+for the cabins here.
+And in Next.js, the best way of sharing that state is
+to just place it in the URL,
+not only because this is the easiest way to do it,
+but also because it makes these pages here
+really nicely shareable
+and bookmarkable, if those are valid words.
+So the way we do this is that we built this component here
+as a client component because it needs that interactivity.
+And then as we click on each of these buttons,
+we just use the router.replace function
+to navigate to that new URL.
+And so thanks to Next.js,
+this will create a nice client site navigation.
+So there's not gonna be any full page reloads here.
+And so with this,
+we have now added our state to the URL
+and in particular into this searchParam of capacity.
+Now back on the server,
+we can of course get that data from the URL,
+and we do so right here in the page component
+because that page component gets access
+to the searchParams prop.
+And so that prop then contains always the data
+that is currently in the searchParams.
+Now, one thing that I actually didn't mention yet
+because we were just writing our code,
+but this is very important, is that
+whenever this searchParams here changes,
+which is a result of the URL changing,
+this server component here will re-render.
+So remember how we learned way back
+when we first talked about server components
+that a server component re-renders
+whenever there is a navigation.
+And so that's exactly the situation that we have right here.
+So when we click on one of these here,
+we have a navigation.
+So the URL changes.
+And so then this page here gets new searchParams,
+and as a result,
+so as a result of the navigation,
+then this server component will re-render.
+And so that will then of course re-render this CabinList
+because it's a child component.
+And so just like in client-side React,
+in server-side React,
+also the entire child component tree will re-render.
+And so then this CabinList will just re fetch the data
+because the whole component will run again.
+And so that's how this works essentially.
+Whenever we navigate to one of these other routes
+or these other URLs, the entire component run again,
+so the entire page
+and also this entire Cabins List component.
+And so since it runs again, it fetches the data again.
+And so that's why we then also see
+that loading spinner, right?
+Now, as I also mentioned already,
+since we're now using the searchParams,
+which is of course unknown at build time,
+the page will now need to be regenerated at runtime.
+So basically for each new request.
+So that means that the page is now
+no longer static but dynamic.
+Finally, there was just one important thing
+that we needed to fix here in this suspense,
+which was the fact that no loading spinner
+was rendering here.
+So the fallback was not shown.
+And once again, the reason behind that is that
+all page navigations are automatically wrapped
+in transitions in Next.js.
+And so in that case,
+and you can also read that in the suspense documentations.
+So in that case,
+suspense will not re-render the fallback.
+And the way we fix that is to pass in a unique key.
+And so then whenever the key is different
+and the child component here suspense,
+then the fallback will be shown again, okay?
+So this was maybe one of the most important lectures
+of this entire course
+because this is something that's pretty common.
+And so it's also nice that you get
+to basically then use this recipe here always in the future
+'cause it's always gonna be a bit similar
+to what we have here.
+So please make sure to carefully review this entire lecture
+before moving on
+because there are just so many different moving pieces
+that you really need to understand
+and that you need to know once you become
+a professional Next.js developer.

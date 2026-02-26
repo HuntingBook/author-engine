@@ -1,0 +1,247 @@
+<v Instructor>So in this section,</v>
+we're really gonna start building our project.
+And so, as in all our other big apps,
+let's start by coming up with a solid plan
+on how to actually implement this project.
+Now, first of all, let's remember how previously,
+in the previous part of this course,
+we built the website for The Wild Oasis,
+which is a small boutique hotel
+that has eight wooden cabins.
+So what we did in that project
+was to build basically their internal application
+where the staff can manage everything about this hotel.
+So that includes the bookings, cabins,
+and also incoming guests.
+So one of the most important things there to store
+all this data was that we created an API
+using the Supabase service.
+So there we have a database which contains all of this data.
+So again, that's bookings, cabins, and guests.
+So we have all of this now, and so what this company,
+so this fictional business now needs
+is a customer facing website.
+So on that website,
+guests should be able to learn about the hotel,
+they should be able to look at the cabins
+and even reserve cabins and create and update a profile,
+so before even booking
+or before even checking into the hotel.
+Now of course, it makes sense that the underlying data,
+for example, about the cabins and bookings
+that we had in the internal application
+that we built earlier should be exactly the same data
+that will be on the website.
+So for example, if they change something about a cabin
+in that application that we built earlier,
+then that should immediately be reflected on the website
+for the customers.
+And so it needs to use the exact same database and API.
+All right, so that sounds great, right?
+And the good news for us
+is that we were hired again to do this job,
+so to develop this nice project
+and it's gonna be a really cool one.
+Now, what does this business actually need from us?
+Well, that's where the project requirements come into play.
+So in order to plan this application,
+we're gonna use a similar structure
+to the one that we used earlier in other apps.
+So you can go back and review that if you want
+but basically, what we're gonna do is to start
+by gathering all the feature requirements of the application
+or of a website, in this case.
+But again, these two things
+are actually a pretty similar thing
+and the lines are kind of blurry between those.
+So I will just call this a website from now on but in a way,
+it's also still a web application
+because users will be able to log in
+and perform certain actions.
+But anyway, once we have gathered these feature requirements
+for the project,
+we categorize these features into categories
+and then we try to understand
+which pages we need to implement based on those categories.
+So again, that's what we did earlier
+and we'll do a similar thing now here just very quickly.
+So this is not gonna be a huge project
+and so in a few minutes, we'll be done with this plan.
+So first of all, the users of this application
+should simply be potential guests and actual guests,
+so guests that have already planned a reservation.
+So in this case,
+it's no longer about this staff of this hotel
+but really the guests that might want to go there.
+Now these guests should be able to learn
+about The Wild Oasis Hotel while browsing the website,
+and they should be able to gather information
+about each of the cabins
+and also see which dates have already been booked
+or reserved
+so that they can then plan their vacation accordingly.
+Now one feature that the hotel wants us to implement
+is for guests to filter the cabins
+by the maximum guest capacity
+so that they can find a perfect fit for themselves.
+And probably the most important feature
+is that guests should also be able to reserve a cabin,
+and so in the usual way
+as we're used to seeing on booking websites,
+so by selecting a date range
+and then simply be able to reserve for that range.
+Now since this is a very simple and small business,
+reservations are actually not paid online,
+so they don't want to deal with that extra step
+of having some online reservation system
+which accepts payment and then having to deal with all that.
+And so, payments will simply be made at the property
+upon the arrival of the guest.
+So this means that new bookings or new reservations
+should initially simply be set to unconfirmed,
+which if you did basically the first part of this project,
+you'll remember that that means that it has been booked
+or reserved but not yet checked in, all right?
+Now we also want the guests to be able to see
+all of their past and future reservations
+probably in some accounts page,
+and they should also be able to update
+or delete a reservation that they made.
+So this probably needs that guests should be able to sign in
+and then log into their account in order to reserve a cabin
+and then in order to perform these operations,
+so like a deletion or an updating of a reservation.
+So once the user signs up,
+it makes sense that each guest will then get a profile
+in our database on Supabase.
+And if guests have a profile,
+it also makes sense that they should be able
+to set some basic data about their profile
+in order to make check-in at the hotel faster.
+So if the hotel already has some data like the national ID
+or what country they're coming from,
+then that might make the check-in process a bit smoother.
+All right, and now with this,
+we're ready to categorize these features.
+So the first one is not really a feature.
+Then this one here,
+we can say that it is basically the about feature category.
+So this is the only one that is about the hotel.
+Then these two are about cabins,
+so where they can read information about cabins
+and filter them.
+Then we have all of these features
+which are all about the reservations.
+Then here we have some authentication stuff,
+which is very important.
+And then finally, we have some things about their profile,
+or actually, just this one feature here in the end.
+So basically, these are the five big feature categories
+that we can understand
+so that we can summarize these features into.
+And so now let's go figure out what pages
+we actually need to implement for these categories.
+So here there are again, so about cabins, reservations,
+authentication, and profile.
+And so the necessary pages are first of all,
+of course, a homepage as always.
+Then we should have an about page
+and a page where we can see all the cabins,
+so that's gonna be a cabin overview.
+Then remember that we also had one of the features
+saying that the users should be able to get information
+about each individual cabin as well,
+and so we probably need a page for that as well,
+so basically, one page for each of the cabins.
+And this will be pretty interesting to implement
+as we'll see a bit later.
+Now about the reservations,
+we're actually also gonna use this cabin detail page
+to reserve the cabin as well.
+So basically on each individual cabin page
+is where the user will be able to reserve that cabin,
+which I think makes a lot of sense.
+Then for authentication, all we need is a login page,
+which will also serve for the initial signup of guests.
+Finally, remember how one of the feature requirement
+was that guests should be able to see all the reservations
+that they made.
+And so for that, let's create a page called reservation list
+with the URL of /account and then /reservations.
+So basically we're gonna create a account page here
+in which we can see both the reservations
+and also allow users to edit their reservations
+and even to update their profile.
+So these three pages will basically be a private guest area,
+and so we're placing them under the common /account URL
+or the account segment.
+But anyway, this will all become more clear, of course,
+once we really implement this here
+in the application with code.
+But it's nice again to have a plan like this
+before we even get started, now, okay?
+And now it's time to assemble our tech stack again,
+and so we need to make some technology decisions.
+And the most important one has been already taken for us,
+which is that our framework of choice is gonna be Next.js.
+So Next.js is the most popular meta-framework for React,
+which handles a lot of stuff as we already saw.
+So routing, server-side rendering, data fetching, and more.
+So since this tool already includes so many things,
+we will need to take a lot less decisions in this case,
+which is actually one of the huge upsides
+of using a framework in the first place.
+So we don't need, for example, React Router
+because Next.js does already handle routing.
+And also we're not gonna need React Query, for example,
+in this case.
+Now what we might need is still some solution
+for global UI state.
+So just because we're building a React application
+using Next.js,
+that doesn't mean that we no longer need any global state.
+And so for that, let's actually use the Context API again,
+and we could also use other solutions like Redux
+or Zustand or any of these other libraries
+that are available in the React ecosystem.
+But for a small project like this,
+the Context API should be more than enough.
+Now, as for the database and API,
+as I already mentioned, we'll again, use Supabase
+and we're gonna use the data that we already have
+from the first parts of The Wild Oasis project.
+Now, if you did skip that project,
+then I need you to go back to the Supabase section
+because that's where we set everything up for that project
+and therefore also for this project.
+So there we set up all our tables, load all the data,
+so basically, all the default data
+that we're still gonna need for this one.
+But if you did do that project, which I hope you did,
+then you're good to go for this next project.
+So it's gonna be really easy
+to just continue where we left off
+for building this website.
+But anyway, this time for styling,
+we're actually gonna be using Tailwind CSS,
+which is, I would say, the most modern way of writing CSS.
+Now, I'm aware that many people do not like Tailwind at all
+but that's gonna be no problem
+because all the styles will actually be pre-written anyway
+in this project.
+So we're not gonna be writing any Tailwind
+or at least not much Tailwind CSS by hand anyway,
+and so this would be no problem at all.
+So I went for Tailwind
+first because it is extremely popular right now,
+and second, because it's so easy to integrate
+into a Next.js app.
+And in fact, we already did that when we set up the project
+and selected the Tailwind option to be true.
+So basically, to be automatically set up
+by the Next.js Starter.
+All right, and with this, we're good to go
+and are finally ready
+to really start building this amazing project.
+I can't wait for us to get started together on this website.
+So hopefully, I see you very soon.

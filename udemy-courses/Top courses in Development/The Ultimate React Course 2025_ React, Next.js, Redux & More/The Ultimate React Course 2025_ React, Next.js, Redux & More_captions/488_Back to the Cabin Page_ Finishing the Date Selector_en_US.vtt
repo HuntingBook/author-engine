@@ -1,0 +1,998 @@
+WEBVTT
+
+1
+00:00:01.140 --> 00:00:04.320
+<v Jonas>All right, so to finish this project,</v>
+
+2
+00:00:04.320 --> 00:00:07.410
+let's now finally allow our potential guests
+
+3
+00:00:07.410 --> 00:00:09.360
+to reserve a cabin.
+
+4
+00:00:09.360 --> 00:00:11.760
+And we're gonna do that two parts
+
+5
+00:00:11.760 --> 00:00:13.230
+where in this first part
+
+6
+00:00:13.230 --> 00:00:16.350
+we're going to finish the date selector component.
+
+7
+00:00:16.350 --> 00:00:17.943
+So, let's go do that now.
+
+8
+00:00:19.260 --> 00:00:23.130
+So, I'm already here at a single cabin page.
+
+9
+00:00:23.130 --> 00:00:25.290
+So, in this case, cabin number two.
+
+10
+00:00:25.290 --> 00:00:26.640
+And so down here,
+
+11
+00:00:26.640 --> 00:00:29.940
+this is where we're gonna do the reservation.
+
+12
+00:00:29.940 --> 00:00:32.610
+Here on the left side we have the date selector,
+
+13
+00:00:32.610 --> 00:00:34.740
+which I already have here open.
+
+14
+00:00:34.740 --> 00:00:36.750
+And then here is the reservation form,
+
+15
+00:00:36.750 --> 00:00:40.560
+which we're gonna then finish in the next lecture.
+
+16
+00:00:40.560 --> 00:00:43.920
+So, here we have still some stuff to do.
+
+17
+00:00:43.920 --> 00:00:46.200
+For example, we still have all these variables here
+
+18
+00:00:46.200 --> 00:00:47.490
+that are important.
+
+19
+00:00:47.490 --> 00:00:50.670
+Like all these values here, they're all set to 23,
+
+20
+00:00:50.670 --> 00:00:54.090
+but of course we want to actually get them from the data
+
+21
+00:00:54.090 --> 00:00:56.490
+that we're getting into the date selector.
+
+22
+00:00:56.490 --> 00:00:59.211
+So, the settings and those we are already using
+
+23
+00:00:59.211 --> 00:01:01.590
+and the cabin data itself.
+
+24
+00:01:01.590 --> 00:01:05.073
+Also the book dates, but more about those in a second.
+
+25
+00:01:06.690 --> 00:01:10.230
+So, let's grab some of the data from the cabin.
+
+26
+00:01:10.230 --> 00:01:14.820
+So, the regular price, the discount
+
+27
+00:01:14.820 --> 00:01:17.673
+and that's it for now, I guess.
+
+28
+00:01:18.570 --> 00:01:22.200
+So, those are these two right here.
+
+29
+00:01:22.200 --> 00:01:23.033
+And now from them,
+
+30
+00:01:23.033 --> 00:01:27.210
+we can compute the number of nights and the cabin price.
+
+31
+00:01:27.210 --> 00:01:28.593
+So, the number of nights,
+
+32
+00:01:29.430 --> 00:01:32.490
+so num nights is equal.
+
+33
+00:01:32.490 --> 00:01:34.590
+And so here we're going to use another one
+
+34
+00:01:34.590 --> 00:01:37.410
+of the nice functions of date, F and S.
+
+35
+00:01:37.410 --> 00:01:40.830
+And that's difference in days.
+
+36
+00:01:40.830 --> 00:01:42.270
+So, exactly this one.
+
+37
+00:01:42.270 --> 00:01:44.550
+And we have even different ones.
+
+38
+00:01:44.550 --> 00:01:45.780
+So, even more advanced one,
+
+39
+00:01:45.780 --> 00:01:47.190
+like difference in business days,
+
+40
+00:01:47.190 --> 00:01:49.140
+calendar days, and so on.
+
+41
+00:01:49.140 --> 00:01:51.840
+But let's just use this simple one.
+
+42
+00:01:51.840 --> 00:01:53.430
+And so here what we're gonna do
+
+43
+00:01:53.430 --> 00:01:56.910
+is the range that we already have.
+
+44
+00:01:56.910 --> 00:01:58.260
+So, remember that the range
+
+45
+00:01:58.260 --> 00:02:00.720
+is basically the dates that get selected.
+
+46
+00:02:00.720 --> 00:02:03.630
+And so these we get from the use reservation hook,
+
+47
+00:02:03.630 --> 00:02:06.030
+which we set up way back.
+
+48
+00:02:06.030 --> 00:02:08.340
+So, this has to do with context
+
+49
+00:02:08.340 --> 00:02:10.530
+and we can quickly check that out.
+
+50
+00:02:10.530 --> 00:02:12.742
+So, basically we are storing the range
+
+51
+00:02:12.742 --> 00:02:16.260
+and the set range function here in the context
+
+52
+00:02:16.260 --> 00:02:20.730
+and are then providing that data to these two components.
+
+53
+00:02:20.730 --> 00:02:25.440
+We cannot see them anymore, so let's get rid of that.
+
+54
+00:02:25.440 --> 00:02:30.440
+So here that's range.two and range.from.
+
+55
+00:02:35.520 --> 00:02:38.970
+Now, okay, so again, we're sharing this range data,
+
+56
+00:02:38.970 --> 00:02:40.950
+and the range is just the two selected dates,
+
+57
+00:02:40.950 --> 00:02:44.280
+which is range.two, which is the second one,
+
+58
+00:02:44.280 --> 00:02:46.770
+and range.from which is the first one.
+
+59
+00:02:46.770 --> 00:02:47.880
+And so that data, of course,
+
+60
+00:02:47.880 --> 00:02:49.800
+we're gonna need also here in this form.
+
+61
+00:02:49.800 --> 00:02:52.863
+And so that's why we share it in the context.
+
+62
+00:02:54.270 --> 00:02:59.270
+And now finally, we have the cabin price.
+
+63
+00:03:00.600 --> 00:03:04.200
+And so that one is gonna be the number of nights,
+
+64
+00:03:04.200 --> 00:03:07.713
+times the regular price minus the discount,
+
+65
+00:03:09.030 --> 00:03:12.993
+regular price minus discount.
+
+66
+00:03:14.130 --> 00:03:15.480
+And so with that,
+
+67
+00:03:15.480 --> 00:03:19.320
+we have the actual data that we need nicely computed
+
+68
+00:03:19.320 --> 00:03:22.440
+and that data is indeed necessary down here.
+
+69
+00:03:22.440 --> 00:03:26.310
+So, for computing the price and displaying the discount.
+
+70
+00:03:26.310 --> 00:03:29.220
+And then later here, the total price as well.
+
+71
+00:03:29.220 --> 00:03:32.763
+So, after we have some range selected, let's do that.
+
+72
+00:03:34.008 --> 00:03:36.300
+And so indeed, now we have here the number of nights
+
+73
+00:03:36.300 --> 00:03:40.650
+and the total, which is just these 15 times 325.
+
+74
+00:03:40.650 --> 00:03:42.380
+And all that conditional rendering
+
+75
+00:03:42.380 --> 00:03:46.533
+is already set up down here if you want to check that out.
+
+76
+00:03:47.400 --> 00:03:50.520
+Can also clear the range here.
+
+77
+00:03:50.520 --> 00:03:54.870
+And yeah, so this part is done.
+
+78
+00:03:54.870 --> 00:03:57.750
+Now, next up, maybe you have wondered earlier
+
+79
+00:03:57.750 --> 00:04:00.060
+why we're passing in the booked dates
+
+80
+00:04:00.060 --> 00:04:01.800
+into the dates selector.
+
+81
+00:04:01.800 --> 00:04:05.490
+Well, the idea is that we block all the dates
+
+82
+00:04:05.490 --> 00:04:07.110
+that have already been booked,
+
+83
+00:04:07.110 --> 00:04:09.540
+so that they cannot be booked again.
+
+84
+00:04:09.540 --> 00:04:11.550
+So, that makes sense, right?
+
+85
+00:04:11.550 --> 00:04:12.420
+And actually,
+
+86
+00:04:12.420 --> 00:04:16.980
+I already have a reservation set up that is booked
+
+87
+00:04:16.980 --> 00:04:18.720
+on a few days here in May,
+
+88
+00:04:18.720 --> 00:04:20.910
+but right now we could still select them,
+
+89
+00:04:20.910 --> 00:04:22.683
+because they're not disabled.
+
+90
+00:04:24.090 --> 00:04:25.980
+So, for disabling some dates,
+
+91
+00:04:25.980 --> 00:04:30.963
+we can select or we can specify the disabled prop.
+
+92
+00:04:32.490 --> 00:04:34.620
+And so in this typical component,
+
+93
+00:04:34.620 --> 00:04:38.400
+the way this works is that we pass in a callback function
+
+94
+00:04:38.400 --> 00:04:41.760
+and that callback will always receive the current date.
+
+95
+00:04:41.760 --> 00:04:45.900
+So, we can then return true or false,
+
+96
+00:04:45.900 --> 00:04:49.773
+whether we want that date to be blocked or not.
+
+97
+00:04:50.894 --> 00:04:55.320
+So, let's do this and let's start in a very easy way.
+
+98
+00:04:55.320 --> 00:04:57.497
+So, let's say that a date is in the past.
+
+99
+00:04:57.497 --> 00:05:01.050
+So, today it is April 23rd actually,
+
+100
+00:05:01.050 --> 00:05:03.060
+but we can still select all of these dates
+
+101
+00:05:03.060 --> 00:05:04.470
+that are in the past.
+
+102
+00:05:04.470 --> 00:05:07.140
+So, we can see here both that this is today.
+
+103
+00:05:07.140 --> 00:05:08.970
+And so the first thing that we want
+
+104
+00:05:08.970 --> 00:05:11.910
+is to just disable all these past dates.
+
+105
+00:05:11.910 --> 00:05:14.580
+Well, for that we can again use a date
+
+106
+00:05:14.580 --> 00:05:18.573
+from date F and S we can use is past,
+
+107
+00:05:19.950 --> 00:05:22.560
+make sure to correctly import it.
+
+108
+00:05:22.560 --> 00:05:26.970
+And so if the current date is in the past,
+
+109
+00:05:26.970 --> 00:05:29.910
+then this will return true.
+
+110
+00:05:29.910 --> 00:05:33.180
+And so then this current date will become disabled.
+
+111
+00:05:33.180 --> 00:05:35.340
+So, let's keep to the save.
+
+112
+00:05:35.340 --> 00:05:37.560
+And after some time you'll notice
+
+113
+00:05:37.560 --> 00:05:40.950
+that all these dates are now disabled, including today.
+
+114
+00:05:40.950 --> 00:05:42.150
+So, I guess that makes sense
+
+115
+00:05:42.150 --> 00:05:45.000
+that we also cannot reserve for today.
+
+116
+00:05:45.000 --> 00:05:47.130
+But now we want more than this.
+
+117
+00:05:47.130 --> 00:05:50.580
+We also want some dates that are already booked.
+
+118
+00:05:50.580 --> 00:05:53.580
+So, let's do that and I'll just write the code here
+
+119
+00:05:53.580 --> 00:05:55.980
+and explain as I go.
+
+120
+00:05:55.980 --> 00:06:00.240
+So, dealing with dates is always a pretty hard thing to do
+
+121
+00:06:00.240 --> 00:06:01.740
+and you don't always need it.
+
+122
+00:06:01.740 --> 00:06:05.550
+And so let's just quickly do that here.
+
+123
+00:06:05.550 --> 00:06:06.570
+So, here the idea
+
+124
+00:06:06.570 --> 00:06:08.970
+is that we also want to return through here,
+
+125
+00:06:08.970 --> 00:06:13.230
+whenever these booked dates include the current date.
+
+126
+00:06:13.230 --> 00:06:16.050
+So, whenever the current date is already booked,
+
+127
+00:06:16.050 --> 00:06:17.580
+that's what that means.
+
+128
+00:06:17.580 --> 00:06:19.530
+Now, we cannot just do includes,
+
+129
+00:06:19.530 --> 00:06:22.560
+because these dates might have different formats.
+
+130
+00:06:22.560 --> 00:06:27.560
+And so we need to use some date F and S function again.
+
+131
+00:06:27.630 --> 00:06:28.830
+And so what we're gonna do here
+
+132
+00:06:28.830 --> 00:06:32.220
+is using these sum array method.
+
+133
+00:06:32.220 --> 00:06:35.100
+And so that will return true,
+
+134
+00:06:35.100 --> 00:06:37.410
+whenever one of the conditions
+
+135
+00:06:37.410 --> 00:06:40.833
+or one of the elements of the array actually returns true.
+
+136
+00:06:41.670 --> 00:06:44.100
+So, let's just write that here.
+
+137
+00:06:44.100 --> 00:06:47.130
+So, here we can use is same day.
+
+138
+00:06:47.130 --> 00:06:49.560
+So, basically for comparing dates
+
+139
+00:06:49.560 --> 00:06:52.500
+and check whether they are exactly the same.
+
+140
+00:06:52.500 --> 00:06:55.110
+So, we just compare the date,
+
+141
+00:06:55.110 --> 00:06:57.333
+which that current date that we get here,
+
+142
+00:06:58.590 --> 00:07:01.050
+let's give that a save just to see if it worked.
+
+143
+00:07:01.050 --> 00:07:02.730
+And beautiful.
+
+144
+00:07:02.730 --> 00:07:06.330
+So, these four days were indeed already part of a booking.
+
+145
+00:07:06.330 --> 00:07:11.330
+And so now they are no longer selectable.
+
+146
+00:07:11.490 --> 00:07:13.620
+So, let's actually log these to the console,
+
+147
+00:07:13.620 --> 00:07:14.763
+just so we can see.
+
+148
+00:07:15.921 --> 00:07:19.923
+So, booked dates and here they are.
+
+149
+00:07:23.640 --> 00:07:25.500
+So, that's May 6th, seven, eight and nine.
+
+150
+00:07:25.500 --> 00:07:27.720
+So, exactly those four.
+
+151
+00:07:27.720 --> 00:07:30.780
+And so what we did here was to loop over that array.
+
+152
+00:07:30.780 --> 00:07:32.310
+And then with the sum method,
+
+153
+00:07:32.310 --> 00:07:35.850
+what it does is that whenever this year is true,
+
+154
+00:07:35.850 --> 00:07:38.910
+once the entire thing here will become true.
+
+155
+00:07:38.910 --> 00:07:41.010
+And so then if we return true,
+
+156
+00:07:41.010 --> 00:07:43.383
+the current date will be disabled.
+
+157
+00:07:44.463 --> 00:07:48.450
+All right, so no longer need this.
+
+158
+00:07:48.450 --> 00:07:52.732
+And if this wasn't 100% clear, that's no big deal.
+
+159
+00:07:52.732 --> 00:07:54.840
+This is just some business logic
+
+160
+00:07:54.840 --> 00:07:57.330
+that we have to write for this specific case,
+
+161
+00:07:57.330 --> 00:07:59.763
+but you'll probably never again need to do this.
+
+162
+00:08:01.440 --> 00:08:03.180
+All right, now remember that
+
+163
+00:08:03.180 --> 00:08:06.180
+if we select a range of dates in one cabin,
+
+164
+00:08:06.180 --> 00:08:09.540
+that will actually also move over to other cabins,
+
+165
+00:08:09.540 --> 00:08:13.050
+because those dates are saved in the context.
+
+166
+00:08:13.050 --> 00:08:14.790
+So, let's just move to another cabin here
+
+167
+00:08:14.790 --> 00:08:19.080
+and select some dates and notice how these are grayed out.
+
+168
+00:08:19.080 --> 00:08:22.623
+So, I'll actually select one that starts at May five.
+
+169
+00:08:24.480 --> 00:08:26.580
+So, let's go here.
+
+170
+00:08:26.580 --> 00:08:27.720
+It's taking some time,
+
+171
+00:08:27.720 --> 00:08:31.110
+because it is basically rebuilding these pages here.
+
+172
+00:08:31.110 --> 00:08:31.950
+So, let's go here.
+
+173
+00:08:31.950 --> 00:08:34.230
+And here we don't have any reserve dates.
+
+174
+00:08:34.230 --> 00:08:36.870
+So, let's select this whole week.
+
+175
+00:08:36.870 --> 00:08:40.140
+Notice how also these dates around get grayed out,
+
+176
+00:08:40.140 --> 00:08:43.470
+because we have a minimum of the booking length
+
+177
+00:08:43.470 --> 00:08:45.630
+that comes from the settings.
+
+178
+00:08:45.630 --> 00:08:47.943
+So here, let's select this whole week,
+
+179
+00:08:49.410 --> 00:08:51.960
+so these six nights and then let's go back
+
+180
+00:08:51.960 --> 00:08:54.330
+and see what happens.
+
+181
+00:08:54.330 --> 00:08:56.070
+So, here we get this reminder.
+
+182
+00:08:56.070 --> 00:08:59.580
+Remember again, because the data is in the context
+
+183
+00:08:59.580 --> 00:09:01.860
+and now here we have these dates selected.
+
+184
+00:09:01.860 --> 00:09:04.230
+Even though they include these ones
+
+185
+00:09:04.230 --> 00:09:07.440
+that should not be selectable, right?
+
+186
+00:09:07.440 --> 00:09:10.710
+So, the six, seven, eight and nine, they are already booked,
+
+187
+00:09:10.710 --> 00:09:13.383
+and so they shouldn't be selectable like this.
+
+188
+00:09:14.520 --> 00:09:16.230
+So, in order to fix that,
+
+189
+00:09:16.230 --> 00:09:19.200
+let's basically create a new range
+
+190
+00:09:19.200 --> 00:09:20.820
+that we then display here.
+
+191
+00:09:20.820 --> 00:09:24.570
+And if it contains one of the dates that is already booked,
+
+192
+00:09:24.570 --> 00:09:26.913
+then we will set that to an empty range.
+
+193
+00:09:27.780 --> 00:09:29.930
+So, let's do that here.
+
+194
+00:09:34.988 --> 00:09:39.988
+So, let's display range for example.
+
+195
+00:09:41.340 --> 00:09:43.110
+And here we're going to use a function
+
+196
+00:09:43.110 --> 00:09:44.790
+that I already provided to you.
+
+197
+00:09:44.790 --> 00:09:47.730
+Once again, because dealing with dates is pretty hard.
+
+198
+00:09:47.730 --> 00:09:50.310
+So, I didn't want to write all of this.
+
+199
+00:09:50.310 --> 00:09:53.310
+So, this one here is already booked, takes a range
+
+200
+00:09:53.310 --> 00:09:56.010
+and then takes an array with some dates.
+
+201
+00:09:56.010 --> 00:09:59.730
+And so if the range contains one of these booked dates,
+
+202
+00:09:59.730 --> 00:10:01.410
+then it will return true.
+
+203
+00:10:01.410 --> 00:10:02.850
+So again, we're passing in a range
+
+204
+00:10:02.850 --> 00:10:05.580
+and we're checking if it is already booked.
+
+205
+00:10:05.580 --> 00:10:08.400
+So, if some booking is overlapping with that range.
+
+206
+00:10:08.400 --> 00:10:11.610
+So, overlapping is the word that makes sense here.
+
+207
+00:10:11.610 --> 00:10:12.813
+So, it's already booked,
+
+208
+00:10:13.680 --> 00:10:17.253
+the range that we get with the booked dates.
+
+209
+00:10:18.300 --> 00:10:22.980
+So, if that is the case, then we want an empty range.
+
+210
+00:10:22.980 --> 00:10:24.960
+So, then the display range will become empty
+
+211
+00:10:24.960 --> 00:10:27.660
+and otherwise we just keep going
+
+212
+00:10:27.660 --> 00:10:31.500
+with the normal range that we already had.
+
+213
+00:10:31.500 --> 00:10:33.480
+So, let's the news that display range
+
+214
+00:10:33.480 --> 00:10:34.630
+in the number of nights
+
+215
+00:10:35.700 --> 00:10:38.220
+and that's why it needs to appear here before.
+
+216
+00:10:38.220 --> 00:10:40.020
+And most importantly here,
+
+217
+00:10:40.020 --> 00:10:43.410
+instead of the range we also use the display range.
+
+218
+00:10:43.410 --> 00:10:44.850
+So, let's give it a save.
+
+219
+00:10:44.850 --> 00:10:48.660
+And then these selected dates here should disappear.
+
+220
+00:10:48.660 --> 00:10:50.130
+So, they haven't been cleared.
+
+221
+00:10:50.130 --> 00:10:54.180
+So, if we go like to, for example cabin number three,
+
+222
+00:10:54.180 --> 00:10:55.533
+they will still be there.
+
+223
+00:10:56.580 --> 00:10:58.902
+So, here there are, because in this cabin,
+
+224
+00:10:58.902 --> 00:11:01.470
+these dates haven't been booked yet.
+
+225
+00:11:01.470 --> 00:11:04.140
+But again, in cabin number two, that is the case.
+
+226
+00:11:04.140 --> 00:11:06.873
+And so then we get an empty range here shown.
+
+227
+00:11:07.800 --> 00:11:09.540
+All right, and now finally,
+
+228
+00:11:09.540 --> 00:11:10.710
+let's see what happens
+
+229
+00:11:10.710 --> 00:11:14.550
+if we try to also do that selection here.
+
+230
+00:11:14.550 --> 00:11:17.820
+So, clicking here and now let's say here.
+
+231
+00:11:17.820 --> 00:11:20.190
+Well, in that case, that doesn't work.
+
+232
+00:11:20.190 --> 00:11:23.430
+And so that's actually exactly what we want to happen.
+
+233
+00:11:23.430 --> 00:11:25.787
+And so we don't even need to manually implement
+
+234
+00:11:25.787 --> 00:11:27.750
+that functionality.
+
+235
+00:11:27.750 --> 00:11:30.270
+So, it makes sense that if we're selecting a range
+
+236
+00:11:30.270 --> 00:11:32.850
+and there are some disabled ones in the middle,
+
+237
+00:11:32.850 --> 00:11:34.920
+that then the range doesn't work.
+
+238
+00:11:34.920 --> 00:11:37.629
+Of course, in the other direction, it does still work.
+
+239
+00:11:37.629 --> 00:11:42.060
+But if we clear that again and then try it here,
+
+240
+00:11:42.060 --> 00:11:45.480
+selecting again some dates in the middle that are disabled,
+
+241
+00:11:45.480 --> 00:11:46.620
+then that doesn't work
+
+242
+00:11:46.620 --> 00:11:50.005
+and it immediately resets the range again.
+
+243
+00:11:50.005 --> 00:11:51.360
+Beautiful.
+
+244
+00:11:51.360 --> 00:11:53.940
+So, we're done with this part right here.
+
+245
+00:11:53.940 --> 00:11:56.460
+So, this was a little bit of tedious setup,
+
+246
+00:11:56.460 --> 00:11:58.830
+but now with all of this in place,
+
+247
+00:11:58.830 --> 00:12:00.840
+we're ready to tackle this part
+
+248
+00:12:00.840 --> 00:12:04.980
+and really implement the final stretch of this application.
+
+249
+00:12:04.980 --> 00:12:06.573
+So, see you there in a minute.
+

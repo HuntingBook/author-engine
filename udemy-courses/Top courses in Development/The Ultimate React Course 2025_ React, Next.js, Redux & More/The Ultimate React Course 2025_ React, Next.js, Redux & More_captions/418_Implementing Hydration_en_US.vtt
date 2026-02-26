@@ -1,0 +1,1018 @@
+WEBVTT
+
+1
+00:00:01.219 --> 00:00:04.230
+<v ->[Jonas Schmedtmann] Welcome back to the second part</v>
+
+2
+00:00:04.230 --> 00:00:07.260
+of our small experiment where we're building
+
+3
+00:00:07.260 --> 00:00:10.800
+a server site rendered mini app.
+
+4
+00:00:10.800 --> 00:00:13.500
+And so, let's now implement the idea
+
+5
+00:00:13.500 --> 00:00:17.043
+of hydration to really make it work.
+
+6
+00:00:18.390 --> 00:00:23.390
+So we already have the server of our web application.
+
+7
+00:00:23.490 --> 00:00:25.890
+Now we also need the client,
+
+8
+00:00:25.890 --> 00:00:30.120
+so basically the JavaScript file that will then be attached
+
+9
+00:00:30.120 --> 00:00:34.173
+to the HTML and which should then run on the client.
+
+10
+00:00:35.490 --> 00:00:39.963
+So let's just call that client.js.
+
+11
+00:00:41.250 --> 00:00:46.110
+Let's just do a quick console.log here for now.
+
+12
+00:00:46.110 --> 00:00:51.110
+And then what we think we can do is to just add that here.
+
+13
+00:00:52.590 --> 00:00:54.970
+So we just do a script
+
+14
+00:00:57.030 --> 00:01:00.543
+with a source and then just, or client.js.
+
+15
+00:01:02.520 --> 00:01:06.900
+So that looks like it might work, right?
+
+16
+00:01:06.900 --> 00:01:09.603
+However, if we go to our console here,
+
+17
+00:01:11.040 --> 00:01:12.303
+let's close this.
+
+18
+00:01:15.000 --> 00:01:19.593
+So if we come here and reload, we see that nothing happens.
+
+19
+00:01:20.460 --> 00:01:25.323
+And also, let's see if we get an error here.
+
+20
+00:01:29.400 --> 00:01:31.413
+So this is not big enough.
+
+21
+00:01:32.910 --> 00:01:36.150
+And so we see that we also don't get an error.
+
+22
+00:01:36.150 --> 00:01:38.280
+Let's just check out here the source.
+
+23
+00:01:38.280 --> 00:01:40.830
+And so here we also don't see the script tag.
+
+24
+00:01:40.830 --> 00:01:45.480
+So let's just close this here and restart again.
+
+25
+00:01:45.480 --> 00:01:47.130
+Maybe that is necessary
+
+26
+00:01:47.130 --> 00:01:51.630
+to read in this HTML again.
+
+27
+00:01:51.630 --> 00:01:53.130
+And yeah, now it is there.
+
+28
+00:01:53.130 --> 00:01:55.620
+And so now if we reload here,
+
+29
+00:01:55.620 --> 00:01:59.401
+then we see that actually here,
+
+30
+00:01:59.401 --> 00:02:03.540
+the client.js file is requested.
+
+31
+00:02:03.540 --> 00:02:07.473
+However, as we see here, this URL cannot be found.
+
+32
+00:02:08.310 --> 00:02:10.173
+So where is that coming from?
+
+33
+00:02:12.480 --> 00:02:16.383
+Well, actually that's exactly what we have here.
+
+34
+00:02:17.250 --> 00:02:21.030
+So this is the response to client.js.
+
+35
+00:02:21.030 --> 00:02:23.430
+So that's weird, right?
+
+36
+00:02:23.430 --> 00:02:25.050
+Well, not really
+
+37
+00:02:25.050 --> 00:02:28.680
+because we don't have like any route
+
+38
+00:02:28.680 --> 00:02:31.650
+here on our server.
+
+39
+00:02:31.650 --> 00:02:35.220
+So right now, basically what's being requested there
+
+40
+00:02:35.220 --> 00:02:38.367
+is just this, client.js.
+
+41
+00:02:38.367 --> 00:02:42.540
+And so indeed we get the URL cannot be found.
+
+42
+00:02:42.540 --> 00:02:46.950
+So to fix this, we need to add a route for this.
+
+43
+00:02:46.950 --> 00:02:50.700
+So let's do that here instead of the test,
+
+44
+00:02:50.700 --> 00:02:55.700
+and then we do send along exactly that JavaScript file.
+
+45
+00:02:56.640 --> 00:02:59.850
+So the way we can do that is to read that in again,
+
+46
+00:02:59.850 --> 00:03:04.850
+like this one so like we read in the HTML,
+
+47
+00:03:06.480 --> 00:03:08.163
+so that's called this clientJS,
+
+48
+00:03:09.210 --> 00:03:14.210
+and then here also client.js.
+
+49
+00:03:14.610 --> 00:03:15.960
+And of course behind the scenes,
+
+50
+00:03:15.960 --> 00:03:18.540
+this is not really what Next.js does.
+
+51
+00:03:18.540 --> 00:03:20.460
+So they have some bundlers
+
+52
+00:03:20.460 --> 00:03:23.310
+and a lot of stuff behind the scenes.
+
+53
+00:03:23.310 --> 00:03:28.290
+But again, here we just want to apply the concepts.
+
+54
+00:03:28.290 --> 00:03:30.300
+The code is not really what matters.
+
+55
+00:03:30.300 --> 00:03:32.910
+We just want the concepts themselves.
+
+56
+00:03:32.910 --> 00:03:35.850
+So for that, we are just hard coding here
+
+57
+00:03:35.850 --> 00:03:39.150
+this client file to also be sent to the client.
+
+58
+00:03:39.150 --> 00:03:41.280
+So when the client requests it,
+
+59
+00:03:41.280 --> 00:03:43.650
+then there will be basically a route here
+
+60
+00:03:43.650 --> 00:03:48.650
+and then we can receive that on our front end.
+
+61
+00:03:49.710 --> 00:03:52.500
+So here we send along the client.js,
+
+62
+00:03:52.500 --> 00:03:57.225
+and we also need to add the correct header here,
+
+63
+00:03:57.225 --> 00:04:00.570
+'cause now this is not text HTML,
+
+64
+00:04:00.570 --> 00:04:05.137
+but application/javascript.
+
+65
+00:04:07.890 --> 00:04:10.860
+So now let's see again, and indeed,
+
+66
+00:04:10.860 --> 00:04:12.633
+there is our console.log.
+
+67
+00:04:14.880 --> 00:04:18.840
+And let's go back to our main page.
+
+68
+00:04:18.840 --> 00:04:21.330
+And indeed, there is the "Hey"
+
+69
+00:04:21.330 --> 00:04:22.880
+that is being logged from here.
+
+70
+00:04:23.910 --> 00:04:28.380
+So now this script is correctly being requested
+
+71
+00:04:28.380 --> 00:04:32.310
+to the browser and then sent from the browser to the client.
+
+72
+00:04:32.310 --> 00:04:36.300
+And so then the code executes, and then yeah,
+
+73
+00:04:36.300 --> 00:04:39.360
+we have our "Hey" log to the console.
+
+74
+00:04:39.360 --> 00:04:42.090
+Great, so that part is working,
+
+75
+00:04:42.090 --> 00:04:45.540
+but what we really want to do is to again,
+
+76
+00:04:45.540 --> 00:04:50.540
+now hydrate, basically, this React code on the client.
+
+77
+00:04:51.720 --> 00:04:55.620
+So what we're gonna do is to just copy and paste
+
+78
+00:04:55.620 --> 00:04:59.580
+this React code also to client.js.
+
+79
+00:04:59.580 --> 00:05:02.850
+And again, in practice, you would never ever do that.
+
+80
+00:05:02.850 --> 00:05:04.980
+So we would have this file
+
+81
+00:05:04.980 --> 00:05:08.640
+or this code in different modules,
+
+82
+00:05:08.640 --> 00:05:13.560
+and then our module bundler would kind of take care
+
+83
+00:05:13.560 --> 00:05:17.190
+of injecting that here into server
+
+84
+00:05:17.190 --> 00:05:18.930
+and to also have it in the bundle
+
+85
+00:05:18.930 --> 00:05:22.110
+that gets sent to the client.
+
+86
+00:05:22.110 --> 00:05:23.880
+But again, we're not interested in that.
+
+87
+00:05:23.880 --> 00:05:26.640
+We want to keep it as simple as possible.
+
+88
+00:05:26.640 --> 00:05:29.583
+So we'll just duplicate the code here.
+
+89
+00:05:30.450 --> 00:05:34.050
+And so now we have all our components here in the client,
+
+90
+00:05:34.050 --> 00:05:35.880
+but we do have the same problem
+
+91
+00:05:35.880 --> 00:05:39.840
+that we had earlier on the server, which is that,
+
+92
+00:05:39.840 --> 00:05:44.840
+of course, these components here are not valid JavaScript.
+
+93
+00:05:45.000 --> 00:05:48.750
+And so we also need to add Babel here to our front end.
+
+94
+00:05:48.750 --> 00:05:51.870
+Luckily for us, that is a lot easier.
+
+95
+00:05:51.870 --> 00:05:54.843
+So let's just search for Babel CDN.
+
+96
+00:05:56.310 --> 00:05:59.320
+So we're just gonna be able to
+
+97
+00:06:00.210 --> 00:06:02.580
+include like a CDN link here.
+
+98
+00:06:02.580 --> 00:06:04.800
+So let's just copy this one,
+
+99
+00:06:04.800 --> 00:06:09.800
+and paste that right here into our HTML.
+
+100
+00:06:10.020 --> 00:06:14.073
+And then we're also going to need React.
+
+101
+00:06:14.910 --> 00:06:17.790
+So again, React is only on the server right now,
+
+102
+00:06:17.790 --> 00:06:22.440
+but we don't have any React anywhere on the client, right?
+
+103
+00:06:22.440 --> 00:06:26.460
+All the code that we have on the client is the HTML string
+
+104
+00:06:26.460 --> 00:06:29.160
+that is being sent from the server,
+
+105
+00:06:29.160 --> 00:06:33.420
+and also all the code that is here in the client.js file
+
+106
+00:06:33.420 --> 00:06:35.940
+that is also sent along.
+
+107
+00:06:35.940 --> 00:06:37.620
+So this is basically the bundle
+
+108
+00:06:37.620 --> 00:06:40.890
+that we had in the diagram in the previous video.
+
+109
+00:06:40.890 --> 00:06:43.380
+So remember how there the HTML was sent
+
+110
+00:06:43.380 --> 00:06:45.630
+and then the JavaScript bundle.
+
+111
+00:06:45.630 --> 00:06:47.730
+And so that bundle is basically this,
+
+112
+00:06:47.730 --> 00:06:51.630
+which again would be generated by a bundler
+
+113
+00:06:51.630 --> 00:06:54.273
+on the server instead of duplicating this code here.
+
+114
+00:06:55.170 --> 00:06:56.580
+But yeah, as I mentioned,
+
+115
+00:06:56.580 --> 00:07:00.243
+we are only interested in the concepts.
+
+116
+00:07:02.520 --> 00:07:06.030
+So we also need to include React from a CDN.
+
+117
+00:07:06.030 --> 00:07:07.740
+Let's see this one.
+
+118
+00:07:07.740 --> 00:07:11.310
+And here we get to the old documentation page,
+
+119
+00:07:11.310 --> 00:07:15.600
+but this code here is actually still correct.
+
+120
+00:07:15.600 --> 00:07:16.607
+So let's copy this.
+
+121
+00:07:16.607 --> 00:07:18.630
+And if for some reason you cannot find
+
+122
+00:07:18.630 --> 00:07:23.630
+this link here anymore, you can just write it out here
+
+123
+00:07:23.940 --> 00:07:26.220
+because actually this is pretty similar
+
+124
+00:07:26.220 --> 00:07:27.753
+to what we already have here.
+
+125
+00:07:29.490 --> 00:07:32.520
+Okay, so now with this, we have loaded Babel
+
+126
+00:07:32.520 --> 00:07:36.120
+and we have loaded also JavaScript here
+
+127
+00:07:36.120 --> 00:07:38.820
+to our front end application.
+
+128
+00:07:38.820 --> 00:07:40.710
+So instead of setting up a Vite,
+
+129
+00:07:40.710 --> 00:07:43.740
+or a Create-React-App application here,
+
+130
+00:07:43.740 --> 00:07:46.353
+we are just doing it, basically, manually.
+
+131
+00:07:47.790 --> 00:07:51.490
+So here we now, since this client.js contains
+
+132
+00:07:53.310 --> 00:07:54.900
+now the JS XCode,
+
+133
+00:07:54.900 --> 00:07:57.303
+this is where we use the Babel package.
+
+134
+00:07:58.170 --> 00:07:59.760
+So here we can just say
+
+135
+00:07:59.760 --> 00:08:03.777
+type "text/babel".
+
+136
+00:08:05.760 --> 00:08:08.130
+All right, and so if we now open this,
+
+137
+00:08:08.130 --> 00:08:11.100
+we should get no errors whatsoever.
+
+138
+00:08:11.100 --> 00:08:13.710
+Now, but also we need to restart.
+
+139
+00:08:13.710 --> 00:08:15.750
+So remember that previously,
+
+140
+00:08:15.750 --> 00:08:19.533
+also any changes that we did here were not reflected.
+
+141
+00:08:22.260 --> 00:08:24.303
+So now we get some stuff here.
+
+142
+00:08:25.980 --> 00:08:30.150
+And so we can probably also see
+
+143
+00:08:30.150 --> 00:08:32.133
+that now we have more requests here.
+
+144
+00:08:33.120 --> 00:08:35.823
+Yeah, so now we're downloading all of these packages.
+
+145
+00:08:37.380 --> 00:08:42.300
+And so that means that now we can use React here
+
+146
+00:08:42.300 --> 00:08:44.340
+in our client side application,
+
+147
+00:08:44.340 --> 00:08:45.963
+which again is just this file.
+
+148
+00:08:47.160 --> 00:08:51.720
+So now is where the magic happens again.
+
+149
+00:08:51.720 --> 00:08:55.950
+So in a typical Vite or Create-React-App,
+
+150
+00:08:55.950 --> 00:08:58.140
+we would do createRoot, and then here,
+
+151
+00:08:58.140 --> 00:09:00.930
+we would just select some HTML element
+
+152
+00:09:00.930 --> 00:09:03.390
+and pass or app in there.
+
+153
+00:09:03.390 --> 00:09:05.160
+So again, we would use createRoot
+
+154
+00:09:05.160 --> 00:09:09.510
+to create a brand new React tree on the client.
+
+155
+00:09:09.510 --> 00:09:13.110
+But now we already have basically the React tree
+
+156
+00:09:13.110 --> 00:09:16.860
+because we already have the pre-rendered React tree
+
+157
+00:09:16.860 --> 00:09:20.160
+in the form of HTML that's coming from the server.
+
+158
+00:09:20.160 --> 00:09:23.010
+And so now we don't want to create a new root
+
+159
+00:09:23.010 --> 00:09:25.203
+but we want to high grade it.
+
+160
+00:09:26.670 --> 00:09:31.110
+So let's use React.DOM.
+
+161
+00:09:31.110 --> 00:09:33.540
+And here, of course, we don't import anything
+
+162
+00:09:33.540 --> 00:09:38.540
+because we're simply using this ReactDOM as it is imported
+
+163
+00:09:38.820 --> 00:09:42.090
+or downloaded as a script right here.
+
+164
+00:09:42.090 --> 00:09:47.070
+So that will then, basically, create a global object.
+
+165
+00:09:47.070 --> 00:09:50.130
+So as we see it's already here in the browser.
+
+166
+00:09:50.130 --> 00:09:51.840
+And so from there again,
+
+167
+00:09:51.840 --> 00:09:54.903
+we will then use the hydrateRoot function.
+
+168
+00:09:55.830 --> 00:09:59.517
+So let's close this guy,
+
+169
+00:09:59.517 --> 00:10:04.517
+ReactDOM.hydrateRoot,
+
+170
+00:10:06.210 --> 00:10:10.623
+and then here, we again need to select the element.
+
+171
+00:10:11.790 --> 00:10:14.003
+So let's do getElementById,
+
+172
+00:10:16.350 --> 00:10:20.460
+then we select the one with the "root" Id.
+
+173
+00:10:20.460 --> 00:10:25.460
+And then here is where we pass in the React tree,
+
+174
+00:10:25.800 --> 00:10:30.150
+which just like on the server is the Home component.
+
+175
+00:10:30.150 --> 00:10:32.370
+So then the tree will be the Home component
+
+176
+00:10:32.370 --> 00:10:34.980
+with a bunch of MenuItems
+
+177
+00:10:34.980 --> 00:10:37.320
+where each one contains a Counter.
+
+178
+00:10:37.320 --> 00:10:41.460
+And so this tree right here needs to be exactly the same one
+
+179
+00:10:41.460 --> 00:10:43.770
+as the one that is coming from the server.
+
+180
+00:10:43.770 --> 00:10:47.703
+Otherwise, we're going to get some DOM hydration errors.
+
+181
+00:10:48.570 --> 00:10:53.570
+Alright, and this part right here is actually all we need
+
+182
+00:10:53.730 --> 00:10:55.680
+to perform the hydration.
+
+183
+00:10:55.680 --> 00:11:00.680
+So if we reload this now, then we didn't get any errors
+
+184
+00:11:00.780 --> 00:11:03.060
+or we still get the "Hey" here,
+
+185
+00:11:03.060 --> 00:11:06.750
+so let's stop this here and reload,
+
+186
+00:11:06.750 --> 00:11:11.750
+because this watch flag right here really only
+
+187
+00:11:11.760 --> 00:11:14.793
+watches this file right there, not all the other ones.
+
+188
+00:11:17.130 --> 00:11:20.760
+Alright, and what happens here?
+
+189
+00:11:20.760 --> 00:11:24.543
+Now, of course, we forgot the pizzas object.
+
+190
+00:11:25.620 --> 00:11:28.653
+So without this, we cannot render anything at all.
+
+191
+00:11:29.730 --> 00:11:34.730
+So let's also grab this one, paste that here,
+
+192
+00:11:34.860 --> 00:11:36.303
+then again, finish.
+
+193
+00:11:37.260 --> 00:11:40.470
+So maybe we could have used node 1 here instead,
+
+194
+00:11:40.470 --> 00:11:42.093
+but this also works.
+
+195
+00:11:43.050 --> 00:11:47.520
+Okay, and now let's see. Beautiful.
+
+196
+00:11:47.520 --> 00:11:50.580
+It works. Great.
+
+197
+00:11:50.580 --> 00:11:53.490
+So now we actually did the two steps
+
+198
+00:11:53.490 --> 00:11:56.190
+of completely rendering the application.
+
+199
+00:11:56.190 --> 00:11:58.530
+The first step happened on a server
+
+200
+00:11:58.530 --> 00:12:01.470
+where the HTML was generated as a string,
+
+201
+00:12:01.470 --> 00:12:03.390
+and then sent to the browser.
+
+202
+00:12:03.390 --> 00:12:05.310
+And then in the second part,
+
+203
+00:12:05.310 --> 00:12:08.160
+we added back the event handlers
+
+204
+00:12:08.160 --> 00:12:11.460
+and yeah, all the interactivity.
+
+205
+00:12:11.460 --> 00:12:15.450
+So the event handlers are here on the onClick
+
+206
+00:12:15.450 --> 00:12:17.430
+and the interactivity is, of course,
+
+207
+00:12:17.430 --> 00:12:21.930
+provided by the useState Hook.
+
+208
+00:12:21.930 --> 00:12:25.350
+So let's just, and now see this even better
+
+209
+00:12:25.350 --> 00:12:28.980
+because if we do some slow 3G throttling here,
+
+210
+00:12:28.980 --> 00:12:30.720
+then we will see that initially,
+
+211
+00:12:30.720 --> 00:12:35.400
+the buttons will still not work because, let's see.
+
+212
+00:12:35.400 --> 00:12:37.233
+So I'm gonna reload this now.
+
+213
+00:12:39.240 --> 00:12:42.240
+And so now we have the buttons here, but they don't work.
+
+214
+00:12:42.240 --> 00:12:44.790
+That's because React is still being downloaded
+
+215
+00:12:44.790 --> 00:12:45.753
+in the background,
+
+216
+00:12:46.590 --> 00:12:51.453
+so all the React scripts and also our own client.js.
+
+217
+00:12:53.040 --> 00:12:57.600
+And so while we only have this HTML,
+
+218
+00:12:57.600 --> 00:12:59.730
+then of course, the buttons don't work.
+
+219
+00:12:59.730 --> 00:13:02.760
+But again, we can already see the content,
+
+220
+00:13:02.760 --> 00:13:07.110
+which in many cases is already more than enough.
+
+221
+00:13:07.110 --> 00:13:12.030
+So we already had very early on the first content paint.
+
+222
+00:13:12.030 --> 00:13:14.670
+It wasn't interactive yet,
+
+223
+00:13:14.670 --> 00:13:17.400
+but actually now everything has loaded.
+
+224
+00:13:17.400 --> 00:13:22.230
+And so indeed, now we can click here. Great.
+
+225
+00:13:22.230 --> 00:13:26.400
+And so now the concepts that we looked at in the diagrams,
+
+226
+00:13:26.400 --> 00:13:30.570
+hopefully, also make a lot more sense in the code.
+
+227
+00:13:30.570 --> 00:13:34.380
+So we, basically, built our very own solution,
+
+228
+00:13:34.380 --> 00:13:37.230
+which both renders on the server,
+
+229
+00:13:37.230 --> 00:13:41.460
+and then even hydrates that result on the client.
+
+230
+00:13:41.460 --> 00:13:44.430
+So I think this was a really, really nice experiment,
+
+231
+00:13:44.430 --> 00:13:47.940
+and I really did enjoy building this.
+
+232
+00:13:47.940 --> 00:13:51.750
+So maybe take a look again of how everything
+
+233
+00:13:51.750 --> 00:13:54.510
+fit together here, the two important parts
+
+234
+00:13:54.510 --> 00:13:57.543
+of the server and of the client,
+
+235
+00:13:58.620 --> 00:14:02.730
+and especially the two most important parts here.
+
+236
+00:14:02.730 --> 00:14:05.910
+So that's the renderToString,
+
+237
+00:14:05.910 --> 00:14:08.967
+where first the components are transformed to HTML,
+
+238
+00:14:08.967 --> 00:14:12.930
+and then in the hydrate, which basically,
+
+239
+00:14:12.930 --> 00:14:14.580
+kind of does the opposite.
+
+240
+00:14:14.580 --> 00:14:17.730
+It takes the HTML and it takes our React code,
+
+241
+00:14:17.730 --> 00:14:19.743
+and adds them back together.
+
+242
+00:14:20.610 --> 00:14:22.740
+Alright, now, luckily for you,
+
+243
+00:14:22.740 --> 00:14:26.310
+you will never have to write this kind of code again
+
+244
+00:14:26.310 --> 00:14:30.240
+because we do have frameworks that take away
+
+245
+00:14:30.240 --> 00:14:31.830
+all of this work from us,
+
+246
+00:14:31.830 --> 00:14:34.770
+and also do a much, much better job.
+
+247
+00:14:34.770 --> 00:14:38.280
+For example, instead of just rendering this ToString,
+
+248
+00:14:38.280 --> 00:14:42.210
+frameworks like Next.js are able to even stream the content
+
+249
+00:14:42.210 --> 00:14:46.290
+piece by piece to the client, which makes a lot of sense
+
+250
+00:14:46.290 --> 00:14:48.240
+if there is a lot of content.
+
+251
+00:14:48.240 --> 00:14:52.740
+And so after doing and finishing this nice experiment,
+
+252
+00:14:52.740 --> 00:14:56.310
+it's time to move on to a real world solution.
+
+253
+00:14:56.310 --> 00:14:58.500
+And so that's the Next.js framework
+
+254
+00:14:58.500 --> 00:15:01.593
+that we're going to look at in the next lecture.
+

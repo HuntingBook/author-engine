@@ -1,0 +1,2134 @@
+WEBVTT
+
+1
+00:00:01.757 --> 00:00:03.930
+<v ->[Jonas Schmedtmann] Next up, let's implement a feature</v>
+
+2
+00:00:03.930 --> 00:00:07.410
+where users can update their reservations.
+
+3
+00:00:07.410 --> 00:00:10.620
+And this one you can actually do as a challenge,
+
+4
+00:00:10.620 --> 00:00:13.710
+because we have already learned most of the things
+
+5
+00:00:13.710 --> 00:00:16.590
+that you need to implement this yourself.
+
+6
+00:00:16.590 --> 00:00:18.933
+and so let me show you how.
+
+7
+00:00:20.280 --> 00:00:21.450
+Now, first of all,
+
+8
+00:00:21.450 --> 00:00:24.720
+this is actually a pretty difficult challenge.
+
+9
+00:00:24.720 --> 00:00:27.570
+So if you don't want to do it as a challenge,
+
+10
+00:00:27.570 --> 00:00:30.000
+you can just follow the video as normal.
+
+11
+00:00:30.000 --> 00:00:34.020
+But I think that is actually a good idea to now try out
+
+12
+00:00:34.020 --> 00:00:36.330
+many of the concepts that we have learned
+
+13
+00:00:36.330 --> 00:00:38.460
+throughout all these past sections
+
+14
+00:00:38.460 --> 00:00:42.450
+because we need many of them to implement this feature.
+
+15
+00:00:42.450 --> 00:00:46.587
+And so you can try to do at least part of this challenge.
+
+16
+00:00:46.587 --> 00:00:48.420
+And so even to help you,
+
+17
+00:00:48.420 --> 00:00:51.450
+let me give you a few directions on how to do this,
+
+18
+00:00:51.450 --> 00:00:56.400
+'cause otherwise I believe it would be even too difficult,
+
+19
+00:00:56.400 --> 00:00:59.580
+then you might not even be able to do it at all.
+
+20
+00:00:59.580 --> 00:01:00.930
+So first of all,
+
+21
+00:01:00.930 --> 00:01:04.410
+notice here in the reservation card component
+
+22
+00:01:04.410 --> 00:01:08.400
+that we have a brand new page to edit the reservation.
+
+23
+00:01:08.400 --> 00:01:12.030
+So we have account/reservations/edit
+
+24
+00:01:12.030 --> 00:01:15.690
+and then here the ID of this booking
+
+25
+00:01:15.690 --> 00:01:17.850
+or of this reservation, right?
+
+26
+00:01:17.850 --> 00:01:21.330
+And so what you need to do first is to implement a route
+
+27
+00:01:21.330 --> 00:01:24.794
+for this and then also get the corresponding page
+
+28
+00:01:24.794 --> 00:01:27.300
+from the starter files.
+
+29
+00:01:27.300 --> 00:01:32.190
+So it's this reservation added page right here.
+
+30
+00:01:32.190 --> 00:01:33.480
+Then in that page
+
+31
+00:01:33.480 --> 00:01:36.093
+you probably need to get the current booking
+
+32
+00:01:36.093 --> 00:01:38.580
+that you are trying to edit.
+
+33
+00:01:38.580 --> 00:01:42.280
+And so for that, there should already be a function
+
+34
+00:01:43.142 --> 00:01:47.666
+right here in data service.
+
+35
+00:01:47.666 --> 00:01:49.950
+So we already saw get bookings,
+
+36
+00:01:49.950 --> 00:01:51.720
+but you also have get booking,
+
+37
+00:01:51.720 --> 00:01:54.810
+where you just pass in one single booking ID,
+
+38
+00:01:54.810 --> 00:01:58.620
+so this is the one you're looking for in this case.
+
+39
+00:01:58.620 --> 00:02:01.140
+Now since you want to update that booking,
+
+40
+00:02:01.140 --> 00:02:04.470
+you should probably create a new server action here
+
+41
+00:02:04.470 --> 00:02:08.610
+and probably that should be called update reservation.
+
+42
+00:02:08.610 --> 00:02:11.460
+Then you can add that server action to the form
+
+43
+00:02:11.460 --> 00:02:14.010
+that you will find in the edit page
+
+44
+00:02:14.010 --> 00:02:17.040
+and also make sure that all the fields get passed
+
+45
+00:02:17.040 --> 00:02:19.110
+with the correct name pro#mpt.
+
+46
+00:02:19.110 --> 00:02:22.680
+So just as we did previously with the form
+
+47
+00:02:22.680 --> 00:02:25.950
+that we had in the guest profile update.
+
+48
+00:02:25.950 --> 00:02:26.850
+Now just make sure
+
+49
+00:02:26.850 --> 00:02:30.000
+that in the update reservation server action,
+
+50
+00:02:30.000 --> 00:02:33.120
+you're as careful as here in the lead reservation
+
+51
+00:02:33.120 --> 00:02:36.330
+when it comes to the correct user authentication
+
+52
+00:02:36.330 --> 00:02:40.860
+and authorization, so that the user can really only edit
+
+53
+00:02:40.860 --> 00:02:43.152
+their own reservations.
+
+54
+00:02:43.152 --> 00:02:45.630
+Now at some point you will notice
+
+55
+00:02:45.630 --> 00:02:48.180
+that you need to pass the booking ID
+
+56
+00:02:48.180 --> 00:02:51.663
+into the update reservation server action.
+
+57
+00:02:53.790 --> 00:02:56.223
+So, well not this one,
+
+58
+00:02:57.570 --> 00:02:59.190
+let me check out actually the page,
+
+59
+00:02:59.190 --> 00:03:01.800
+the reservation edit page.
+
+60
+00:03:01.800 --> 00:03:03.300
+So this is the page and this is the form
+
+61
+00:03:03.300 --> 00:03:04.710
+that we're talking about.
+
+62
+00:03:04.710 --> 00:03:08.730
+And so again, you're gonna need to pass the booking ID
+
+63
+00:03:08.730 --> 00:03:10.560
+into the form action.
+
+64
+00:03:10.560 --> 00:03:12.333
+So how do we do that?
+
+65
+00:03:12.333 --> 00:03:14.460
+Well, there are two options,
+
+66
+00:03:14.460 --> 00:03:17.370
+but in this challenge you should probably go
+
+67
+00:03:17.370 --> 00:03:21.360
+with the easy one which works great for single values.
+
+68
+00:03:21.360 --> 00:03:25.380
+So all you need to do is to add a hidden field to this form.
+
+69
+00:03:25.380 --> 00:03:28.452
+So a hidden field is simply an input element
+
+70
+00:03:28.452 --> 00:03:30.750
+with the type set to hidden,
+
+71
+00:03:30.750 --> 00:03:33.090
+and then you can also set the value prompt
+
+72
+00:03:33.090 --> 00:03:34.530
+to the booking ID.
+
+73
+00:03:34.530 --> 00:03:37.440
+And so then that value will get sent along
+
+74
+00:03:37.440 --> 00:03:40.710
+to the server action in the form data.
+
+75
+00:03:40.710 --> 00:03:42.150
+Then once you are here
+
+76
+00:03:42.150 --> 00:03:43.980
+in the server action that you're building,
+
+77
+00:03:43.980 --> 00:03:46.830
+when it comes to really update the booking,
+
+78
+00:03:46.830 --> 00:03:49.803
+there is once again some code that you can use here.
+
+79
+00:03:50.667 --> 00:03:52.593
+So this one right here,
+
+80
+00:03:53.430 --> 00:03:56.070
+this is the one that you're gonna choose.
+
+81
+00:03:56.070 --> 00:03:58.650
+Then in the end of the server action,
+
+82
+00:03:58.650 --> 00:04:01.020
+once the booking has been updated,
+
+83
+00:04:01.020 --> 00:04:04.230
+you should redirect back to the reservations page,
+
+84
+00:04:04.230 --> 00:04:06.120
+so back to this one right here
+
+85
+00:04:06.120 --> 00:04:08.370
+and for that you can use the redirect function
+
+86
+00:04:08.370 --> 00:04:11.100
+that we never used, but you can just import it
+
+87
+00:04:11.100 --> 00:04:12.990
+from next/navigation.
+
+88
+00:04:12.990 --> 00:04:15.990
+And if you want, you can even read the documentation on it,
+
+89
+00:04:15.990 --> 00:04:17.970
+but basically all you have to do
+
+90
+00:04:17.970 --> 00:04:22.650
+is to just pass in the path that you want to redirect to.
+
+91
+00:04:22.650 --> 00:04:24.840
+Then of course you'll also need to think
+
+92
+00:04:24.840 --> 00:04:28.320
+about what cash needs to be revalidated.
+
+93
+00:04:28.320 --> 00:04:30.840
+Just keep in mind that revalidation should happen
+
+94
+00:04:30.840 --> 00:04:32.820
+before the redirecting,
+
+95
+00:04:32.820 --> 00:04:35.100
+but these two things are a bit connected
+
+96
+00:04:35.100 --> 00:04:37.710
+and so just think about them together.
+
+97
+00:04:37.710 --> 00:04:40.620
+And again, there's no need to make this perfect
+
+98
+00:04:40.620 --> 00:04:42.690
+or get everything right,
+
+99
+00:04:42.690 --> 00:04:44.730
+so just try out some of the steps
+
+100
+00:04:44.730 --> 00:04:48.600
+and then if you get stuck or if it's too difficult,
+
+101
+00:04:48.600 --> 00:04:51.060
+then you just start watching the video
+
+102
+00:04:51.060 --> 00:04:53.310
+and follow along as I do it.
+
+103
+00:04:53.310 --> 00:04:56.490
+In any case, please make sure to try out this challenge
+
+104
+00:04:56.490 --> 00:04:58.197
+by pausing the video right now
+
+105
+00:04:58.197 --> 00:05:00.153
+and then I see you back here soon.
+
+106
+00:05:02.130 --> 00:05:06.030
+All right, so I already laid out all the steps
+
+107
+00:05:06.030 --> 00:05:07.170
+that we're gonna take
+
+108
+00:05:07.170 --> 00:05:10.143
+and so now I will just do them one by one.
+
+109
+00:05:11.273 --> 00:05:14.490
+So now I don't need so much explanation anymore,
+
+110
+00:05:14.490 --> 00:05:17.580
+because I already explained exactly what we're gonna do.
+
+111
+00:05:17.580 --> 00:05:21.183
+And the first thing that we will do is to set up this route.
+
+112
+00:05:22.080 --> 00:05:24.150
+So we already have reservation
+
+113
+00:05:24.150 --> 00:05:26.150
+and then in there we create a new folder
+
+114
+00:05:27.000 --> 00:05:29.160
+for the edit part of the route
+
+115
+00:05:29.160 --> 00:05:33.240
+and then in there we create a new folder for the ID.
+
+116
+00:05:33.240 --> 00:05:37.683
+And so this one is called booking ID.
+
+117
+00:05:39.660 --> 00:05:42.150
+And so then inside the corresponding page
+
+118
+00:05:42.150 --> 00:05:43.890
+we're gonna be able to get the params
+
+119
+00:05:43.890 --> 00:05:45.570
+with the name of booking ID,
+
+120
+00:05:45.570 --> 00:05:48.513
+so the one that we just specified here.
+
+121
+00:05:50.070 --> 00:05:53.160
+So let's get that page, so this one right here
+
+122
+00:05:53.160 --> 00:05:55.500
+and I'll actually just drag and drop it,
+
+123
+00:05:55.500 --> 00:05:57.420
+but you could also just copy it.
+
+124
+00:05:57.420 --> 00:05:58.593
+So just copy the code.
+
+125
+00:05:59.760 --> 00:06:02.643
+So let's call this Page.js.
+
+126
+00:06:05.730 --> 00:06:07.130
+Let's see what we have here.
+
+127
+00:06:08.160 --> 00:06:11.640
+Yeah, so this is exactly the path that we just created
+
+128
+00:06:11.640 --> 00:06:14.700
+and so now by clicking here on the edit button,
+
+129
+00:06:14.700 --> 00:06:17.430
+which now we cannot see, but by clicking there
+
+130
+00:06:17.430 --> 00:06:21.540
+we will then move to exactly that path that we just created
+
+131
+00:06:21.540 --> 00:06:23.850
+and that ID that we then passed in
+
+132
+00:06:23.850 --> 00:06:25.560
+which will be part of the URL
+
+133
+00:06:25.560 --> 00:06:29.400
+can then be read here on this Page.js,
+
+134
+00:06:29.400 --> 00:06:31.511
+which actually has the wrong name,
+
+135
+00:06:31.511 --> 00:06:34.860
+one .js too much.
+
+136
+00:06:34.860 --> 00:06:36.900
+So as I was just saying,
+
+137
+00:06:36.900 --> 00:06:41.310
+here we can then read that ID from params
+
+138
+00:06:41.310 --> 00:06:45.600
+and so let's then destructure that
+
+139
+00:06:45.600 --> 00:06:48.953
+and again, it is called bookingId = params.
+
+140
+00:06:52.080 --> 00:06:53.520
+And then let's actually place that here
+
+141
+00:06:53.520 --> 00:06:56.070
+instead of this reservation ID.
+
+142
+00:06:56.070 --> 00:06:59.520
+So booking ID is more correct, let's delete this one here
+
+143
+00:06:59.520 --> 00:07:02.283
+and this one we're gonna delete in a second.
+
+144
+00:07:03.720 --> 00:07:05.160
+All right, now to see this,
+
+145
+00:07:05.160 --> 00:07:10.160
+we need to create a new booking here.
+
+146
+00:07:10.710 --> 00:07:12.990
+Well now there have some technical issue.
+
+147
+00:07:12.990 --> 00:07:15.300
+Hopefully what I'm attempting to do here
+
+148
+00:07:15.300 --> 00:07:16.443
+is still gonna work.
+
+149
+00:07:17.760 --> 00:07:22.327
+So let me just change maybe this one right here, 544
+
+150
+00:07:25.290 --> 00:07:28.170
+and I need to set it also to the future,
+
+151
+00:07:28.170 --> 00:07:29.520
+otherwise we cannot see it.
+
+152
+00:07:33.120 --> 00:07:35.950
+Let's do June
+
+153
+00:07:39.450 --> 00:07:44.450
+and let's do August or July here and here we go.
+
+154
+00:07:46.200 --> 00:07:51.200
+So this is booking 202, now, let's reload and there it is.
+
+155
+00:07:54.810 --> 00:07:57.210
+So if we click on edit now,
+
+156
+00:07:57.210 --> 00:08:00.373
+then we will go to the URL with 202
+
+157
+00:08:03.603 --> 00:08:08.603
+and indeed there is 202 and we correctly read the ID also
+
+158
+00:08:09.390 --> 00:08:11.520
+from the params and rendered it here.
+
+159
+00:08:11.520 --> 00:08:14.370
+So that's this booking ID right here,
+
+160
+00:08:14.370 --> 00:08:17.580
+again, which we just read from the params.
+
+161
+00:08:17.580 --> 00:08:20.490
+Now all we can edit here about the reservation
+
+162
+00:08:20.490 --> 00:08:25.320
+is the number of guests and then here, these observations.
+
+163
+00:08:25.320 --> 00:08:28.770
+Now, right now we can go all the way to 23 guests,
+
+164
+00:08:28.770 --> 00:08:33.240
+because we hard coded that max capacity here to 23
+
+165
+00:08:33.240 --> 00:08:36.300
+and so then this is generated based on that.
+
+166
+00:08:36.300 --> 00:08:38.490
+And so yeah, I guess I forgot to tell you
+
+167
+00:08:38.490 --> 00:08:41.370
+that here you also need to get the max capacity
+
+168
+00:08:41.370 --> 00:08:44.430
+for this cabin, but this is also not so important.
+
+169
+00:08:44.430 --> 00:08:46.440
+But anyway, what we need to do next
+
+170
+00:08:46.440 --> 00:08:49.410
+is to actually get the corresponding booking object
+
+171
+00:08:49.410 --> 00:08:50.790
+from the database
+
+172
+00:08:50.790 --> 00:08:54.273
+so that we can then pre-populate these fields here.
+
+173
+00:08:56.220 --> 00:08:59.950
+So let's do const booking is equal to a weight
+
+174
+00:09:01.530 --> 00:09:04.170
+and immediately I make this an async function
+
+175
+00:09:04.170 --> 00:09:09.170
+so I don't forget and then get booking, just a single one,
+
+176
+00:09:10.590 --> 00:09:13.740
+with the booking.Id that we just specified.
+
+177
+00:09:13.740 --> 00:09:15.930
+And let's actually immediately destructure this
+
+178
+00:09:15.930 --> 00:09:18.270
+into the only thing that we need,
+
+179
+00:09:18.270 --> 00:09:21.725
+so that's again the number of guests
+
+180
+00:09:21.725 --> 00:09:24.709
+and the observations.
+
+181
+00:09:24.709 --> 00:09:27.720
+So that's what these are called in the database.
+
+182
+00:09:27.720 --> 00:09:31.110
+And you can as always just go here, to,
+
+183
+00:09:31.110 --> 00:09:33.480
+well actually we can do it right now.
+
+184
+00:09:33.480 --> 00:09:37.353
+So you cannot, of course not change the number of nights,
+
+185
+00:09:38.430 --> 00:09:40.350
+I mean you could, but that would be pretty complex
+
+186
+00:09:40.350 --> 00:09:44.223
+to implement and the price and the status.
+
+187
+00:09:45.240 --> 00:09:47.550
+So maybe we could also do this as breakfast,
+
+188
+00:09:47.550 --> 00:09:49.110
+but here we're just keeping it simple,
+
+189
+00:09:49.110 --> 00:09:53.250
+so we're just allowed to change the observations
+
+190
+00:09:53.250 --> 00:09:55.830
+and then at some point, or at some place here,
+
+191
+00:09:55.830 --> 00:09:58.470
+should also be the number of guests.
+
+192
+00:09:58.470 --> 00:09:59.700
+Yeah, this one right here.
+
+193
+00:09:59.700 --> 00:10:01.440
+So these are the only two
+
+194
+00:10:01.440 --> 00:10:05.550
+that the user is able to update later.
+
+195
+00:10:05.550 --> 00:10:07.680
+Now, since we're already here fetching data,
+
+196
+00:10:07.680 --> 00:10:11.643
+let's then get the max capacity from this cabin.
+
+197
+00:10:13.770 --> 00:10:17.110
+So let's immediately destructure that into max capacity
+
+198
+00:10:18.000 --> 00:10:23.000
+from awaiting get cabin and here we need the cabin ID,
+
+199
+00:10:23.233 --> 00:10:27.270
+so we also need to get that from the booking.
+
+200
+00:10:27.270 --> 00:10:30.093
+So let's destructure that here, one more.
+
+201
+00:10:31.384 --> 00:10:33.960
+So it is called cabin.Id in there.
+
+202
+00:10:33.960 --> 00:10:36.753
+And so let's pass it in.
+
+203
+00:10:39.420 --> 00:10:42.300
+And so then at this point, this part here,
+
+204
+00:10:42.300 --> 00:10:46.830
+if we reload, should yeah, now it's rendered dynamically.
+
+205
+00:10:46.830 --> 00:10:49.560
+So that cabin that we're currently editing
+
+206
+00:10:49.560 --> 00:10:50.940
+only allows two guests.
+
+207
+00:10:50.940 --> 00:10:53.220
+And so then of course we should not be allowed
+
+208
+00:10:53.220 --> 00:10:55.470
+to change this to four or something.
+
+209
+00:10:55.470 --> 00:10:57.090
+But then we have those bigger cabins
+
+210
+00:10:57.090 --> 00:10:59.070
+which allow even eight guests
+
+211
+00:10:59.070 --> 00:11:00.240
+and so in those cases,
+
+212
+00:11:00.240 --> 00:11:04.263
+here, we will have those options from one to eight.
+
+213
+00:11:06.621 --> 00:11:08.907
+Now, next up we need to make sure
+
+214
+00:11:08.907 --> 00:11:11.220
+that we have the right names,
+
+215
+00:11:11.220 --> 00:11:15.330
+so number of guests, which needs to match this one.
+
+216
+00:11:15.330 --> 00:11:17.643
+Then we have the name with observations,
+
+217
+00:11:19.387 --> 00:11:23.100
+or actually, yeah, right here.
+
+218
+00:11:23.100 --> 00:11:25.203
+And then here we have that button.
+
+219
+00:11:26.190 --> 00:11:28.500
+All right, now we also need
+
+220
+00:11:28.500 --> 00:11:30.835
+to set the default values here again,
+
+221
+00:11:30.835 --> 00:11:33.383
+which I didn't mention earlier,
+
+222
+00:11:33.383 --> 00:11:36.120
+but maybe you did that, anyway.
+
+223
+00:11:36.120 --> 00:11:38.460
+So here are the number of guests that we set
+
+224
+00:11:38.460 --> 00:11:42.660
+and here are the observations.
+
+225
+00:11:42.660 --> 00:11:47.660
+So default value observations, let's see...
+
+226
+00:11:52.770 --> 00:11:54.660
+Yeah, it should be here.
+
+227
+00:11:54.660 --> 00:11:56.190
+Let's reload, yeah,
+
+228
+00:11:56.190 --> 00:11:59.400
+so now we get the default value of two guests
+
+229
+00:11:59.400 --> 00:12:04.020
+and the guests here, we don't have anything written yet.
+
+230
+00:12:04.020 --> 00:12:05.763
+So if we just place that here,
+
+231
+00:12:09.401 --> 00:12:11.010
+just write something,
+
+232
+00:12:11.010 --> 00:12:14.430
+then if we reload here, we should get that in.
+
+233
+00:12:14.430 --> 00:12:17.280
+Beautiful and so now I guess it's time
+
+234
+00:12:17.280 --> 00:12:20.070
+to create the server action.
+
+235
+00:12:20.070 --> 00:12:24.153
+So let's do that right here below.
+
+236
+00:12:25.350 --> 00:12:29.613
+So export, async, update, booking.
+
+237
+00:12:30.870 --> 00:12:34.230
+Then here we will get in the form data,
+
+238
+00:12:34.230 --> 00:12:35.550
+just like before,
+
+239
+00:12:35.550 --> 00:12:40.550
+because here we will actually use this as a form action.
+
+240
+00:12:41.220 --> 00:12:44.100
+So let's log that form data
+
+241
+00:12:44.100 --> 00:12:48.975
+and here, I forgot the function keyword once again.
+
+242
+00:12:48.975 --> 00:12:53.975
+Alright, so well let's immediately grab this code here
+
+243
+00:12:54.233 --> 00:12:57.630
+so that we can then get rid of this file,
+
+244
+00:12:57.630 --> 00:13:01.953
+so update booking, what we need is just this piece of code.
+
+245
+00:13:06.000 --> 00:13:08.973
+So let's just comment it out here very shortly.
+
+246
+00:13:09.930 --> 00:13:11.487
+Also, no longer need this one
+
+247
+00:13:11.487 --> 00:13:14.290
+and I like to keep this a bit cleaner up here
+
+248
+00:13:15.300 --> 00:13:17.490
+and especially while you're watching the video,
+
+249
+00:13:17.490 --> 00:13:19.443
+I think it's nicer like this.
+
+250
+00:13:20.280 --> 00:13:24.480
+But anyway, let's now specify that action here
+
+251
+00:13:24.480 --> 00:13:29.480
+and so that is called update booking.
+
+252
+00:13:30.930 --> 00:13:33.330
+All right, nice.
+
+253
+00:13:33.330 --> 00:13:36.810
+And so now if we do this, we should already see
+
+254
+00:13:36.810 --> 00:13:38.883
+these two values there in the console.
+
+255
+00:13:39.720 --> 00:13:42.540
+So let's see and indeed numGuests
+
+256
+00:13:42.540 --> 00:13:46.470
+and observations set to those two values.
+
+257
+00:13:46.470 --> 00:13:49.950
+Now next up, let's also pass in the booking ID
+
+258
+00:13:49.950 --> 00:13:53.850
+as I mentioned earlier in those instructions.
+
+259
+00:13:53.850 --> 00:13:57.600
+And so, let's do it actually right at the very beginning
+
+260
+00:13:57.600 --> 00:14:01.800
+with that input field, so that hidden input field.
+
+261
+00:14:01.800 --> 00:14:05.778
+So that's very easy, input set to,
+
+262
+00:14:05.778 --> 00:14:09.280
+well actually type of hidden
+
+263
+00:14:10.950 --> 00:14:13.467
+then the value of the booking ID.
+
+264
+00:14:13.467 --> 00:14:16.560
+And as always, it also needs a name,
+
+265
+00:14:16.560 --> 00:14:19.563
+so let's again use booking.Id.
+
+266
+00:14:21.720 --> 00:14:26.133
+And so now we should also get that 202 down here.
+
+267
+00:14:28.380 --> 00:14:32.250
+So let's see and there we go, nice!
+
+268
+00:14:32.250 --> 00:14:34.320
+And this is by the way, necessary
+
+269
+00:14:34.320 --> 00:14:36.180
+because these server actions,
+
+270
+00:14:36.180 --> 00:14:39.930
+they of course do not have access to the URL.
+
+271
+00:14:39.930 --> 00:14:43.080
+So again, they're basically just API endpoints
+
+272
+00:14:43.080 --> 00:14:47.280
+that run completely independently of the current URL
+
+273
+00:14:47.280 --> 00:14:51.150
+and so we cannot really get any of the params
+
+274
+00:14:51.150 --> 00:14:55.080
+that we get in a server component here in a server action.
+
+275
+00:14:55.080 --> 00:14:57.240
+So here in the server component,
+
+276
+00:14:57.240 --> 00:14:59.790
+we just get that ID using the params,
+
+277
+00:14:59.790 --> 00:15:03.063
+but in the server actions, that doesn't work like that.
+
+278
+00:15:04.563 --> 00:15:07.530
+But in any case, let's keep going here
+
+279
+00:15:07.530 --> 00:15:09.780
+and so now we reach again that part
+
+280
+00:15:09.780 --> 00:15:13.350
+with the authentication and authorization.
+
+281
+00:15:13.350 --> 00:15:16.200
+So as I mentioned, we need to be just as careful as here
+
+282
+00:15:16.200 --> 00:15:17.547
+in the lead reservation
+
+283
+00:15:17.547 --> 00:15:22.140
+and so what I'm gonna do is to just copy this entire part,
+
+284
+00:15:22.140 --> 00:15:26.280
+so basically making sure the user is actually authenticated
+
+285
+00:15:26.280 --> 00:15:29.973
+and that they are trying to update their own booking.
+
+286
+00:15:31.462 --> 00:15:34.140
+Now, we could also abstract this here into its own function
+
+287
+00:15:34.140 --> 00:15:36.510
+since we're doing this over and over again,
+
+288
+00:15:36.510 --> 00:15:38.643
+but let's keep it simple here.
+
+289
+00:15:39.570 --> 00:15:42.300
+So sometimes it's best to just copy paste code
+
+290
+00:15:42.300 --> 00:15:45.420
+then to create abstractions too soon.
+
+291
+00:15:45.420 --> 00:15:48.690
+So to delete here it would be to update this booking,
+
+292
+00:15:48.690 --> 00:15:50.190
+but if there is no error,
+
+293
+00:15:50.190 --> 00:15:54.243
+then we can just run this code right here.
+
+294
+00:15:55.230 --> 00:15:58.980
+Just get rid of this stuff right here,
+
+295
+00:15:58.980 --> 00:16:01.290
+the data we don't need,
+
+296
+00:16:01.290 --> 00:16:03.630
+ah, but of course we also need to first create
+
+297
+00:16:03.630 --> 00:16:05.493
+the update data again.
+
+298
+00:16:07.140 --> 00:16:11.190
+So let's do that, so that we can then pass that
+
+299
+00:16:11.190 --> 00:16:15.573
+into the super base update, update data.
+
+300
+00:16:18.420 --> 00:16:23.420
+So the first one is again called number of guests.
+
+301
+00:16:23.640 --> 00:16:26.490
+And here we need to then get from the form data
+
+302
+00:16:26.490 --> 00:16:30.783
+again using the get method numGuests.
+
+303
+00:16:31.950 --> 00:16:34.997
+And notice how this is a string right here
+
+304
+00:16:34.997 --> 00:16:39.311
+and so let's just quickly and easily convert this
+
+305
+00:16:39.311 --> 00:16:40.773
+to a number.
+
+306
+00:16:41.700 --> 00:16:46.567
+And then finally also the observations.
+
+307
+00:16:48.564 --> 00:16:53.564
+So that is in formData.get then observations
+
+308
+00:16:55.890 --> 00:16:57.510
+and here again we have that problem
+
+309
+00:16:57.510 --> 00:17:00.480
+where some user could spam our database
+
+310
+00:17:00.480 --> 00:17:03.300
+by writing like a million characters in here
+
+311
+00:17:03.300 --> 00:17:06.270
+and by that filling up our entire database.
+
+312
+00:17:06.270 --> 00:17:09.600
+So let's slice this string here,
+
+313
+00:17:09.600 --> 00:17:12.690
+it only takes the first a thousand characters,
+
+314
+00:17:12.690 --> 00:17:16.020
+'cause no one I guess is gonna write more than that.
+
+315
+00:17:16.020 --> 00:17:18.982
+So with this here we add some more protection
+
+316
+00:17:18.982 --> 00:17:21.420
+and this is all the protection that we need,
+
+317
+00:17:21.420 --> 00:17:24.720
+because super base itself already protects us a lot
+
+318
+00:17:24.720 --> 00:17:27.210
+about stuff like SQL injection.
+
+319
+00:17:27.210 --> 00:17:29.366
+So we don't need to think about that stuff,
+
+320
+00:17:29.366 --> 00:17:32.163
+because super base has our back there.
+
+321
+00:17:33.150 --> 00:17:38.150
+So here we now use the update data
+
+322
+00:17:38.187 --> 00:17:41.043
+and then all we need is finally the ID.
+
+323
+00:17:42.360 --> 00:17:47.360
+So booking.Id, which again is coming from the formData.get.
+
+324
+00:17:50.760 --> 00:17:52.983
+So remember this is that hidden field.
+
+325
+00:17:53.940 --> 00:17:56.670
+So this one right here, which very important,
+
+326
+00:17:56.670 --> 00:18:01.200
+we also need to convert to a number again.
+
+327
+00:18:01.200 --> 00:18:04.320
+So this form data, it stores everything as strings
+
+328
+00:18:04.320 --> 00:18:05.400
+as you can see here.
+
+329
+00:18:05.400 --> 00:18:07.680
+So then when we're back here on the server,
+
+330
+00:18:07.680 --> 00:18:09.270
+once we receive that data,
+
+331
+00:18:09.270 --> 00:18:12.873
+we need to in many times convert it back to numbers.
+
+332
+00:18:15.750 --> 00:18:19.000
+So with this we are almost done
+
+333
+00:18:20.070 --> 00:18:22.290
+and remember that in the end we want to redirect
+
+334
+00:18:22.290 --> 00:18:25.320
+back to the reservations page.
+
+335
+00:18:25.320 --> 00:18:28.390
+So let's say redirect
+
+336
+00:18:29.370 --> 00:18:33.150
+and we don't want to import this one here,
+
+337
+00:18:33.150 --> 00:18:35.970
+so let's do it just manually in the end.
+
+338
+00:18:35.970 --> 00:18:40.970
+So we want to redirect back to account/reservations.
+
+339
+00:18:47.070 --> 00:18:50.479
+So as I mentioned, this redirect
+
+340
+00:18:50.479 --> 00:18:55.479
+comes from next/navigation, I believe,
+
+341
+00:19:00.090 --> 00:19:02.733
+if not, we will probably get an error very soon.
+
+342
+00:19:04.326 --> 00:19:06.717
+But let's just come back here
+
+343
+00:19:06.717 --> 00:19:09.360
+and so I think we have everything we need.
+
+344
+00:19:09.360 --> 00:19:11.610
+So we're doing the authentication,
+
+345
+00:19:11.610 --> 00:19:13.980
+then this is basically like an authorization.
+
+346
+00:19:13.980 --> 00:19:18.480
+So seeing if we are actually authorized to do this.
+
+347
+00:19:18.480 --> 00:19:20.220
+And since this is pretty long
+
+348
+00:19:20.220 --> 00:19:22.800
+and since you're maybe doing this as a challenge,
+
+349
+00:19:22.800 --> 00:19:25.050
+let's write actually those steps here.
+
+350
+00:19:25.050 --> 00:19:27.243
+So first we are doing authentication.
+
+351
+00:19:28.890 --> 00:19:32.160
+So this is always nice when you have your own code,
+
+352
+00:19:32.160 --> 00:19:33.810
+I just don't do this here usually,
+
+353
+00:19:33.810 --> 00:19:36.363
+because then we take even longer to do this.
+
+354
+00:19:37.410 --> 00:19:40.593
+So authorization,
+
+355
+00:19:42.330 --> 00:19:47.330
+then building update data,
+
+356
+00:19:50.220 --> 00:19:54.273
+then here is finally the mutation.
+
+357
+00:19:59.580 --> 00:20:01.780
+Let's say here we have some error handling
+
+358
+00:20:04.590 --> 00:20:09.590
+and finally we have redirecting
+
+359
+00:20:09.630 --> 00:20:12.480
+and we're also gonna have later revalidation.
+
+360
+00:20:12.480 --> 00:20:15.600
+But first let's check out what we already have,
+
+361
+00:20:15.600 --> 00:20:17.190
+I think we're looking good here,
+
+362
+00:20:17.190 --> 00:20:19.980
+is it the right data, the right ID?
+
+363
+00:20:19.980 --> 00:20:22.826
+And yeah, let's reload
+
+364
+00:20:22.826 --> 00:20:26.133
+and let's maybe set this to one guest.
+
+365
+00:20:28.873 --> 00:20:31.057
+Let's go and...
+
+366
+00:20:31.057 --> 00:20:34.830
+"Cannot access booking ID before initialization."
+
+367
+00:20:34.830 --> 00:20:37.950
+Okay, so I guess we're using this somewhere.
+
+368
+00:20:37.950 --> 00:20:41.553
+Ah, yeah, of course, this one needs the booking ID.
+
+369
+00:20:43.200 --> 00:20:45.690
+So let's place that at the very top,
+
+370
+00:20:45.690 --> 00:20:47.040
+this is very important information
+
+371
+00:20:47.040 --> 00:20:49.200
+that we need all the time.
+
+372
+00:20:49.200 --> 00:20:51.510
+So let's just place that there
+
+373
+00:20:51.510 --> 00:20:56.190
+and so try again, set this to one guest,
+
+374
+00:20:56.190 --> 00:21:01.190
+update and bam, at the end we go back here.
+
+375
+00:21:01.770 --> 00:21:03.510
+Now here, I actually was expecting
+
+376
+00:21:03.510 --> 00:21:06.360
+that this value hadn't changed.
+
+377
+00:21:06.360 --> 00:21:09.330
+Let's see if it changed here on this page.
+
+378
+00:21:09.330 --> 00:21:10.380
+Well actually it did.
+
+379
+00:21:11.250 --> 00:21:12.250
+Let's do this again.
+
+380
+00:21:14.760 --> 00:21:18.360
+So let's update the reservation, go back
+
+381
+00:21:18.360 --> 00:21:20.430
+and for some reason we don't even need
+
+382
+00:21:20.430 --> 00:21:22.680
+to do the re-validation apparently.
+
+383
+00:21:22.680 --> 00:21:25.980
+So it is apparently re-fetching the data here
+
+384
+00:21:25.980 --> 00:21:27.450
+and when we go here, yeah,
+
+385
+00:21:27.450 --> 00:21:29.970
+but now we have the old stale data.
+
+386
+00:21:29.970 --> 00:21:33.480
+So we're still at just one guest what we had before
+
+387
+00:21:33.480 --> 00:21:35.610
+and it's even inconsistent now.
+
+388
+00:21:35.610 --> 00:21:38.640
+So we have two guests here and then one guest here,
+
+389
+00:21:38.640 --> 00:21:40.680
+which is still the old data.
+
+390
+00:21:40.680 --> 00:21:44.230
+And so of course what we need to do is to revalidate
+
+391
+00:21:46.580 --> 00:21:48.090
+and remember how I said
+
+392
+00:21:48.090 --> 00:21:51.780
+that revalidation should happen before redirecting?
+
+393
+00:21:51.780 --> 00:21:56.780
+So revalidation and then this one I guess is number seven.
+
+394
+00:21:59.040 --> 00:22:01.500
+So revalidate path
+
+395
+00:22:01.500 --> 00:22:06.500
+and so let's revalidate account/reservations.
+
+396
+00:22:12.090 --> 00:22:13.263
+Let's reload.
+
+397
+00:22:14.520 --> 00:22:15.900
+So now we get of course the two,
+
+398
+00:22:15.900 --> 00:22:17.577
+because that's our new data.
+
+399
+00:22:17.577 --> 00:22:20.043
+Now let's do something entirely different here.
+
+400
+00:22:21.641 --> 00:22:25.920
+Let's update and then let's go back there
+
+401
+00:22:25.920 --> 00:22:29.070
+and we still have the old data.
+
+402
+00:22:29.070 --> 00:22:31.170
+So why is that?
+
+403
+00:22:31.170 --> 00:22:35.462
+Well, it's because this right here is really only updating
+
+404
+00:22:35.462 --> 00:22:39.780
+this path right here, but not any child path.
+
+405
+00:22:39.780 --> 00:22:43.770
+So it is not updating actually this path right here,
+
+406
+00:22:43.770 --> 00:22:47.340
+so reservations/edit/202.
+
+407
+00:22:47.340 --> 00:22:49.570
+So we need in addition to this,
+
+408
+00:22:49.570 --> 00:22:54.390
+also revalidate that part, so add it
+
+409
+00:22:54.390 --> 00:22:57.400
+and then I guess we need a template literal for this one
+
+410
+00:22:59.070 --> 00:23:04.070
+so that we can now dynamically read in that booking ID here.
+
+411
+00:23:05.880 --> 00:23:09.540
+So let's reload and indeed now there is our data,
+
+412
+00:23:09.540 --> 00:23:11.160
+and now I will change this again
+
+413
+00:23:11.160 --> 00:23:13.743
+to something else just so we recognize it.
+
+414
+00:23:15.123 --> 00:23:17.430
+And so now it's doing two revalidations,
+
+415
+00:23:17.430 --> 00:23:20.490
+this route and also the one that we were just on.
+
+416
+00:23:20.490 --> 00:23:22.740
+And so if we go back now, then we should see
+
+417
+00:23:22.740 --> 00:23:27.000
+that a huge number here in the observations
+
+418
+00:23:27.000 --> 00:23:31.140
+and indeed there it is, beautiful.
+
+419
+00:23:31.140 --> 00:23:36.140
+Let's change this back to one guest and test like this
+
+420
+00:23:37.590 --> 00:23:40.680
+and then we get the right data here
+
+421
+00:23:40.680 --> 00:23:44.910
+and indeed also here, great.
+
+422
+00:23:44.910 --> 00:23:48.420
+So was actually everything that I had told you to do
+
+423
+00:23:48.420 --> 00:23:49.830
+in the challenge.
+
+424
+00:23:49.830 --> 00:23:53.040
+And in fact, here in these actions we are done.
+
+425
+00:23:53.040 --> 00:23:56.670
+So this is working correctly and so let's close this.
+
+426
+00:23:56.670 --> 00:24:00.210
+And so if you did this like this or at least part,
+
+427
+00:24:00.210 --> 00:24:02.340
+then a huge congratulations,
+
+428
+00:24:02.340 --> 00:24:05.520
+you just wrote some very important Next.js code
+
+429
+00:24:05.520 --> 00:24:08.760
+and used a lot of important and different concepts.
+
+430
+00:24:08.760 --> 00:24:12.390
+So very well done, even if you just did part of it,
+
+431
+00:24:12.390 --> 00:24:15.180
+because of course there's always some additional challenges
+
+432
+00:24:15.180 --> 00:24:18.510
+and small things that you didn't realize you had to do,
+
+433
+00:24:18.510 --> 00:24:21.720
+like converting this year back to a number.
+
+434
+00:24:21.720 --> 00:24:24.840
+But now there's just one final thing that I want to do,
+
+435
+00:24:24.840 --> 00:24:28.890
+which is to also have a loading indicator right here
+
+436
+00:24:28.890 --> 00:24:30.993
+telling us that we are updating.
+
+437
+00:24:31.827 --> 00:24:35.010
+So how can we do that?
+
+438
+00:24:35.010 --> 00:24:37.260
+Well, just in exactly the same way
+
+439
+00:24:37.260 --> 00:24:41.733
+as here in the guest profile, so let's open that one up.
+
+440
+00:24:42.630 --> 00:24:46.110
+So where is that?
+
+441
+00:24:46.110 --> 00:24:48.510
+Ah, update profile.
+
+442
+00:24:48.510 --> 00:24:51.030
+So remember that here we had this button
+
+443
+00:24:51.030 --> 00:24:53.430
+which uses the use form status
+
+444
+00:24:53.430 --> 00:24:56.217
+in order to change the text here
+
+445
+00:24:56.217 --> 00:25:00.030
+and the color of the button while it is pending.
+
+446
+00:25:00.030 --> 00:25:03.330
+So while the use form status can identify
+
+447
+00:25:03.330 --> 00:25:05.910
+that the form in which it is being rendered
+
+448
+00:25:05.910 --> 00:25:08.613
+is actually performing some work right now.
+
+449
+00:25:09.810 --> 00:25:14.103
+Now the thing is that this needs to be a client component,
+
+450
+00:25:15.450 --> 00:25:17.520
+but this one here is not.
+
+451
+00:25:17.520 --> 00:25:20.250
+So this page is of course a server component
+
+452
+00:25:20.250 --> 00:25:25.250
+and so we cannot just copy and paste this component
+
+453
+00:25:25.740 --> 00:25:27.240
+and place it into this file,
+
+454
+00:25:27.240 --> 00:25:29.400
+again, because that uses a hook
+
+455
+00:25:29.400 --> 00:25:32.673
+and so therefore it needs to be a client component.
+
+456
+00:25:33.660 --> 00:25:36.510
+So since we want to completely reuse this button,
+
+457
+00:25:36.510 --> 00:25:38.520
+I will now cut it from here
+
+458
+00:25:38.520 --> 00:25:41.490
+and create a new component for this.
+
+459
+00:25:41.490 --> 00:25:46.233
+So let's call this one here, the SubmitButton.js,
+
+460
+00:25:47.619 --> 00:25:52.619
+then export, default, and then the function name
+
+461
+00:25:52.680 --> 00:25:56.313
+and of course use client.
+
+462
+00:25:57.300 --> 00:26:00.150
+Now here the text will not always be update profile,
+
+463
+00:26:00.150 --> 00:26:03.090
+so here it is like update reservation.
+
+464
+00:26:03.090 --> 00:26:05.913
+And so let's see,
+
+465
+00:26:06.840 --> 00:26:11.280
+first of all, we need to now import this here, submit,
+
+466
+00:26:11.280 --> 00:26:13.050
+are we even exporting it?
+
+467
+00:26:13.050 --> 00:26:13.953
+I guess we did.
+
+468
+00:26:15.540 --> 00:26:18.490
+Alright, we need to also call it SubmitButton, SubmitButton
+
+469
+00:26:22.680 --> 00:26:26.910
+and so yeah, there we go.
+
+470
+00:26:26.910 --> 00:26:29.730
+And so now here we want to use it like an actual button
+
+471
+00:26:29.730 --> 00:26:32.430
+where we just write the text then here.
+
+472
+00:26:32.430 --> 00:26:36.390
+So we are again here first in this update profile form
+
+473
+00:26:36.390 --> 00:26:37.860
+where we first had the button
+
+474
+00:26:37.860 --> 00:26:42.860
+and so here the text is update profile and then we close.
+
+475
+00:26:45.420 --> 00:26:47.613
+And so here we need to accept the children,
+
+476
+00:26:50.597 --> 00:26:53.190
+and then this becomes dynamic.
+
+477
+00:26:53.190 --> 00:26:55.950
+So here we can then place the children.
+
+478
+00:26:55.950 --> 00:26:58.860
+And since we're here, let's also make this part dynamic.
+
+479
+00:26:58.860 --> 00:27:02.400
+Let's maybe grab some other prompt here.
+
+480
+00:27:02.400 --> 00:27:07.400
+Let's say the pendingLabel, yeah, let's call it that
+
+481
+00:27:11.130 --> 00:27:13.283
+and so here, we will call this updating in this case.
+
+482
+00:27:16.111 --> 00:27:19.210
+So the pendingLabel
+
+483
+00:27:21.030 --> 00:27:25.675
+and then we need to of course pass that in.
+
+484
+00:27:25.675 --> 00:27:29.190
+So we just did some basic refactoring here,
+
+485
+00:27:29.190 --> 00:27:32.787
+so this is nothing new, at least I hope so.
+
+486
+00:27:32.787 --> 00:27:36.450
+And so here we are done and are now ready to reuse this here
+
+487
+00:27:36.450 --> 00:27:40.260
+in different components or in different forms rather.
+
+488
+00:27:40.260 --> 00:27:42.963
+And so one of them will be this one right here.
+
+489
+00:27:44.370 --> 00:27:48.517
+So let's just grab this code, then we can close this again
+
+490
+00:27:48.517 --> 00:27:53.517
+and then let's just place that button there
+
+491
+00:27:54.600 --> 00:27:56.863
+and here it is, update reservation.
+
+492
+00:27:59.910 --> 00:28:04.203
+And here, the pendingLabel can be the same.
+
+493
+00:28:05.671 --> 00:28:09.060
+And of course, just to finish,
+
+494
+00:28:09.060 --> 00:28:14.060
+we need to update or import this as well, did we?
+
+495
+00:28:16.590 --> 00:28:17.613
+Maybe we didn't.
+
+496
+00:28:21.600 --> 00:28:23.733
+Let's try to reload.
+
+497
+00:28:25.410 --> 00:28:30.410
+Ah, I guess in this button, we didn't import the new hook.
+
+498
+00:28:30.540 --> 00:28:33.780
+So let's go again here to where this actually came from,
+
+499
+00:28:33.780 --> 00:28:37.290
+so update profile form and grab it from here.
+
+500
+00:28:37.290 --> 00:28:39.300
+So here we no longer need that,
+
+501
+00:28:39.300 --> 00:28:44.300
+let's just cut it and paste it into the button.
+
+502
+00:28:48.660 --> 00:28:50.370
+And by the way,
+
+503
+00:28:50.370 --> 00:28:53.880
+remember how we made this update profile form here
+
+504
+00:28:53.880 --> 00:28:56.970
+a client component on purpose earlier
+
+505
+00:28:56.970 --> 00:29:00.690
+so that we could pass in the client component
+
+506
+00:29:00.690 --> 00:29:03.450
+or actually the server component as children.
+
+507
+00:29:03.450 --> 00:29:07.260
+Now, we'd never ended up using this state here
+
+508
+00:29:07.260 --> 00:29:09.270
+and so I guess this actually
+
+509
+00:29:09.270 --> 00:29:11.160
+didn't have to be a client component,
+
+510
+00:29:11.160 --> 00:29:13.950
+but it was important for educational purposes
+
+511
+00:29:13.950 --> 00:29:16.680
+so that I could show you how to pass a server component
+
+512
+00:29:16.680 --> 00:29:19.080
+as prompts into a client component.
+
+513
+00:29:19.080 --> 00:29:21.540
+So let's just leave it like this
+
+514
+00:29:21.540 --> 00:29:24.679
+again for educational purposes.
+
+515
+00:29:24.679 --> 00:29:27.990
+But anyway, now we should finally be done here.
+
+516
+00:29:27.990 --> 00:29:32.220
+Let's change this to two and beautiful,
+
+517
+00:29:32.220 --> 00:29:35.643
+we get our button and once we're done, we move back.
+
+518
+00:29:36.820 --> 00:29:39.813
+Yeah, I think we did change it to two, right?
+
+519
+00:29:41.730 --> 00:29:44.280
+And yeah, so we get two in two places.
+
+520
+00:29:44.280 --> 00:29:47.080
+Let's put it back to one, just to be sure
+
+521
+00:29:48.135 --> 00:29:52.350
+and yeah, now we have one guest
+
+522
+00:29:52.350 --> 00:29:55.110
+and beautiful, we're done now.
+
+523
+00:29:55.110 --> 00:29:58.140
+We can delete each single reservation
+
+524
+00:29:58.140 --> 00:30:00.960
+and we can edit each reservation.
+
+525
+00:30:00.960 --> 00:30:03.600
+So well done, this was a huge video
+
+526
+00:30:03.600 --> 00:30:05.580
+where we covered a lot of ground,
+
+527
+00:30:05.580 --> 00:30:08.130
+but it was also a very important one.
+
+528
+00:30:08.130 --> 00:30:09.510
+So we're doing great progress
+
+529
+00:30:09.510 --> 00:30:12.330
+and are actually almost done with our app.
+
+530
+00:30:12.330 --> 00:30:14.970
+There's just one small bug that might happen
+
+531
+00:30:14.970 --> 00:30:16.290
+with these buttons here
+
+532
+00:30:16.290 --> 00:30:18.960
+and if you want to know what bug that is,
+
+533
+00:30:18.960 --> 00:30:21.243
+then I'll see you in the next lecture soon.
+

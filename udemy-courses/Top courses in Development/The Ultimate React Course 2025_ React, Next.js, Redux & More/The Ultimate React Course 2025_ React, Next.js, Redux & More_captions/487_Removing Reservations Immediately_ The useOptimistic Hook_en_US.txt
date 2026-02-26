@@ -1,0 +1,433 @@
+<v Tutor>Let's now go back to deleting reservations,</v>
+so that we can learn about another modern React hook.
+So we're gonna use a technique called optimistic UI
+in order to improve the perceived performance
+of deleting a reservation.
+So essentially, optimistic UI is a trick
+and a technique that we can use in order to improve
+the perceived performance of a user interface.
+And it's called optimistic because we assume
+that a certain asynchronous operation will be successful
+before it has even finished,
+so while it's still working in the background.
+Now in this case, what we're gonna do is to remove a booking
+here from the UI immediately
+when the user clicks one of these delete buttons here.
+So while it is actually still being deleted
+in the background.
+So in this situation, we're being optimistic
+that the deletion will indeed be successful.
+And if it's not, then the state will simply return
+and the UI will come back to this current form.
+So the goal of this technique
+is to improve the user experience by a lot,
+because it makes the app feel so much faster
+and more responsive,
+without having all these loading spinners
+all over the place.
+Now in this application,
+that's of course not a huge problem.
+But in really data intensive apps,
+optimistic UI is a really, really nice trick
+to make the app feel snappy, fast, and responsive.
+Now, React can help us implement this common pattern
+by using a new modern hook called useOptimistic.
+And so this hook allows us to show a different new state
+while some async action is still happening.
+Now, okay, so with all that being said,
+after understanding what this hook does in a nutshell,
+let's now start using this hook
+and implement it here in this list of reservations.
+Now, since we're using a hook,
+of course we need a client component
+because hooks can only work in those.
+Now, here we have basically this list of reservations,
+but it is right here in the page,
+so right in the server component.
+And so we need to take it from here.
+So let's cut it and create a new component here,
+and let's call that just ReservationList.js.
+Then let's use, again, this snippet right here,
+and then just paste that here.
+And of course, now we're going to need those bookings,
+so we simply pass them in as a prop.
+Again, passing data from the server to the client.
+And here we need to, of course, get that in.
+Then here we just use that reservation list
+that we just created, and pass in these bookings.
+And I hope I spelled it correctly here in the prop.
+Actually it is bookings.
+All right, let's just delete here this import,
+as we no longer need it.
+And now everything here works exactly in the same way,
+with the only difference being that these reservations
+here are now entirely rendered on the client
+and no longer on the server.
+All we're doing now on the server is to grab the data
+and then we pass it onto the client,
+which is now responsible for rendering the reservations.
+Well, actually not yet because we didn't use
+the used client directive yet.
+But now everything that I mentioned
+earlier does indeed apply.
+So now all of this is rendered on the client.
+So this was the first step that we needed to prepare this,
+and so now we can use the useOptimistic hook right here.
+Lemme just warn you that this is a pretty confusing one,
+but we can do it.
+So useOptimistic, and once again,
+this one is so new that for some reason
+we cannot even auto import it yet.
+So let's do that here manually,
+import useOptimistic, of course, from React.
+'Cause once again, this is actually a React hook.
+All right, so let's see what kind of data we need
+to pass into this hook here, and also what we return.
+So I meant that this hook is a bit confusing,
+because now we always need to be thinking
+basically about two types of state.
+One is the actual state, so the actual booking data,
+and one is the optimistic state.
+So the one where we already deleted the booking
+that is currently being deleted in the background.
+So again, we're gonna click here on the delete button,
+and so that will then immediately remove the booking here.
+Which in technical terms in our code means that we update,
+actually the state that is rendered here.
+But let's do it step by step.
+So first of all, we pass in basically the current state,
+which is bookings.
+And so this is the value
+that's gonna be returned in the beginning,
+and also while there is no asynchronous action running,
+so while no server action is pending.
+So that's the first part,
+and then second, we need an update function,
+but let's leave that for later
+because this is the hardest part.
+So for now, I'm just gonna place an empty function here.
+So that is again,
+the initial state and the updating function.
+And then what we get back here is a bit similar
+to use state.
+And so we'll, it's two values that we can destructure here.
+Where the first one is the optimistic state.
+So let's call that optimistic bookings.
+And so that's again, the state that's gonna be returned
+in the beginning,
+and also while there is no async action currently running.
+And then the second part is a setter function,
+and let's call this one here the optimistic delete.
+And so this is the function that we're gonna use
+basically whenever the user clicks here,
+which will then make it so that the state disappears
+immediately here from the page.
+Alright, and so before we actually specify
+this function right here,
+which again is the heart of the whole thing,
+let's actually see how we're gonna use
+this optimistic delete function here.
+So that's one of the most important parts of all.
+Now, remember that here inside this reservation cart
+is where we have the, all the way down here,
+we have the delete reservation.
+So this component right here.
+And so here we have the handle delete function, right,
+which is the server action that we created earlier.
+And so we're now going to delete this function from here,
+so delete the delete function.
+So again, we're gonna remove it from here
+and place it all the way here in the reservation list.
+So this is where we're gonna be handling
+all the state update for this list.
+And so that's then where we need this.
+And here we're gonna then do something else.
+So let's grab it from here, place that here.
+And for now, all we're gonna do is to restore
+the functionality that we have right now.
+So just gonna pass a function
+here now into the reservation card,
+and then into delete reservation.
+But let's do that with the code
+that makes it easier to understand.
+So let's call this one here handle delete.
+And this is gonna receive a booking ID.
+And then all this one here does is to actually call
+the delete reservation that we had earlier.
+So here we then pass in that booking ID,
+and now we can just pass in a prop here.
+Let's do it here at the end.
+So on delete, we want to pass in handle delete,
+and now we just need to accept this prop here everywhere.
+So doing some prop drilling now.
+So reservation cards.
+Then we'll simply take that
+and pass it on into delete reservation
+on delete here, let's close this one.
+And now all we have to do is to accept that here.
+And then just replace, so again, replace
+that delete reservation that we had earlier,
+which is the server action with the on delete prop,
+which for now is basically exactly the same, right?
+So all that this function does the on delete,
+so the handle delete.
+All this does is to call that delete reservation function
+that we had here earlier.
+And we can see that in action
+because if I delete this now,
+then everything will still be working as before.
+So for now, we don't have any optimistic UI at all.
+So we see the spinner, it takes some time
+and only then it is gone.
+So this is how we trigger the async operation
+that will be running in the background.
+But now we also want to implement the optimistic update,
+so the one that immediately deletes this part
+of the UI from here whenever it is deleted.
+And so we're also gonna call that optimistic delete function
+that we get from useOptimistic,
+so optimistic delete.
+And this one will also need of course the booking ID,
+because otherwise how are we going to know
+which one to delete.
+So which of these bookings here we should remove?
+So just like delete, reservation,
+optimistic delete also needs that exact same information.
+Now next up here, we then will replace the bookings
+with the optimistic bookings.
+So optimistic bookings, which
+remember in the beginning will simply be exactly the same
+as the bookings that we pass in here.
+So basically this initial state
+and the state, that will also be the current one while
+nothing is happening.
+And so now we're ready
+to actually implement here this update function.
+So this update function will always take
+in the current state.
+And so that's basically the current bookings
+that's called its current bookings.
+And then it'll also take in whatever we pass into
+this function right here.
+So into this setter function.
+So I know it's a bit confusing, but this is how it works.
+And it is actually a bit similar to the use reducer hook
+and the reducer function.
+So basically here we get in a value
+that will help us determine the next optimistic state.
+So we have the current state
+and then some value
+that will help us again determine the optimistic state.
+So here what we're gonna do is to manually determine
+what the state should be like.
+So what should be rendered here optimistically.
+So again, right after clicking one of the deletion buttons
+and while that async work is happening in the background.
+And so this is actually not that hard.
+So again, here we return the next optimistic state.
+And so that state is simply the current bookings
+filtered in order to remove that booking
+that we want to remove.
+So that's the kind of logic
+that we have done many times before.
+So that's just a callback function
+that gets the current booking and it filters out
+whenever the booking.ID is different
+to the one that we just passed in.
+So again, what this filter here does is
+to basically only keep all the bookings
+where the booking ID is different
+from the one that we just passed in.
+And so basically when they are the same,
+then we have the booking that we want to delete.
+And so that will then no longer be included in the next
+state, so in the optimistic state.
+And so then as soon as the state here is returned,
+the UI will immediately get update.
+So because of this here,
+and then here, we then start also deleting the reservation
+actually from supabase.
+So the asynchronous operation in the form
+of the server action that we set up earlier.
+So this server action right here.
+Now, in order to test this,
+let's actually add some artificial delay here.
+So I think we had that somewhere here already,
+a function that did that.
+So while testing, this is something
+pretty helpful that I like to do.
+And this is not the one, yeah, right here.
+So let's just add that there
+and close this.
+Let's leave that open. Can also close this one, I guess.
+And so yeah, let's now use this and see if it works,
+and then we can recap
+and try to understand a bit better why this actually worked.
+So if I click here now
+and this will get immediately deleted,
+then it means that our code is working because
+otherwise it would take at least these two seconds here.
+So let's see.
+Let's try to delete this one here
+with the 14 nights.
+And so then the five nights should take the place.
+So let's see.
+Okay, and beautiful, it's gone.
+And I'm sure that it will also be gone from here
+because otherwise it should then be back.
+And let's actually test that,
+because this is the main goal of this whole hook
+and of this whole pattern.
+So as I mentioned in the beginning, we're being optimistic,
+so we assume that this operation here will be successful.
+And so that's why we immediately
+delete the element from there.
+But if the operation is not successful,
+then the data should actually be put back.
+And so that's basically
+what this hook here handles in the background.
+So it's probably keeping that state somewhere.
+And in case that the operation is not successful,
+it will then roll back the whole thing,
+or at least that's what should happen.
+So let's see if that does indeed work.
+And so let's just manually throw an error here
+after those two seconds.
+And so then that element should be back.
+It doesn't even matter what error.
+Let's just reload, attempt to delete this one.
+And then let's see if after two seconds it is back.
+And beautiful.
+You saw that, it disappeared and now it's back.
+Let's just see that one more time.
+So we're being optimistic.
+Yeah, I'm sure it works, but it does not work.
+And so it is back. We even get some error here.
+So some error 500.
+And so this is working beautifully.
+This is a really, really great pattern
+that we should use whenever we can.
+And so that's why it's so important
+that React introduced this new hook.
+And so let's also now try to understand this so
+that you can also implement it on your own
+in your future Next.js projects.
+So the useOptimistic hook takes two arguments.
+It takes first the current state, which will be the one
+that is usually rendered here,
+unless there is currently an async operation happening.
+But otherwise, this is the state that will be rendered.
+And then the second argument is a state update function,
+which will determine the next optimistic state.
+So this always takes in the current state
+and then some new information that is necessary to compute
+that optimistic state.
+And usually that piece
+of information is exactly the same one that is necessary
+for the actual async operation.
+So exactly what we have here.
+So this here is the actual asynchronous operation
+that happens in the server action.
+And so of course this needs the booking ID,
+and therefore we need that same info also
+for the optimistic deletion.
+And so then in this situation, since we are deleting,
+we returned the new state by filtering the current bookings.
+So we did this kind of logic here many times more at the
+beginning of the course when we were not dealing
+with async state yet.
+But for example, if you were optimistically adding,
+which of course can also work,
+we would do something like this.
+So we would take the current bookings, spread them out,
+and then here add some new booking object.
+So something like this.
+So in that case, so if we were adding a new booking
+to an existing list also in an optimistic way,
+then we would return this kind of state here.
+But since we are deleting,
+then a filter is the way to go, like this.
+So these are the two inputs to this function.
+And the two outputs are basically the optimistic bookings.
+So that's what we then use down here.
+Very important, no longer the regular bookings,
+but the optimistic bookings.
+And so these are exactly the ones which in the beginning are
+equal to this one that we pass in.
+And while there is an async action,
+they will be the new ones that we return here.
+And finally, we of course also get this optimistic delete,
+which is similar to the dispatch function
+in the use reducer.
+So in the use reducer this year would be
+the reducer function, which takes in the current state
+and computes the next state
+and the dispatch function would be the one
+that triggers that action.
+And so in this case, this is the function
+that triggers the optimistic operation.
+And so down here, we then simply create a new function
+because that is what makes most sense in our example
+where we basically combine these two.
+So first the optimistic operation
+and then the actual operation.
+And so this whole function is
+what we then pass here into the reservation card,
+which then makes its way into this button.
+So then here as we click that,
+then this is the actual function that is triggered.
+Again, then optimistically deleting first
+and then also deleting on the actual server.
+And also, of course, this should be no news by now,
+since we are using a hook,
+we had to in the beginning make this a client component.
+And so we exported this list
+that we had created here earlier on the server component
+right here into this client component.
+And then we simply pass only the data,
+so only the bookings from the server to the client.
+All right?
+So I hope this made sense how we use the useOptimistic hook.
+It is a pretty new hook, so it was a bit confusing for me
+to learn in the beginning as well,
+but I tried to explain it as well as possible.
+And hopefully it made sense to you now
+and you can start using it on your own in the future.
+Now, there's just one more final thing,
+which is actually unrelated that I want to do here.
+So notice how, let's go here, for example, to the homepage.
+If we now reload, then notice how when we go to one
+of these pages, we don't get any loading indicator.
+It just takes some time.
+And the same thing here,
+but we don't get any loading file over here
+or actually a loading spinner.
+Now, in the documentation it says that the loading.js
+that we had here would also be applied to a child routes,
+but apparently that is not the case.
+And so all that I want to do now is to copy this file
+and paste it here also into the account route
+so that it is along this new layout and this new page.
+And so let's see.
+Let's reload.
+And immediately we see a spinner there and here as well.
+So now this is being streamed in and here the same.
+And so this also makes
+for a much better experience.
+Now, right?
+And this is what I had for this video,
+and actually we're done with all this guest area.
+So all this account part, all of this, all of this,
+even though I'm not from China, so since we're here,
+let's make this Portugal.
+This one here doesn't really matter.
+And yeah, with this we're done.
+All that we have left to do is to come back
+to our cabins page, which also takes some time.
+Let's go here.
+And so the only thing that we are not able
+to do yet is
+to actually reserve a new cabin in the first place, right?
+And so that's the big thing that we still have left
+to do in this section.
+And so let's go do that next.

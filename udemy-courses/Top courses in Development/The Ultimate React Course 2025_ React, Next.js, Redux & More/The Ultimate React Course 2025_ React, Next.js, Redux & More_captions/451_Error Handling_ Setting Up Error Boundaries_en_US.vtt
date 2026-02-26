@@ -1,0 +1,678 @@
+WEBVTT
+
+1
+00:00:01.380 --> 00:00:04.050
+<v Narrator>So now that our website is working,</v>
+
+2
+00:00:04.050 --> 00:00:05.400
+for the most part,
+
+3
+00:00:05.400 --> 00:00:08.970
+at least when it comes to rendering some data
+
+4
+00:00:08.970 --> 00:00:11.940
+about cabins or about the hotel itself,
+
+5
+00:00:11.940 --> 00:00:15.900
+let's turn our attention to some simple error handling
+
+6
+00:00:15.900 --> 00:00:19.863
+and in particular, to setting up a global error boundary.
+
+7
+00:00:21.240 --> 00:00:26.240
+So let's say that we manually attempt to go to some URL
+
+8
+00:00:27.420 --> 00:00:29.550
+with an ID that doesn't exist.
+
+9
+00:00:29.550 --> 00:00:30.998
+So that might happen, for example,
+
+10
+00:00:30.998 --> 00:00:34.680
+if we change all of the URLs,
+
+11
+00:00:34.680 --> 00:00:37.080
+or all of the IDs of the cabins,
+
+12
+00:00:37.080 --> 00:00:39.480
+but some user then still has, for example,
+
+13
+00:00:39.480 --> 00:00:42.780
+this old URL bookmarked and then they go here,
+
+14
+00:00:42.780 --> 00:00:45.930
+and then they will be greeted with this error.
+
+15
+00:00:45.930 --> 00:00:49.920
+Because this cabin here does of course not exist
+
+16
+00:00:49.920 --> 00:00:51.000
+with this ID,
+
+17
+00:00:51.000 --> 00:00:53.850
+so this becomes null and then we cannot destructure.
+
+18
+00:00:53.850 --> 00:00:57.300
+So we get actually an error right here
+
+19
+00:00:57.300 --> 00:00:59.640
+in the generate metadata function.
+
+20
+00:00:59.640 --> 00:01:02.853
+But if not here, then we would also get it somewhere else.
+
+21
+00:01:04.530 --> 00:01:08.490
+Now, this one is actually more of a Not Found error,
+
+22
+00:01:08.490 --> 00:01:10.530
+which we're gonna deal with later.
+
+23
+00:01:10.530 --> 00:01:15.330
+So let's maybe generate another error here.
+
+24
+00:01:15.330 --> 00:01:17.550
+So this is one type of error that we could see,
+
+25
+00:01:17.550 --> 00:01:20.160
+but there could also be something simpler.
+
+26
+00:01:20.160 --> 00:01:22.410
+For example, let's say that for some reason,
+
+27
+00:01:22.410 --> 00:01:27.410
+the developer thinks that here we don't have max capacity,
+
+28
+00:01:28.050 --> 00:01:32.010
+but instead that capacity is an object like this.
+
+29
+00:01:32.010 --> 00:01:35.733
+And then on there we just read the max property.
+
+30
+00:01:37.020 --> 00:01:39.780
+Well, don't know why that changed back.
+
+31
+00:01:39.780 --> 00:01:42.030
+So let's say that we have this.
+
+32
+00:01:42.030 --> 00:01:44.040
+So this of course will then create an error
+
+33
+00:01:44.040 --> 00:01:47.670
+because capacity.max doesn't exist,
+
+34
+00:01:47.670 --> 00:01:51.240
+and so then we cannot read the max property from there.
+
+35
+00:01:51.240 --> 00:01:54.150
+Now of course this error would be caught immediately
+
+36
+00:01:54.150 --> 00:01:55.530
+during development,
+
+37
+00:01:55.530 --> 00:01:59.190
+but some bug like this could make it into another part
+
+38
+00:01:59.190 --> 00:02:03.330
+of our application and could not be found by us.
+
+39
+00:02:03.330 --> 00:02:05.640
+And so then maybe at some point,
+
+40
+00:02:05.640 --> 00:02:09.840
+the user of our app would get a screen like this,
+
+41
+00:02:09.840 --> 00:02:12.090
+which looks really bad.
+
+42
+00:02:12.090 --> 00:02:16.200
+I mean, this actually only appears in development.
+
+43
+00:02:16.200 --> 00:02:19.350
+So in production, the error screen would look different,
+
+44
+00:02:19.350 --> 00:02:23.073
+but still, it wouldn't be what we want to show the user.
+
+45
+00:02:24.060 --> 00:02:25.800
+And so instead what we want
+
+46
+00:02:25.800 --> 00:02:28.920
+is to set up a global error boundary.
+
+47
+00:02:28.920 --> 00:02:31.140
+And so that will then automatically wrap
+
+48
+00:02:31.140 --> 00:02:35.760
+the entire application into a React error boundary.
+
+49
+00:02:35.760 --> 00:02:38.340
+So very similar to the error boundary
+
+50
+00:02:38.340 --> 00:02:40.980
+that we actually set up manually
+
+51
+00:02:40.980 --> 00:02:43.860
+in another app earlier in the course.
+
+52
+00:02:43.860 --> 00:02:48.810
+But here, everything is gonna happen kind of automatically.
+
+53
+00:02:48.810 --> 00:02:52.440
+All we have to do is to use yet another convention file,
+
+54
+00:02:52.440 --> 00:02:55.740
+called Error.js.
+
+55
+00:02:55.740 --> 00:02:59.043
+So let's create that here again in the root app folder.
+
+56
+00:03:00.150 --> 00:03:02.493
+Error.js.
+
+57
+00:03:04.950 --> 00:03:08.863
+Now, right, now, of course you don't have anything here,
+
+58
+00:03:08.863 --> 00:03:12.817
+but I actually already have something here
+
+59
+00:03:12.817 --> 00:03:15.600
+in the starter files.
+
+60
+00:03:15.600 --> 00:03:19.980
+So yeah, let's actually grab all of this code here.
+
+61
+00:03:19.980 --> 00:03:22.170
+Could even have used the entire file.
+
+62
+00:03:22.170 --> 00:03:25.020
+But anyway, let's do it like this.
+
+63
+00:03:25.020 --> 00:03:27.600
+And now one important thing to note about this
+
+64
+00:03:27.600 --> 00:03:30.120
+is that the error boundary actually needs
+
+65
+00:03:30.120 --> 00:03:32.673
+to always be a client component.
+
+66
+00:03:33.780 --> 00:03:36.930
+So we need to place the use client direct to here
+
+67
+00:03:36.930 --> 00:03:38.880
+because this error component here,
+
+68
+00:03:38.880 --> 00:03:41.190
+which again could be named anything,
+
+69
+00:03:41.190 --> 00:03:43.650
+but error makes sense here.
+
+70
+00:03:43.650 --> 00:03:47.250
+So this will get the error object itself,
+
+71
+00:03:47.250 --> 00:03:49.200
+plus a function that we can call
+
+72
+00:03:49.200 --> 00:03:51.270
+to reset the error boundary.
+
+73
+00:03:51.270 --> 00:03:54.870
+And so that clicking, so that action basically,
+
+74
+00:03:54.870 --> 00:03:56.490
+is something interactive,
+
+75
+00:03:56.490 --> 00:03:59.133
+which can only happen in a client component.
+
+76
+00:04:00.150 --> 00:04:05.103
+So let's accept these two things, error and reset.
+
+77
+00:04:05.940 --> 00:04:09.753
+And if we reload now, then let's see, yeah,
+
+78
+00:04:10.770 --> 00:04:13.200
+let's just reload once again manually here.
+
+79
+00:04:13.200 --> 00:04:16.023
+And so then we get Something Went Wrong.
+
+80
+00:04:17.130 --> 00:04:19.440
+Now, right, now here we didn't have this error.
+
+81
+00:04:19.440 --> 00:04:23.943
+And so let's replace that with the actual error message.
+
+82
+00:04:25.080 --> 00:04:27.843
+So error.message.
+
+83
+00:04:29.040 --> 00:04:31.170
+So capacity is not defined.
+
+84
+00:04:31.170 --> 00:04:34.620
+That's a bit better, at least for us developers.
+
+85
+00:04:34.620 --> 00:04:36.270
+Then here on this button,
+
+86
+00:04:36.270 --> 00:04:38.740
+we can simply specify the onClick handler,
+
+87
+00:04:41.880 --> 00:04:43.880
+which will then call the reset function.
+
+88
+00:04:44.940 --> 00:04:47.070
+This is more gonna be like a reload,
+
+89
+00:04:47.070 --> 00:04:49.350
+which in this case doesn't do anything,
+
+90
+00:04:49.350 --> 00:04:51.990
+but in other situations it might.
+
+91
+00:04:51.990 --> 00:04:54.150
+You can copy paste this error boundary
+
+92
+00:04:54.150 --> 00:04:55.620
+that we just created here
+
+93
+00:04:55.620 --> 00:04:58.770
+and place it into any Next.js applications
+
+94
+00:04:58.770 --> 00:05:01.410
+that you're gonna build in the future.
+
+95
+00:05:01.410 --> 00:05:03.660
+So again, clicking here is not gonna do much.
+
+96
+00:05:03.660 --> 00:05:06.540
+Maybe we should rather redirect the user back
+
+97
+00:05:06.540 --> 00:05:09.390
+to the homepage here, but well, nevermind.
+
+98
+00:05:09.390 --> 00:05:12.060
+Let's just leave it like this.
+
+99
+00:05:12.060 --> 00:05:14.700
+Here, the user can always go back manually.
+
+100
+00:05:14.700 --> 00:05:17.880
+What matters is that we have a nice error message
+
+101
+00:05:17.880 --> 00:05:22.290
+that is embedded here in our own website,
+
+102
+00:05:22.290 --> 00:05:25.890
+and has the same styling as the rest of the page.
+
+103
+00:05:25.890 --> 00:05:29.130
+Now, as with all these other files like layout.js
+
+104
+00:05:29.130 --> 00:05:33.840
+or loading.js, we could also have multiple error boundaries,
+
+105
+00:05:33.840 --> 00:05:37.410
+even deeper here in our structure.
+
+106
+00:05:37.410 --> 00:05:40.410
+So basically, having nested error boundaries.
+
+107
+00:05:40.410 --> 00:05:43.440
+And then of course the closest one would be shown.
+
+108
+00:05:43.440 --> 00:05:45.390
+But in a simple application like this,
+
+109
+00:05:45.390 --> 00:05:47.610
+that's not necessary at all.
+
+110
+00:05:47.610 --> 00:05:50.670
+Just keep in mind something that I think I mentioned
+
+111
+00:05:50.670 --> 00:05:54.210
+when we manually set up an error boundary earlier
+
+112
+00:05:54.210 --> 00:05:58.290
+is that this works for all errors and exceptions
+
+113
+00:05:58.290 --> 00:06:03.290
+that happen anywhere in the app, but only in rendering.
+
+114
+00:06:03.750 --> 00:06:07.290
+So any errors that will happen in callback functions
+
+115
+00:06:07.290 --> 00:06:11.610
+will actually not be caught by a React error boundary.
+
+116
+00:06:11.610 --> 00:06:14.250
+All right? So something to keep in mind.
+
+117
+00:06:14.250 --> 00:06:18.360
+So only rendering errors will be caught right here.
+
+118
+00:06:18.360 --> 00:06:21.330
+Another important thing, and just to finish here,
+
+119
+00:06:21.330 --> 00:06:26.330
+is that this Error.js boundary does not catch errors
+
+120
+00:06:26.520 --> 00:06:29.493
+that might happen in the root layout.
+
+121
+00:06:30.780 --> 00:06:34.263
+So in this root layout that we have here.
+
+122
+00:06:35.220 --> 00:06:37.860
+So in this layout we might, for example,
+
+123
+00:06:37.860 --> 00:06:39.420
+also be fetching data,
+
+124
+00:06:39.420 --> 00:06:42.360
+which is something perfectly fine, which we could do.
+
+125
+00:06:42.360 --> 00:06:44.730
+There's nothing stopping us from doing that,
+
+126
+00:06:44.730 --> 00:06:47.970
+because this is just another server component.
+
+127
+00:06:47.970 --> 00:06:51.570
+But if that data fetching would create some error,
+
+128
+00:06:51.570 --> 00:06:55.620
+then our error boundary would not catch that.
+
+129
+00:06:55.620 --> 00:06:58.050
+If we still wanted to catch any errors,
+
+130
+00:06:58.050 --> 00:07:00.150
+even if they are in the root layout,
+
+131
+00:07:00.150 --> 00:07:04.663
+then we would need to create a file called global-error.js.
+
+132
+00:07:05.550 --> 00:07:09.510
+And so that will then actually replace the entire layout.
+
+133
+00:07:09.510 --> 00:07:12.540
+So even the root layout will then be gone.
+
+134
+00:07:12.540 --> 00:07:15.390
+So the idea behind that is pretty similar,
+
+135
+00:07:15.390 --> 00:07:20.340
+but the global error also needs to define its own HTML
+
+136
+00:07:20.340 --> 00:07:24.150
+and body text, just like the root layout,
+
+137
+00:07:24.150 --> 00:07:27.030
+because again, these will then be gone,
+
+138
+00:07:27.030 --> 00:07:29.610
+and so therefore then we need to place them
+
+139
+00:07:29.610 --> 00:07:32.220
+in that global-error.js.
+
+140
+00:07:32.220 --> 00:07:34.770
+But in this case, we really don't need that.
+
+141
+00:07:34.770 --> 00:07:39.770
+And so there's no need for creating that file right here.
+
+142
+00:07:40.080 --> 00:07:42.690
+And as always, if you want to know more about this,
+
+143
+00:07:42.690 --> 00:07:45.420
+you can just go check out the documentation
+
+144
+00:07:45.420 --> 00:07:48.420
+for all these conventions.
+
+145
+00:07:48.420 --> 00:07:50.367
+I think there's actually one page
+
+146
+00:07:50.367 --> 00:07:54.030
+which contains really all of that.
+
+147
+00:07:54.030 --> 00:07:56.670
+I'm not sure if that is this page right here.
+
+148
+00:07:56.670 --> 00:07:58.080
+Yeah, but it actually is.
+
+149
+00:07:58.080 --> 00:08:00.930
+So this project structure here contains
+
+150
+00:08:00.930 --> 00:08:03.873
+all the different files that we can create.
+
+151
+00:08:05.070 --> 00:08:07.053
+So all the routing conventions like,
+
+152
+00:08:08.010 --> 00:08:11.850
+so here it is, global error or just error.
+
+153
+00:08:11.850 --> 00:08:13.650
+And here you see that we have some other ones
+
+154
+00:08:13.650 --> 00:08:15.030
+that we're not even going to use,
+
+155
+00:08:15.030 --> 00:08:17.433
+like default, template, route.
+
+156
+00:08:18.630 --> 00:08:21.690
+And yeah, so here is that dynamic route segment
+
+157
+00:08:21.690 --> 00:08:23.910
+that we learned about earlier.
+
+158
+00:08:23.910 --> 00:08:27.930
+And we can even go more crazy with that like this.
+
+159
+00:08:27.930 --> 00:08:31.833
+And yeah, you can check out all this if you want,
+
+160
+00:08:32.700 --> 00:08:36.780
+but for now we're just gonna move on to the next lecture,
+
+161
+00:08:36.780 --> 00:08:39.180
+which is another one about error handling,
+
+162
+00:08:39.180 --> 00:08:43.590
+in which we're gonna talk about these Not Found errors.
+
+163
+00:08:43.590 --> 00:08:46.740
+Basically something like this.
+
+164
+00:08:46.740 --> 00:08:48.240
+So let's see what we got here.
+
+165
+00:08:49.260 --> 00:08:51.930
+Yeah, so that error that we also saw earlier,
+
+166
+00:08:51.930 --> 00:08:53.130
+but here in this case,
+
+167
+00:08:53.130 --> 00:08:56.760
+it makes more sense to display that This Page Was Not Found.
+
+168
+00:08:56.760 --> 00:08:58.470
+And so let me show you how to do that
+
+169
+00:08:58.470 --> 00:09:00.363
+right in the next lecture.
+

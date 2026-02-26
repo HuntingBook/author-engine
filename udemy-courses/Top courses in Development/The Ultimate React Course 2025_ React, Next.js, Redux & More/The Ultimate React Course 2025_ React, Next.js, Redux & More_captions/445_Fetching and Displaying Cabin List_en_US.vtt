@@ -1,0 +1,818 @@
+WEBVTT
+
+1
+00:00:01.290 --> 00:00:03.570
+<v Tutor>So with our new ability</v>
+
+2
+00:00:03.570 --> 00:00:06.750
+of fetching data from our database now,
+
+3
+00:00:06.750 --> 00:00:10.353
+let's begin by building the cabin list.
+
+4
+00:00:11.820 --> 00:00:13.350
+So that overview
+
+5
+00:00:13.350 --> 00:00:16.560
+of all the existing cabins should live here
+
+6
+00:00:16.560 --> 00:00:20.520
+in this page at slash cabins.
+
+7
+00:00:20.520 --> 00:00:25.200
+So that's this one right here.
+
+8
+00:00:25.200 --> 00:00:29.130
+And notice how right now all we have is the cabins variable
+
+9
+00:00:29.130 --> 00:00:31.350
+with this MT array.
+
+10
+00:00:31.350 --> 00:00:33.810
+But of course now it's time to change that
+
+11
+00:00:33.810 --> 00:00:38.160
+and actually fetch the real cabins here.
+
+12
+00:00:38.160 --> 00:00:40.560
+And for that, we already have a function in
+
+13
+00:00:40.560 --> 00:00:42.720
+the data services.
+
+14
+00:00:42.720 --> 00:00:46.320
+So these functions that I have pre-written.
+
+15
+00:00:46.320 --> 00:00:49.350
+And so it's this getCabin's file right here.
+
+16
+00:00:49.350 --> 00:00:52.550
+So this will get the ID name, max capacity and so on.
+
+17
+00:00:52.550 --> 00:00:55.050
+And we'll order them by their name
+
+18
+00:00:55.050 --> 00:00:57.060
+and then return them right here.
+
+19
+00:00:57.060 --> 00:01:01.320
+And so let's fetch some data right here
+
+20
+00:01:01.320 --> 00:01:04.563
+in the server components.
+
+21
+00:01:05.430 --> 00:01:08.880
+So remember how here we can now use async await
+
+22
+00:01:08.880 --> 00:01:09.933
+to fetch data.
+
+23
+00:01:10.770 --> 00:01:14.100
+So let's make this an async function,
+
+24
+00:01:14.100 --> 00:01:17.640
+and then all we have to do here is to await
+
+25
+00:01:17.640 --> 00:01:21.243
+the getCabins function,
+
+26
+00:01:22.500 --> 00:01:25.020
+and that should be it.
+
+27
+00:01:25.020 --> 00:01:29.910
+So if I save this now, then S React renders this component.
+
+28
+00:01:29.910 --> 00:01:32.700
+It will basically wait right here.
+
+29
+00:01:32.700 --> 00:01:36.240
+So execution is stopped like in any regular
+
+30
+00:01:36.240 --> 00:01:38.160
+async await function.
+
+31
+00:01:38.160 --> 00:01:40.260
+So it stopped right here, and then only
+
+32
+00:01:40.260 --> 00:01:42.660
+after this data has arrived,
+
+33
+00:01:42.660 --> 00:01:45.270
+then this part here will get rendered.
+
+34
+00:01:45.270 --> 00:01:48.670
+So this will become an array, which will then
+
+35
+00:01:49.620 --> 00:01:53.940
+get rendered out here using one cabin cart component
+
+36
+00:01:53.940 --> 00:01:56.640
+for each of the cabins.
+
+37
+00:01:56.640 --> 00:02:00.317
+It's also logged this here maybe to the console cabins.
+
+38
+00:02:02.640 --> 00:02:07.260
+And let's maybe also log to the console like starting just
+
+39
+00:02:07.260 --> 00:02:10.833
+so we see what I just mentioned.
+
+40
+00:02:12.420 --> 00:02:15.060
+All right, and there we go.
+
+41
+00:02:15.060 --> 00:02:18.420
+Now the styling is a bit off here because of these images,
+
+42
+00:02:18.420 --> 00:02:21.003
+but we'll see about that later.
+
+43
+00:02:21.960 --> 00:02:24.963
+What matters is that here in the output.
+
+44
+00:02:27.000 --> 00:02:28.710
+So this component starts rendering,
+
+45
+00:02:28.710 --> 00:02:32.430
+and so then this starting here is locked to the console.
+
+46
+00:02:32.430 --> 00:02:34.200
+Then this data is fetched.
+
+47
+00:02:34.200 --> 00:02:37.440
+And so execution here pauses basically,
+
+48
+00:02:37.440 --> 00:02:39.690
+and then the cabins data is locked
+
+49
+00:02:39.690 --> 00:02:41.703
+to the console right here.
+
+50
+00:02:42.780 --> 00:02:44.070
+Beautiful.
+
+51
+00:02:44.070 --> 00:02:46.590
+So again, this might look pretty crazy
+
+52
+00:02:46.590 --> 00:02:51.180
+for you if you're not yet used to React server components,
+
+53
+00:02:51.180 --> 00:02:53.400
+but this is really great.
+
+54
+00:02:53.400 --> 00:02:55.920
+So we don't need any use effect here.
+
+55
+00:02:55.920 --> 00:02:59.370
+We don't need state to store that data into.
+
+56
+00:02:59.370 --> 00:03:02.940
+And we don't even need any separate data fetching libraries.
+
+57
+00:03:02.940 --> 00:03:04.952
+All we do is await
+
+58
+00:03:04.952 --> 00:03:09.810
+the data fetching function right here in an async function.
+
+59
+00:03:09.810 --> 00:03:13.950
+And all of this happens, of course, right on the server.
+
+60
+00:03:13.950 --> 00:03:17.850
+And then the already rendered HTML is what will be sent
+
+61
+00:03:17.850 --> 00:03:19.740
+to the browser.
+
+62
+00:03:19.740 --> 00:03:24.600
+Now remember how I said in probably the first section
+
+63
+00:03:24.600 --> 00:03:27.450
+where we talked about React server components,
+
+64
+00:03:27.450 --> 00:03:30.510
+that one of the great thing about this pattern
+
+65
+00:03:30.510 --> 00:03:33.240
+is that we are really close
+
+66
+00:03:33.240 --> 00:03:36.000
+to the data source right here on the server,
+
+67
+00:03:36.000 --> 00:03:39.810
+and many times don't even need the API layer.
+
+68
+00:03:39.810 --> 00:03:43.560
+Now in this case, since we're using an external service,
+
+69
+00:03:43.560 --> 00:03:45.570
+which relies on an API,
+
+70
+00:03:45.570 --> 00:03:48.930
+we actually do still have an API layer here.
+
+71
+00:03:48.930 --> 00:03:50.820
+It's just hidden from us
+
+72
+00:03:50.820 --> 00:03:55.200
+because these supabase functions here,
+
+73
+00:03:55.200 --> 00:03:57.660
+they abstract the API away from us,
+
+74
+00:03:57.660 --> 00:04:00.660
+but we're still grabbing the data right here
+
+75
+00:04:00.660 --> 00:04:03.930
+behind the scenes from the supabase API.
+
+76
+00:04:03.930 --> 00:04:06.960
+But if we were using some other solution, for example,
+
+77
+00:04:06.960 --> 00:04:09.990
+like (indistinct) key value data storage,
+
+78
+00:04:09.990 --> 00:04:13.440
+there we could actually read the data directly
+
+79
+00:04:13.440 --> 00:04:15.090
+right here in the components
+
+80
+00:04:15.090 --> 00:04:19.140
+without using any API layer, right?
+
+81
+00:04:19.140 --> 00:04:21.570
+So just wanted to bring all these points
+
+82
+00:04:21.570 --> 00:04:25.260
+that we talked about together here.
+
+83
+00:04:25.260 --> 00:04:28.320
+But anyway, this is now working beautifully.
+
+84
+00:04:28.320 --> 00:04:32.880
+And once again, if we check out the source here,
+
+85
+00:04:32.880 --> 00:04:34.740
+we can see once again
+
+86
+00:04:34.740 --> 00:04:38.430
+that this actually really happened on the server.
+
+87
+00:04:38.430 --> 00:04:43.390
+So all of this stuff here is exactly what we are rendering
+
+88
+00:04:44.550 --> 00:04:48.213
+on the server during the initial server side rendering.
+
+89
+00:04:49.500 --> 00:04:52.080
+So right on that initial load.
+
+90
+00:04:52.080 --> 00:04:52.913
+Okay?
+
+91
+00:04:52.913 --> 00:04:55.980
+But now let's check out the cabin card component
+
+92
+00:04:55.980 --> 00:04:58.233
+to fix those images.
+
+93
+00:05:00.000 --> 00:05:03.840
+Yeah, because here as we get this warning,
+
+94
+00:05:03.840 --> 00:05:08.670
+we should use again Next.js's image component
+
+95
+00:05:08.670 --> 00:05:11.320
+and also import that here at the top
+
+96
+00:05:12.390 --> 00:05:17.010
+from next image.
+
+97
+00:05:17.010 --> 00:05:20.340
+But that alone will of course not fix the styling.
+
+98
+00:05:20.340 --> 00:05:23.880
+Quite the contrary, we actually get a new error here.
+
+99
+00:05:23.880 --> 00:05:26.760
+And so again, that's because we're missing the required
+
+100
+00:05:26.760 --> 00:05:29.100
+with property, which is mandatory
+
+101
+00:05:29.100 --> 00:05:31.920
+when we are loading the image from a string,
+
+102
+00:05:31.920 --> 00:05:33.540
+which is now actually the case.
+
+103
+00:05:33.540 --> 00:05:37.860
+So that's one of the cases that I mentioned to you in one
+
+104
+00:05:37.860 --> 00:05:41.160
+of the image lectures that we had in the previous section.
+
+105
+00:05:41.160 --> 00:05:44.430
+So when we want to load an image directly from a URL,
+
+106
+00:05:44.430 --> 00:05:48.510
+we either have to specify the height or width,
+
+107
+00:05:48.510 --> 00:05:51.360
+or we need to use the fill property.
+
+108
+00:05:51.360 --> 00:05:54.660
+And so then we get into that territory where we have to use
+
+109
+00:05:54.660 --> 00:05:57.870
+that additional trick to make the image responsive.
+
+110
+00:05:57.870 --> 00:05:59.370
+So that's what we did in one
+
+111
+00:05:59.370 --> 00:06:01.590
+of the lectures in the previous section.
+
+112
+00:06:01.590 --> 00:06:05.040
+And so let's just quickly do that here again.
+
+113
+00:06:05.040 --> 00:06:06.960
+So here we need to specify fill,
+
+114
+00:06:06.960 --> 00:06:10.950
+but then the images will probably fill the entire viewport.
+
+115
+00:06:10.950 --> 00:06:12.930
+But before we can go fix that,
+
+116
+00:06:12.930 --> 00:06:15.030
+we actually have another important arrow,
+
+117
+00:06:15.030 --> 00:06:18.060
+which is a very important one.
+
+118
+00:06:18.060 --> 00:06:21.780
+So this brings us to an important point, which is that
+
+119
+00:06:21.780 --> 00:06:24.870
+whenever we want to optimize an image using
+
+120
+00:06:24.870 --> 00:06:27.030
+the Next.js image component,
+
+121
+00:06:27.030 --> 00:06:30.120
+and that image is hosted somewhere else,
+
+122
+00:06:30.120 --> 00:06:34.080
+so in this case here on supabase, we need to actually add
+
+123
+00:06:34.080 --> 00:06:37.380
+that path here to our Next.js config
+
+124
+00:06:37.380 --> 00:06:39.060
+and to check out how we can do that,
+
+125
+00:06:39.060 --> 00:06:43.533
+let's actually open up this right here.
+
+126
+00:06:44.790 --> 00:06:49.790
+All right, so let's copy that code here.
+
+127
+00:06:49.890 --> 00:06:53.760
+That's a bit easier than writing all of this by hand.
+
+128
+00:06:53.760 --> 00:06:58.323
+And so this is where we now need this Next.js config.
+
+129
+00:06:59.430 --> 00:07:01.950
+So right here is where we paste that,
+
+130
+00:07:01.950 --> 00:07:04.500
+but now of course we don't want this,
+
+131
+00:07:04.500 --> 00:07:07.170
+but instead what it tells us to use here.
+
+132
+00:07:07.170 --> 00:07:08.700
+So this host name,
+
+133
+00:07:08.700 --> 00:07:13.650
+so basically that's this first part of the image right here.
+
+134
+00:07:14.760 --> 00:07:19.230
+So let's copy that, paste that here.
+
+135
+00:07:19.230 --> 00:07:21.990
+Then the port, we don't need to specify.
+
+136
+00:07:21.990 --> 00:07:23.850
+And then for the path name,
+
+137
+00:07:23.850 --> 00:07:26.463
+we need then this other part right here.
+
+138
+00:07:28.350 --> 00:07:30.130
+So all the way here
+
+139
+00:07:31.740 --> 00:07:34.263
+without the file name itself.
+
+140
+00:07:35.220 --> 00:07:37.920
+And then in the end, we will actually leave these two stars.
+
+141
+00:07:37.920 --> 00:07:41.100
+So this pattern right here,
+
+142
+00:07:41.100 --> 00:07:42.900
+which basically tells Next.js
+
+143
+00:07:42.900 --> 00:07:45.873
+that any images in here work.
+
+144
+00:07:46.740 --> 00:07:51.028
+So if we reload this now, then this should
+
+145
+00:07:51.028 --> 00:07:54.450
+fix the error and it should then work.
+
+146
+00:07:54.450 --> 00:07:58.290
+Now there's still some error in the console,
+
+147
+00:07:58.290 --> 00:08:01.563
+so now there's some problem in the layout for some reason.
+
+148
+00:08:02.850 --> 00:08:04.800
+Well, that's very strange.
+
+149
+00:08:04.800 --> 00:08:09.800
+Let's reload again and we get the same error again.
+
+150
+00:08:09.930 --> 00:08:11.163
+Well, let's see.
+
+151
+00:08:13.980 --> 00:08:16.860
+Ah, okay, yeah, here, we actually do not need that part.
+
+152
+00:08:16.860 --> 00:08:20.490
+So the HTTP is already there in the protocol.
+
+153
+00:08:20.490 --> 00:08:25.490
+So now we should get it right.
+
+154
+00:08:27.240 --> 00:08:28.770
+So let's wait for that again.
+
+155
+00:08:28.770 --> 00:08:32.160
+So this is always a little bit tricky, but here we go.
+
+156
+00:08:32.160 --> 00:08:34.410
+So now all the images are here,
+
+157
+00:08:34.410 --> 00:08:39.210
+but as I mentioned earlier, this fill here now makes it
+
+158
+00:08:39.210 --> 00:08:42.060
+so that it does fill the entire view port
+
+159
+00:08:42.060 --> 00:08:44.130
+because we don't have any parent element
+
+160
+00:08:44.130 --> 00:08:48.467
+that has the position attribute set to something, right?
+
+161
+00:08:49.440 --> 00:08:52.950
+And so now we will use that trick
+
+162
+00:08:52.950 --> 00:08:57.950
+that I mentioned earlier, and also in the previous section
+
+163
+00:08:58.140 --> 00:09:00.390
+where we used this one here as the parent,
+
+164
+00:09:00.390 --> 00:09:03.210
+and give this one here a size.
+
+165
+00:09:03.210 --> 00:09:06.000
+So in this case, we allow this to grow,
+
+166
+00:09:06.000 --> 00:09:07.950
+this flex item to grow
+
+167
+00:09:07.950 --> 00:09:10.440
+because the parent is a flex container.
+
+168
+00:09:10.440 --> 00:09:11.883
+So this is a flex item.
+
+169
+00:09:13.320 --> 00:09:15.930
+And then here we just have this one here,
+
+170
+00:09:15.930 --> 00:09:18.600
+fit dead parent.
+
+171
+00:09:18.600 --> 00:09:21.270
+So with object fit set to cover.
+
+172
+00:09:21.270 --> 00:09:25.490
+So again, that's object dash cover with Tailwind.
+
+173
+00:09:28.590 --> 00:09:29.943
+So let's wait.
+
+174
+00:09:30.810 --> 00:09:32.970
+But we still are missing that relative
+
+175
+00:09:32.970 --> 00:09:34.980
+that I mentioned earlier.
+
+176
+00:09:34.980 --> 00:09:38.220
+So we need to set position to relative, right?
+
+177
+00:09:38.220 --> 00:09:43.110
+And so that, yeah, that fixes it. Beautiful.
+
+178
+00:09:43.110 --> 00:09:45.210
+And so with this, the images are optimized.
+
+179
+00:09:45.210 --> 00:09:47.580
+Again, they're nicely styled
+
+180
+00:09:47.580 --> 00:09:51.423
+and they should be responsive as well.
+
+181
+00:09:52.770 --> 00:09:56.670
+So you see as these diffs here get smaller,
+
+182
+00:09:56.670 --> 00:09:59.340
+the image will just try to fit there,
+
+183
+00:09:59.340 --> 00:10:01.440
+but without being distorted.
+
+184
+00:10:01.440 --> 00:10:04.893
+So we'll just again, cover that diff.
+
+185
+00:10:05.820 --> 00:10:07.740
+And if we make it bigger,
+
+186
+00:10:07.740 --> 00:10:09.603
+then it starts looking even better.
+
+187
+00:10:11.370 --> 00:10:12.360
+Okay.
+
+188
+00:10:12.360 --> 00:10:16.410
+And yeah, that's almost it.
+
+189
+00:10:16.410 --> 00:10:19.533
+Now the only thing we need to do is to fix that link,
+
+190
+00:10:20.460 --> 00:10:24.300
+which is again, an aid and anchor,
+
+191
+00:10:24.300 --> 00:10:26.370
+but we want it to be a link.
+
+192
+00:10:26.370 --> 00:10:29.013
+So let's import that as well.
+
+193
+00:10:30.180 --> 00:10:33.210
+Link from link.
+
+194
+00:10:33.210 --> 00:10:35.430
+So if we click there, it'll then take us
+
+195
+00:10:35.430 --> 00:10:40.380
+to the detail cabin page, which will change the URL there.
+
+196
+00:10:40.380 --> 00:10:42.720
+So let's actually check that out.
+
+197
+00:10:42.720 --> 00:10:47.550
+So what it does is to dynamically build the href with cabins
+
+198
+00:10:47.550 --> 00:10:51.060
+and then slash the ID of the cabin.
+
+199
+00:10:51.060 --> 00:10:55.260
+But we're gonna be worrying about that a bit later.
+
+200
+00:10:55.260 --> 00:10:56.700
+So of course, now this tells us
+
+201
+00:10:56.700 --> 00:11:00.420
+that the page could not be found because this URL here.
+
+202
+00:11:00.420 --> 00:11:04.080
+So this route does not exist in our file system.
+
+203
+00:11:04.080 --> 00:11:07.170
+We don't have any route or any page for that.
+
+204
+00:11:07.170 --> 00:11:10.323
+But again, we're going to be implementing that later.
+

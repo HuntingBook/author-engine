@@ -1,0 +1,360 @@
+<v Jonas>Let's not dive</v>
+into probably the most confusing part
+of the Next.js app router, which is caching.
+But first of all, what actually is caching
+in the context of a web application?
+Well, caching essentially means
+taking data that has been fetched or computed
+and storing it in a temporary location for future access.
+This way, when we need the same data again in the future,
+we can just take it from the cache
+instead of re fetching or recomputing it
+every time the data is needed again.
+Now, in Next.js, caching is very aggressive,
+both on the server and the user's browser.
+Basically, everything that can be cached
+will be cached by Next.js,
+such as fetch data, visited routes, and so on.
+Now, besides taking care of caching,
+Next.js also provides APIs
+to revalidate the different caches.
+And revalidating is simply to remove all data from a cache
+and update it with fresh data.
+So fetching or computing fresh data again
+based on the original source.
+So the idea behind caching
+is that it makes apps not only more performant
+with faster page loads,
+but it also saves computing and data access costs.
+So imagine you have your data
+in some content management system
+and you pay each time that you access data using an API.
+So if caching allows you to fetch the data way less often,
+you might end up paying a lot less for data access.
+So caching can definitely be a huge advantage.
+The problem is the very aggressive caching
+that I mentioned earlier,
+which means that caching is always on by default
+in Next.js apps, at least in the app router.
+This can lead to some strange and unexpected behaviors
+like the page displaying stale data on the client,
+so data that hasn't been updated.
+And if you add the fact
+that some caches can't even be turned off,
+it becomes very annoying to work with this cache.
+And in fact, this caching behavior
+is by far the most criticized aspect of Next.js.
+Many developers really hate the way that it works.
+Now, if we do want to control how Next.js caches data,
+we're in for a hard and confusing time,
+because there are so many different Next.js APIs
+that affect and control cache.
+It can be really difficult to grasp,
+especially for beginners.
+But that's where this lecture comes in.
+So in the reminder of this video,
+we're gonna take a look
+at the four different caching mechanisms,
+compare them with each other
+and learn how we can control them effectively.
+So as I just mentioned,
+there are four different caching mechanisms in Next.js,
+three of which cache so they store data on the server.
+Those are called request memorization, data cache,
+and full route cache.
+Then on the client, we have the router cache,
+also known as the client side cache.
+And so let's not describe what each of these does.
+So first of all, request memorization
+is a technique that caches the data that has been fetched
+with similar get requests
+during the lifespan of one request by one user.
+In other words, data is cached and reused
+only during exactly one page render.
+This way when a certain route
+fetches the same data in multiple places
+in the componentry during one render,
+only one actual network request will be made.
+So this cache is a little bit like a short term memory
+for fetched data.
+Now, as an example,
+if we fetched products in five different components,
+Next.js would only get this data from the API once
+and not five times.
+So again, this cache allows us to fetch the same data
+at multiple places in the tree
+without making multiple network requests.
+And this is actually great
+because this way if we need the same data
+in five components,
+we don't have to fetch it
+all the way at the top of the tree
+and then pass it down to those five components using props.
+We can just fetch it everywhere
+and not worry about multiple requests.
+Plus, of course, making fewer requests
+also makes the page faster and might even save costs.
+Now, this mechanism only works
+with the native fetch function
+and when the requests are exactly the same,
+so with the same URL and options object.
+Also, this is actually a React feature,
+and so it only works in the React componentry,
+not in route handlers or server actions.
+Next up is the data cache, which stores all the data
+that has been fetched either in a specific route
+or from a single fetch request.
+Now, what's unique about this cache
+is that the data stays there basically forever
+unless we decide to revalidate the cache,
+which remember, means to clear it and re fetch the data.
+This means that the data is available
+across multiple requests from different users,
+and it even survives when the app is redeployed.
+So if we had, for example,
+1 million users requesting the same data over time,
+Next.js would only have made one fetch request.
+So every user would get the exact same data.
+And this sounds a lot like static pages, right?
+Where every user gets the exact same page.
+Well, that's because it's this data
+that actually feeds into static pages,
+or in other words, it's this data
+that is used to statically render routes.
+Now, when this data is revalidated,
+the corresponding static page will simply be regenerated,
+and this is the whole idea behind ISR
+or incremental static regeneration
+that we talked about earlier.
+So it's this cache mechanism and then revalidating it
+that makes this feature possible.
+So this is actually also a great cache.
+It really boosts performance
+as it prevents so many network requests
+to the original data source.
+It's also by far the most important one
+to think about for US developers
+because it's very configurable,
+meaning that it's also the most confusing one
+as we'll see in the next slide.
+But anyway, next we have the related full route cache.
+This one stores the entire static pages in the form of HTML
+and RSC payload at bill time.
+And as we already learned,
+static pages only have to be built once
+and can then be served to multiple users.
+So this cache is what enables static pages
+to work the way they do,
+basically acting as a storing mechanism
+for these static routes.
+So again, conceptually,
+the full route cache is nothing more
+than building static routes
+and storing them as HTML and RSC payload.
+And since this cache is so related to the data cache,
+the full route cache is persisted
+until the data cache is invalidated.
+So until the data cache is cleared, basically,
+and this makes sense, right?
+Because if the underlying data changes,
+then the page needs to be regenerated
+and stored in the cache again
+in order to reflect the latest data.
+Now, unlike the data cache,
+this one does not survive redeploys.
+So it will be cleared
+when you deploy a new version of the application.
+Now, okay,
+now remember that all these caches we talked about
+are stored on the server,
+but now let's move on to the client and to the router cache.
+So this cache is used to store right in the browser,
+all the pre fetched pages,
+as well as all pages that the user visits
+while navigating around the application.
+This applies to both static and dynamic routes
+because the browser doesn't care about
+how the route was generated at all.
+It doesn't even know about that.
+Now, the idea behind this cache
+is that having all the pages stored in memory
+allows for instant or almost instant navigations,
+which gives the user the feel
+of a true single page application with no hard reloads.
+Now, the problem with this cache
+is the fact that pages are not requested
+from the server again, as the user navigates back and forth,
+which can lead to stale data being displayed.
+In fact, pages are stored for 30 seconds if they are dynamic
+and for five minutes if they're a static
+with no way of revalidating this cache.
+So of updating these cached pages.
+So unless the user performs a hard reload
+or closes and reopens the tab,
+we run into the possibility of rendering outdated data.
+And that's, in my opinion,
+the biggest problem with the Next.js cache system.
+Now, just as a heads up,
+this is how caching works in production,
+so in our deployed apps, but not during development.
+So in development,
+there is almost no caching happening whatsoever,
+so that we always see fresh data while building or apps.
+Okay, so at this point,
+we should have a pretty good overview
+of what each of these caches are, what they do,
+and why they exist.
+And so next, let's check out
+how we can configure each cache,
+or in other words, how we can revalidate each cache
+and how we can opt out.
+Starting with request memorization,
+there is no way of revalidating it
+because this concept doesn't really apply here.
+Memorization happens only over the lifespan
+of a single page render.
+So the data isn't even persisted anywhere,
+and so we can't revalidate it.
+Now, in order to opt out,
+we can use an abort controller with the fetch function.
+Now, I'm not showing the whole syntax here
+because this is generally not needed,
+but if for some reason you do need to opt out,
+you can just check out the documentation.
+Next up, let's move on to the most important one,
+which is the data cache.
+So we can set the data cache to be automatically revalidated
+after a certain amount of time has passed.
+We can do so for all the data on a certain page
+by exporting a revalidate cons from page.js,
+set to a number of seconds
+after which the cache should be cleared
+and the data be re fetched.
+Alternatively, we can revalidate
+only the result of a certain fetch request
+by using this API.
+So that's time-based revalidation,
+but there is also on demand revalidation
+where we can manually call the revalidate path
+or revalidate tech function
+in order to revalidate the cache on a certain path
+or with a certain tech.
+Now, as we learned previously,
+the full route cache is persisted
+until the data cache is revalidate.
+So this means that revalidating the data cache
+will of course also revalidate the full route cache.
+And again, this makes sense
+because the static pages depend on the cache data.
+And if that data is no longer fresh,
+then the pages need to be regenerated
+in the full route cache again.
+And remember, this is exactly the concept
+of incremental static regeneration.
+Now, if we don't want to cache at all,
+we can opt the entire page out of the data cache
+simply by exporting the revalidate const like before
+in time-based revalidation,
+but this time set to zero seconds.
+So revalidating after zero seconds
+means to always revalidate,
+which effectively opts the page out of the data cache,
+it turns the cache off.
+We can also force the entire page to become dynamic
+with the dynamic constant,
+as we've also seen in an earlier lecture.
+And so this will also turn off the data cache
+because this cache is only for static data.
+So these two have basically the same effect,
+but I think revalidate set to zero
+makes a bit more sense because it's more explicit.
+On the other hand, we can also turn off caching
+for single fetch requests using this API,
+and also for an individual server component
+by calling the no store function inside of it.
+Now, using any of these APIs
+will force the entire page to become dynamic
+unless you are using partial pre rendering.
+But that's a whole different level of complexity.
+So let's leave that aside here.
+What matters is that as the page becomes dynamic,
+the full route cache no longer caches it
+because this cache is only for static pages.
+Therefore, just like with revalidation,
+opting out one cache also opts out the other one
+as they're closely tied together.
+And by the way, you don't need to exactly memorize
+all these different ways right now.
+You just need to know that they exist.
+Then you can just come back here or to the documentation
+to learn all about the exact syntax.
+So my goal here is actually more to show you
+that all these different possibilities exist
+in one central place
+because the documentation on this is pretty spread out
+over so many different places, which is really confusing.
+But anyway, moving on to the router cache now,
+this one also gets revalidated
+by manually revalidating the data cache
+with revalidate path or revalidate tech
+as long as it's being done in a server action,
+which we'll learn all about later.
+And once again, if we think about this,
+it makes sense that it works this way
+because if we declare the data in the cache
+as being old by revalidating it,
+then the pages that are CED in the user's browser
+and depend on this data
+should also be refreshed with the fresh data.
+There are, however, two more ways
+of revalidating the router cache,
+which is forcing a reload with Router.refresh
+or by setting or deleting a cookie in a server action.
+Finally, as I mentioned earlier,
+for some reason it's not possible to opt out of this cache.
+This, in my opinion, makes no sense at all,
+and I can't actually imagine
+that this will change in the future
+because it's indeed quite problematic.
+When our users use our app,
+they expect the data that they see to be always up-to-date,
+and we can simply not guarantee that because of this cache.
+If the data on a page is updated
+by something other than revalidation,
+so without the cache knowing about this update,
+we're out of luck.
+And we actually have a nice example of this
+with the Wild Oasis app.
+So in this application,
+if the underlying data was updated
+by the Vanilla React app
+that we built earlier in the course,
+then the Next.js app that we're building right now
+would not know about this change.
+It would have no way of knowing
+that the data has changed in the background,
+and it would then use the old data
+for the duration of the router cache.
+So 30 seconds if it's a dynamic page
+and five minutes if it's static.
+And this is really bad
+and makes it hard to build truly dynamic experiences.
+But again, I can't imagine
+that this will change down the line
+because it's quite unacceptable.
+But anyway, dare you have it.
+This is a pretty great overview of caching in Next.js.
+Now, if you need even more details than this
+or want to understand how each of these cache mechanisms
+operates behind the scenes,
+make sure to check out the official Next.js docs.
+It has a lot of nice diagrams
+that don't make sense to replicate here.
+The problem again is that the documentation
+can be quite confusing and hard to understand,
+which is why I created this important,
+even if it's pretty long lecture for you.
+So with this lecture, you'll be more than ready
+to understand and use caching in practice.
+And so let's actually go do that
+and explore this subject in practice.

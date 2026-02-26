@@ -1,0 +1,121 @@
+<v Jonas>Welcome back.</v>
+So now that we know about server components,
+let's use one of their main capabilities,
+which is to fetch data directly from a React component.
+So as I had mentioned already multiple times,
+each of these pages here
+in the Next.js application is actually a server component.
+And that's not only
+because that's the default in the new RSC model,
+but also because pages actually always need
+to be server components.
+Now, okay, but also as I just mentioned,
+by default, for example, this navigation component here
+is also a server component.
+So it will be rendered purely on the server.
+Okay?
+But let's actually now go here to the cabins page
+and fetch some data right here in this component,
+which will look very crazy
+because we were never able to do that before,
+but now we can.
+So, here, since we're just testing some stuff,
+let's use a fake or a dummy API,
+which is a very popular JSON placeholder.
+So maybe you've used this in the past.
+So let's just scroll down here.
+And then what we want is this users resource,
+but any one of these would work, just using this one.
+So we can just grab the URL here,
+and then we can use the fetch function
+directly in the component.
+So we can just do fetch like this.
+And then of course, we need to await that
+and store the results in a variable.
+So usually we call that res for response.
+And then we need to make this an async function,
+which again looks pretty crazy for us
+because we never had a React function
+as an async function before, right?
+So, this is now already working.
+So this will already fetch the data.
+And then as always,
+we also need to get that data out of there.
+So we need to again, do await and then res.JSON.
+So that's the pretty standard stuff
+that we always need to do.
+And then also, as always,
+let's log that right to the console.
+However, where do you think this is going to appear?
+So we're in the cabins page. Let's try to reload this.
+But our data here is nowhere to be found
+in the console.
+At least not in this version of Next.js.
+Maybe will change in the future,
+but right now, this data that we're logging here
+is not appearing anywhere in the browser's console.
+Instead, where it actually is appearing is right here.
+So here in this terminal is where we have that data.
+And so that's already the first sign
+that actually we are logging this from the server.
+So that's because in Next.js, all the logs
+that we do will appear always right down here
+in this terminal,
+at least all the logs coming from the server.
+If this was on the client, then and only then,
+the log would appear here in the console.
+All right, so it looks like we have some data here.
+And so just for fun, let's also render that data here.
+So just quickly looping over there
+as we already know how to do.
+So this is pretty simple, standard stuff,
+can just grab our data and then map over it.
+So user, and then for each user,
+let's just render an LI here,
+which should get some key.
+So let's use the common user.ID,
+and then here inside the LI,
+the user.name, give it a save.
+And there are our names. Beautiful.
+And if we right click here to view the page source,
+then indeed, we will see
+that these names are actually already in the HTML
+that is downloaded from the server.
+And also, if we reload this here
+in the over to the network tab active,
+we will see that this data is not being downloaded.
+So it's not being fetched from the client.
+So the data fetching really happens on the server.
+Then everything is assembled into this HTML page
+that we see here and sent off to the browser.
+And so that is the power of server components.
+So doing this kind of thing now.
+So fetching data and then rendering it
+as HTML all while still using React components
+that we already know and love.
+Now, if we navigate around here,
+then we see that as we click here,
+the data is indeed cached here in the browser.
+So this data is then not being fetched again.
+And again, we're gonna talk about more
+about that later.
+Now, if we reload the page here
+and then click on cabins,
+it'll take some time for the rendering.
+But that's simply because this data still needs
+to be fetched on the server,
+which of course takes some time.
+And only after that data has been fetched,
+so after that time, then the HTML can be generated
+and sent to the browser.
+So again, that's why it takes some time
+when we go to the cabins page for the first time.
+So that's took like a second,
+but then if we go back there afterwards,
+the data has been cached in the browser's Next.js cache.
+Okay?
+And that's actually all I had to show you here
+as a very first demo of data fetching
+with React server components.
+Next up, let's add some interactivity
+by also including a client component.

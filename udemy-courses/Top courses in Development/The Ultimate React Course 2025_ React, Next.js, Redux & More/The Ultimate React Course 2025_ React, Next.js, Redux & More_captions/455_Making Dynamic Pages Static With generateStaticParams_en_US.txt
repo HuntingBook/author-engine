@@ -1,0 +1,145 @@
+<v ->Let's see how we can use</v>
+the generateStaticParams function to let Next.js know
+about all the possible values of a dynamic URL segment
+so that we can then export those pages as static pages.
+So as we just learned in the previous lecture,
+Next.js will render the pages
+that correspond to this dynamic URL here in a dynamic way,
+because again, it has no way of knowing
+these different cabin IDs here beforehand, so at build time.
+So therefore, each of these pages
+needs to be built at request time.
+So a new for each new incoming request.
+But let's actually run the page again.
+So npm run dev so that we can look at the page again.
+Now, if we run this one here,
+then we should probably get
+that this cabin should not be found, right?
+Now the thing is that we only have like eight cabins, right?
+So we only really care about eight different IDs.
+So this 89 right here, then here we have 90
+and so on all the way to this 96.
+So for you, those IDs are probably different,
+but what matters is that we only care about these eight IDs.
+And so in a way, we developers actually know
+which IDs we care about,
+so we know them beforehand.
+All we have to do now is to tell Next.js
+about these eight IDs basically.
+And then if Next.js knows
+that it should only pre-render this page here
+with eight different IDs, then it can do that.
+Or in other words, if we tell Next.js
+about the possible set of IDs
+that this dynamic segment here can take here,
+then Next.js will be able to render those eight pages
+as static pages as well.
+And so then all our pages will be static
+and we could then export or we could generate
+the entire site as a static site
+and deploy it very easily
+on any static hosting provider that we want.
+So long story short, let's just do what I just said.
+So what we need to do is to export
+yet another function that Next.js gives us.
+Or actually a function name,
+which Next.js will then recognize.
+And that function is called generateStaticParams.
+And again, this is all about telling Next.js ahead of time,
+which params actually exist here for this page.
+So for this dynamic route.
+So the way we do that
+is of course not by manually writing here,
+89, 90, 91, and so on,
+but instead, we need to actually get those
+because again, for you, they might be different
+and they might even change in the future.
+So maybe at some point we have like 20 cabins,
+and then all of those 20 pages
+should be statically pre-generated.
+And so basically what we're gonna do is to fetch the cabins
+and then read the IDs from there.
+So that's gonna be cabins,
+await get cabin,
+or actually that's get cabins.
+So we want all of them here.
+So this will give us all of the cabins.
+So there's no need to lock that here to the console
+because we already know
+that this will be an array of objects
+and each of those objects will have an ID.
+And so let's just loop over that with a map.
+And then from here, we need to return an object
+with the cabin ID property.
+So let's do that.
+So cabin ID will be equal to cabin.ID.
+Okay, let's just store that here in the variable
+so that we can see it,
+just so it makes a bit more sense.
+Let's store this.
+So let's save that and then we get some error here
+because we actually need to return something from here,
+otherwise that's just not gonna work.
+So we're gonna return that.
+Still get an error.
+So let's just log this to the console here.
+And so here we get that array
+and this actually looks correct.
+So let's read.
+Okay, so all we had to do was actually read here.
+So the required parameter cabin ID
+was not provided as a string.
+So here we need to just convert this to a string.
+So this is right now a number, but it needs to be a string.
+Okay.
+And there we go.
+Let's just check out our logs again,
+just so you can understand exactly what we need to return
+so that you can do this yourself in the future.
+So basically we need to return here an array,
+and then for each of the value,
+in this case of the cabin id,
+we need to return an object which has that name.
+So basically the name of the dynamic segment,
+which here is cabin ID
+simply because that's the name of the folder.
+This one right here.
+So that's cabin ID.
+That's also what we get from the params prop here.
+So params.cabinId.
+And so that's the reason why we need to then return here,
+an object with the property of cabin id
+and then with the corresponding value.
+And so it's these eight IDs
+for which we want to pre-render a static page.
+All right.
+Now here, this is not gonna be very different,
+so it's gonna work just very similarly.
+But if we now,
+and first of all, let's remove this right here.
+So if we quit this here and then run,
+npm run build again,
+so to again see how our routes are actually rendered,
+then that should look different than what we had before.
+And already we see that, Now we have 18 pages.
+So before there it set that we had just 10 pages I remember,
+and now it's 18.
+And so notice how here we have the circle again.
+So this one here now says pre-rendered as static HTML.
+It uses get static props, which is not really the case.
+I guess that's still coming from the old pages router.
+So actually, we used generate static params,
+but what matters here is that now
+all of our routes are pre-rendered.
+So we have no dynamic routes here anymore.
+So if in your own applications,
+you ever have a finite set of values
+for a dynamic segment of a URL,
+it's always a good idea to tell Next.js about those
+by using degenerate static params function.
+Because again, this way,
+this route can then be entirely statically generated,
+which is a lot better for performance.
+So in this case, since all of our routes are now static,
+we can actually do static site generation.
+And so let me show you how we can do that in the next video.

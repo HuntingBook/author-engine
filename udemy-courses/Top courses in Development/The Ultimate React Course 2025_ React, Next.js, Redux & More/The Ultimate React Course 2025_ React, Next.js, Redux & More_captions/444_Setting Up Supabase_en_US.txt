@@ -1,0 +1,211 @@
+<v Presenter>Welcome back.</v>
+So now it's time to get our hotel data into our website.
+And so let's now set up Supabase
+and connect the application to the Supabase database
+that we already have.
+So if you build the Wild Oasis app
+in part four of the course together with me,
+so before this part five,
+then you will already have Supabase set up
+and you'll have these four tables.
+Remember, so that's bookings, cabins, guests,
+and also some settings.
+Now if, for some reason, you skipped that big project,
+then please go back
+to the section called Supabase Crash Course,
+follow the videos there
+where I show you how to set all of this up
+and also how to get some data into these databases,
+like all of these bookings and most importantly, the cabins.
+And then once you're done doing all that,
+you can just come back here, all right?
+But in any case, from now on, I will assume
+that you have this data on Supabase, okay?
+And so what we have to do now
+is to, again, install the Supabase library in this project,
+just like we did in that other project
+so that we can read the data
+from the Supabase database here into our project.
+So right in our lib folder,
+which remember stands for library,
+and it is for JavaScript files
+that are related to our project
+but are not really components or anything like that.
+So let's call this one just supabase.js.
+And so now, as I just mentioned,
+we need to install the right package for that.
+So that's npm install @supabase/supabase.js.
+And now, we can create a Supabase variable here,
+which will then hold the result of creating a client.
+So let's call this one supabase and then createClient,
+which we just import from here.
+And well, for some reason, this used the require JS syntax,
+so that's not what we want.
+So let's just convert that.
+I'm not sure why that happened.
+From...
+Yeah, just like this.
+So here, we need to call this function
+and pass in our Supabase URL and the SUPABASE_KEY.
+Now this time around, we're actually gonna use something
+called environment variables
+to store this Supabase URL and the key
+because Next.js actually comes with built
+and support for environment variables.
+Now if you don't know what environment variables are,
+there are simply some variables that we can set up
+and that are available just to the Node.js environment
+in which the application is running.
+And we usually place them in a separate file
+and then Next.js will load that file
+and grab the variables from there
+and make them available on a special process variable.
+So that sounds a bit confusing.
+And so let's actually do this.
+So right here, outside of everything,
+we need to create a new file,
+which we call .env.local,
+and then here, we can just specify a few key value pairs.
+So let's call the first one SUPABASE_URL.
+And since these are basically constant,
+we use the convention of writing everything
+in uppercase with an underscore instead of a dash.
+All right, and so we grab that here
+from the project settings.
+So down here, in configuration and then API,
+we just grab this one right here
+and just paste that there.
+All right, and then back here,
+that URL is actually the first thing
+that we need to pass into createClient.
+And so as I mentioned earlier,
+that variable is now available in process.env.,
+and then just the name that we created,
+so SUPABASE_URL.
+All right, and then the second one will be the SUPABASE_KEY.
+So let's set that up here as well.
+And so then here, we're going to need that key.
+Just place this placeholder here for now
+because I want to explain something else
+about these environment variables.
+So one key thing about them here,
+is that by default, they will not leak to the browser.
+So they're only really available inside this environment
+where the application is running.
+However, Next.js also allows us
+to make this public to the client.
+And all we need for that is to just prefix the variable
+with NEXT_PUBLIC_,
+more like this,
+and then here just some variable name.
+So this one here will basically leak to the client,
+so to the browser, while these ones
+that do not have NEXT_PUBLIC in front of them,
+are only available in this application again,
+so only here on the server basically.
+Which is really great
+because it allows us to place some sensitive,
+so some secret information here,
+without being worried that they might leak to the browser,
+which would enable some hacker
+or some other malicious actor to get access to them.
+And this brings us to a very important topic.
+So remember how in Supabase,
+we could just use this public key here,
+even on the front end
+without worrying that someone might do something
+to our database that we don't want.
+Because in order to protect our database,
+we would activate row level security, remember that?
+So again, we could simply use this public key here
+on our front end
+without worrying that someone might steal it.
+'Cause even if they were able to steal it,
+they couldn't do anything with it
+because we had row level security enabled.
+And so then only the operations
+that we specifically allow would work.
+Now why am I actually telling you all this?
+Well, let's actually make this here big again
+and check out...
+I think it's here in the policies.
+So for example, in the cabins.
+Remember how we set a row level security policy here
+that only authenticated users have access
+to this cabin's data here,
+and the same thing for bookings and even for all of these.
+So again, only if the user was authenticated,
+only then they could access this data.
+However, that's not really helpful
+for us on this website, right?
+Because we actually want everyone to be able
+to see information on the cabins here
+without being authenticated,
+so without even having created an account and all that.
+So that should be public information right here, okay?
+And so basically we need a way of bypassing
+this row level security policy here
+because we do not want to remove it
+for our other application,
+so the one that we built in part four.
+So long story short, what we want to do here
+is to not use this public key,
+but instead, use this service row key,
+which as it says here,
+has the ability to bypass row level security.
+And again, that is completely fine
+because we can just store this secret key right here
+as an environment variable
+without ever worrying that it will leak to the client.
+All we have to do is to not do this right here,
+but really just placing that key here.
+And so then it will only stay on our server
+where it's secure,
+so where no one has access to.
+And so then we're just fetching the data from the client
+and then rendering those pages.
+And if we need the data on the client as well,
+as you already learned,
+we can just fetch it in a server component as well,
+and then pass it down to a client component as props.
+All right, so we're going to use this one here instead.
+So let's click on Reveal here, then Copy,
+and then you paste it right here.
+And so with this in place, we are now able to fetch
+and really do any operations
+on all of these tables right here.
+So bookings, cabins and so on,
+without any limitations.
+So basically whoever has this key
+has full access to all your data.
+So you need to be very, very careful with it
+and making sure that it doesn't leak to the client.
+And again, that's why we're storing it right here
+in this environment variable.
+And so let's use that here, process.env.SUPABASE_KEY.
+All right, and now all we need to do
+is to export this from here, and then we're done.
+So let's close this and let's go back to our lib folder
+where we then have this data service file.
+And so this is where we need that SUPABASE_KEY.
+And so let's just import, not the SUPABASE_KEY,
+but the Supabase client.
+So as I mentioned earlier,
+here, I already pre-wrote all of these functions here,
+and they are pretty similar to the functions, once again,
+that we already wrote in the first project
+that we did with this data in part four of the course.
+And so there's really no need to write all that again.
+So import supabase.
+Well, that's not what we want.
+Yeah, this is the one, all right?
+And so from now on, this file should work
+and we should now be able to fetch cabins
+and all of this other stuff here
+and even perform some mutations like creating guests
+or creating bookings,
+which will all be doing throughout the rest
+of this course, all right?
+So now we have Supabase nicely set up
+and are ready to start working with this data
+in the next video.

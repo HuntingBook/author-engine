@@ -1,0 +1,182 @@
+<v Jonas>Let's now quickly build</v>
+the guest's reservation page
+so that we can then move on to learn
+more about server actions and how we use them.
+So this right here is the reservations page,
+which is gonna display all the past
+and future reservations that this user has made.
+And we have already pre-written most of the code here,
+but let's just do some small changes.
+And the most important change is that we need of course,
+to fetch all the reservations made by this guest.
+And for that, we already have a function
+right here in the data service.
+So that is called getBookings, I believe.
+Yeah, this one right here.
+And it takes in a guestId
+and will then get all the bookings
+where the guestId is equal to the passed in guestId.
+And so in this situation, what we're gonna do
+is to pass in the guestId of the currently locked in user
+and so that will then get all this user's bookings.
+Now here, they're called bookings and not reservations
+because that's what we call them also here in the table.
+So we don't have a reservations table
+because basically, our reservations are just bookings
+that are unconfirmed.
+And so we need to call them reservations here in the UI
+because they are not really bookings
+because we cannot pay them online.
+So only basically reserving a cabin
+and then once we arrive at the hotel
+or once the guest arrives at the hotel,
+they can then pay and basically then it becomes a booking.
+But this is just a difference between these different names.
+What matters is that basically for us,
+it's not called reservations, but bookings,
+but all in the UI, we just say reservations,
+which makes a bit more sense, I believe,
+for the user who's using this app.
+But anyway, let's then call this getBookings function here
+instead of this empty array of course.
+So await getBookings
+and then here is where we pass in that guestId
+and where do we get that guestId from?
+Well, you guessed that right.
+Again, from the session of the currently logged in user.
+So const session = await auth
+and then here, we just use session.user.guestId.
+So once again, this is the reason why we placed
+that guestId in the session
+in that one central place in the auth.js file.
+Making this an async function here.
+Don't forget that.
+And so I think this component here is done
+because all the logic for actually rendering
+the bookings or the reservations is already here.
+So if there are no bookings, so the length is zero,
+then we render this text that we already have here.
+And otherwise, this unordered list
+where each element is a reservation card.
+And if you haven't placed that yet in the components folder,
+I believe we already did that.
+But yeah, then just come here
+to the starter files in the components folder.
+And there, you should find the reservation card.
+Let's just check this one out.
+So here, everything already looks good, except for here.
+Let's actually use the Next.js image component.
+Importing that as always, Image from 'next/image":
+There we go.
+And here we are again in that situation
+of responsive images,
+which will happen really almost always.
+And so remember that the technique includes setting here,
+the fill property,
+and then, here we already have a parent element.
+But you should then manually create
+a parent element for this image,
+just some div like this that has the relative position
+and then some sizing.
+So in this case, it has a height
+and then an aspect of square, which simply means
+that the aspect ratio is one by one.
+And so then that means that it's gonna be a square.
+So then here we have the object cover as always.
+So which translates to object-fit, set to cover.
+And so these are the pieces that are necessary
+for building these responsive images.
+So we did that many times before.
+So I'm not gonna go into any depth here.
+So I believe this one is done.
+You can as always check out the code for yourself.
+All that's left now
+is that we actually need some reservations to see
+what this is gonna look like.
+Now we don't have a way of creating these reservations
+just yet, at least not here from our website.
+And so let's just fake sums here on superb base.
+So what I want you to do is to take note of your guestId
+and it needs to be yours.
+So not of course, 544,
+but the one that you're currently using
+with your logged in guest.
+So take that. So 544 in my case.
+And then let's just go here to this list of bookings.
+And then we can just change the ID here
+in some of them, like two or three.
+So let's change this here.
+So we need to add a filter.
+So the ID needs to be 544.
+And so then here, we can select that
+and well, I guess now disappear or something.
+Yeah, so it moves all the way to the end.
+So apparently, you cannot manually input the value there,
+but you can do it in a way I just showed you.
+So now I have two bookings here with my own ID.
+Let's just change the dates here a little bit
+because in my case, they're from 2023,
+so I'm gonna change all of them here to 24.
+Otherwise they will be in the past.
+So just make sure you do that as well.
+And while they keep jumping around,
+this is a bit tricky,
+but there we go.
+So now they should be back in the future just to make sure
+that we're on the right ones.
+Yeah, 544.
+So again, make sure to take a few reservations.
+You can take even more, add your guestId to them,
+maybe change the dates or not.
+And then let's see what happens.
+Let's see if they appear here as they should.
+And beautiful.
+So another beautiful page here in our application.
+So once again, I took some time here
+to actually create a really nice design
+so that you end up building something that looks nice
+and doesn't only work.
+Let's just do another one so that we have one in the past.
+So clicking on that.
+So that time, I'm not changing the date.
+And indeed, there we have one in the past.
+Now here, we can already see the next steps
+that we're going to implement.
+So we have an edit button here and a delete button.
+Now before we go do that, let's actually make sure
+that a past reservation can no longer be edited or deleted.
+So that doesn't make much sense.
+So let's come here to the reservation card.
+And I thought I had already done that,
+but apparently, I removed that code here at some point.
+And so inside this div, so we want to keep this div here,
+but then we only want to show this
+and this in the case that the date.
+So that the start date of the reservation,
+so this one here, is not in the past.
+So let's place that into this block here.
+And then we can use a function isPast,
+which I think we're already using here somewhere.
+So yeah, isPast has already been imported from date-fns,
+which is the library package
+that we also already used in the first part of this project.
+So if this is not so the start date,
+if the start date is not in the past,
+then render what we have here.
+And these are two elements.
+So we need to make a little fragment here.
+Yeah, right here.
+Well actually, right here.
+And otherwise, just don't render anything.
+And so with that, then these two operations should disappear
+and bam, they're gone.
+And finally, let's just add here a link instead of that ref.
+But we're gonna check out what this does here
+and why it works this way later.
+Just wanted to immediately make this a link
+so that we are really done with this part.
+So import Link from "next/link";
+and then that should be back to working.
+Beautiful.
+And so let's now move on to the next operation,
+which is gonna be the leading an upcoming reservation.

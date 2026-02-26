@@ -1,0 +1,158 @@
+<v Instructor>So we already optimized fonts</v>
+and some aspects of search engine optimization,
+but by far, the most important thing that always needs
+to be optimized in any website are images.
+And in fact, we can use Next.js to also optimize images.
+And so let's now learn how.
+So optimizing images is hugely important
+because images are always one of the biggest factors
+that contribute to page size.
+So usually, they have huge impacts on loading speeds,
+and therefore, being able to optimize images
+with Next.js is a huge advantage of this framework.
+So to help us doing that, Next.js provides us
+with their own image components that we can use instead
+of the native image or IMG tech.
+So the first image
+that we're gonna optimize here now is this logo.
+So let's start by importing that Image component
+that I just mentioned.
+So that's just Image,
+and then from, next/image.
+And so now, as I just mentioned,
+we can simply swap out this image with the Image component.
+Give it a save, and there we go.
+So in this situation, that's actually all we had to do.
+Now, what this Image component does
+is three important things.
+First of all,
+it will automatically serve correctly sized images
+in modern formats.
+For example, WebP.
+And it will also only do this on demand,
+so only when it's actually necessary.
+Second, the Image component prevents layout shifts
+because it forces us to specify the exact height and width.
+And finally, it also automatically lazy loads images only
+when they actually enter the viewport,
+which is another huge optimization which we get
+for free out of the box
+and which would be a bit more complicated
+to implement ourselves manually.
+So let's just check out the image here,
+just to see what I mentioned by that.
+So for example, here, we now get this srcset here instead
+of the source that we specified,
+which basically optimizes this
+for responsive design,
+serving images in multiple sizes.
+So here we get one with 128 by 128 pixels,
+here, maybe we get another one, and another size.
+Well, not really.
+I mean in this case, this is really a small image,
+so here the gain is not gonna be so huge,
+but later, in other images,
+this actually makes a lot of difference.
+We also see
+that some important other stuff has been added here,
+like the lazy loading, some decoding property, and so on.
+Now, I just talked earlier about preventing layout shifts,
+and so that's why the Image component actually needs us
+to specify the dimensions of the image like this.
+So right here, basically in the JSX.
+If we just did this, then here, we get this error.
+So it's missing the required width property.
+The same is also true for the height.
+Now, all right.
+Now, this is actually only one way
+of using the Image component.
+So the Image component has quite a large
+and actually kind of confusing API.
+So we can use it in many different ways
+with so many different options here.
+This is just the easiest way in which we can do it.
+But let's now explore another one,
+which is where we do not specify the source like this here,
+but instead, we first actually import the image up here,
+and then we use that imported image.
+This way, Next.js will be able to analyze the image first,
+and then we do not need to specify the height and width.
+At least, it is not gonna be mandatory
+and will not cause an error.
+So this is the first way.
+Let's keep that here and just duplicate it.
+But now, as I just mentioned, let's import the image here.
+I'm just gonna call that logo.
+And then here, we can just do it as always.
+So now it's not @.app like we would use earlier,
+but it is in the public folder,
+like this, logo.png.
+Here of course, we're missing the from.
+More like that, and so here, we can now replace that source
+with that logo that we just imported.
+Now, okay.
+So you see this time, we don't get an error,
+as we don't have the height and the width.
+So this still works.
+But now of course, the size is no longer correct,
+but you see that we still get all this stuff right here,
+so you cannot really see it with the hovering here,
+but actually, since we didn't specify the height
+and width, the image hasn't even been resized.
+So notice how the 163 pixels is actually really the size
+of the image.
+So if we open that here,
+well, it doesn't really say, I guess,
+but yeah, that's the actual size of the image.
+And so in this case, it hasn't been resized at all.
+And so let's actually copy that and paste that back here.
+And so now, we are at the same size as before.
+And if we hover this, then here we get that 60 by 60.
+Okay, at least here, let's see what we have on this one.
+So here we have 128 by 128.
+Maybe we add the same here also.
+Actually, yeah.
+But you can explore this here on your own,
+just to see what really happens.
+Now with this, so when we import the logo like this,
+which we call a statically imported image,
+then we can add a few other properties like the quality,
+for example.
+So let's do that.
+So that's another prop we can specify.
+Let's say we just want 10%.
+So that will then probably look pretty bad.
+And yeah, maybe you notice that, so now it looks all blurry.
+Let's put that at 1% here just for fun.
+And yeah, now it looks pretty bad.
+And if we then hover over the image,
+we can see that it's only two kilobyte,
+which is pretty good, but of course, (chuckles)
+we cannot sacrifice the quality so much.
+For example, let's say we want 90%,
+then we get a better quality,
+and of course, also bigger size.
+Now this logo is already pretty small as it is,
+and so let's do 100%.
+I'm not sure what the default here is.
+Maybe that default is less than 100,
+so let's just keep that there at 100%,
+and now we are at 8.5 kilobytes.
+But in any case,
+you can see that this is pretty amazing, right?
+So we have now such an easy way
+of simply determining the quality
+of the image, right here from our code,
+without having to first upload it to some web application
+or to some tool on our computer,
+then run the image through that to optimize it
+or to resize it and doing all that stuff.
+That's always a lot of additional work.
+But in Next.js, we can do all of that automatically,
+so we get it all for free
+with this really nice Image component.
+And again, there are some few different ways
+in which we can use this, and we will explore those
+as we go through the rest of the project.
+But for now, this is the easiest way of using this,
+and just this alone is already a huge gain.

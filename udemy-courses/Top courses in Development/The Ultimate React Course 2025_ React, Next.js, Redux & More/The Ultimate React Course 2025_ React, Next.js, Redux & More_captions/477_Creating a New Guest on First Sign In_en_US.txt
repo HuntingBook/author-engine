@@ -1,0 +1,269 @@
+<v Jonas>All right, so the last step</v>
+in our authentication process
+is to connect a logged in user
+with a certain guest profile in our Supabase database.
+So, right now, users can successfully
+log in and out off our application.
+But nowhere we are actually storing some information
+about each of these possible users, right?
+So, for example, here for the reservations,
+if the user were to make a reservation,
+how would we store in our database
+who actually made that reservation?
+Or here in a guest profile,
+like, how can the user customize this data,
+like this National ID number or their country,
+if we're not currently storing that data anywhere?
+Well, that's where, in our Supabase database,
+this guests table comes into play again.
+So this was one of the four tables
+that we created in our Supabase database way back.
+And so, here, each guests
+is uniquely identified with an email,
+and then they also have a full name and national ID,
+and this nationality and flag.
+So this is the kind of stuff
+that we're later gonna allow the user to customize here.
+And again, this data will have to be stored here
+in this guest table.
+But again, now we need a way to actually connect
+that guest that has just logged in
+with that profile right here.
+So at one of these rows here in this table, right?
+So, basically, what we need to do here
+is that whenever a user signs in,
+we need to check if there is already a guest here
+with that ID in the table.
+And if so, we just store the information,
+like, for example, the guest ID on the session,
+and then from there on,
+our application knows the guest that has been logged in.
+Now, if there isn't any guest in the table yet,
+well, then we just create a new one.
+So, pretty straightforward, right?
+But how can we do that?
+Well, we can specify yet another callback here.
+And this one, one that is called, SignIn.
+So let's just do that, SignIn.
+Now, this callback here actually runs
+before the actual signup process happens.
+And so that means that we can perform
+all kinds of operations here
+that are associated with the signing in process.
+So, it's a bit like middleware, if you think about it.
+It happens after the user has put in their credentials,
+but before they're actually
+like really, really locked into the application.
+So in our case, what we're gonna do here
+is to create a new guest
+when the user signs in for the first time.
+So when there isn't a guest with that email here yet,
+and while if there is one, then we don't do anything here.
+So, actually, for that,
+we already have some functions again in our data service.
+So first, we can get a user or a guest actually.
+So where is that?
+Yeah, so right here.
+So we pass in an email address and then we get a guest.
+And if there is no guest,
+then this will simply return null.
+And we're also not doing any error handling here
+because we're gonna do that in the sign in callback.
+So again, if there is no guest yet,
+then Supabase, what it does by default,
+is to just return null.
+So let's do a try catch block here,
+and we're gonna see in a moment why that is needed.
+And so, let's call that function that we just saw,
+which is, getGuest,
+and then we need it to pass in the email.
+Well, how do we know this email?
+Well, luckily for us,
+this signIn function here, gets passed in some information.
+And so, that is the user, the account, and the profile.
+And I'm just passing in them here
+so that you know about them.
+'Cause here, we actually only need the user.
+So, here we can read the user.email,
+and then we can store this here into some variable,
+let's say, existingGuest,
+and then we also need to make this an async method.
+All right.
+So, if we have a guest, then we are done here.
+Or actually, not yet,
+because in order to move on in the sign in process,
+here, we need to return true if everything went well.
+So it's a little bit like we need to return true or false
+here in the authorized callback.
+So if everything went well here,
+then we need to return true,
+and if not, we return false.
+And so, if some error happens here
+in this getGuest function,
+then we will move to the catch block
+and then we return false.
+And so then the user is not going to become logged in.
+Now, okay?
+So this in itself, is not really that useful,
+because all this is doing
+is to get the guest data about the user
+that is currently trying to log in.
+And so, again, that's not really useful.
+This is only useful in order to know
+if there is already user or not.
+And so, let's say, if there is no existing guest,
+so if existing guest is null, basically,
+then we want to create a new guest.
+And again, for that we have a function down here.
+Yeah, create newGuest where we pass in an object,
+and so that will then get inserted into our database.
+So, here, we're gonna have to match exactly
+the field names that we have here.
+So that's email...
+Well, the national ID we're not gonna have,
+and the nationality,
+but we'll have the full name as well.
+And so that's what we're gonna pass in here.
+So, here, what we want to do
+is then that createGuest like this.
+And here, it is very, very important to await this function,
+because otherwise, this function will just move on
+to true here immediately,
+and then to the next callback that we're gonna define later.
+And so that then won't work
+because the guest will not be created yet.
+But more about that later again.
+So, again, here we now need
+to pass in the email into full name,
+and so we can get that again from user.email,
+and the full name is actually just user.name.
+Now, all right, and this should be it.
+And so we can now test this.
+So make sure that there is no guest yet here
+with your email address.
+And in my case, there isn't.
+And so, let's now sign out, first of all.
+Let's reload just to make sure.
+So the easiest way
+is to just count the number of guests that you have.
+So that's 155 in my case.
+And now, once we log in,
+let's first see if we don't get any error.
+But apparently, that worked just fine.
+And now let's see.
+And indeed, now I got 156.
+So that must be the one that was just created.
+So let's go all the way to the back here.
+And so, this last one right here is the one,
+and it has the ID of 544.
+And this one is actually important
+because it is this ID that we use to create these bookings.
+Remember?
+So each booking has the user ID or the guest.
+Yeah, so it has the guest ID
+as we can see somewhere here, if we make this bigger,
+it has the cabin ID and the guest ID.
+And so this is how we're gonna find
+all the bookings that belong to a certain guest.
+So, we created a new guest for a logged in user
+once they log in for the first time,
+and if they log in again, then no new guest will be created
+because then the guest already exists.
+However, that new ID,
+so that new guest row in the table that has been created,
+still is not anywhere in our application, right?
+So if we go, for example, into this reservations page,
+and if there, we then got the session...
+So let's see.
+So if we got the session similar to what we did here,
+then the results...
+So the session will still not have that guest ID
+even though we're gonna need it.
+Again, we will need it to get all the reservations
+that are associated to the guest.
+We need it to update their profile here,
+like here, so that we get their name, address,
+country, ID number, and so on.
+We're probably also gonna need it in the reservation form.
+And so, all over the place,
+we're going to need the guest ID so that we can again,
+create new reservations,
+see our current reservations,
+and update our profile.
+Now, we could go fetch that ID
+in all those different places manually,
+but we can also do it just in one central place
+by specifying and by writing here yet another callback.
+So let's do that.
+And after that, we'll be done.
+So, that callback is gonna be called the session callback,
+and it runs after the sign in callback,
+and also each time that the session is checked out.
+So, for example, when we call that off function.
+And so, here, we actually get access to the session,
+and so this is the perfect place
+to add the guest ID to that session.
+And this will then make more sense
+once I show you the result of this.
+So, again, here we get access to that session object,
+which is gonna be exactly the same as this one right here.
+And then we also get access to the user itself,
+which I'm not sure why that is
+because we can just get it from the session.
+But again, I'm just placing it there so that you see it.
+And so, let's use again that getGuest function
+that we already used earlier.
+And so, remember, we get it by the user's email.
+So, session.user.email,
+so this will get the guest.
+Of course we need to await, this still,
+and then we can just mutate the session object.
+So we can do, session,
+and then onto the user, we can add the guest ID like this,
+which is gonna be the guest that we just got, dot ID.
+And then we need to return a session here,
+otherwise, the whole thing will be broken.
+Then we get no more session once we call off.
+So this one here is important.
+And so, now we should get the guest ID
+that we're gonna need all over the place in our app,
+just from this place right here.
+So let me just log.
+Not like this.
+So let's log the session to the console
+here in the account page.
+So, right here.
+And so let's see what we get.
+And indeed, beautiful, there is that 544,
+which is our guest ID.
+So now we can use that for performing all the operations
+that I just mentioned.
+All right.
+So, this is our sign up and authentication flow.
+Again, very important
+that you don't forget this "await" right here,
+because otherwise, Auth.js will immediately move on
+to the session callback here.
+And so then, this get guest here will try to get a user
+that hasn't been created here yet.
+So we need to wait for the guest to actually be created.
+And also, unfortunately,
+we cannot do this right here in design and callback,
+because at this point the session hasn't been created yet.
+So it needs to be this two-step process,
+which is a bit confusing,
+so I wish that this was all even simpler but...
+Well, now you know how it works,
+and you can just then always follow it like this.
+All right.
+So, now we're finally ready
+to learn more about server actions,
+which we're gonna need to do new reservations
+to update the guest profile.
+And so we have everything in place now,
+like we have the guest ID inner application
+and the users can log in and out.
+And so, now, we're finally at the point
+where we can implement all these missing features
+using server actions in the next section.
+So take a break and then I meet you back there.

@@ -1,0 +1,926 @@
+WEBVTT
+
+1
+00:00:01.260 --> 00:00:03.480
+<v Jonas>To make our app a bit nicer,</v>
+
+2
+00:00:03.480 --> 00:00:07.473
+let's now build a custom signIn page and signIn button.
+
+3
+00:00:08.820 --> 00:00:11.760
+So the idea is to replace this button here
+
+4
+00:00:11.760 --> 00:00:16.440
+and this page that Auth.js automatically provides for us
+
+5
+00:00:16.440 --> 00:00:20.760
+with our own custom login page, or signIn page.
+
+6
+00:00:20.760 --> 00:00:25.713
+So let's create a route here called Login.
+
+7
+00:00:26.580 --> 00:00:29.523
+Let's close this here, and then for a new route,
+
+8
+00:00:30.540 --> 00:00:32.520
+a new folder.
+
+9
+00:00:32.520 --> 00:00:36.030
+And then we already have a page for that,
+
+10
+00:00:36.030 --> 00:00:39.123
+so let's just drag and drop that there.
+
+11
+00:00:40.260 --> 00:00:43.290
+And of course, we need to change the name
+
+12
+00:00:43.290 --> 00:00:45.453
+to just page.js.
+
+13
+00:00:46.920 --> 00:00:50.550
+Alright, then we also already have a SignInButton,
+
+14
+00:00:50.550 --> 00:00:52.743
+I believe, in our components.
+
+15
+00:00:53.850 --> 00:00:57.600
+So, yeah, this one.
+
+16
+00:00:57.600 --> 00:01:00.270
+And so let's add that here,
+
+17
+00:01:00.270 --> 00:01:03.273
+or, well, need to open the page again.
+
+18
+00:01:07.410 --> 00:01:11.277
+So let's add that SignInButton below this &lt;/h2&gt;,
+
+19
+00:01:14.040 --> 00:01:15.543
+just like this.
+
+20
+00:01:16.500 --> 00:01:18.513
+Okay, and now let's go there.
+
+21
+00:01:21.360 --> 00:01:25.980
+So /login.
+
+22
+00:01:25.980 --> 00:01:27.000
+And so this is the route
+
+23
+00:01:27.000 --> 00:01:29.640
+that we just created with this button.
+
+24
+00:01:29.640 --> 00:01:33.390
+And so this is the page that we want our app to go to
+
+25
+00:01:33.390 --> 00:01:36.750
+whenever the user hits a protected route.
+
+26
+00:01:36.750 --> 00:01:39.720
+Now, right now that is, of course, not happening.
+
+27
+00:01:39.720 --> 00:01:43.683
+So whenever we click here, we go back to that prebuilt page
+
+28
+00:01:43.683 --> 00:01:46.320
+that we saw in the beginning, right?
+
+29
+00:01:46.320 --> 00:01:50.220
+So the question is, how do we tell our authentication
+
+30
+00:01:50.220 --> 00:01:52.260
+that instead of going to this page,
+
+31
+00:01:52.260 --> 00:01:55.230
+we want to go to our custom page?
+
+32
+00:01:55.230 --> 00:01:57.210
+Well, that's actually pretty easy.
+
+33
+00:01:57.210 --> 00:01:59.910
+Right here in Auth.js,
+
+34
+00:01:59.910 --> 00:02:02.160
+all we need to do here is to add another field
+
+35
+00:02:02.160 --> 00:02:06.990
+to our config called pages.
+
+36
+00:02:06.990 --> 00:02:10.320
+And then here, this is yet another object,
+
+37
+00:02:10.320 --> 00:02:12.363
+and so we can create one for a signIn.
+
+38
+00:02:13.740 --> 00:02:17.883
+And then all we have to do is to specify the route.
+
+39
+00:02:20.340 --> 00:02:22.143
+Alright, so let's try that again.
+
+40
+00:02:25.140 --> 00:02:26.610
+Let's go to our main page.
+
+41
+00:02:26.610 --> 00:02:28.710
+Let's even manually reload here.
+
+42
+00:02:28.710 --> 00:02:32.370
+And then as we click the guest area, so /account,
+
+43
+00:02:32.370 --> 00:02:35.430
+we want to get redirected to that login page.
+
+44
+00:02:35.430 --> 00:02:37.263
+And indeed, there it is.
+
+45
+00:02:38.130 --> 00:02:39.030
+Nice.
+
+46
+00:02:39.030 --> 00:02:42.000
+So this was the first step that we needed to do.
+
+47
+00:02:42.000 --> 00:02:43.140
+And now the second step
+
+48
+00:02:43.140 --> 00:02:46.800
+is to actually make this button here do something.
+
+49
+00:02:46.800 --> 00:02:48.540
+So if we click here now, then, of course,
+
+50
+00:02:48.540 --> 00:02:51.690
+nothing's going to happen because we didn't connect this yet
+
+51
+00:02:51.690 --> 00:02:54.033
+with the authentication flow itself.
+
+52
+00:02:55.170 --> 00:02:58.560
+Now we can keep that entire authentication flow
+
+53
+00:02:58.560 --> 00:03:02.580
+on the server and not have client-side authentication.
+
+54
+00:03:02.580 --> 00:03:06.450
+And so this is gonna give the user a much better experience.
+
+55
+00:03:06.450 --> 00:03:08.280
+And in order to implement that,
+
+56
+00:03:08.280 --> 00:03:11.730
+we can just export two more functions here
+
+57
+00:03:11.730 --> 00:03:14.160
+from this next auth.
+
+58
+00:03:14.160 --> 00:03:16.980
+So we're already exporting the GET and POST handlers,
+
+59
+00:03:16.980 --> 00:03:19.050
+and the auth function that we use
+
+60
+00:03:19.050 --> 00:03:21.870
+to always retrieve the current session.
+
+61
+00:03:21.870 --> 00:03:24.753
+And beside those, we can also export signIn.
+
+62
+00:03:26.198 --> 00:03:28.080
+And so this signIn function,
+
+63
+00:03:28.080 --> 00:03:31.260
+we can then basically call from this button.
+
+64
+00:03:31.260 --> 00:03:32.730
+So by clicking that button.
+
+65
+00:03:32.730 --> 00:03:35.970
+And also for the next lecture,
+
+66
+00:03:35.970 --> 00:03:40.970
+let's immediately also export your the signOut function.
+
+67
+00:03:41.070 --> 00:03:44.790
+Alright, and now all we need to do is to somehow connect
+
+68
+00:03:44.790 --> 00:03:46.343
+this signIn with the SignInButton.
+
+69
+00:03:49.380 --> 00:03:51.000
+Now remember how I mentioned
+
+70
+00:03:51.000 --> 00:03:54.420
+that this entire flow is gonna stay on the server,
+
+71
+00:03:54.420 --> 00:03:56.580
+and so therefore this SignInButton
+
+72
+00:03:56.580 --> 00:04:00.240
+cannot be a client component.
+
+73
+00:04:00.240 --> 00:04:03.060
+And so since this is a server component,
+
+74
+00:04:03.060 --> 00:04:06.840
+we actually cannot do on this button like this.
+
+75
+00:04:06.840 --> 00:04:08.790
+So we cannot use the onClick
+
+76
+00:04:08.790 --> 00:04:11.610
+because we cannot have any interactivity
+
+77
+00:04:11.610 --> 00:04:13.860
+in a server component.
+
+78
+00:04:13.860 --> 00:04:15.600
+So instead, what we need to do
+
+79
+00:04:15.600 --> 00:04:18.480
+is to create something called a server action.
+
+80
+00:04:18.480 --> 00:04:21.840
+And we've talked about server actions many times before,
+
+81
+00:04:21.840 --> 00:04:25.620
+and we're not really gonna go into what they are just yet.
+
+82
+00:04:25.620 --> 00:04:29.070
+But basically they allow us to add interactivity
+
+83
+00:04:29.070 --> 00:04:33.180
+also to server components, and usually to forms.
+
+84
+00:04:33.180 --> 00:04:36.570
+So the idea is to connect a server action with a form.
+
+85
+00:04:36.570 --> 00:04:38.070
+And then in this case,
+
+86
+00:04:38.070 --> 00:04:40.710
+all that form will contain is this button.
+
+87
+00:04:40.710 --> 00:04:42.510
+So then once we click that button,
+
+88
+00:04:42.510 --> 00:04:44.310
+the form will be submitted.
+
+89
+00:04:44.310 --> 00:04:48.360
+Let's actually start by writing that form tag here.
+
+90
+00:04:48.360 --> 00:04:52.140
+So basically just wrapping the button in the form.
+
+91
+00:04:52.140 --> 00:04:54.270
+And again, once the button will be clicked,
+
+92
+00:04:54.270 --> 00:04:56.940
+then the form will automatically get submitted.
+
+93
+00:04:56.940 --> 00:05:01.110
+And what will happen once that submission is happening
+
+94
+00:05:01.110 --> 00:05:04.740
+is what we pass into the action prop here.
+
+95
+00:05:04.740 --> 00:05:07.260
+So here we can now pass in a special function
+
+96
+00:05:07.260 --> 00:05:10.350
+which, again, is called a server action.
+
+97
+00:05:10.350 --> 00:05:11.760
+Now there's multiple places
+
+98
+00:05:11.760 --> 00:05:14.193
+in which we can define a server action,
+
+99
+00:05:15.330 --> 00:05:17.520
+but the best and most common one
+
+100
+00:05:17.520 --> 00:05:20.670
+is to create a file actions.js
+
+101
+00:05:20.670 --> 00:05:22.590
+and then define them in there.
+
+102
+00:05:22.590 --> 00:05:24.423
+So let's create that new file here,
+
+103
+00:05:25.890 --> 00:05:28.380
+actions.js.
+
+104
+00:05:28.380 --> 00:05:30.810
+And the first thing that we need to add to this file
+
+105
+00:05:30.810 --> 00:05:35.810
+that contains our server actions is "use server."
+
+106
+00:05:35.970 --> 00:05:38.790
+And once again, I'm not gonna go into why
+
+107
+00:05:38.790 --> 00:05:41.460
+and what this is here at this point.
+
+108
+00:05:41.460 --> 00:05:43.050
+So I'm sorry that (laughs) I need to jump
+
+109
+00:05:43.050 --> 00:05:44.310
+a little bit ahead here,
+
+110
+00:05:44.310 --> 00:05:46.110
+but we need the server actions
+
+111
+00:05:46.110 --> 00:05:49.470
+in order to implement the off-flow on the server.
+
+112
+00:05:49.470 --> 00:05:51.090
+But once we're done with this section,
+
+113
+00:05:51.090 --> 00:05:53.940
+then we're really gonna go into these server actions
+
+114
+00:05:53.940 --> 00:05:56.880
+because they are a fundamentally important part
+
+115
+00:05:56.880 --> 00:05:59.820
+of the whole React server architecture.
+
+116
+00:05:59.820 --> 00:06:02.160
+So for now, just follow (laughs) basically
+
+117
+00:06:02.160 --> 00:06:06.390
+what I'm doing here and use the "use server" directive.
+
+118
+00:06:06.390 --> 00:06:08.760
+And then from here we just export
+
+119
+00:06:08.760 --> 00:06:11.163
+a bunch of async functions.
+
+120
+00:06:13.860 --> 00:06:16.653
+So this one, let's call it the signInAction.
+
+121
+00:06:20.727 --> 00:06:22.680
+And so all this one is gonna do
+
+122
+00:06:22.680 --> 00:06:25.890
+is to call that signIn function
+
+123
+00:06:25.890 --> 00:06:30.300
+that we exported earlier here from Auth.js.
+
+124
+00:06:30.300 --> 00:06:33.000
+So again, we cannot just call this function
+
+125
+00:06:33.000 --> 00:06:35.190
+directly in the button here
+
+126
+00:06:35.190 --> 00:06:39.120
+because this is a server component and needs to stay one.
+
+127
+00:06:39.120 --> 00:06:41.190
+And so we cannot use onClick here,
+
+128
+00:06:41.190 --> 00:06:44.910
+and therefore we use that function in the action.
+
+129
+00:06:44.910 --> 00:06:48.420
+But that, again, should happen right here in this file.
+
+130
+00:06:48.420 --> 00:06:49.620
+So we basically need to create
+
+131
+00:06:49.620 --> 00:06:51.990
+this intermediary function right here,
+
+132
+00:06:51.990 --> 00:06:54.630
+which is the server action.
+
+133
+00:06:54.630 --> 00:06:58.950
+But anyway, now here we can use this signIn function.
+
+134
+00:06:58.950 --> 00:07:01.320
+And the first argument that this one needs,
+
+135
+00:07:01.320 --> 00:07:05.040
+as we can actually see here, is the name of the provider.
+
+136
+00:07:05.040 --> 00:07:08.910
+And the name of the provider is simply called Google.
+
+137
+00:07:08.910 --> 00:07:13.260
+Now, we could also get this here dynamically.
+
+138
+00:07:13.260 --> 00:07:15.543
+Let's just delete all of this.
+
+139
+00:07:16.950 --> 00:07:21.950
+So 3000/, remember, api/
+
+140
+00:07:23.988 --> 00:07:27.450
+auth/providers.
+
+141
+00:07:27.450 --> 00:07:31.290
+So if we had multiple providers, then here...
+
+142
+00:07:31.290 --> 00:07:33.300
+Well, now we have an error.
+
+143
+00:07:33.300 --> 00:07:34.983
+That's why we cannot see that.
+
+144
+00:07:37.830 --> 00:07:39.480
+Let me just comment this one here out.
+
+145
+00:07:39.480 --> 00:07:41.490
+But, of course, you don't have to do this.
+
+146
+00:07:41.490 --> 00:07:43.620
+And so, yeah, here we have basically a list
+
+147
+00:07:43.620 --> 00:07:45.030
+of all our providers.
+
+148
+00:07:45.030 --> 00:07:47.700
+And so here we are now using this one.
+
+149
+00:07:47.700 --> 00:07:49.620
+So we need to use this name right here.
+
+150
+00:07:49.620 --> 00:07:50.820
+But if you had multiple,
+
+151
+00:07:50.820 --> 00:07:52.920
+then you could also loop over these
+
+152
+00:07:52.920 --> 00:07:54.450
+different provider names.
+
+153
+00:07:54.450 --> 00:07:56.760
+So to make this a bit more dynamic.
+
+154
+00:07:56.760 --> 00:07:58.980
+But here we only have one provider,
+
+155
+00:07:58.980 --> 00:08:01.890
+so we're just gonna do this manually.
+
+156
+00:08:01.890 --> 00:08:03.690
+So we just write Google in there.
+
+157
+00:08:03.690 --> 00:08:05.850
+And then as the second argument,
+
+158
+00:08:05.850 --> 00:08:09.180
+we can pass in an object of some options.
+
+159
+00:08:09.180 --> 00:08:12.753
+And the one we want to specify is the redirectTo.
+
+160
+00:08:14.958 --> 00:08:18.360
+And so what's gonna happen is that we want the login
+
+161
+00:08:18.360 --> 00:08:22.050
+to then redirect to the account page
+
+162
+00:08:22.050 --> 00:08:24.450
+as soon as it has been successful.
+
+163
+00:08:24.450 --> 00:08:27.390
+So when the user successfully logs in
+
+164
+00:08:27.390 --> 00:08:28.740
+to the Google provider,
+
+165
+00:08:28.740 --> 00:08:31.320
+they will get redirected to our account,
+
+166
+00:08:31.320 --> 00:08:33.963
+which is, again, that protected page.
+
+167
+00:08:35.070 --> 00:08:38.580
+And now all we have to do is to import that right here.
+
+168
+00:08:38.580 --> 00:08:40.147
+So signInAction.
+
+169
+00:08:43.110 --> 00:08:45.060
+And that's actually it.
+
+170
+00:08:45.060 --> 00:08:47.643
+So this will work on the server just fine.
+
+171
+00:08:48.690 --> 00:08:49.533
+So let's see.
+
+172
+00:08:51.750 --> 00:08:54.330
+And so this is now doing its work in the background,
+
+173
+00:08:54.330 --> 00:08:58.470
+and, beautiful, there we are back logged in.
+
+174
+00:08:58.470 --> 00:09:01.260
+Now here, I think we still have this name hardcoded.
+
+175
+00:09:01.260 --> 00:09:06.260
+I just remembered that, so let's change that.
+
+176
+00:09:06.469 --> 00:09:10.590
+(laughs) Of course, in my case, it's gonna stay Jonas,
+
+177
+00:09:10.590 --> 00:09:12.600
+but for you it should then change.
+
+178
+00:09:12.600 --> 00:09:14.550
+Now where is that?
+
+179
+00:09:14.550 --> 00:09:19.550
+We already are starting to get too many components here.
+
+180
+00:09:21.000 --> 00:09:23.370
+So let's see, if we just wrote this,
+
+181
+00:09:23.370 --> 00:09:25.200
+then it would be X.
+
+182
+00:09:25.200 --> 00:09:29.973
+But now let's get our name actually from the auth function.
+
+183
+00:09:31.650 --> 00:09:35.260
+So let's session=await
+
+184
+00:09:36.120 --> 00:09:38.130
+and then the auth function.
+
+185
+00:09:38.130 --> 00:09:40.500
+And of course, we then need to make this
+
+186
+00:09:40.500 --> 00:09:42.603
+an async function as well.
+
+187
+00:09:44.190 --> 00:09:46.060
+And then here we should get that name
+
+188
+00:09:47.700 --> 00:09:51.327
+at session.user.name.
+
+189
+00:09:55.620 --> 00:09:57.780
+And here we don't even need optional chaining
+
+190
+00:09:57.780 --> 00:10:00.750
+in order to check if the user even exists
+
+191
+00:10:00.750 --> 00:10:03.480
+because we can only be on this page
+
+192
+00:10:03.480 --> 00:10:06.033
+if there is actually an active session.
+
+193
+00:10:07.470 --> 00:10:08.850
+So let's see.
+
+194
+00:10:08.850 --> 00:10:11.010
+Yeah, there is the name back.
+
+195
+00:10:11.010 --> 00:10:13.923
+Now maybe let's get just the first name.
+
+196
+00:10:15.330 --> 00:10:17.430
+So firstName,
+
+197
+00:10:17.430 --> 00:10:19.230
+I'm just doing this here on the fly,
+
+198
+00:10:20.850 --> 00:10:22.293
+so we don't need this.
+
+199
+00:10:23.940 --> 00:10:28.867
+So that should be .split at the space.
+
+200
+00:10:30.360 --> 00:10:33.490
+And then we just take the first element of that
+
+201
+00:10:36.240 --> 00:10:40.110
+and then, yeah, nice.
+
+202
+00:10:40.110 --> 00:10:44.553
+So yet another important part of our application is working.
+
+203
+00:10:47.010 --> 00:10:49.290
+Let's just add some metadata here as well,
+
+204
+00:10:49.290 --> 00:10:52.140
+another thing I just remembered.
+
+205
+00:10:52.140 --> 00:10:56.043
+So that's actually export const metadata,
+
+206
+00:10:58.170 --> 00:11:02.673
+enter title, let's call it Login.
+
+207
+00:11:03.570 --> 00:11:08.280
+Alright, so what we did here was to first create this page
+
+208
+00:11:08.280 --> 00:11:10.170
+and add this button.
+
+209
+00:11:10.170 --> 00:11:13.140
+Then in order to connect our authentication flow
+
+210
+00:11:13.140 --> 00:11:15.750
+with this new custom page,
+
+211
+00:11:15.750 --> 00:11:19.230
+so to let Auth.js know about this page,
+
+212
+00:11:19.230 --> 00:11:22.950
+we added it here into this pages field.
+
+213
+00:11:22.950 --> 00:11:25.350
+And then we needed to export the signIn function
+
+214
+00:11:25.350 --> 00:11:26.820
+and signOut function
+
+215
+00:11:26.820 --> 00:11:29.460
+so that we can then do the signIn flow
+
+216
+00:11:29.460 --> 00:11:31.410
+entirely on the server.
+
+217
+00:11:31.410 --> 00:11:34.530
+And so since we were on the server,
+
+218
+00:11:34.530 --> 00:11:37.890
+then here in this button, we could not use the onClick prop
+
+219
+00:11:37.890 --> 00:11:40.890
+because, again, this should be a server component.
+
+220
+00:11:40.890 --> 00:11:44.400
+And so instead, we did a quick form action right here
+
+221
+00:11:44.400 --> 00:11:46.140
+in actions.js.
+
+222
+00:11:46.140 --> 00:11:47.760
+And by using this use server,
+
+223
+00:11:47.760 --> 00:11:49.590
+this function here will always,
+
+224
+00:11:49.590 --> 00:11:52.380
+always only be called on the server.
+
+225
+00:11:52.380 --> 00:11:54.390
+It's never gonna leak to the client.
+
+226
+00:11:54.390 --> 00:11:58.980
+And so that's a key insight about these server actions.
+
+227
+00:11:58.980 --> 00:12:02.610
+And so then this is just working, even on the server,
+
+228
+00:12:02.610 --> 00:12:06.453
+without the interactivity coming from the client.
+
+229
+00:12:07.620 --> 00:12:09.780
+Alright, so let's close that up,
+
+230
+00:12:09.780 --> 00:12:12.270
+and then in the next lecture
+
+231
+00:12:12.270 --> 00:12:15.243
+let's make the signOut button here work as well.
+

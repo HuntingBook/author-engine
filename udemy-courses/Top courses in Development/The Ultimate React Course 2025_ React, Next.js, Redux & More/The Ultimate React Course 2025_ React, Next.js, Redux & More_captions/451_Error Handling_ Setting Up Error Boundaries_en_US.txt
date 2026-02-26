@@ -1,0 +1,169 @@
+<v Narrator>So now that our website is working,</v>
+for the most part,
+at least when it comes to rendering some data
+about cabins or about the hotel itself,
+let's turn our attention to some simple error handling
+and in particular, to setting up a global error boundary.
+So let's say that we manually attempt to go to some URL
+with an ID that doesn't exist.
+So that might happen, for example,
+if we change all of the URLs,
+or all of the IDs of the cabins,
+but some user then still has, for example,
+this old URL bookmarked and then they go here,
+and then they will be greeted with this error.
+Because this cabin here does of course not exist
+with this ID,
+so this becomes null and then we cannot destructure.
+So we get actually an error right here
+in the generate metadata function.
+But if not here, then we would also get it somewhere else.
+Now, this one is actually more of a Not Found error,
+which we're gonna deal with later.
+So let's maybe generate another error here.
+So this is one type of error that we could see,
+but there could also be something simpler.
+For example, let's say that for some reason,
+the developer thinks that here we don't have max capacity,
+but instead that capacity is an object like this.
+And then on there we just read the max property.
+Well, don't know why that changed back.
+So let's say that we have this.
+So this of course will then create an error
+because capacity.max doesn't exist,
+and so then we cannot read the max property from there.
+Now of course this error would be caught immediately
+during development,
+but some bug like this could make it into another part
+of our application and could not be found by us.
+And so then maybe at some point,
+the user of our app would get a screen like this,
+which looks really bad.
+I mean, this actually only appears in development.
+So in production, the error screen would look different,
+but still, it wouldn't be what we want to show the user.
+And so instead what we want
+is to set up a global error boundary.
+And so that will then automatically wrap
+the entire application into a React error boundary.
+So very similar to the error boundary
+that we actually set up manually
+in another app earlier in the course.
+But here, everything is gonna happen kind of automatically.
+All we have to do is to use yet another convention file,
+called Error.js.
+So let's create that here again in the root app folder.
+Error.js.
+Now, right, now, of course you don't have anything here,
+but I actually already have something here
+in the starter files.
+So yeah, let's actually grab all of this code here.
+Could even have used the entire file.
+But anyway, let's do it like this.
+And now one important thing to note about this
+is that the error boundary actually needs
+to always be a client component.
+So we need to place the use client direct to here
+because this error component here,
+which again could be named anything,
+but error makes sense here.
+So this will get the error object itself,
+plus a function that we can call
+to reset the error boundary.
+And so that clicking, so that action basically,
+is something interactive,
+which can only happen in a client component.
+So let's accept these two things, error and reset.
+And if we reload now, then let's see, yeah,
+let's just reload once again manually here.
+And so then we get Something Went Wrong.
+Now, right, now here we didn't have this error.
+And so let's replace that with the actual error message.
+So error.message.
+So capacity is not defined.
+That's a bit better, at least for us developers.
+Then here on this button,
+we can simply specify the onClick handler,
+which will then call the reset function.
+This is more gonna be like a reload,
+which in this case doesn't do anything,
+but in other situations it might.
+You can copy paste this error boundary
+that we just created here
+and place it into any Next.js applications
+that you're gonna build in the future.
+So again, clicking here is not gonna do much.
+Maybe we should rather redirect the user back
+to the homepage here, but well, nevermind.
+Let's just leave it like this.
+Here, the user can always go back manually.
+What matters is that we have a nice error message
+that is embedded here in our own website,
+and has the same styling as the rest of the page.
+Now, as with all these other files like layout.js
+or loading.js, we could also have multiple error boundaries,
+even deeper here in our structure.
+So basically, having nested error boundaries.
+And then of course the closest one would be shown.
+But in a simple application like this,
+that's not necessary at all.
+Just keep in mind something that I think I mentioned
+when we manually set up an error boundary earlier
+is that this works for all errors and exceptions
+that happen anywhere in the app, but only in rendering.
+So any errors that will happen in callback functions
+will actually not be caught by a React error boundary.
+All right? So something to keep in mind.
+So only rendering errors will be caught right here.
+Another important thing, and just to finish here,
+is that this Error.js boundary does not catch errors
+that might happen in the root layout.
+So in this root layout that we have here.
+So in this layout we might, for example,
+also be fetching data,
+which is something perfectly fine, which we could do.
+There's nothing stopping us from doing that,
+because this is just another server component.
+But if that data fetching would create some error,
+then our error boundary would not catch that.
+If we still wanted to catch any errors,
+even if they are in the root layout,
+then we would need to create a file called global-error.js.
+And so that will then actually replace the entire layout.
+So even the root layout will then be gone.
+So the idea behind that is pretty similar,
+but the global error also needs to define its own HTML
+and body text, just like the root layout,
+because again, these will then be gone,
+and so therefore then we need to place them
+in that global-error.js.
+But in this case, we really don't need that.
+And so there's no need for creating that file right here.
+And as always, if you want to know more about this,
+you can just go check out the documentation
+for all these conventions.
+I think there's actually one page
+which contains really all of that.
+I'm not sure if that is this page right here.
+Yeah, but it actually is.
+So this project structure here contains
+all the different files that we can create.
+So all the routing conventions like,
+so here it is, global error or just error.
+And here you see that we have some other ones
+that we're not even going to use,
+like default, template, route.
+And yeah, so here is that dynamic route segment
+that we learned about earlier.
+And we can even go more crazy with that like this.
+And yeah, you can check out all this if you want,
+but for now we're just gonna move on to the next lecture,
+which is another one about error handling,
+in which we're gonna talk about these Not Found errors.
+Basically something like this.
+So let's see what we got here.
+Yeah, so that error that we also saw earlier,
+but here in this case,
+it makes more sense to display that This Page Was Not Found.
+And so let me show you how to do that
+right in the next lecture.

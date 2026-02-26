@@ -1,0 +1,116 @@
+<v Jonas>So the page that we server-side rendered</v>
+in the previous lecture doesn't really work at this point
+because it's not interactive yet,
+so the button doesn't do anything when we click it.
+And so let's now see how we can fix that
+by learning about a concept that is essential
+to server-side rendering,
+and that concept is called hydration.
+So let's say that we have a React app
+with its React component tree
+that we want to render on the server.
+So this app is typically written
+using something like Next.js.
+And so using Next.js,
+we basically render out our app
+as server-side rendered HTML markup.
+Now, of course, this is a huge oversimplification
+because there is a lot more stuff that's gonna be generated,
+but it works well enough to understand this mental model.
+So anyway, it's this HTML that is then sent to the client,
+and then, of course,
+rendered in the browser as a webpage,
+so just like we talked about in our first video
+on server-side rendering.
+Back then, we also learned that at this point in time,
+we have the largest content paint event
+where all the content that's relevant
+to the user has been painted on the screen, right?
+However, at this point,
+the website which resulted from our initial React app
+is not interactive,
+so just like we saw at the end of the previous lecture.
+So it doesn't work like the React app that we started with
+because it is just HTML.
+And so that's where the process
+of hydration comes into play.
+So in simple terms,
+in the context of server-side rendering a React app,
+hydration is the process that adds back the interactivity
+and the event handlers that the initial React app had
+but that were lost in the process
+of server-side rendering it.
+So again, rendering HTML on the server
+will remove all the interactivity from the React app
+and will generate only the markup itself.
+So that's why we need hydration to give back
+that interactivity to our rendered HTML webpage.
+And the perfect analogy here
+is that hydration is like watering the dry HTML
+or the dry DOM with the water of interactivity
+and event handlers.
+Essentially, the idea is to make the render to webpage work
+exactly like the React app that we started with,
+and here is how that works.
+So the HTML page
+that we got on the client will also download
+the React bundle of our initial React app,
+and it's this bundle
+that will then hydrate the rendered static DOM
+of our webpage.
+So in this process,
+React will build back the component tree on the client
+and will compare it to the actual server-side rendered DOM
+that's currently on the page.
+And if they match, so if they produce the exact same DOM,
+then React will simply adopt the existing DOM
+and attach all event handlers and fire off existing effects.
+So again, instead of creating brand new DOM elements,
+which can take a long time,
+in hydration, React simply attempts
+to adopt the already existing DOM.
+So basically, if we think about this,
+hydration simply continues
+and also finishes the process of server-side rendering
+so that in the end,
+we have the exact same React app that we started with
+but now on the client.
+Then after this whole process has finished,
+the page becomes interactive,
+which is another important metric for page performance.
+Now remember how I said earlier
+that this process only works
+when the existing server rendered DOM
+fits exactly to the DOM
+that React would output on the client.
+That's because hydration can take a few seconds,
+and if there were differences between the two DOMs,
+then the page content would change
+after hydration finishes,
+which would be a pretty bad user experience.
+Therefore, if there is actually a mismatch
+between the page that we have
+and the page that client-side React thinks
+that we should have,
+we get something called an hydration error.
+Now these errors are not very common,
+and we usually do not need to worry
+about hydration problems,
+but sometimes you do see an error in Next.js,
+and so then it's nice to know what might have gone wrong.
+So the most common cases for hydration errors
+include incorrect nesting of HTML elements.
+For example, like using a diff inside a paragraph,
+rendering different data on the server and on the client,
+using APIs or variables
+that exist only in the browser,
+like window or local storage,
+incorrect use of side effects, and so on.
+Now this is just a conceptual overview of what hydration is
+and how it works.
+So it's not exactly how hydration works in Next.js,
+especially with the new app Router.
+But anyway, with this new knowledge,
+let's go back to our small server-side rendering experiment
+and implement hydration manually
+by using React's hydration APIs.

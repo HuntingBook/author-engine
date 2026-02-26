@@ -1,0 +1,231 @@
+<v Jonas>To make our app a bit nicer,</v>
+let's now build a custom signIn page and signIn button.
+So the idea is to replace this button here
+and this page that Auth.js automatically provides for us
+with our own custom login page, or signIn page.
+So let's create a route here called Login.
+Let's close this here, and then for a new route,
+a new folder.
+And then we already have a page for that,
+so let's just drag and drop that there.
+And of course, we need to change the name
+to just page.js.
+Alright, then we also already have a SignInButton,
+I believe, in our components.
+So, yeah, this one.
+And so let's add that here,
+or, well, need to open the page again.
+So let's add that SignInButton below this &lt;/h2&gt;,
+just like this.
+Okay, and now let's go there.
+So /login.
+And so this is the route
+that we just created with this button.
+And so this is the page that we want our app to go to
+whenever the user hits a protected route.
+Now, right now that is, of course, not happening.
+So whenever we click here, we go back to that prebuilt page
+that we saw in the beginning, right?
+So the question is, how do we tell our authentication
+that instead of going to this page,
+we want to go to our custom page?
+Well, that's actually pretty easy.
+Right here in Auth.js,
+all we need to do here is to add another field
+to our config called pages.
+And then here, this is yet another object,
+and so we can create one for a signIn.
+And then all we have to do is to specify the route.
+Alright, so let's try that again.
+Let's go to our main page.
+Let's even manually reload here.
+And then as we click the guest area, so /account,
+we want to get redirected to that login page.
+And indeed, there it is.
+Nice.
+So this was the first step that we needed to do.
+And now the second step
+is to actually make this button here do something.
+So if we click here now, then, of course,
+nothing's going to happen because we didn't connect this yet
+with the authentication flow itself.
+Now we can keep that entire authentication flow
+on the server and not have client-side authentication.
+And so this is gonna give the user a much better experience.
+And in order to implement that,
+we can just export two more functions here
+from this next auth.
+So we're already exporting the GET and POST handlers,
+and the auth function that we use
+to always retrieve the current session.
+And beside those, we can also export signIn.
+And so this signIn function,
+we can then basically call from this button.
+So by clicking that button.
+And also for the next lecture,
+let's immediately also export your the signOut function.
+Alright, and now all we need to do is to somehow connect
+this signIn with the SignInButton.
+Now remember how I mentioned
+that this entire flow is gonna stay on the server,
+and so therefore this SignInButton
+cannot be a client component.
+And so since this is a server component,
+we actually cannot do on this button like this.
+So we cannot use the onClick
+because we cannot have any interactivity
+in a server component.
+So instead, what we need to do
+is to create something called a server action.
+And we've talked about server actions many times before,
+and we're not really gonna go into what they are just yet.
+But basically they allow us to add interactivity
+also to server components, and usually to forms.
+So the idea is to connect a server action with a form.
+And then in this case,
+all that form will contain is this button.
+So then once we click that button,
+the form will be submitted.
+Let's actually start by writing that form tag here.
+So basically just wrapping the button in the form.
+And again, once the button will be clicked,
+then the form will automatically get submitted.
+And what will happen once that submission is happening
+is what we pass into the action prop here.
+So here we can now pass in a special function
+which, again, is called a server action.
+Now there's multiple places
+in which we can define a server action,
+but the best and most common one
+is to create a file actions.js
+and then define them in there.
+So let's create that new file here,
+actions.js.
+And the first thing that we need to add to this file
+that contains our server actions is "use server."
+And once again, I'm not gonna go into why
+and what this is here at this point.
+So I'm sorry that (laughs) I need to jump
+a little bit ahead here,
+but we need the server actions
+in order to implement the off-flow on the server.
+But once we're done with this section,
+then we're really gonna go into these server actions
+because they are a fundamentally important part
+of the whole React server architecture.
+So for now, just follow (laughs) basically
+what I'm doing here and use the "use server" directive.
+And then from here we just export
+a bunch of async functions.
+So this one, let's call it the signInAction.
+And so all this one is gonna do
+is to call that signIn function
+that we exported earlier here from Auth.js.
+So again, we cannot just call this function
+directly in the button here
+because this is a server component and needs to stay one.
+And so we cannot use onClick here,
+and therefore we use that function in the action.
+But that, again, should happen right here in this file.
+So we basically need to create
+this intermediary function right here,
+which is the server action.
+But anyway, now here we can use this signIn function.
+And the first argument that this one needs,
+as we can actually see here, is the name of the provider.
+And the name of the provider is simply called Google.
+Now, we could also get this here dynamically.
+Let's just delete all of this.
+So 3000/, remember, api/
+auth/providers.
+So if we had multiple providers, then here...
+Well, now we have an error.
+That's why we cannot see that.
+Let me just comment this one here out.
+But, of course, you don't have to do this.
+And so, yeah, here we have basically a list
+of all our providers.
+And so here we are now using this one.
+So we need to use this name right here.
+But if you had multiple,
+then you could also loop over these
+different provider names.
+So to make this a bit more dynamic.
+But here we only have one provider,
+so we're just gonna do this manually.
+So we just write Google in there.
+And then as the second argument,
+we can pass in an object of some options.
+And the one we want to specify is the redirectTo.
+And so what's gonna happen is that we want the login
+to then redirect to the account page
+as soon as it has been successful.
+So when the user successfully logs in
+to the Google provider,
+they will get redirected to our account,
+which is, again, that protected page.
+And now all we have to do is to import that right here.
+So signInAction.
+And that's actually it.
+So this will work on the server just fine.
+So let's see.
+And so this is now doing its work in the background,
+and, beautiful, there we are back logged in.
+Now here, I think we still have this name hardcoded.
+I just remembered that, so let's change that.
+(laughs) Of course, in my case, it's gonna stay Jonas,
+but for you it should then change.
+Now where is that?
+We already are starting to get too many components here.
+So let's see, if we just wrote this,
+then it would be X.
+But now let's get our name actually from the auth function.
+So let's session=await
+and then the auth function.
+And of course, we then need to make this
+an async function as well.
+And then here we should get that name
+at session.user.name.
+And here we don't even need optional chaining
+in order to check if the user even exists
+because we can only be on this page
+if there is actually an active session.
+So let's see.
+Yeah, there is the name back.
+Now maybe let's get just the first name.
+So firstName,
+I'm just doing this here on the fly,
+so we don't need this.
+So that should be .split at the space.
+And then we just take the first element of that
+and then, yeah, nice.
+So yet another important part of our application is working.
+Let's just add some metadata here as well,
+another thing I just remembered.
+So that's actually export const metadata,
+enter title, let's call it Login.
+Alright, so what we did here was to first create this page
+and add this button.
+Then in order to connect our authentication flow
+with this new custom page,
+so to let Auth.js know about this page,
+we added it here into this pages field.
+And then we needed to export the signIn function
+and signOut function
+so that we can then do the signIn flow
+entirely on the server.
+And so since we were on the server,
+then here in this button, we could not use the onClick prop
+because, again, this should be a server component.
+And so instead, we did a quick form action right here
+in actions.js.
+And by using this use server,
+this function here will always,
+always only be called on the server.
+It's never gonna leak to the client.
+And so that's a key insight about these server actions.
+And so then this is just working, even on the server,
+without the interactivity coming from the client.
+Alright, so let's close that up,
+and then in the next lecture
+let's make the signOut button here work as well.

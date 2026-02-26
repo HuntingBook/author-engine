@@ -1,0 +1,630 @@
+WEBVTT
+
+1
+00:00:01.470 --> 00:00:03.630
+<v Jonas>So the first interaction</v>
+
+2
+00:00:03.630 --> 00:00:07.410
+that we're gonna look at is to use a Client Component
+
+3
+00:00:07.410 --> 00:00:09.870
+in a Server Component.
+
+4
+00:00:09.870 --> 00:00:12.960
+Now, we already did that earlier of course,
+
+5
+00:00:12.960 --> 00:00:16.593
+but let's now do it again with our new knowledge.
+
+6
+00:00:18.030 --> 00:00:21.510
+So here, we are in our cabins page,
+
+7
+00:00:21.510 --> 00:00:25.440
+and let's say that this text here is a bit too long.
+
+8
+00:00:25.440 --> 00:00:28.620
+So maybe in the beginning, we don't want to render all
+
+9
+00:00:28.620 --> 00:00:32.667
+of this text here, but maybe show like a preview of the text
+
+10
+00:00:32.667 --> 00:00:35.520
+and then have a button where the user can click
+
+11
+00:00:35.520 --> 00:00:39.600
+and then that will expand the text and show all of it.
+
+12
+00:00:39.600 --> 00:00:43.260
+So that's something that's common in many web applications,
+
+13
+00:00:43.260 --> 00:00:47.310
+but for that, we need, of course, some interactivity.
+
+14
+00:00:47.310 --> 00:00:49.500
+So if the user can click a button
+
+15
+00:00:49.500 --> 00:00:52.470
+and then something will happen, well that's, of course,
+
+16
+00:00:52.470 --> 00:00:56.130
+some interactivity powered by JavaScript,
+
+17
+00:00:56.130 --> 00:00:58.710
+and in this case by React.
+
+18
+00:00:58.710 --> 00:01:02.310
+So that means that we can no longer render that
+
+19
+00:01:02.310 --> 00:01:06.660
+on the server, but need to move now to the client.
+
+20
+00:01:06.660 --> 00:01:10.650
+Or in other words, we now need to create a Client Component
+
+21
+00:01:10.650 --> 00:01:12.960
+for that functionality.
+
+22
+00:01:12.960 --> 00:01:17.960
+So we're gonna place that Client Component right here
+
+23
+00:01:18.660 --> 00:01:23.660
+in this Page Component, which again, is a Server Component.
+
+24
+00:01:24.690 --> 00:01:29.010
+So with this text, this description right here.
+
+25
+00:01:29.010 --> 00:01:31.260
+Now I already created that component,
+
+26
+00:01:31.260 --> 00:01:33.483
+so that's that TextExpender here,
+
+27
+00:01:34.320 --> 00:01:36.693
+or I started, at least, creating it.
+
+28
+00:01:38.520 --> 00:01:43.110
+And so let's place that into our component folder,
+
+29
+00:01:43.110 --> 00:01:46.473
+grabbing it from the starter files, and so here it is.
+
+30
+00:01:47.580 --> 00:01:50.310
+So you can check out the basic functionality here,
+
+31
+00:01:50.310 --> 00:01:52.620
+but basically, we just have a piece of state
+
+32
+00:01:52.620 --> 00:01:57.620
+which tracks whether the text is currently expanded or not.
+
+33
+00:01:57.840 --> 00:02:01.560
+And if it is expanded, so then we want to show
+
+34
+00:02:01.560 --> 00:02:03.420
+or to render the whole text,
+
+35
+00:02:03.420 --> 00:02:07.140
+then the displayText variable here becomes the children.
+
+36
+00:02:07.140 --> 00:02:09.090
+So children prop is basically the text
+
+37
+00:02:09.090 --> 00:02:11.073
+that we pass into this component.
+
+38
+00:02:12.660 --> 00:02:13.770
+Now, all right.
+
+39
+00:02:13.770 --> 00:02:18.770
+Otherwise, we only take the first 40 words like this.
+
+40
+00:02:19.170 --> 00:02:22.590
+So there was no need for us to write this code together here
+
+41
+00:02:22.590 --> 00:02:25.140
+because this is just some simple JavaScript
+
+42
+00:02:25.140 --> 00:02:28.053
+that we have done so many times in the course.
+
+43
+00:02:29.070 --> 00:02:31.803
+So let's try to use this and see what happens.
+
+44
+00:02:33.390 --> 00:02:36.480
+So let's place that TextExpander right here
+
+45
+00:02:36.480 --> 00:02:37.773
+into this paragraph.
+
+46
+00:02:39.270 --> 00:02:41.673
+So TextExpander,
+
+47
+00:02:43.650 --> 00:02:46.480
+and then we just grab that description
+
+48
+00:02:48.240 --> 00:02:49.983
+and place that there.
+
+49
+00:02:51.000 --> 00:02:52.680
+Let's see what happens.
+
+50
+00:02:52.680 --> 00:02:54.840
+And indeed, we get an error.
+
+51
+00:02:54.840 --> 00:02:58.710
+So you're importing a component that needs useState.
+
+52
+00:02:58.710 --> 00:03:00.210
+It only works in a Client Component,
+
+53
+00:03:00.210 --> 00:03:03.450
+but none of its parent are marked with "use client,"
+
+54
+00:03:03.450 --> 00:03:05.820
+and so they're Server Components by default.
+
+55
+00:03:05.820 --> 00:03:09.270
+And so this stuff right here contains a lot of the things
+
+56
+00:03:09.270 --> 00:03:13.590
+that we just learned in the previous lecture, right?
+
+57
+00:03:13.590 --> 00:03:17.670
+And so the way in which we fix this, as you can guess,
+
+58
+00:03:17.670 --> 00:03:21.120
+is by using the "use client" directive.
+
+59
+00:03:21.120 --> 00:03:24.660
+And so with this, we now cross the server-client boundary
+
+60
+00:03:24.660 --> 00:03:27.210
+and are now on the client,
+
+61
+00:03:27.210 --> 00:03:31.170
+and this text that we receive here, so basically this data
+
+62
+00:03:31.170 --> 00:03:34.080
+that is passed here from the server to the client,
+
+63
+00:03:34.080 --> 00:03:38.940
+is now passing over the server-client boundary as well.
+
+64
+00:03:38.940 --> 00:03:41.880
+And so we see that now it works, as we click here,
+
+65
+00:03:41.880 --> 00:03:45.990
+then the text expands, and we can read all of it.
+
+66
+00:03:45.990 --> 00:03:47.820
+The image then also changes a bit,
+
+67
+00:03:47.820 --> 00:03:50.640
+and so this creates a really nice effect,
+
+68
+00:03:50.640 --> 00:03:54.810
+which, again, we could only achieve by moving to the client.
+
+69
+00:03:54.810 --> 00:03:56.940
+And that's of course perfectly fine.
+
+70
+00:03:56.940 --> 00:04:00.930
+So Client Components are just as valid as Server Components,
+
+71
+00:04:00.930 --> 00:04:03.210
+because most applications, of course,
+
+72
+00:04:03.210 --> 00:04:06.960
+still need some interactivity like this.
+
+73
+00:04:06.960 --> 00:04:10.620
+Now that being said, we should always, whenever possible,
+
+74
+00:04:10.620 --> 00:04:13.200
+move Client Components as low
+
+75
+00:04:13.200 --> 00:04:15.780
+into the component tree as possible,
+
+76
+00:04:15.780 --> 00:04:19.320
+because as we already know, all child components
+
+77
+00:04:19.320 --> 00:04:23.670
+of Client Components will be Client Components by default,
+
+78
+00:04:23.670 --> 00:04:26.820
+and so they will then not be server rendered,
+
+79
+00:04:26.820 --> 00:04:30.600
+even if they could be rendered on the server perfectly fine.
+
+80
+00:04:30.600 --> 00:04:33.840
+And so whenever it's possible to render on the server,
+
+81
+00:04:33.840 --> 00:04:35.700
+that's of course preferable
+
+82
+00:04:35.700 --> 00:04:39.330
+because it makes the initial page load faster.
+
+83
+00:04:39.330 --> 00:04:40.710
+All right, but in this case,
+
+84
+00:04:40.710 --> 00:04:43.890
+this is clearly at the end of the tree,
+
+85
+00:04:43.890 --> 00:04:46.230
+so as we say, a leaf of the tree,
+
+86
+00:04:46.230 --> 00:04:49.560
+because there's no more child components in here.
+
+87
+00:04:49.560 --> 00:04:52.020
+But now let's actually demonstrate one of the things
+
+88
+00:04:52.020 --> 00:04:54.720
+that we looked at in the previous lecture,
+
+89
+00:04:54.720 --> 00:04:58.233
+which is to import a component here.
+
+90
+00:04:59.220 --> 00:05:02.130
+So right after this button here,
+
+91
+00:05:02.130 --> 00:05:07.130
+and this is just a test, let's import the Logo Component.
+
+92
+00:05:08.850 --> 00:05:11.850
+So let's save, and let's see what happens.
+
+93
+00:05:11.850 --> 00:05:13.800
+And there it is.
+
+94
+00:05:13.800 --> 00:05:16.170
+So here we have our logo again,
+
+95
+00:05:16.170 --> 00:05:17.003
+but this time,
+
+96
+00:05:17.003 --> 00:05:20.070
+do you think that it is still a Server Component
+
+97
+00:05:20.070 --> 00:05:21.840
+as it is here?
+
+98
+00:05:21.840 --> 00:05:26.580
+Well, down here, it is actually now not a Server Component,
+
+99
+00:05:26.580 --> 00:05:28.200
+but a Client Component,
+
+100
+00:05:28.200 --> 00:05:33.200
+and once again, that's because this logo right here,
+
+101
+00:05:33.360 --> 00:05:35.010
+so this component file,
+
+102
+00:05:35.010 --> 00:05:37.440
+doesn't have the "use client" directive.
+
+103
+00:05:37.440 --> 00:05:40.020
+And so that's the reason why here, it is rendered
+
+104
+00:05:40.020 --> 00:05:43.410
+as a Server Component here in this header.
+
+105
+00:05:43.410 --> 00:05:45.990
+However, if we then import that here
+
+106
+00:05:45.990 --> 00:05:49.260
+into this TextExpender Client Component
+
+107
+00:05:49.260 --> 00:05:51.330
+and use it as a child,
+
+108
+00:05:51.330 --> 00:05:55.230
+then, this component will also become a Client Component,
+
+109
+00:05:55.230 --> 00:05:58.260
+again, because it is now inside
+
+110
+00:05:58.260 --> 00:06:01.800
+or below the server-client boundary.
+
+111
+00:06:01.800 --> 00:06:03.240
+So this component right here
+
+112
+00:06:03.240 --> 00:06:05.700
+does have the "use client" directive,
+
+113
+00:06:05.700 --> 00:06:09.030
+and so therefore, any component that it imports,
+
+114
+00:06:09.030 --> 00:06:13.440
+such as Logo, will become a "use client" component instance
+
+115
+00:06:13.440 --> 00:06:14.610
+as well.
+
+116
+00:06:14.610 --> 00:06:16.740
+So never forget that we are just talking
+
+117
+00:06:16.740 --> 00:06:19.110
+about instances here, right?
+
+118
+00:06:19.110 --> 00:06:21.240
+But we just use the term components
+
+119
+00:06:21.240 --> 00:06:24.000
+to make it a bit easier to talk.
+
+120
+00:06:24.000 --> 00:06:25.020
+Otherwise,
+
+121
+00:06:25.020 --> 00:06:29.490
+always saying component instance is a bit too much work.
+
+122
+00:06:29.490 --> 00:06:33.360
+Now, I am using a guest browser window here,
+
+123
+00:06:33.360 --> 00:06:34.380
+and that's why
+
+124
+00:06:34.380 --> 00:06:38.790
+I don't have the React Developer Tools available right now,
+
+125
+00:06:38.790 --> 00:06:40.380
+so here it actually tells us
+
+126
+00:06:40.380 --> 00:06:42.000
+that we should go download them,
+
+127
+00:06:42.000 --> 00:06:44.400
+and I'm sure that you did that earlier.
+
+128
+00:06:44.400 --> 00:06:45.480
+And so what I want you
+
+129
+00:06:45.480 --> 00:06:48.297
+to do now is to inspect the tree here,
+
+130
+00:06:48.297 --> 00:06:49.920
+and then you will see
+
+131
+00:06:49.920 --> 00:06:52.500
+that this component has actually been rendered
+
+132
+00:06:52.500 --> 00:06:53.940
+on the client.
+
+133
+00:06:53.940 --> 00:06:56.100
+And let's actually do that,
+
+134
+00:06:56.100 --> 00:06:57.630
+or demonstrate that here.
+
+135
+00:06:57.630 --> 00:07:00.630
+So I will just render something here
+
+136
+00:07:00.630 --> 00:07:02.640
+or log it to the console.
+
+137
+00:07:02.640 --> 00:07:07.440
+So if we just log LOGO here, then, we see that it renders
+
+138
+00:07:07.440 --> 00:07:10.980
+or that it logs to the console once here on the server,
+
+139
+00:07:10.980 --> 00:07:13.110
+because remember, these logs right here,
+
+140
+00:07:13.110 --> 00:07:14.640
+they happen on the server.
+
+141
+00:07:14.640 --> 00:07:17.910
+And so they come from all these Server Component instances.
+
+142
+00:07:17.910 --> 00:07:22.680
+And then it also logged the LOGO here on this side.
+
+143
+00:07:22.680 --> 00:07:26.340
+And so the logs that come here, so that appear here
+
+144
+00:07:26.340 --> 00:07:27.900
+in the browser console,
+
+145
+00:07:27.900 --> 00:07:32.010
+are exclusively from components that render on the client.
+
+146
+00:07:32.010 --> 00:07:37.010
+And so these ones here are coming from that one.
+
+147
+00:07:37.050 --> 00:07:39.180
+Now, if I click this, then, that moves here
+
+148
+00:07:39.180 --> 00:07:40.710
+because we have some link there,
+
+149
+00:07:40.710 --> 00:07:44.250
+but the big point here is that the same component
+
+150
+00:07:44.250 --> 00:07:49.230
+can become a Server Component instance as it is here
+
+151
+00:07:49.230 --> 00:07:52.653
+and a Client Component instance like here.
+
+152
+00:07:53.880 --> 00:07:57.663
+All right, so this was just to demonstrate that part.
+
+153
+00:07:59.160 --> 00:08:01.650
+And so let's now remove that again,
+
+154
+00:08:01.650 --> 00:08:05.466
+and so we are finished here.
+
+155
+00:08:05.466 --> 00:08:07.440
+All right, and then in the next lecture,
+
+156
+00:08:07.440 --> 00:08:08.880
+we're gonna see another case
+
+157
+00:08:08.880 --> 00:08:12.093
+in which we need yet another Client Component.
+

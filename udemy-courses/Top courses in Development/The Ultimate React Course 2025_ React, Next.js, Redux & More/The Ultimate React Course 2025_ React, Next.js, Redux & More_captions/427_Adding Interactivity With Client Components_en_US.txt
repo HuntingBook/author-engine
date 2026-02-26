@@ -1,0 +1,142 @@
+<v Jonas>Let's now add some very simple interactivity</v>
+to the application for the very first time
+by building a counter client component.
+So first of all, let me show you
+that we actually really can't use React hooks here
+in a server component.
+So again, we know that this is a server component,
+and so if we try it to call useState here,
+then let's see, you're importing a component
+that needs useState.
+It only works in a client component.
+But none of its parents are marked with use client.
+So there is server component by default.
+So exactly what we learned two lectures ago, right?
+And so we need to get rid of this and of this.
+So we're not allowed to even import useState
+into this function.
+And so let's create ourselves a new counter
+in a new component right here.
+So counter.js,
+so export default function Counter.
+So let's say [count, setCount].
+So the very, very standard counter.
+Let's say we start with zero.
+And now, watch what happens as we try to import
+that counter here.
+So let's do this after.
+So exactly, we get the exact same error.
+And so that's once again
+because by default, this is a server component.
+So let's now use that directive
+that we learned about earlier for the very first time.
+So in order to declare this component as a client component.
+So use client and that's it.
+That will fix all our problems.
+So now let's return a simple button here,
+because now, we are finally able to do that.
+So having something that has some interactivity.
+So here, we have to current count,
+and then just the onClick handler and setCount.
+Then we grab the current count and add one.
+Okay, there is that button and it works.
+Great.
+So we have our first interactive piece in our application.
+And now I want to show you just like before,
+that there is actually hydration involved here.
+So if we load this page really slow again,
+maybe even Slow 3G.
+So then as we expect, the static HTML will be downloaded.
+So then nothing works as we click here.
+So in the background,
+the React bundle is now being downloaded,
+and once that kicks in,
+then the whole page will be hydrated, meaning
+that the event handlers will be added back
+and all the interactivity will be added back.
+So it's still loading,
+so probably it's still not gonna work,
+but at least the user is able
+to see all this important content already.
+So many times,
+that's the most important thing on a webpage or a website.
+And so then, this is actually a pretty good solution.
+So this button doesn't work, or now actually it does work,
+but in the beginning it didn't.
+But yeah, again, at least the user could see
+the most important information already.
+And then after everything has finished loading
+and the React bundle has been downloaded,
+then this button became interactive.
+Great.
+So let's put that back.
+And now another thing that I want to show you
+is to cross the server client bridge with some data.
+So as we also talked about
+in that lecture about server components.
+So remember how one thing
+that we can do when we want some data on the front end
+is to fetch it in a server component
+and then pass it as a prop to a client component?
+And so then these props between a server
+and the client component basically acts
+as a bridge over the server client boundary.
+So let's say that here, this counter
+actually accepts a prop of users,
+which is not really related, but that's not the point.
+This is all just a demo here, really.
+So even going to delete all of this here later,
+or actually this is called data.
+And so now, if we are here back on our client component,
+we can log that here.
+So if we now log this again, so the same data.
+This time, it's not gonna show up here,
+but really, down here, and indeed, there it is.
+So we're no longer logging it on the server,
+that's why nothing is here
+but now this exact data has actually reached
+the client and has been locked to the console there.
+Of course, we can also do something with that data here
+just to make it just a bit more meaningful.
+Let's say there are {users.length} users.
+And so if we save this,
+then indeed, we get there are 10 users rendered here
+on the client with the data that was just received.
+Now, if we set this again to slow,
+just to show you one final thing,
+then now it's loading the data.
+So the interactivity is still not here,
+but we are for some reason,
+already seeing the output here of the component.
+So this client component, the reason for that
+is that on the initial render,
+actually, all the components are first rendered
+on the client and then sent as HTML to the client.
+I'm not sure if I said it right,
+but so what I wanted to say
+is that all the components are rendered on the server,
+on the initial render, no matter if it's a server
+or a client component.
+Okay?
+So that's just a preview of one of the most important topics
+that we're gonna learn by the end of this section,
+which is how server side rendering actually relates
+to React server components.
+But here we already have the practical effect
+that this string right here was rendered on the server,
+and we could see it here immediately, even though
+the React bundle, which contains this client component,
+was still being downloaded.
+All right?
+So just remember that for later
+once we talk about the relationship
+between React server components and server side rendering.
+Okay?
+And that's actually all I had to show you in this lecture.
+So this is all just an overview,
+and we're gonna come back to this interaction between server
+and client components many, many times
+throughout this project.
+So this is just a preview,
+and so this is more than enough for this lecture right here.
+So see you in the next one.

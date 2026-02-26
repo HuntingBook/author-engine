@@ -1,0 +1,570 @@
+<v Jonas>So, the first thing that we're gonna do</v>
+with server actions is to allow guests
+to update their profile.
+So, here in the account route we have the profile route.
+And in their page.js already has the update profile
+form component, which is this one that we see right here.
+And so, that's the one that we're gonna be using
+to allow the user to update their profile.
+So, let's open this one up,
+and remember that it is a client component.
+And so here, we used that special technique
+where we pass a server component as a prop
+to a client component.
+So we did that way back,
+and so this was a really, really important technique.
+So, make sure to remember that.
+But anyway, here, let's start by actually getting
+the guest data right into this page here
+so that we can then pass it into the client component.
+So again, this one is a client component
+and it needs the current data like the name, address
+and so on.
+And of course, we're not gonna fetch the data
+in the client component, but instead here in the page,
+which is a server component.
+So first of all, we again get data from the session.
+So, we use, again, that auth function,
+and so it needs to be an async function.
+And then here we can get the guest information by, again,
+calling await and then getGuest.
+And remember that this getGuest function
+identifies guests uniquely by their email.
+And so, we have session.user.email.
+Now, earlier I mentioned that we were gonna store
+the guest ID right in the session
+because that would then help us to update the guest profile.
+Now that wasn't really accurate
+because we actually need all the guest data in here,
+not only the ID.
+But it was still important that we did that
+because in other places all we need is actually that ID.
+Now here, let's then remove this stuff from here
+and probably, yeah, then need to pass it in here.
+So the default country of this SelectCountry component
+will be the guest.nationality.
+And then of course we need to pass that guest data
+right here into the client component.
+And then, let's actually go check out this one here
+and accept that there.
+So, guest and children.
+And so then we can grab all the data here from the guest.
+So, that's gonna be the full name, more like this.
+Then the email, nationality, national ID, I believe,
+and also the country flag.
+So again, all of that will come from the guest,
+and then we can get rid of all this stuff.
+And we then use this to give these inputs here
+some default value.
+So they need to have, wait, what did I do here?
+So, they need a default value, which is just a react thing,
+and it allows us to basically pre-populate an input field
+with some value.
+So here, that is full name.
+Next up here is the email.
+And notice how these two, we will not be able to update.
+So, the user should only be able to update the country
+where they are from and the national ID.
+And by the way, notice how immediately here
+we are already getting these values.
+Now here is something is strange, let's see what happened.
+Yeah, so that happened earlier.
+Then here, let's see what we have.
+And that's just the next.js error telling us
+that we should use their own image component.
+But let's not do that,
+and instead also add the default value here
+of the national ID, which this case doesn't exist
+because we never set it up in the first place.
+All right, so with this, we're not ready
+to actually set up our server action.
+So, remember how in the previous lecture
+we learned that we can write server actions in two places.
+First, we can write them right inside the component
+of a server component.
+So, right here in the component body,
+but in this case that doesn't work
+because we have a client component.
+So, we're not allowed to define a server action in here.
+And so, we have to use the second option,
+which is to have a standalone module.
+And so, that we actually already created earlier
+in the sign out and sign in authentication flow.
+And so here, we already have that,
+remember from the previous section?
+Now, back then we already used the use server directive,
+but I then told you
+that we don't have to think about this yet.
+But now let's remember that the use server directive
+is basically like a bridge from going to the client
+back to the server.
+So, this is not for defining server components,
+but really only to define server actions.
+And in this case, every function that we export
+from this module here will become a server action.
+All right, so we already have these two,
+and now let's create another one.
+And these always must be async functions as well.
+So, updateProfile.
+And here, let's just log something for now,
+like server action.
+All right,
+now how do we actually invoke this server action?
+Well, again, in the previous lecture
+we learned that there are multiple ways of doing so,
+but the most important one and also the best one
+is to use a server action as an action of a form.
+So here we can use the action attribute
+and then we just pass in the server action
+that we just created.
+So, that's updateGuest, like this.
+And so, whenever the form is submitted now,
+this server action will simply get called.
+Now here we get a problem which says,
+"superbaseURL is not required."
+And that is because here we imported the wrong one.
+So there's also an updateGuest in the data service,
+but of course we want the one from actions.
+So, let's reload here.
+All right.
+So, let's open up our console
+because we are here again on the server.
+And so, as we click here,
+then the server action should get invoked
+and we then should get that log in here.
+So let's see, and that also didn't work.
+So, here actually we have some error,
+"'updateGuest' is not exported from actions."
+So, let's see.
+Ah, it's called updateProfile.
+So, let's actually rename this and call it updateGuest.
+So that's a bit more accurate
+because that's what we're actually doing.
+So now that should work, let's just manually reload here.
+And as we click, then we get the log in the console
+of server action.
+Nice.
+So, notice how earlier the page actually did a full reload,
+which is basically the default thing
+that happens on an HTML form.
+But now since we have that server action wired up,
+then that no longer happens,
+and instead our server action is called.
+So behind the scenes, remember that what this does
+is to create a post request to the URL that has been created
+for this function here.
+So, basically an API endpoint that next.js
+automatically created for us.
+Now, how do we actually get the data
+that is here in the form into this server action?
+Well, actually we don't have to do anything at all.
+And so, that's really the big beauty
+of using server actions like this.
+So, we don't need any additional JavaScript here
+and no additional state at all.
+This form will simply automatically pass all the formData
+right into this function here
+using the native formData API.
+So, let's just get that here.
+We can just call it whatever we want.
+And so, then let's instead actually log that formData.
+But in order for this to work,
+each of these inputs here actually needs a name.
+And it needs a name because in the formData,
+each field will simply be identified
+by the name that we give it here.
+So, let's give them exactly the same name
+as the variables here, and which is also exactly the same
+as we have here in our superbase database.
+So full name, email, national ID, nationality
+and country flag.
+So, this one is called fullName.
+This one here needs to be called email.
+And then here is the select,
+which we're gonna take a look at in a minute.
+And this one here already has the name of national ID.
+So now let's quickly take a look at the SelectCountry.
+So that component here is this children
+that we passed as props, remember?
+So, it is just this select right here.
+So, let's open that up.
+And so, we see that it is just a select element
+which has the name that we pass in, the ID that we pass in,
+also the default value that we pass in,
+and even the class name.
+So, what we passed in here as the name
+was indeed nationality.
+So again, exactly what we also have here in superbase.
+All right, let's actually close this one,
+but the SelectCountry we're gonna take a look at
+later again.
+But for now, I think we have everything correctly set up.
+So again, all of our input fields have a name.
+And so then all of these values and the names
+will be passed into the form action.
+And so, then we receive that here and we call it formData.
+And so, if we just reload this here just to be sure,
+then let's select some country here, put some number.
+And so then we expect to see that here in the output.
+So, let's see.
+And indeed, there it is.
+Beautiful.
+So we even get like the name and value here
+of what some state here,
+but this is only needed behind the scenes.
+So, next.js needs this here behind the scenes.
+But really what matters to us is of course the nationality,
+the name, and the rest of the data
+should also be somewhere here, but maybe it's not here
+because these fields are actually grayed out,
+so they are disabled.
+And so, it might be that this data here
+is then not even sent to the server action.
+So, I'm not positive about that
+as I've never experienced this before.
+Now here, I just wanted to point your attention
+to this value right here.
+So, this is the output of the update profile form.
+And notice how here in the string
+we encode not only the country that we selected,
+but then also after this percentage sign,
+there is the URL of the country.
+And so, basically this is exactly what,
+well, actually the SelectCountry.
+So, that's what this here does.
+So here, each option that is computed here
+will get as the value the country name
+and then the percentage sign and the country flag.
+And so, as it says right here,
+this is a trick to encode both the country name
+and the flag into just one single value.
+And then later in the server action,
+we can simply split that back up
+and get both of the country name and the flag.
+So, all by simply selecting the country from here.
+All right.
+So, we have everything nicely working and nicely set up.
+And so, let's now actually build the server action itself.
+So, the code that actually matters here.
+Now as we said in the previous lecture,
+keep in mind that here we are now really on the backend.
+So, we're doing basically backend development here.
+And so, we need to always make sure of two things.
+First, that the user who is invoking the server action
+actually has the authorization of doing the action
+that the server action is supposed to do.
+And then second, we also need to always treat all the inputs
+as unsafe.
+And so, let's start with the authentication
+and authorization part here.
+So, let's start by getting, once more,
+the session by using the auth function, which again,
+we can very simply use because we are on the server.
+Right.
+And now here, what we're gonna do is very simple.
+All we will say is that
+if there is currently a logged in user,
+then this server action can be carried out.
+And so otherwise, if there is no session,
+then let's just throw a new error.
+So, throw new error, "You must be logged in."
+Now, it's a common practice in server actions,
+not to use a try catch declaration.
+But instead, we simply throw errors right here
+in the function body, and they will then just be caught
+by the closest error boundary,
+which in this case is simply this error.js
+that we set up way back.
+But of course, we could also create
+a more local error boundary by creating a new error.js
+right somewhere here, for example, inside profile
+or inside account.
+All right, but anyway, let's now actually grab the data
+from the formData.
+So, there are multiple ways of doing this,
+but since we only have two data points,
+we will just manually retrieve them from the formData
+using the get method.
+So first, let's do the nationalID,
+and let's then do formData, and on there,
+call the get method.
+And again, formData is just a web API
+that also works in a browser.
+So, if you want, you can just check our documentation
+on that, for example, on MDN.
+But anyway, here now we need to specify that key.
+So, the one that we gave as the name in the form.
+And then here, let's for now call this X
+and you'll see why in a minute.
+And then we get from the formData, the nationality.
+And again, remember that this is a string with this format.
+So the country and then the flag.
+And so, let's now decode that here
+by splitting the string on the percentage sign.
+And so then that will give us an array
+that we can destructure here immediately.
+So, the first part of that is the nationality,
+and the second part is our country flag.
+All right, next up, let's then check
+the actual national ID number.
+Again, because we're gonna suppose that the data is unsafe.
+So for example, someone might have placed some ID here,
+so some number with 10,000 characters or 10,000 numbers
+just to fill up as much space as possible in our database.
+So, that's of course something that we do not want.
+So, let's actually check if the user is providing
+a valid national ID number here.
+And for that, we're gonna use the criteria
+that this should be an alphanumeric value
+with a length between six and 12.
+So, in order to check that,
+we need to write some sort of regex.
+So a regular expression, but that's very complex,
+and so I decided to actually use ChatGPT here.
+So, I'm sure I don't need to explain to you
+what ChatGPT is.
+And so, let's just write some query here.
+And so this way, you can also see how I use a tool
+like ChatGPT in my own work.
+So, I don't use it to write a lot of code,
+but I use it for small tasks like this
+instead of Googling around,
+because I found that ChatGPT is actually pretty good
+at generating small code snippets like this.
+So this way, I don't have to search through
+like 10 stack overflow posts
+and then get something that I want.
+Instead, ChatGPT does it very fast for me.
+So, let's say "write a regex in javascript,"
+let's say, "that checks for an alphanumeric string
+between six and 12 characters," let's say,
+"and use it to check nationalID."
+So, let's see.
+And this looks good.
+So, of course we need to test this because as always,
+keep in mind that ChatGPT can make mistakes.
+And so, of course we're going to have to test this.
+So, here what we want to do is to say, if this is not true,
+then we'll want to throw another error.
+So, throw new error, "Please provide a valid national ID."
+All right, so here the national ID
+is of course this variable that we already have.
+This part here is the regex.
+And then on the regex, we can call the test method.
+And so, this will be either true or false.
+And so here, we want this condition to run
+if this returns false,
+so if the national ID does not pass the test.
+But in case everything goes well,
+then let's just create some data here
+like the object that we're gonna pass into the function
+that will update the guest on superbase.
+So, let's say, updateData.
+And so, all this will receive is the nationality,
+the country flag, and the national ID,
+which we already checked to be correct at this point.
+All right.
+But now before we move on
+and actually call that superbase function,
+let's just log the updateData to the console,
+just to see if everything is nice and clean.
+So, let's reload here.
+Let's say, Albania, Albania, I'm not sure.
+Alright, so we have the nationality,
+we have the correct flag, we could even click that.
+And it opened actually the flag in another browser tab,
+but I can confirm that it is correct.
+And here, the national ID.
+Now, let's try a longer one.
+And so, that should then fail the test.
+And indeed this is exactly our error boundary.
+And so, here we can see, "Please provide a national,"
+or, "a valid national ID."
+So, exactly the error message that we specified here.
+And so again, that's the reason why we don't even need
+a try catch block right here in this function
+because the error will simply automatically get caught
+by the closest error boundary.
+So, that seems to be working.
+Let's just go back, select something else.
+Now, let's do something that's not alphanumeric.
+All right, looks nice as well.
+Now, let's do a very close one,
+and it gives us an error as well.
+Nice.
+But now, I just want to show you something else.
+So now, let's give some correct data.
+And then, if we go here to the network tab,
+let's, well, let's get some more space.
+Let's clean everything down here,
+and then let's submit the form.
+And so, here this then shows the network request
+that has been made.
+So, notice how it is a post request,
+and let's see if we can get some more information
+about this here.
+So here is the payload
+which contains the values that we specified,
+and also this action ID,
+which again is used internally by next.js.
+So, we already saw that back here.
+Let's see what we got here.
+So, this is probably the response,
+which again is the RSC payload with this format here.
+But I wanted to see if we can see that,
+like that hidden URL that has been created in the background
+by next.js.
+But that's not really visible here.
+So again, I'm just figuring this out here on the go.
+I never did this actually before.
+So, what we can do here is to say, copy as fetch,
+for example.
+So, if we do that, and then just for curiosity,
+paste that here, let's see what we got.
+So, the fetch request is actually really made to this URL
+right here.
+But I guess that then based on something in here,
+like this next action for example,
+next.js will then figure out the exact server action
+that should be invoked.
+Here we get some more stuff, like some additional requests.
+So yeah.
+Here again, we have that action ID.
+So, I guess it is based on this one
+that next.js will figure out which server action
+should actually be called.
+So, it is as if this ID right here
+is part of the API endpoint URL.
+All right.
+But of course this is not really that important.
+What we want here is that this actually works, right?
+And indeed, work it does.
+All we have to do now is to then update the data
+actually in superbase.
+So, for that, we have, again, in our data service
+already a function here for that.
+Here, however,
+I'm not going to call this updateGuest function
+from this updateGuest function.
+That would just be too confusing,
+and I think it doesn't make sense to have some logic
+about updating a guest I two places.
+So, I just placed these functions here
+so that we have the code,
+but really all I want is this right here.
+So this part here about superbase,
+and then what happens if there is an error.
+So, let's grab this, and I will then,
+well, let's comment out this function here.
+Actually, let's comment all of them out.
+So in the future, we will also then get the code
+of these other ones, but we're already commenting out
+all of them.
+Okay, so no longer logging to the console,
+but now instead we want to do this.
+So, here a few things that we need to change.
+First of all, here, it's not updateFields,
+but instead it is this updateData.
+So, updateData and then next up here it is not this ID
+because it hasn't been defined,
+but here it is really the guest ID.
+So, we're updating the guest's table,
+and we're doing it where the ID
+is equal to the one that we want.
+And so, remember that in my case,
+that is this 544 right here.
+But for you it's gonna be something else.
+And so, that is of course also stored in the session,
+which once again is another reason
+why we actually need to be authenticated
+in order to do this.
+So, we're gonna get now this ID from the session.
+And so, that is now the reason why it was so important
+that we did that right here.
+Remember, by the end of the last section
+right here in the session callback,
+we added the guest ID to the session.
+And so now we're gonna have access to this right here.
+So, session.user.guestID.
+So, otherwise we would now also have to get the guest
+manually right here.
+So now we don't need to do that,
+we can just read the data from session.user.guestID.
+And then if there is an error, no need for that.
+Well, yeah, more like this.
+All right.
+And so, I think this looks good.
+So this one will then also select it,
+and so we can basically return it,
+but we don't even need to do that.
+So, we could even delete these lines from here.
+So, all we need is really to update it
+whenever the ID is equal to the guestID.
+So, let's do that.
+So here, we are now at this point,
+so we don't have national ID, nationality and so on,
+but now let's do that.
+So, let's set it to Angola,
+and superbase not defined.
+Yeah, actually when I pasted it here, I remembered it,
+but then I forgot that we also of course
+need to now import the superbase library.
+So, let's try that again.
+This time, Andorra, why not?
+And we didn't get any error here,
+and we also didn't get any visual feedback.
+But more about that later.
+So, if we didn't get any error,
+it might be that it actually worked.
+So, let's refresh the data here, and beautiful,
+we have a national ID, we have a country or nationality,
+and we have the corresponding flag.
+Great.
+So, these are now stored in the database.
+And now, if I hard reload this page,
+then all this data should be fetched
+from the superbase API,
+and should be then prefilled right here into this form.
+So, let's see if that also works, and indeed it is.
+Here's also now the flag correctly working.
+And so now, let's try to update this.
+So, let's do something else.
+Let's update.
+And again, we don't have any visual feedback here,
+so like this doesn't become an active or so,
+but we're gonna take care of that a bit later.
+For now, we're just really making sure
+that the logic here works so that we're correctly updating.
+And indeed it says Bahamas now,
+and we also updated the national ID.
+Nice.
+Now, as you might notice here,
+the country flag actually stays the same.
+And as we move around the page, if we now come back here,
+then it will say Andorra again,
+and the national number that we had before.
+So, that's a bit strange, right?
+So, why do you think that is?
+Well, the answer is, as I already complained
+about a few times before, the browser cache
+or also called the Router cache.
+So, what happens is that Andorra was still stored
+in the browser cache.
+And so, as we move around, so as we go somewhere else
+and then return to this route,
+then the route will still display that old data.
+Now at this moment, it has actually changed,
+but I guess that's because the 30 seconds have passed.
+So, remember that 30 seconds is the time
+that the browser cache stores dynamic pages
+or the data of dynamic routes.
+But if we do this again,
+so now I will just hard reload again.
+Let's select something else like this.
+So, this should have worked now.
+So, if we go somewhere else and then back here,
+we are back at Bahamas and like this.
+But if we hard reload it, then we would get Belgium
+and the new national ID.
+So, we need to fix this,
+and so let's do that in the next lecture.

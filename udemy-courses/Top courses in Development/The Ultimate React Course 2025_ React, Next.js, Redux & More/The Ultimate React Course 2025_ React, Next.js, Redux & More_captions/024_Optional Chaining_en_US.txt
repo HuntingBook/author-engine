@@ -1,0 +1,130 @@
+<v ->Let's now take a quick look</v>
+at the very important optional chaining operator.
+So remember how I said earlier
+that each book has this review field and it has reviews
+from this Goodreads source
+and also from the libraryanything?
+And notice how each of them has a different reviews count.
+And so in this lecture
+we will want to create a function that gives us
+the total reviewsCount for each book.
+So that's going to be, basically, this one
+plus this one.
+Sounds very easy, right?
+And that's because it is.
+So let's quickly write a function that does that.
+So let's say getTotalReviewCount
+for a certain book.
+So we paste in a certain book.
+Let's just do that immediately,
+just so we see how we use this function.
+Then, of course our book,
+here it could be called anything else,
+just B for example.
+Because, of course, this is simply the value
+that we are pasting in.
+So let's create one variable
+for each of these review counts.
+So book, dot reviews, dot Goodreads,
+dot reviewsCount.
+And then the same thing for this libraryanything.
+Book dot reviews, dot libraryanything,
+dot reviewsCount
+and then we simply return one plus the other.
+So goodread should be Goodreads,
+plus this one.
+Okay, nice.
+Now we need to lock this
+to the console as always to get our result, which is 812.
+So that works beautifully for this book number two.
+But watch what happens when we use book number three.
+So let's wait for it
+and actually the error pops up already up here.
+And so then nothing else is evaluated.
+So cannot read properties of undefined reading review count.
+Well let's just take out all this code here
+and so then the error pops up down here.
+So again, cannot read properties of undefined,
+reading reviewsCount.
+So what this means is that this particular book,
+number three,
+here in the reviews doesn't have
+the libraryanything.
+So it only has Goodreads and therefore,
+this here will get undefined.
+And then we're trying to read reviewsCount
+out of undefined.
+And so that's, of course, then not possible.
+So again, the problem is
+that book dot reviews, dot libraryanything
+right now is undefined.
+So basically in JavaScript
+this part will then get replaced by undefined.
+And then essentially we are reading
+undefined dot reviewsCount
+which, of course, doesn't exist.
+And then it results in this error right here.
+But, fortunately for us, modern JavaScript has a solution
+for this, which is called optional chaining.
+And so with optional chaining
+we can basically ask JavaScript to only keep asking here
+for these next properties
+in case that what comes before it actually exists.
+So here, instead of trying to always read reviewsCount
+out of this,
+we can just do it optionally.
+Well not like this, but like this.
+So what happens now is that whenever this here is undefined,
+then JavaScript will no longer even try to
+read reviewsCount out of this.
+And so this is why we call this optional chaining.
+So the chain here only continues in case
+that this part here actually is not undefined
+or not null.
+So what happens now is that all
+of this thing here is immediately undefined
+and therefore here we get this not a number.
+So the result here is still wrong
+but at least we're not getting an error anymore.
+So right now it's not a number
+because this is some number and then we're adding undefined
+which we can confirm like this, right?
+And so yeah, we get another number.
+Therefore here we now need to set a default value.
+And this is why we learned
+about the knowledge coalescing operator
+because that one is actually perfect in this situation.
+So in this case, we simply say zero.
+So if there is nothing here,
+if there is no count
+for libraryanything, then it's just zero.
+So then we're just adding zero to the value that we have
+from Goodreads and then we get our final result.
+Okay. So again, what's happening here is that
+because of this optional chaining,
+JavaScript will no longer try to read reviewsCount
+out of this undefined thing here.
+So before we had undefined dot reviewsCount,
+which, of course, did not exist and gave us an error.
+But with optional chaining, as soon as this here
+is undefined, the entire thing,
+so all of this, will automatically become undefined.
+And so then we use this knowledge coalescing operator here
+to then simply give us zero instead of that undefined
+right here. Now, okay.
+So this is helpful
+whenever we are not sure that all the values that we expect
+exist in an object.
+So before we had this here, we would have to first check
+if actually books dot reviews, dot libraryanything exists.
+And only then we could read reviewsCount out of that
+which would really be a lot of work.
+Because for example, let's say we're also not sure
+if even reviews dot libraryanything exists.
+So it would be even safer to do this also here.
+And why not also here?
+Because there might be some situation where
+maybe the book has no Goodreads reviews.
+So let's simply do this always,
+at least always we are not sure about the data structure
+of the data we are receiving.

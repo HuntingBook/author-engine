@@ -1,0 +1,157 @@
+<v Jonas>So the first interaction</v>
+that we're gonna look at is to use a Client Component
+in a Server Component.
+Now, we already did that earlier of course,
+but let's now do it again with our new knowledge.
+So here, we are in our cabins page,
+and let's say that this text here is a bit too long.
+So maybe in the beginning, we don't want to render all
+of this text here, but maybe show like a preview of the text
+and then have a button where the user can click
+and then that will expand the text and show all of it.
+So that's something that's common in many web applications,
+but for that, we need, of course, some interactivity.
+So if the user can click a button
+and then something will happen, well that's, of course,
+some interactivity powered by JavaScript,
+and in this case by React.
+So that means that we can no longer render that
+on the server, but need to move now to the client.
+Or in other words, we now need to create a Client Component
+for that functionality.
+So we're gonna place that Client Component right here
+in this Page Component, which again, is a Server Component.
+So with this text, this description right here.
+Now I already created that component,
+so that's that TextExpender here,
+or I started, at least, creating it.
+And so let's place that into our component folder,
+grabbing it from the starter files, and so here it is.
+So you can check out the basic functionality here,
+but basically, we just have a piece of state
+which tracks whether the text is currently expanded or not.
+And if it is expanded, so then we want to show
+or to render the whole text,
+then the displayText variable here becomes the children.
+So children prop is basically the text
+that we pass into this component.
+Now, all right.
+Otherwise, we only take the first 40 words like this.
+So there was no need for us to write this code together here
+because this is just some simple JavaScript
+that we have done so many times in the course.
+So let's try to use this and see what happens.
+So let's place that TextExpander right here
+into this paragraph.
+So TextExpander,
+and then we just grab that description
+and place that there.
+Let's see what happens.
+And indeed, we get an error.
+So you're importing a component that needs useState.
+It only works in a Client Component,
+but none of its parent are marked with "use client,"
+and so they're Server Components by default.
+And so this stuff right here contains a lot of the things
+that we just learned in the previous lecture, right?
+And so the way in which we fix this, as you can guess,
+is by using the "use client" directive.
+And so with this, we now cross the server-client boundary
+and are now on the client,
+and this text that we receive here, so basically this data
+that is passed here from the server to the client,
+is now passing over the server-client boundary as well.
+And so we see that now it works, as we click here,
+then the text expands, and we can read all of it.
+The image then also changes a bit,
+and so this creates a really nice effect,
+which, again, we could only achieve by moving to the client.
+And that's of course perfectly fine.
+So Client Components are just as valid as Server Components,
+because most applications, of course,
+still need some interactivity like this.
+Now that being said, we should always, whenever possible,
+move Client Components as low
+into the component tree as possible,
+because as we already know, all child components
+of Client Components will be Client Components by default,
+and so they will then not be server rendered,
+even if they could be rendered on the server perfectly fine.
+And so whenever it's possible to render on the server,
+that's of course preferable
+because it makes the initial page load faster.
+All right, but in this case,
+this is clearly at the end of the tree,
+so as we say, a leaf of the tree,
+because there's no more child components in here.
+But now let's actually demonstrate one of the things
+that we looked at in the previous lecture,
+which is to import a component here.
+So right after this button here,
+and this is just a test, let's import the Logo Component.
+So let's save, and let's see what happens.
+And there it is.
+So here we have our logo again,
+but this time,
+do you think that it is still a Server Component
+as it is here?
+Well, down here, it is actually now not a Server Component,
+but a Client Component,
+and once again, that's because this logo right here,
+so this component file,
+doesn't have the "use client" directive.
+And so that's the reason why here, it is rendered
+as a Server Component here in this header.
+However, if we then import that here
+into this TextExpender Client Component
+and use it as a child,
+then, this component will also become a Client Component,
+again, because it is now inside
+or below the server-client boundary.
+So this component right here
+does have the "use client" directive,
+and so therefore, any component that it imports,
+such as Logo, will become a "use client" component instance
+as well.
+So never forget that we are just talking
+about instances here, right?
+But we just use the term components
+to make it a bit easier to talk.
+Otherwise,
+always saying component instance is a bit too much work.
+Now, I am using a guest browser window here,
+and that's why
+I don't have the React Developer Tools available right now,
+so here it actually tells us
+that we should go download them,
+and I'm sure that you did that earlier.
+And so what I want you
+to do now is to inspect the tree here,
+and then you will see
+that this component has actually been rendered
+on the client.
+And let's actually do that,
+or demonstrate that here.
+So I will just render something here
+or log it to the console.
+So if we just log LOGO here, then, we see that it renders
+or that it logs to the console once here on the server,
+because remember, these logs right here,
+they happen on the server.
+And so they come from all these Server Component instances.
+And then it also logged the LOGO here on this side.
+And so the logs that come here, so that appear here
+in the browser console,
+are exclusively from components that render on the client.
+And so these ones here are coming from that one.
+Now, if I click this, then, that moves here
+because we have some link there,
+but the big point here is that the same component
+can become a Server Component instance as it is here
+and a Client Component instance like here.
+All right, so this was just to demonstrate that part.
+And so let's now remove that again,
+and so we are finished here.
+All right, and then in the next lecture,
+we're gonna see another case
+in which we need yet another Client Component.

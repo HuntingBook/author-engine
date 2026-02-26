@@ -1,0 +1,359 @@
+<v Jonas>So let's of course start this section</v>
+by setting up NextAuth or Auth.js.
+So if we Google NextAuth,
+then we're gonna find this website here,
+and it tells us right away
+that NextAuth is becoming Auth.js.
+So basically, at some point, this is going to work
+for multiple libraries and not just for Next.js.
+Now NextAuth, or now Auth.js, is just a library
+that simplifies authentication in a Next.js application.
+And so it is not its own auth service,
+like Supabase authentication.
+So in Supabase, we also have an auth service,
+which we actually used earlier in the first part
+of the Supabase application.
+So again, we're not gonna use that,
+but instead this library like here,
+which just makes it easier to use
+and integrate authentication into an application.
+So this library is gonna make it easy
+to connect to many different auth providers.
+For example, Google, GitHub, Facebook, and so on.
+And we can also use our own users from our own database
+using a credentials provider, but we'll keep it simple here
+and only use the Google provider.
+So if you want, you can check out this documentation here
+as we'll do in a minute.
+But before we do that, let me tell you that the alternative
+to using a library like this is making it even simpler
+by using an all-in-one service like Clerk or Lucia.
+So actually Clerk, they advertise here,
+which I just found out now,
+but so this Clerk here,
+this is like an alternative that you can use instead.
+So they will then have a database with all your users,
+they provide all of these pre-made components, and so on.
+So this is, in a way, even easier,
+but of course you'll have to pay for it at a certain point.
+Which here, if you just use this library
+and then use some provider like Google or GitHub,
+that's always gonna be free and is gonna just work.
+So here we can get started.
+We can see all different providers here,
+and we are going to use, as I mentioned, Google.
+Now, all right, but now let's actually start
+setting up auth.js, and let's create
+a new file here in our library called auth.js.
+It could be anything, but let's use this convention here.
+Now before we can write any code,
+we actually need to set up a few environment variables,
+and so let's go back here to this file
+where we already have these two.
+Let's delete this one right here.
+And now the first one that we need to define
+is called NextAuth_URL.
+Then here you need to provide the URL
+that your application is running on.
+And so in our case, or at least in my case here,
+that's Local Host 3000.
+Just like this.
+Now, if you're using something else, for example, 3001,
+then you need to use that one.
+And if for some reason you're not using local host,
+but for example here, 127.0.0.1,
+which is essentially the same.
+So we get the same thing here.
+So if you're using this,
+then that's what you need to put here.
+So it needs to be exactly the same here during development.
+And then next up, we also need to define a NextAuth secret,
+and it's important that you spell these correctly here.
+They need to be spelled exactly like this
+because Auth.js is then going to read them here
+automatically from this file.
+So we're not gonna specify them anywhere else.
+Now, here we need to generate a secret.
+I mean, we could just write something there,
+but that's not secure enough.
+And so one way of doing that
+is to use a small app called Generate Secret from Vercel.
+So let's see where that is.
+Well, I guess we can just copy and paste this one here.
+So this is the link that we use.
+And so whatever it outputs here, you can just copy that
+and paste that here.
+And if you don't want to do that, well again,
+you can just specify any other secret that you want here.
+But doing it like this is like a standard way
+of making this a safe secret.
+Next up, we need to actually configure Google
+in order to accept logins for our application.
+So let's come to the Google developer console
+just like this.
+And then here we need to create a new app.
+So we first need to log in,
+and so let's quickly do that.
+Now, all right, and after logging in,
+this is what the Google Developer console should look like.
+And if it doesn't, then you can just Google again
+after being logged in Google Developer Console,
+and then there we go.
+So let's start by creating a new project.
+So I'm calling this one The Wild Oasis Video
+because I'm just recording this now, and well, in your case,
+you can just call it The Wild Oasis.
+So this is now creating the project so let's wait for it.
+Then we can select that, and let's make this a bit bigger
+so we can actually see.
+And so next up, we need to do here APIs and services,
+and then credentials, or actually,
+we first need to actually set up our OAuth consent screen.
+So this is the kind of screen that you see when you log in
+using your Google account into some application.
+So you always need to first configure that.
+So if in the meantime, the UI changed here,
+just go looking for this part of OAuth consent screen.
+So I'm sure this is gonna change here from time to time,
+but I'm sure you'll find a way of doing this.
+Now, here we need to select external.
+So yeah, for internal, it doesn't work
+if you're not a Google Workspace user.
+And so then here you just type the name, The Wild Oasis,
+and your support email, which can just be your Gmail.
+And let's copy this because we're gonna need it later,
+and here you can also place your logo if you want.
+You don't have to do that.
+I will just do it here now for fun.
+So yeah, just like this.
+And here, we don't need any of this,
+and let's save this,
+and here we can also just skip all of this.
+So save and continue, and the same here.
+Or I guess you should maybe add yourself here to the list,
+and maybe some other users
+that you want to be able to test this app.
+So only for now, the users that are here
+are gonna be able to use this application,
+or to test this app.
+All right, everything looks good,
+and so let's go back to the dashboard.
+And then later, at some point, you just use here Publish app
+so that you can then move from testing, basically,
+to a public application.
+But anyway, now let's come here to credentials
+where we now need to create new credentials.
+And then here, OAuth client ID.
+And I know this is all pretty confusing
+and it's a lot to do, but you just have to do this once.
+So this is really just to make sure
+that we can use the Google provider together with Auth.js.
+So we create a new web application.
+The name of the client doesn't really matter,
+and then here we need to add some URLS.
+So the first one here is exactly this one,
+so exactly the same one that we have here.
+Needs to be the same.
+Okay, cannot.
+And with that, and then here the redirect URL.
+So that's like this, and here we can just
+copy paste it from here, or you can also just type this part
+to API/auth/callback/Google.
+All right, so create.
+And so there we go.
+Now, very important.
+Do not close this because now we need to copy and paste this
+once again into our environment variables.
+So first, this ID.
+So let's call this Auth_Google_ID equal,
+and then that code right there,
+and then we also will need Auth_Google_Secret.
+And so that's this one right here.
+All right, and if you need this again later,
+as it says here, you can also access this here later.
+And again, this will be restricted for now to the test users
+that we just added to that list earlier.
+Now okay, and so with this, we are done here for now.
+Later on, when we publish this app to production
+so when we deploy it, then here we're going to have
+to add those new URLs.
+But for now, this is all that we need,
+and so we can now go back and actually start writing
+some code here in Auth.js.
+And actually not yet, because first of all,
+we need to install the library.
+So NPM install NextAuth, and then right now
+it needs to be @beta because otherwise,
+we're still gonna get version four, which remember,
+is basically this old NextAuth version,
+while version five is the new Auth.js.
+So it's all a bit confusing,
+but this library basically changed their name
+from version four to five, and is now completely different,
+and is also going to work
+for other libraries and frameworks.
+So in order to be future proof, let's use this one here.
+So version five, and yeah, for now,
+you need to use @beta.
+But well, somewhere here, I guess in the installation.
+Yeah, so here it says @beta,
+but you can check this out later
+to see if this is still necessary.
+So maybe if you take this course in a year or two,
+then maybe they're out of the beta,
+and then all you need is NextAuth.
+But for now, let's install it like this,
+and then let's import NextAuth from NextAuth
+we just installed.
+And then we also need to import the provider that we want.
+So in this case, that's Google.
+And I guess we could also just copy paste that here
+from the Google part.
+Let's see.
+Well, not sure where that is now.
+Yeah, right here.
+So we could just copy and paste this, or again,
+you can also just write this if you prefer.
+Now, all right, so we're gonna call
+this NextAuth function here with a config object.
+So let's actually define that separately
+to keep this here a bit cleaner.
+Config, and so here the first thing
+that we need to provide is the providers.
+So here an array of providers, because for example,
+you might want to use Google, and GitHub,
+and Facebook, and even your own email credentials.
+But here again, we're just gonna use Google,
+and so we use that Google function there, call it,
+and then with an object where we specify the client ID,
+which is process.env.
+And let's see what we call it.
+Auth Google ID.
+All right, and then client secret,
+process.env.Auth_Google_Secret.
+All right, so that's actually it for now for this config.
+And again, if you wanted to use your own credentials,
+which you would then have to load from some database,
+so that's pretty confusing.
+But for that, you would use
+the credentials provider, I think,
+which you would also then have to import from here.
+And for that, yeah, like this.
+And so for that, you would have to
+then read the documentation.
+All right, now about that documentation,
+it is actually pretty bad right now still
+due to that migration from version four to version five.
+So large parts of the documentation here
+are still, for some reason, for version four,
+while others are for version five.
+So it's like a huge mess right now, and so that's why
+it is best to follow a course like this.
+All right, but as I said in the beginning,
+let's now call NextAuth
+with this config here as a parameter,
+and this will then give us a few things
+that we're gonna export from here.
+So export const, and so let's destructure them.
+So we're gonna get the auth function,
+which we can call later in our server components,
+and we will get some handlers.
+All those we get it from calling NextAuth.
+Now these handlers, let's actually
+immediately destructure them into Get and Post.
+And remember these names here,
+maybe from the end of the previous lecture.
+So get and post, these are actually route handler functions
+that we're going to use next.
+So yeah, let's actually do that right away.
+So we already have the API folder, and so here,
+let's create another folder called Auth.
+And then in there, another folder, and so here like this,
+and then a so-called catch all segment.
+So with the three dots, and then NextAuth,
+and then inside that folder
+we create again a route.js.
+So basically, a route handler as we did earlier.
+And what this part right here means.
+So again, this catch all segment is that all URLs
+that start with /api/auth, and then slash whatever we want
+will be handled by this route.js.
+So for example, /providers or auth/signin,
+or auth/signout, all of these
+will later be handled by auth.js.
+So this is all a bit confusing,
+but well, let's keep going here,
+and what we're gonna do here is to import
+those get and post route handlers that we had,
+and then immediately export them because remember,
+from a route handler, what we need to do
+is to export handler functions.
+So what we did earlier, remember,
+was to export this get function.
+And so now here we're gonna do a similar thing
+with the difference that this time,
+this get and this post functions are coming
+from the results of calling NextAuth.
+So we exported those handlers here,
+and so now here we import them, and then immediately export.
+We can do that using a special syntax, which is export,
+and then get and post from,
+and then here, or app folder and then _lib/auth.
+All right, let's just reload here.
+Let's check if we don't get any errors, and we don't.
+And so now we can actually go to these routes here.
+So these API routes, so that's /API then auth,
+and now again here we can use multiple
+and one of them is sign in.
+So let's wait for it
+and if you configured everything correctly,
+then you will get this sign in with Google button.
+And so if that's the case, then congratulations.
+You correctly managed to set up Auth.js
+with your Google provider credentials.
+So this stuff works here because behind the scenes,
+Next.js has created all these relevant API routes
+that start with /API/auth so that the API requests
+can be entirely handled by Next.js.
+And so this way, Auth.js stays in charge
+of the whole applications authentication flow.
+So another one that we have is the providers.
+So here we got some JSON which tells us
+some different stuff that we configured like this,
+like the sign in URL and the call back URL.
+So remember how this is exactly the one
+that we gave these Google credentials.
+So let's do sign in again,
+and so let's just see what happens when we click here.
+So we get that login screen
+until we have the name of the app,
+exactly the one that we gave Google right here
+when we created this content screen.
+And so here we can now select our account,
+and then here we just continue.
+And so for now, this is not gonna do much
+because we're not handing the results of this login,
+but at least it is working.
+Great.
+So I hope you have everything correctly set up as well,
+and if you did run into any troubles,
+then you can just try to ask on the course Q&amp;A area,
+and also, even more importantly,
+you need to really double check
+if you have everything completely in the same way
+that I have here 'cause just missing something
+will mess everything up.
+So all of these environment variables here,
+they need to be exactly the same as we have here.
+These ones here need to be spelled correctly
+because otherwise, Auth.js cannot correctly pick them up,
+and you also need to do everything correctly right here
+when you set up the credentials.
+So there's a lot of different moving pieces here,
+and so please, before you ask in the Q&amp;A,
+make sure that you did everything correctly.
+So that's crucial in order to move on to the next lecture
+where we'll now get some actual data
+about the session that was just created.
+So about the user
+that they just logged into the application.

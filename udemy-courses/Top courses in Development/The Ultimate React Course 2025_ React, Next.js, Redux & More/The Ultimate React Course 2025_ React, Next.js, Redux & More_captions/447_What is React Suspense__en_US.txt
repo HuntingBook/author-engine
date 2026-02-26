@@ -1,0 +1,229 @@
+<v Jonas>So let's now talk</v>
+about a modern React feature called Suspense.
+Now, I've mentioned Suspense a few times
+in this course already, but now it's time
+to actually understand what Suspense is and how it works.
+So Suspense is a built-in React component that we can use
+to catch or to isolate components that are not ready
+to be rendered yet
+because they're doing some asynchronous work.
+And we say that these components
+or even entire sub trees are suspending.
+Again, because they're not yet ready
+to be rendered by React.
+So conceptually, we can think of Suspense
+as being like a catch block in a try-catch statement.
+But instead of catching errors, it catches components
+that are suspending.
+Now the important question here is
+what might actually cause a component
+to be suspending in the first place?
+Well, there are two main reasons,
+which are both asynchronous tasks.
+The first one is fetching data using a library
+that supports Suspense,
+and second loading additional code using
+React's lazy loading feature, which we've actually already
+used earlier in the course.
+Now the main use case of Suspense is indeed data fetching.
+And so let's look at an example of that.
+Just note how I mentioned that we need
+to use a data fetching library
+that actually supports Suspense.
+For example, React Query, or also Next.js,
+but more about that in the next slide.
+So anyway, let's say that we have this component tree
+for an e-commerce app in Next.js
+where this products component will fetch some data.
+So this is our component
+that will be suspending while it fetches the product data.
+And since we now have a suspending component, we need
+to catch it using Suspense, right?
+And so what we do is
+to wrap this sub tree into a Suspense component
+that we can just import from React.
+Now, we could also only wrap the products component itself,
+but let's say that filter depends on products
+in order to work.
+And so we keep them together here
+under the Suspense component.
+And with this, we just implemented a React native way
+to support and handle asynchronous operations
+like data fetching in a declarative way.
+And as always, declarative means
+that we can use components in our JSX instead
+of imperative render logic.
+In this case, all we have to do is to just wrap a component
+that an asynchronous operation into a Suspense.
+So we'll no longer need isLoading states
+and ternaries in our render logic,
+which will make our components so much simpler
+and especially (chuckles) so much cleaner.
+Now okay, so that's what Suspense is.
+But what actually happens when we use it like this?
+Well, whenever during the render process,
+React finds a component
+or a sub tree that is currently suspending,
+it'll move back up to the closest Suspense parent,
+which we also like to call a Suspense boundary.
+It's a boundary because it separates the suspending sub tree
+from the rest of the app.
+Now at this point,
+React might already have rendered the filter component
+that doesn't depend on products.
+However, in this step,
+all the already rendered children are simply discarded
+and a fallback component
+or piece of JSX is rendered instead.
+While the asynchronous operation is happening
+in the background.
+And usually, that fallback
+is just a loading spinner like we see here
+and that we have used many times previously.
+The difference again is that previously we had
+to use an isLoading state and then render the spinner
+inside products whenever isLoading was true,
+but in this scenario with Suspense, we can render
+the spinner instead of the product component
+whenever product is suspending, making
+that component a lot more declarative
+and also giving it fewer responsibilities.
+Now, once the async work is done,
+or in other words, once the suspended component is ready
+and no longer suspending, React will attempt
+to render the sub tree under the Suspense boundary.
+Again now, with the fetched product data.
+And so that's how we use Suspense.
+Now, it's very important to note
+that components do not automatically suspend just
+because an async operation is happening inside of them.
+So again, if we just make a regular fetch request
+inside an effect or an event handler
+in a component an a regular React app, the component
+will not automatically suspend and Suspense won't work
+as I just described.
+The whole Suspense architecture is extremely complex
+and manually integrating asynchronous operations
+with Suspense is very hard.
+And so we leave this work to libraries
+and frameworks, just as I mentioned in the previous slide.
+Now, thankfully for us Suspense works out
+of the box if we use something like React Query, remix,
+or of course Next.js.
+Also, Suspense works just as advertised when combined
+with React.lazy, such as we did earlier in the course.
+Okay now, if you just wanted to understand how
+to use Suspense, you can actually stop the video right here.
+But if you do want to understand a few additional details,
+let's take a brief look behind the scenes.
+Nothing too crazy here,
+but just to make sure that we understand the whole picture.
+So let's bring back our tree,
+but this time it's actually represented as the fiber tree
+where child and sibling relations are implemented
+in a slightly different way.
+And in case you didn't watch the section on how React works
+behind the scenes, the fiber tree is basically
+an internal representation of each component instance
+and DOM element of our app.
+The difference between this tree
+and the component tree, so basically the virtual DOM, is
+that the fiber tree is a mutable data structure
+that is never destroyed, which makes it the perfect place
+to store state, hooks that were used and so on.
+It's also this fiber tree
+that enables so-called concurrent features,
+which allow React to pause rendering
+with Suspense in the first place.
+Now, behind the scenes in the reconciliation phase,
+whenever we use Suspense, the child tree
+below the Suspense boundary is actually moved
+into another built-in component called activity.
+And again, this happens in the fiber tree.
+So you won't actually ever see activity
+in the component tree
+if you check it out using the React DevTools, for example.
+So you won't ever use this activity component directly
+in your code.
+On top of that, the fallback
+that we specify is also already placed
+in the fiber tree as a sibling of the activity.
+Now that fallback is initially hidden
+because a so-called mode on activity is set to visible.
+Meaning that the Suspense children are now visible.
+Then as soon as the component Suspense,
+this mode will be set to hidden,
+and as a consequence, the fallback spinner will be rendered
+and the sub tree will be hidden.
+Now, once the asynchronous work is done,
+the activity mode gets set back to visible
+and the final sub tree can finally be rendered.
+Now, if a component suspends again later,
+the fallback will be shown again,
+and this entire process runs again
+as well, always keeping the sub tree in the fiber tree.
+Now, in the previous slide, I mentioned
+that the rendered work is discarded, which is actually true,
+but here we're looking at the fiber tree
+where elements are actually not destroyed,
+and this has a very important implication.
+So the fact that the Suspense children are simply hidden
+and remain in the fiber tree means
+that all state in the sub tree is preserved
+during subsequent suspending and unsuspending phases,
+which is something really, really important.
+Okay, so I hope we are clear so far,
+but we still need to continue (chuckles) a little bit.
+Now, there's actually one exception to the rule
+that the fallback will be rendered again
+if the component Suspense again.
+So the fallback will not be shown if the function
+that triggered the Suspense,
+for example, a fetch call is wrapped
+in a transition using Reacts startTransition function.
+And we'll talk more about transitions later,
+but why does this actually matter?
+Well, it matters a lot
+because in Next.js all page navigations are wrapped
+inside transitions.
+This means that, for example, if a component re-fetches data
+as a result of a page transition,
+or in other words of a navigation caused
+by the user, the fallback will not be rendered again,
+which can seem pretty strange
+and many times is actually not what we want.
+But luckily for us, we can actually easily fix this
+by passing in a unique key prop.
+So similar to the key prop
+that we have learned about earlier.
+And so this will then reset this Suspense boundary.
+And I know (chuckles) that all this sounds pretty confusing,
+but don't worry, we'll do this of course in practice later.
+Here I just wanted
+to explain this strange behavior step by step.
+Alright, and now just to finish, one final
+and very interesting question that you might have is
+how does the Suspense boundary actually know
+that a child component is currently suspending?
+I mean, it's a child component,
+and usually children don't talk
+to their parent components in React, right?
+So how can this work?
+Well, the trick is that
+behind the scenes a component throws a promise,
+which will then trigger the Suspense boundary
+to render the fallback.
+So this is a bit strange because usually we throw errors
+and (chuckles) not promises, but this is the mechanism
+that the React team came up with.
+Again, the whole mechanism behind this is very tricky,
+which is why this needs to be integrated into a library
+like React Query or Next.js.
+But on a high level, a component marks itself
+as suspending simply by throwing a promise
+and thereby notifying the closest Suspense boundary.
+And there you have it.
+So this is how we use Suspense
+and how it works behind the scenes.
+But enough talking, (chuckles) let's now finally get
+to using it in practice.

@@ -1,0 +1,216 @@
+<v Instructor>Let's now learn</v>
+about a very important feature of the Pages Router,
+which are API routes.
+So, API routes are similar to route handlers
+that we learned about in the App Router,
+but here in the Pages Router,
+API routes are actually a lot more used
+because they are the only way
+in which we can do data mutations on the server.
+But before we talk more about them,
+let's actually learn how we create API routes.
+So, to create multiple or one API routes,
+we need to create a folder called API in the Pages folder.
+So unlike route handlers in the App Router,
+we cannot create them anywhere.
+We really need to create an API folder.
+And then every single file
+that we create in this folder will be treated
+as an API endpoint and not as a page,
+so unlike these other more regular folders.
+So this is a Next.js convention that we're basically using,
+and so let's create an API route here.
+And again, the file name will actually define the URL
+of that API endpoint.
+So the goal here will be to create an API endpoint
+where we can submit the contact form.
+And so let's call this contact.js.
+So let's check that out here.
+So we have this contact form.
+And so once we send this message,
+then we want these four pieces of data to get sent
+to our Supabase API, into a new database table
+that we're gonna create in a minute.
+So, here, all we need to do is to export default
+and then an async function.
+And once again, unlike in route handlers,
+these do not have any predefined names.
+So we do not create one for get or one for post and so on.
+Instead, we only create one function,
+which will then be called once the API endpoint is hit.
+So let's call this one handler,
+and the handler function automatically gets passed
+a request object and a response object.
+And so to test this, let's use the response object
+to just very quickly send some JSON as a result.
+So first, we usually set the HTTP status code,
+so that's 200 for OK, which is the most common one.
+And then we can use the JSON function on that.
+And so here we can pass in an object,
+which will then be transformed to JSON.
+So here, I automatically imported something,
+which I didn't want.
+So here we're just specifying some object,
+which can be whatever we want,
+but here we're just doing a test object.
+And so let's just duplicate this here.
+And then we just follow the file system structure
+of slash API and then slash contact.
+So again, this will now not be a page,
+but an API endpoint that now returns exactly the JSON data
+that we specified here.
+All right.
+So these endpoints like this, they run on the server.
+And so here we're basically back
+to doing backend development,
+so similar to a server action actually.
+However, since here in the Pages Router,
+we do not have the React server components architecture,
+we of course do not have server actions.
+And so where in the App Router, we would use server actions
+for data mutations, here, we need to create one API endpoint
+for each data mutation that we want to run on the server.
+So in this case, the data mutation that we want to make is
+that whenever this API here is called as a post request,
+we want to create a new role in a new table
+that we have here, or at least I have it here.
+So please go ahead in your Supabase,
+create a new table here like this,
+and then let's specify a few fields.
+So, I want you to add more columns here.
+The first one should be called full name,
+set here to text like this.
+And I'm not gonna do this now
+because I already have the table,
+but you go ahead and do one.
+Again, full name, then one for email,
+one for subject, and one for message.
+So just add these four columns here like this,
+set them all to text, and then again, these four.
+Well yeah, let's discard this here.
+And so then in the end, you will end up with a table
+that has an ID, create at email, subject, message,
+and full name.
+All right, so let's just create some test data here for now.
+Let's say contact data,
+because for now we don't have any way
+of calling this API endpoint
+unless we would use a tool like Postman,
+but let's not bother with that here.
+So let's just do something very quick here.
+Then a subject,
+let's say booking and then message.
+All right.
+And so now we want to use our Supabase API
+to basically create a new role here in this database
+each time that a post request comes in here,
+and let's actually deal with the fact
+that we only want post requests here later.
+So for now, this is just going to run
+on each and every request.
+So what we want here is to call our Supabase function,
+and then we select the contacts table
+that we just created, and then we do insert,
+and then we need an array,
+and then in there the actual object.
+So contact, so contact data.
+And so this will then return the data and an error
+at the data we don't really need here,
+but we will want to manage potential errors.
+All right, now let's grab this one here
+because we can only send one response
+in each API call.
+And so we don't want to do that in the beginning.
+So let's send it here on Success.
+Let's say here, Success message.
+So then we have status code 200,
+and then let's specify a Success flag here,
+set it to true, and then also let's do a message field here.
+And so let's say, "Thanks for your message.
+We will be in touch soon."
+So this might be the text
+that we will then render on our page
+once the user has successfully submitted the message.
+So whenever this request here has been successful.
+And if not, so if there is an error,
+then let's send something else.
+So let's copy this here.
+So let's do a 500, which is internal server error,
+and let's say false,
+and "Could not send your message.
+Please try again."
+All right, so this is just some basic backend development.
+And even if you're not familiar with that,
+that's no problem at all.
+So this is just a very simple API point,
+which does some stuff here,
+and then it sends back a response,
+which usually contains a status code
+and then some JSON data.
+And so let's now actually test this
+simply by hitting this endpoint again.
+So right now this works for all kinds of requests.
+And so this will then probably work, I guess.
+So let's try to run this,
+and we get, "Could not send your message."
+So maybe something is wrong here.
+Let's see.
+Ah, actually it's called contact not contacts.
+So then of course it cannot work.
+Let's try that again.
+And nice, so we have success, true,
+"Thanks for your message."
+And let's come back here, and beautiful.
+There we have our first row in this database.
+And so then the team at the Wild Oasis Hotel
+could potentially go check this out.
+Or of course, we could also implement some way
+of sending an actual email here.
+But of course, this is outside the scope
+of this small tutorial here.
+We could also do stuff like redirecting, setting cookies,
+and other stuff like that.
+So just like in server actions, the difference
+between server actions and these API endpoints
+is that later we're gonna have to call
+these API endpoints manually
+from our React components in the Next.js app.
+But let's leave that for the next lecture.
+For now, let's deal with the fact
+that we actually only want this to work for post requests
+because that post request should then contain
+this actual data.
+So of course we don't want to hard code this,
+but we want to get this data here from the body.
+And so that body we can only send along in a post request.
+So, before we actually do any of this,
+let's check if the request that we're receiving
+is of the method post.
+So let's say if request.method is not post,
+then let's immediately send back against a method like this.
+So let's here use the status code 405,
+which stands for method not allowed,
+and then success is false,
+and here, let's say, "Please make a post request."
+And so if we now reload this page here again,
+then we will get this error here
+because just making the request in the browser like this,
+will send a get request and of course not a post request.
+All right, so we're done with that.
+Well, actually not, because notice
+how here we still got a new row in the database.
+So I guess we need to return here.
+So let's return.
+Let's test this again, actually.
+So that's API slash contact.
+Let's also reload.
+Then we immediately get that reply, so that error message.
+And then yeah, so now this is not making any request,
+and so this is what we want.
+So basically we want an early return.
+That's why we have this guard clause right here.
+Now, okay, so we have this API endpoint
+nicely working and implemented.
+And so in the next lecture, let's then connect that API
+with this form so that the data here actually comes
+from that form and not in the hard coded like this.

@@ -1,0 +1,179 @@
+<v Jonas>so now that our website is completely static,</v>
+let's actually export it as a static site
+through a process called static site generation
+so that we could then very, very easily deploy it
+to any hosting provider that supports static sites,
+which is basically every hosting provider out there,
+so the way we do static site generation
+is actually with the exact same command as before,
+so we still do npm run build,
+however, don't run that yet
+because first we need to change something
+in the next config file,
+so here we now need to specify output
+and set it to export,
+so that's because basically by doing this,
+our site will kind of get exported completely
+as static assets that we can deploy anywhere.
+All right, and this will then create a brand-new folder
+even here,
+which is called out,
+and we could also change that, for example,
+to a more common folder name like dist,
+but out also works just fine,
+so here, again, we see what we already had earlier
+so that all the pages are indeed statically rendered.
+Now, if you would attempt to do this
+while you actually had some dynamic routes,
+for example because you didn't use
+generate static params whenever that's possible,
+like here,
+so here we used generate static params,
+but if we didn't do this,
+or maybe if we did use cookies
+or really if there was any reason
+that made any of the static routes
+switch to dynamic rendering,
+then we would get an error
+while attempting to do this, all right?
+But since, again, our entire site is already static,
+we got no problem,
+and so we then got this out folder.
+Now, let's actually click here on Reveal in Finder
+or maybe on Windows that's Reveal in Explorer,
+but in any case, what I want to do
+is to just navigate in the file system
+to this folder right here,
+so it is this folder that you would now take
+and just deploy it to any hosting provider out there,
+so usually deploying a Next.js application
+is a bit complicated if you do not use Vercel,
+which we're going to do by the end of the course,
+by the way,
+but for static deployment, like what we have here,
+like, it's really easy.
+You can place this on GitHub pages
+or on Netlify, on render.com,
+or really, all these other services out there.
+All you have to do
+is to just basically drag and drop the folder on there,
+and it would then work,
+again, because there is no server side code
+anywhere here now.
+It's all static assets.
+Now, we can actually not just run this index.html,
+so if I just double-click this, then we get something,
+but it doesn't really work,
+so let me actually close this here,
+and what I'm gonna do is to also open this here
+as a separate VS Code window
+because I have this Go Live extension here,
+so let me show that to you,
+so that's basically, yeah, this live server here,
+so this is one of the most popular extensions out there,
+so if you also have that,
+then this will basically just create
+a static server for you,
+and so if you then click there in Go Live,
+then here is our website,
+so we can click around,
+and all the pages are there except for the images,
+but more about that in a second,
+but what matters is that all the links still work,
+and we actually still get
+that single-page application feeling,
+and so that's because Next.js actually ships some code
+which makes all of this work here in the background,
+and actually, in order for this to work,
+notice how we have these text files here also
+for each of the HTML files,
+so if we open that one up,
+then what we have
+is actually a real React Server Components payload,
+so an RSC payload,
+so this is kind of the first time
+we're looking at some real RSC payload,
+so notice, though, here we have some link to a chunk,
+so to a part of the bundle, here another one,
+then here we have some actual content
+in the form that looks very similar to a React element,
+and yeah, so you can now really go ahead
+and analyze this if you want it
+and compare it maybe again
+to what we learned in the lecture
+about how React Server Components work,
+but this is just what's necessary
+for Next.js to implement the client side navigation,
+so that makes it feel
+like we are still on a single-page application,
+so all that code here is in this _next folder,
+so you can just check that out.
+Here is some of the JavaScript.
+Yeah, if you have the time or if you feel curious,
+you can check out all these files, even the CSS,
+so everything that is provided to you by Next.js,
+so all of this has been bundled up nicely
+so that it just works,
+but speaking of working,
+what actually doesn't work are our images, unfortunately,
+and to be more precise,
+actually, what doesn't work
+is all the images that we optimized
+using the image component.
+so Next.js's image component that we used earlier,
+and the reason for that
+is because these images that we optimized
+were optimized behind the scenes by Vercel
+on the Vercel server
+using their own image optimization API,
+so that optimization basically happens
+dynamically on a server,
+which we now no longer have,
+so therefore, we cannot use
+this Vercel service anymore,
+so we could fix this here in two ways.
+First, we can choose to not optimize image at all,
+and so then, in our code, we would just go back to,
+well, to defining the images in the usual way,
+so just like this,
+so that would be one option,
+but the other option would be
+to create our own custom loader
+that will then use a different service,
+for example, Cloudinary,
+so just Cloudinary,
+so that's an image optimization service,
+this one right here,
+and so we could write a simple loader
+which will then make our website work again
+simply by optimizing the images
+with this service or some other one.
+Now, that's a bit complex,
+but I will add a link to that
+in the resources of this part 5,
+so there's some lecture at the beginning of part 5,
+and there I always place some important links,
+and one of them is about this,
+so you can also read about that in the documentation,
+so if you just google
+next.js static export,
+then you will also learn
+what needs to be in the App Router,
+so then here you can also learn about that a bit better,
+so of course, server components are supported,
+and yeah, so here it talks
+about using a different loader for images,
+and with an example for Cloudinary.
+Okay, but that is
+all we wanted to do here for now,
+so let's just close that.
+Go back here, and then let's just
+npm run dev again,
+so we're done with this static site generation
+with this deployment stuff
+and also with analyzing our different types of rendering.
+All we have to do next
+is to quickly look at the hybrid rendering
+that I mentioned earlier,
+which is partial prerendering,
+so let's quickly do that in the next video.

@@ -1,0 +1,942 @@
+WEBVTT
+
+1
+00:00:01.290 --> 00:00:03.930
+<v Jonas>Welcome back to the next lecture.</v>
+
+2
+00:00:03.930 --> 00:00:06.060
+And this is gonna be a fun one
+
+3
+00:00:06.060 --> 00:00:09.300
+because now we're gonna add a global layout
+
+4
+00:00:09.300 --> 00:00:11.043
+to our application.
+
+5
+00:00:12.840 --> 00:00:16.620
+So each and every Next.js app or website,
+
+6
+00:00:16.620 --> 00:00:19.290
+which is really the same thing actually,
+
+7
+00:00:19.290 --> 00:00:22.140
+needs to have one global layout,
+
+8
+00:00:22.140 --> 00:00:24.720
+which we call the root layout.
+
+9
+00:00:24.720 --> 00:00:27.360
+That's why earlier when we tried to delete
+
+10
+00:00:27.360 --> 00:00:29.400
+this layout.js file,
+
+11
+00:00:29.400 --> 00:00:33.810
+Next.js would create a new one for us automatically.
+
+12
+00:00:33.810 --> 00:00:36.900
+So let's not delete this here again,
+
+13
+00:00:36.900 --> 00:00:38.970
+but instead we will just open it up
+
+14
+00:00:38.970 --> 00:00:42.303
+and delete all the code from here.
+
+15
+00:00:43.920 --> 00:00:45.660
+So let's start from scratch
+
+16
+00:00:45.660 --> 00:00:49.800
+by creating and exporting a new component here,
+
+17
+00:00:49.800 --> 00:00:51.543
+just like with pages,
+
+18
+00:00:53.220 --> 00:00:56.280
+and here again, the name can be whatever we want,
+
+19
+00:00:56.280 --> 00:00:59.010
+but the convention here in the root layout
+
+20
+00:00:59.010 --> 00:01:00.633
+is to call it just that.
+
+21
+00:01:01.680 --> 00:01:04.143
+So the root layout.
+
+22
+00:01:05.160 --> 00:01:06.690
+Now, this layout here
+
+23
+00:01:06.690 --> 00:01:09.660
+will actually wrap the entire application.
+
+24
+00:01:09.660 --> 00:01:13.440
+So it will apply to every single route in the app,
+
+25
+00:01:13.440 --> 00:01:18.440
+and therefore it needs to contain the HTML and the body tag.
+
+26
+00:01:22.470 --> 00:01:24.630
+So let's do that.
+
+27
+00:01:24.630 --> 00:01:28.410
+And so really the global HTML structure
+
+28
+00:01:28.410 --> 00:01:31.740
+will come from this root layout.
+
+29
+00:01:31.740 --> 00:01:36.330
+So whatever we write here in the HTML, for example here,
+
+30
+00:01:36.330 --> 00:01:38.163
+the lang attribute,
+
+31
+00:01:39.960 --> 00:01:41.310
+setting it to English.
+
+32
+00:01:41.310 --> 00:01:42.690
+So this will really make it
+
+33
+00:01:42.690 --> 00:01:46.260
+into the server side rendered HTML.
+
+34
+00:01:46.260 --> 00:01:49.620
+Now here we actually don't need the head element
+
+35
+00:01:49.620 --> 00:01:53.340
+because we have some other ways of influencing the stuff
+
+36
+00:01:53.340 --> 00:01:55.863
+that usually goes into the head.
+
+37
+00:01:56.910 --> 00:01:58.350
+So we're gonna do that later.
+
+38
+00:01:58.350 --> 00:02:01.530
+And so here, all we need really is the HTML
+
+39
+00:02:01.530 --> 00:02:03.360
+and then the body element.
+
+40
+00:02:03.360 --> 00:02:07.020
+So those are absolutely mandatory.
+
+41
+00:02:07.020 --> 00:02:10.380
+All right, so here in this global layout,
+
+42
+00:02:10.380 --> 00:02:13.920
+remember that we wanted to have our navigation.
+
+43
+00:02:13.920 --> 00:02:18.030
+And so let's just add that there, give it a save.
+
+44
+00:02:18.030 --> 00:02:20.313
+And there is the navigation.
+
+45
+00:02:21.180 --> 00:02:23.550
+So let's navigate around.
+
+46
+00:02:23.550 --> 00:02:25.740
+And as we see here from the URL,
+
+47
+00:02:25.740 --> 00:02:27.720
+it actually works nicely,
+
+48
+00:02:27.720 --> 00:02:29.910
+at least the navigation part
+
+49
+00:02:29.910 --> 00:02:32.610
+because as I'm sure you are noticing,
+
+50
+00:02:32.610 --> 00:02:36.900
+the content of each page is nowhere to be seen here.
+
+51
+00:02:36.900 --> 00:02:38.820
+So why is that?
+
+52
+00:02:38.820 --> 00:02:40.470
+Well, to understand this,
+
+53
+00:02:40.470 --> 00:02:42.690
+we need to first understand
+
+54
+00:02:42.690 --> 00:02:45.840
+that whatever is rendered here on the page,
+
+55
+00:02:45.840 --> 00:02:50.220
+so really each page will be whatever is returned
+
+56
+00:02:50.220 --> 00:02:52.050
+from this root layout.
+
+57
+00:02:52.050 --> 00:02:56.100
+And so right now we are only really returning this body
+
+58
+00:02:56.100 --> 00:02:57.870
+and then in there the navigation.
+
+59
+00:02:57.870 --> 00:03:01.830
+And so that's everything that appears on all the pages,
+
+60
+00:03:01.830 --> 00:03:06.630
+again, because that's really all we are exporting
+
+61
+00:03:06.630 --> 00:03:10.653
+or returning from this root layout component.
+
+62
+00:03:11.520 --> 00:03:14.490
+So how do we actually get the content
+
+63
+00:03:14.490 --> 00:03:17.700
+of each page into our layout?
+
+64
+00:03:17.700 --> 00:03:20.460
+Well, that's where the very important concept
+
+65
+00:03:20.460 --> 00:03:24.120
+of the children prop comes into play.
+
+66
+00:03:24.120 --> 00:03:28.080
+So the children prop is a very important React concept,
+
+67
+00:03:28.080 --> 00:03:32.070
+which means that, as I probably mentioned earlier,
+
+68
+00:03:32.070 --> 00:03:34.650
+it's very important that you know React well
+
+69
+00:03:34.650 --> 00:03:37.140
+before you start using Next.js,
+
+70
+00:03:37.140 --> 00:03:39.930
+because otherwise you're not really gonna understand
+
+71
+00:03:39.930 --> 00:03:42.240
+many of these things.
+
+72
+00:03:42.240 --> 00:03:46.380
+But anyway, this root layout
+
+73
+00:03:46.380 --> 00:03:47.880
+or really any other layouts
+
+74
+00:03:47.880 --> 00:03:50.460
+that we might create in our application,
+
+75
+00:03:50.460 --> 00:03:52.620
+accept the children prop,
+
+76
+00:03:52.620 --> 00:03:55.410
+and this children prop, during rendering,
+
+77
+00:03:55.410 --> 00:03:58.230
+will be populated with the child page
+
+78
+00:03:58.230 --> 00:04:01.443
+or even a child layout if it exists.
+
+79
+00:04:02.280 --> 00:04:04.410
+So basically in this situation,
+
+80
+00:04:04.410 --> 00:04:06.300
+since we only have this layout,
+
+81
+00:04:06.300 --> 00:04:08.670
+whenever the layout is rendered,
+
+82
+00:04:08.670 --> 00:04:12.390
+the children prop will always be the current page.
+
+83
+00:04:12.390 --> 00:04:15.810
+So here that would be the content of the account page.
+
+84
+00:04:15.810 --> 00:04:17.013
+So this one right here.
+
+85
+00:04:19.470 --> 00:04:23.403
+So let's add maybe a main element here.
+
+86
+00:04:24.630 --> 00:04:26.280
+And then children.
+
+87
+00:04:26.280 --> 00:04:29.280
+And if you remember the React Router library,
+
+88
+00:04:29.280 --> 00:04:31.230
+there we actually had a similar concept
+
+89
+00:04:31.230 --> 00:04:33.510
+with the outlet component,
+
+90
+00:04:33.510 --> 00:04:35.670
+but that's not really important here.
+
+91
+00:04:35.670 --> 00:04:38.430
+I just thought to remind you
+
+92
+00:04:38.430 --> 00:04:40.590
+that this is kind of the similar thing
+
+93
+00:04:40.590 --> 00:04:45.090
+in case you still remember how that worked in React Router.
+
+94
+00:04:45.090 --> 00:04:46.890
+But anyway, now you see
+
+95
+00:04:46.890 --> 00:04:49.440
+that actually we get your account here.
+
+96
+00:04:49.440 --> 00:04:52.350
+And so that's again, because here,
+
+97
+00:04:52.350 --> 00:04:54.420
+during rendering of this page,
+
+98
+00:04:54.420 --> 00:04:57.720
+this children prop was now simply replaced
+
+99
+00:04:57.720 --> 00:05:00.090
+with the corresponding page.
+
+100
+00:05:00.090 --> 00:05:01.920
+So in this case, the account page,
+
+101
+00:05:01.920 --> 00:05:03.210
+if we go here to home,
+
+102
+00:05:03.210 --> 00:05:04.540
+then we get the content
+
+103
+00:05:05.610 --> 00:05:08.490
+that is returned here from this component.
+
+104
+00:05:08.490 --> 00:05:10.110
+So this will then become,
+
+105
+00:05:10.110 --> 00:05:12.870
+again, the children prop of the layout.
+
+106
+00:05:12.870 --> 00:05:17.610
+And so all this stuff happens automatically inside Next.js.
+
+107
+00:05:17.610 --> 00:05:20.550
+So all we have to do is to create these files
+
+108
+00:05:20.550 --> 00:05:24.750
+with these special names, just like layout.js,
+
+109
+00:05:24.750 --> 00:05:28.140
+which is yet another Next.js convention.
+
+110
+00:05:28.140 --> 00:05:30.780
+And so then we just use the children prop
+
+111
+00:05:30.780 --> 00:05:33.753
+and yeah, then we have our result.
+
+112
+00:05:34.920 --> 00:05:37.623
+Here, we just need to get rid of the navigation.
+
+113
+00:05:39.930 --> 00:05:42.750
+So that's why we have a duplicate here.
+
+114
+00:05:42.750 --> 00:05:47.643
+And I think we also had it, yeah, here in the Cabins page.
+
+115
+00:05:50.190 --> 00:05:55.190
+All right. And now we can navigate around beautifully here.
+
+116
+00:05:55.290 --> 00:05:57.540
+And actually this part here,
+
+117
+00:05:57.540 --> 00:06:00.840
+so, or whatever is part of the layout
+
+118
+00:06:00.840 --> 00:06:03.420
+will not be rerendered as we navigate
+
+119
+00:06:03.420 --> 00:06:04.623
+through the application.
+
+120
+00:06:06.390 --> 00:06:07.860
+Let's maybe add something else here,
+
+121
+00:06:07.860 --> 00:06:10.350
+maybe just some footer,
+
+122
+00:06:10.350 --> 00:06:11.520
+like a fake footer.
+
+123
+00:06:11.520 --> 00:06:14.400
+So we're going to get rid of this, probably later.
+
+124
+00:06:14.400 --> 00:06:16.420
+Now, let's say, Copyright
+
+125
+00:06:18.510 --> 00:06:19.800
+by
+
+126
+00:06:19.800 --> 00:06:22.113
+The Wild Oasis.
+
+127
+00:06:23.100 --> 00:06:26.850
+And so again, this now appears on every single page.
+
+128
+00:06:26.850 --> 00:06:30.960
+So we're sharing this UI now across the entire application.
+
+129
+00:06:30.960 --> 00:06:34.920
+So both this part here, and then the navigation as well.
+
+130
+00:06:34.920 --> 00:06:38.193
+Basically everything that's not here in the children prop.
+
+131
+00:06:39.420 --> 00:06:42.570
+Now at this point here, don't worry about styling at all.
+
+132
+00:06:42.570 --> 00:06:47.250
+We will use Tailwind CSS starting in the next section.
+
+133
+00:06:47.250 --> 00:06:49.620
+Here, we are really just experimenting around
+
+134
+00:06:49.620 --> 00:06:53.370
+with these fundamental Next.js concepts.
+
+135
+00:06:53.370 --> 00:06:55.530
+Now, another fundamental concept
+
+136
+00:06:55.530 --> 00:07:00.530
+is that we can export some page metadata from this layout.
+
+137
+00:07:00.750 --> 00:07:02.190
+So by page metadata,
+
+138
+00:07:02.190 --> 00:07:05.190
+we mean something like the page's title.
+
+139
+00:07:05.190 --> 00:07:09.300
+So that's why I said earlier that we can influence
+
+140
+00:07:09.300 --> 00:07:10.200
+some of the stuff
+
+141
+00:07:10.200 --> 00:07:13.170
+that would typically go into the head element,
+
+142
+00:07:13.170 --> 00:07:16.380
+like the title in some other ways.
+
+143
+00:07:16.380 --> 00:07:19.290
+So one convention that we can export
+
+144
+00:07:19.290 --> 00:07:24.120
+here from the layout is the metadata variable.
+
+145
+00:07:24.120 --> 00:07:26.010
+So we can do export,
+
+146
+00:07:26.010 --> 00:07:29.463
+then a named export called metadata.
+
+147
+00:07:30.810 --> 00:07:33.270
+So here we need to specify an object
+
+148
+00:07:33.270 --> 00:07:36.633
+and give it the title property.
+
+149
+00:07:37.650 --> 00:07:41.340
+let's say, The Wild Oasis.
+
+150
+00:07:41.340 --> 00:07:44.370
+And we can actually go very crazy with this title,
+
+151
+00:07:44.370 --> 00:07:46.920
+but more about that, again, later.
+
+152
+00:07:46.920 --> 00:07:51.120
+So doing just that was enough to change the title here.
+
+153
+00:07:51.120 --> 00:07:55.080
+And if we inspect the page source here,
+
+154
+00:07:55.080 --> 00:07:57.360
+then somewhere inside this mess,
+
+155
+00:07:57.360 --> 00:07:59.490
+which we'll understand later,
+
+156
+00:07:59.490 --> 00:08:02.610
+we actually get the title.
+
+157
+00:08:02.610 --> 00:08:04.440
+So this title tag
+
+158
+00:08:04.440 --> 00:08:08.730
+that we did not manually specify right here in the markup,
+
+159
+00:08:08.730 --> 00:08:12.630
+but by exporting this metadata constant.
+
+160
+00:08:12.630 --> 00:08:17.100
+So you see that Next.js is really all about conventions.
+
+161
+00:08:17.100 --> 00:08:20.610
+So we have conventions for the names of the files,
+
+162
+00:08:20.610 --> 00:08:22.980
+like page.js, layout.js,
+
+163
+00:08:22.980 --> 00:08:25.080
+and some others that we'll see later.
+
+164
+00:08:25.080 --> 00:08:28.080
+We have conventions about different variables
+
+165
+00:08:28.080 --> 00:08:31.530
+that we can export from pages or from layouts.
+
+166
+00:08:31.530 --> 00:08:34.170
+And there are many, many more as we'll see.
+
+167
+00:08:34.170 --> 00:08:35.880
+And it is also a convention
+
+168
+00:08:35.880 --> 00:08:40.023
+that we specify new routes simply by creating new folders.
+
+169
+00:08:40.920 --> 00:08:43.410
+So really, mostly as you're learning Next.js,
+
+170
+00:08:43.410 --> 00:08:45.450
+you're learning about these conventions
+
+171
+00:08:45.450 --> 00:08:48.633
+that the Next.js developers came up with.
+
+172
+00:08:49.560 --> 00:08:50.580
+Now, all right,
+
+173
+00:08:50.580 --> 00:08:53.640
+but anyway, just one more thing that I wanted to do here
+
+174
+00:08:53.640 --> 00:08:55.980
+is to add a logo.
+
+175
+00:08:55.980 --> 00:08:58.800
+So that's also part of the layout.
+
+176
+00:08:58.800 --> 00:09:02.430
+So some UI that will be shared across all the pages.
+
+177
+00:09:02.430 --> 00:09:06.540
+And to do that, let's actually finally get the starter files
+
+178
+00:09:06.540 --> 00:09:08.100
+for this application.
+
+179
+00:09:08.100 --> 00:09:10.140
+So we haven't done that before,
+
+180
+00:09:10.140 --> 00:09:13.140
+but I don't feel like doing this logo manually.
+
+181
+00:09:13.140 --> 00:09:16.620
+And so let's now get the starter files.
+
+182
+00:09:16.620 --> 00:09:17.853
+So we just come here,
+
+183
+00:09:18.960 --> 00:09:23.220
+as always, to the files that you downloaded from GitHub.
+
+184
+00:09:23.220 --> 00:09:26.880
+Then in starter, let's actually grab everything.
+
+185
+00:09:26.880 --> 00:09:29.670
+So this entire starter folder.
+
+186
+00:09:29.670 --> 00:09:33.090
+And so this is our project right here,
+
+187
+00:09:33.090 --> 00:09:37.920
+and let's paste that right here into this root folder.
+
+188
+00:09:37.920 --> 00:09:42.570
+And so here we have components, others, and pages.
+
+189
+00:09:42.570 --> 00:09:44.883
+So let's grab the logo component,
+
+190
+00:09:46.500 --> 00:09:50.790
+place that here into our own components folder.
+
+191
+00:09:50.790 --> 00:09:55.470
+And then let's also from others, get this icon.
+
+192
+00:09:55.470 --> 00:09:58.770
+So that's gonna be the logo. So let's grab that.
+
+193
+00:09:58.770 --> 00:10:02.250
+And here we're gonna place that into the public folder
+
+194
+00:10:02.250 --> 00:10:05.193
+and delete these two ones that we have here.
+
+195
+00:10:06.690 --> 00:10:08.110
+Okay, so
+
+196
+00:10:10.110 --> 00:10:11.283
+that's it, I think.
+
+197
+00:10:13.670 --> 00:10:17.340
+And indeed, now here we have the logo.
+
+198
+00:10:17.340 --> 00:10:18.900
+So actually this one already has
+
+199
+00:10:18.900 --> 00:10:21.240
+some Tailwind classes here applied,
+
+200
+00:10:21.240 --> 00:10:23.790
+and they will already work out of the box
+
+201
+00:10:23.790 --> 00:10:27.360
+because we told Next.js as we set it up
+
+202
+00:10:27.360 --> 00:10:29.313
+to also set up Tailwind.
+
+203
+00:10:30.330 --> 00:10:31.260
+All right,
+
+204
+00:10:31.260 --> 00:10:32.160
+now what we're missing here
+
+205
+00:10:32.160 --> 00:10:34.980
+is actually the source attribute.
+
+206
+00:10:34.980 --> 00:10:36.990
+So this one, I didn't put it here
+
+207
+00:10:36.990 --> 00:10:39.333
+because I wanted to show you how it works.
+
+208
+00:10:40.200 --> 00:10:42.150
+So we need the source.
+
+209
+00:10:42.150 --> 00:10:44.820
+And then here we can use anything we want
+
+210
+00:10:44.820 --> 00:10:47.130
+from this public folder.
+
+211
+00:10:47.130 --> 00:10:49.020
+So this is just like in Vite
+
+212
+00:10:49.020 --> 00:10:53.070
+and in Create-React-App, where we also have a folder,
+
+213
+00:10:53.070 --> 00:10:55.560
+which I believe is also called public there,
+
+214
+00:10:55.560 --> 00:10:59.310
+and so from there, we can just use whatever we want.
+
+215
+00:10:59.310 --> 00:11:00.180
+So it's very easy.
+
+216
+00:11:00.180 --> 00:11:03.877
+All we have to do is to say, icon.png,
+
+217
+00:11:06.960 --> 00:11:10.080
+and let's see what error we get here.
+
+218
+00:11:10.080 --> 00:11:12.990
+Oh, okay, we should use the built-in image component,
+
+219
+00:11:12.990 --> 00:11:15.783
+which is something that we're gonna do later.
+
+220
+00:11:16.740 --> 00:11:20.280
+But anyway, now here, let's include that logo.
+
+221
+00:11:20.280 --> 00:11:24.030
+Let's maybe create a header element
+
+222
+00:11:24.030 --> 00:11:28.113
+and then import that logo.
+
+223
+00:11:31.290 --> 00:11:32.703
+And beautiful.
+
+224
+00:11:34.080 --> 00:11:38.133
+And again, let's not worry about styling for now.
+
+225
+00:11:39.240 --> 00:11:42.060
+So we can now close all of these.
+
+226
+00:11:42.060 --> 00:11:43.950
+We no longer need them.
+
+227
+00:11:43.950 --> 00:11:45.960
+And now the last thing that I wanted to say
+
+228
+00:11:45.960 --> 00:11:49.170
+is that this layout, just like all the pages,
+
+229
+00:11:49.170 --> 00:11:52.830
+are actually something that we call server components.
+
+230
+00:11:52.830 --> 00:11:55.110
+So there are components that run
+
+231
+00:11:55.110 --> 00:11:57.900
+or are rendered right on the server.
+
+232
+00:11:57.900 --> 00:12:01.020
+And that's something entirely new for us.
+
+233
+00:12:01.020 --> 00:12:04.200
+It's a completely new paradigm in React.
+
+234
+00:12:04.200 --> 00:12:06.930
+And so let's actually finally learn
+
+235
+00:12:06.930 --> 00:12:10.743
+what React server components are in the next lecture.
+

@@ -1,0 +1,150 @@
+<v Lecturer>Now let's learn</v>
+how we can fetch data on the server
+in the Next.js pages Router
+using one of the two Next.js APIs
+that are specific for data fetching.
+And the one we're gonna learn now
+is called getStaticProps.
+So what we want to do in this lecture
+is to fetch all the cabins
+and then render them here on the cabins page
+just like we did previously in the app Router.
+Now in the app Router, we could very easily,
+directly fetch the data right from the server component.
+So we could just make this an async function
+and then fetch right here.
+But now data's of course not possible
+because these are just regular React components.
+And regular React components cannot be async functions
+and cannot run data fetching right at the top level.
+And even if they could,
+then that data would be fetched on the client
+and not on the server where we want it.
+So again, just to recap
+before we start building here, what we want to do is
+to still being able to fetch data on the server
+so that this page can then be server site rendered
+and send SHTML to the browser.
+So basically being pre-rendered instead
+of being client side rendered in the browser,
+like we do it in traditional React.
+Now, since React had no way of doing that natively
+before the React server components architecture,
+Next.js had to come up with its own API.
+So basically with its own functions that we could use
+to fetch that data on the server.
+And one of them, which is the one that we're gonna use now,
+is called getStaticProps.
+And so let me show you how to use it.
+So the way this works is that we export
+an async function that is called getStaticProps
+just like this.
+And so in here we can now write basically our server code.
+So whatever we write
+inside this getStaticProps will be executed
+by Next.js on the server,
+and then whatever we export from here will be passed into
+the cabins and then we can use it there.
+So that's what we're gonna do now.
+So here we'll want to get our cabins.
+And so just like before we do a weight get cabins,
+which you should already have in your data service file
+if you set up everything correctly in the beginning.
+So now we have our data, but what do we do with it?
+Well, we need to return it from here in this way.
+So we return an object where we specify the props key,
+and then here another object, and then we pass in the cabins
+and then here comes the magic part.
+So we then get these cabins data in here by receiving
+that prop in this component.
+So this needs to be here exactly the same name
+as we specified here.
+And so then let's lock this here to the console
+just so we see if this is actually working.
+So let's open up our dev tools
+and then we need to rerun this
+because it gets static props function will
+of course called only on the server.
+And so now here is our cabins data.
+Beautiful.
+So we have that data now.
+And so let's move on here to our pages folder
+and get the cabins page from here.
+So let's grab this div,
+just this div here,
+place that here.
+So we have that text that we also had previously,
+but now we also need the actual list of the cabins.
+And for that we have a component
+in our starter files as well,
+which is this cabin list right here,
+which of course simply takes the cabins in.
+So cabin list.
+And then as a prop called cabins,
+we passed in the cabins that we just fetched on the server.
+And now here we get an error.
+I think I did the same mistake
+that I did earlier when I specified the Next.js config
+options for the images.
+So here the host name needs
+to be just this without the HTTPS.
+So let's just to make sure, copy this, place that here,
+and reload once again.
+And so now these images should get optimized.
+And there we have our beautiful page now.
+All right, so let's quickly recap what happened here.
+So we needed a way of fetching data on the server
+so that this entire page here,
+so that it could be pre-rendered on the server
+before it was sent to the browser.
+And since React itself doesn't have a native way
+of doing so,
+so of fetching data right on the server,
+we need to use the getStaticProps function
+that Next.js provides to us.
+So this function will only run on the server
+while the page is rendering.
+And so it's here where we then fetch the data
+and pass it as perhaps to the Kevin's component.
+Now maybe you're wondering why this function
+is called Static Props.
+So what's the reason for that?
+Well, in order to understand that,
+we need to first understand one fundamental fact
+about the pages Router.
+So in the pages Router, the rendering strategy is determined
+by the way in which we fetch data,
+or in other words, Next.js will decide whether
+to render a page statically or dynamically.
+Depends whether we use getStaticProps
+or if we use getServerSideProps.
+So basically by using one of these two functions,
+so again, getStaticProps
+or getServerSideProps,
+we developers can manually determine whether a route should
+be static or dynamic.
+So in this case, since we're using the getStaticProps,
+this will then become statically generated,
+which remember we can also call static site generation.
+So in the pages Router, we're actually a lot more explicit
+how we want to generate a certain page if we want it
+to be generated dynamically or statically,
+because again, we can now manually control that.
+So there's no magic behind the scenes
+where Next.js automatically decides about that.
+So here it's really a lot more straightforward.
+We simply, as developers take the decision whether a page
+should be static or dynamic,
+and then depending on that we use getStaticProps
+or getServerSideProps.
+Now, okay, so this is I think the fundamental
+and most important thing that you need
+to understand about the Next.js pages Router.
+Everything else is pretty simple and straightforward,
+but these two functions here,
+they are the core of what you need to know
+if you ever need to work with the pages Router.
+And in order to understand this a little bit better,
+let's know, in the next lecture also work
+with getServerSideProps.
+And so then we can see the difference between these two.

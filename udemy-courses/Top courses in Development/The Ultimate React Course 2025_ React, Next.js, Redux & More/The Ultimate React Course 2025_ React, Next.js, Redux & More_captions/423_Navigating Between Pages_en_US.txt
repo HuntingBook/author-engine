@@ -1,0 +1,168 @@
+<v Jonas>So we have our routes and our pages now,</v>
+and so now it's time to learn how we can actually navigate
+between these pages.
+So what we want to do is to add a link here to the homepage
+that will link to our cabins page.
+So let's first wrap the whole thing here into a div,
+like so.
+And so as a first try, we can attempt
+to add a regular anchor element,
+so just an A href and then let's specify the route, like so.
+And then here,
+let's say explore luxury cabins.
+All right, so let's go back to our homepage here,
+and then let's see what happens.
+Well, actually this page could not be found,
+but the reason for that is that here it needs to be cabins.
+So that's the name of the folder here.
+So exactly the route
+that we created in the previous lecture.
+So let's reload that,
+let's click that, and that actually works.
+So we did move to the cabins page,
+but notice, especially when you look up here,
+that this will then create a full page reload.
+So let's maybe do that here again, a bit slower.
+So if we click here,
+you see that the whole page is fetched again,
+so the whole application is downloaded again.
+And so basically, we have a full hard reload
+as we move between pages in this way.
+And so that's not what we want at all.
+Instead, we want our application
+to feel a bit like a single page application
+like we had before.
+And so that's why Next.js provides to us the link component.
+So let's stop this here.
+So no throttling.
+Let's go back.
+And so then, let's use actually that link component
+that I was just talking about.
+So here, instead of the anchor,
+we're going to use this link.
+And so this should automatically import,
+but we can also do that manually.
+So, just import link from and then next/link.
+So that's the Next.js package from which we can import
+this link component right here.
+And remember how actually in React Router,
+we also had a link component like this.
+The difference was that there,
+we needed to specify the to prop instead of href,
+but this is a lot nicer
+because this is also exactly the same prop
+as in the native HTML anchor element.
+So, then here we still specify the route just like this,
+like we had before.
+And if we now, let's just reload here.
+We click here now, then notice how immediately the app moved
+to this cabins page without the hard full reload.
+So this is a lot nicer,
+and it really feels now,
+even though we're server rendering,
+like a single page application.
+And so that's the power of the link component.
+So behind the scenes,
+what this does is to apply a few optimization techniques.
+So first of all, it will actually prefetch all the routes
+that are linked on a certain page,
+even though that only works in production.
+So we cannot see that happening here in development.
+What also happens is that each page is downloaded separately
+as a separate chunk,
+which will also improve performance again.
+And finally, each page that we visit in the browser
+will actually be cached right in the browser as well.
+So it will be stored there temporarily.
+And then as we move around, all these pages will not have
+to be refetched again.
+Now, we're gonna talk about all of this
+more in detail later,
+but it's good to have an idea early on
+that Next.js provides all
+of these nice features out of the box.
+Now, just like React Router, Next.js also provides us
+with some React hooks for programmatic navigation.
+However, these are not going to work
+in these page components,
+because as I mentioned earlier,
+they are server components
+and React hooks don't work there,
+as we're gonna learn very soon.
+So just wanted to mention that
+because we will use some of those hooks also in the future.
+Now, what I want to do next is to build
+kind of a navigation already.
+So like a navigation which has a link
+to all the pages that we have.
+So that should be a reusable component
+and so for that, let's actually create a component folder.
+So just like we had also in other applications,
+components like this,
+and in there, let's then create navigation.js.
+Now, since we added another folder here in our app folder,
+this will actually create a new route in the Next.js app
+called slash components, like this.
+However, this will actually not work
+because we don't have a page.js in there.
+So we will still get, this page could not be found,
+but if we did have a page.js in here for some reason,
+then this would become a new page in the application.
+Now that's actually not what we want,
+and so we will fix that a bit later when we will talk about
+how to organize or project
+with some better project architecture.
+But for now, let's just leave this components folder here
+like this and create ourselves this navigation.
+So export default function,
+let's call it navigation.
+And so here, let's return an unordered list.
+So, a very typical navigation structure.
+And then here again, we want that link.
+So for some reason we don't get the auto imports here,
+but let's take care of that in a minute.
+So href like this.
+So the first one will be actually again, the cabins page.
+All right, and so now we need to actually import that.
+So import link from next/link.
+And then let's just duplicate this here a few more times.
+So we're gonna have then also the about page,
+so about, and then account,
+let's say, your account.
+And now we can go back to page.js
+and just import that right here.
+Navigation and there we go.
+So here we have an auto import and beautiful.
+So, as we click here, again,
+we get that single page application feel,
+and it works for all the other pages as well.
+Now, usually we want a navigation
+in all of our pages, right?
+So what we could do is to come here,
+also convert this to a div first,
+and then we could import the navigation here
+as well, like so.
+So if you go there now, then here of course,
+we have the same navigation.
+Well actually, should add the homepage there as well,
+I guess.
+So, that's the route URL, and then home.
+And so then, oh, let's reload that.
+And actually here, in this short second,
+you saw the result of caching.
+So here, we still had the navigation
+with only three points without the home.
+And so that's because we were still serving the cached page,
+that Next.js had cached in our browsers.
+So that's pretty interesting,
+but again, we will talk more that later.
+So now we can just move seamlessly between these pages,
+but of course not between these ones,
+because they do not have that navigation.
+So what we could do, of course,
+is to now also go to all these other pages
+and add the navigation there as well,
+but that's not usually what we want.
+We want this to be some kind of reusable layout.
+And so layouts is going to be our next topic,
+right in the next lecture.

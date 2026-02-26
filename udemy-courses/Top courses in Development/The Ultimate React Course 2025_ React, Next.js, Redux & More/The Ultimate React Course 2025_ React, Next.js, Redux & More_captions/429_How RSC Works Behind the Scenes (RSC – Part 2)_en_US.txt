@@ -1,0 +1,337 @@
+<v Jonas>To finish this section,</v>
+let's now dive really deep
+into how the RSC architecture actually
+works behind the scenes.
+Now, if all you want is to just be able
+to use server components like we've been doing,
+then you can safely skip this lecture.
+But if you like to know how stuff actually works,
+like the videos in the earlier section on how React works
+behind the scenes, then this video is for you.
+And let's actually start with a quick
+and very simple review
+of what we learned in that earlier section,
+and in particular, how rendering works in traditional React.
+So in a world without React server components.
+So it all starts with us writing some components
+like these components A, B, and C right here.
+Then as we compose these components together
+into a user interface, we end up
+with a tree of component instances,
+which is simply called a component tree in React.
+So here we have one or more instances
+of each of the components A, B, and C
+that we've written earlier.
+Then next up, it's time to render this component tree.
+And remember that rendering in React simply means
+to call each component function.
+Now, the result
+of calling a component function is a React element,
+which is simply a JavaScript object
+that contains all the information necessary
+to create DOM elements
+for the corresponding component instance.
+And so as a result of rendering,
+we end up with the React element tree,
+which we can also call the virtual DOM.
+And it's this virtual DOM
+which will then be committed to the actual DOM
+by creating all the necessary DOM elements
+to represent the different elements
+in the React element tree.
+And this is how, in simple terms,
+the components we write become HTML elements
+visible on the screen as UIs.
+Now we didn't include re-rendering, diffing, reconciliation,
+and all those confusing terms here,
+because they won't be needed in this lecture.
+This is just a review anyway,
+but it's important to remember how rendering works,
+so basically this part right here,
+because then we can think about how this will actually work
+when we add server components to the mix
+in the new RSC paradigm.
+And so that's what the rest of this lecture is all about.
+So let's say that we have an app
+that uses the RSC architecture
+and that we have this component tree,
+which contains both server component instances,
+which we'll call SC in this slide,
+and client component instances, so CC for short.
+And just like before, I'll keep it simple
+by usually just saying component instead
+of component instance.
+Now, the idea of this slide is
+to learn how and where server and client component instances
+are rendered step by step.
+So when React encounters a tree like this,
+the first thing that's gonna happen is
+that all server components are rendered,
+of course on the server.
+And as we just saw in the previous slide,
+rendering a component simply results in a React element.
+Now, each of these React elements really
+just contains the output of the server component.
+So they only contain information
+on how the DOM for each component will look like,
+but they no longer contain the code itself
+that was necessary to render each component.
+So effectively,
+the code from the server component has disappeared
+right on the server.
+But why does that matter?
+Well, this right here is the technical reason
+why we can't use state in server components.
+It's because functions like useState
+or useEffect would just disappear
+as the component is rendered.
+And it needs to be this way,
+because these React elements have to be sent
+to the client later.
+And so the whole thing needs to be serializable,
+which functions are not, as we learned earlier.
+Therefore, there is no way
+to send functions like useState to the browser.
+And there would also be no way
+of even keeping track of state,
+because we also have no Fiber tree here on the server.
+And even if we had one,
+we couldn't send it to the client anyway.
+But anyway, back to our topic of rendering.
+You might be thinking, what about the client components?
+Well, what happens
+to client components is actually extremely interesting.
+So since we're still on the server,
+this is not where client components are gonna be rendered.
+Instead, we can imagine
+that this component tree contains a placeholder,
+so like a hole in the place
+where each client component will eventually be rendered.
+And each of these placeholders or holes
+contains the serialized props
+that might have been passed from a server component
+to the current client component, plus the URL
+to the script that contains the actual component code.
+And this reference to the code is necessary,
+so that the client component can later be executed
+on the client, so it can be rendered on the client.
+Now, creating the script with the component code
+and the URL pointing to it is something pretty complex
+that must be powered by the bundler
+that the framework is using and not by React itself.
+And so this is just one more reason
+why it's almost impossible for us
+to implement RSC ourselves without a framework.
+But anyway, again,
+client components won't be rendered on the server
+and therefore we need a way to pass them onto the client.
+And what information is necessary for that?
+Well, exactly what we just described.
+First, the props that they received,
+and second, the code
+to actually run the components on the client.
+And so that's exactly what each
+of these placeholders will contain.
+Okay, so at the end of this first step,
+we have this weird tree that is a mix
+of executed and unexecuted component instances,
+which we call the RSC payload.
+So this payload is essentially the virtual DOM
+of all server components,
+since these have already been rendered, plus some sub trees
+of un-rendered client components.
+Now this is called the RSC payload,
+because it's this data structure that will be sent
+to the client in the next step.
+And by the way, this is what the RSC payload
+that the client receives looks like.
+So it's basically this tree,
+but transformed to a JSON-like data structure.
+So something that looks a bit like JSON,
+but is not exactly JSON.
+It's actually a data format that the React team came up with
+that is again like JSON, but split into multiple rows,
+so that it's easy to stream this data from server to client.
+So this code here is kind of a mess,
+because it's actually a real world piece of data,
+but if we look closely at it,
+we can see some interesting things.
+For example, these two lines clearly look
+like some representation of DOM elements being sent.
+And so these are some React elements.
+And notice how it's all strings, meaning
+that everything has been serialized in fact.
+Then here we have URLs to some scripts, which are part
+of these imaginary placeholders for each client component.
+And so here we have basically proof
+that React sends all this stuff from server to client.
+Now, speaking of server and client,
+notice how we have these React icons here.
+And the reason for that is
+that these are actually not the server and client
+in the typical sense of a web server and a browser,
+but really a React server and a React client.
+But more about this in the next lecture where we talk
+about how RSC relates to server-side rendering,
+because they're actually not the same thing.
+But now moving on to the next step
+and to the client, this is
+where the client components are finally rendered as well,
+also resulting in new React elements.
+And with this, we now have the complete final virtual DOM
+on the client, ready to be committed to the DOM
+in the usual way that we already know of.
+All right.
+So looking at this diagram, if we think about it,
+rendering in RSC is actually pretty similar
+to rendering in traditional React,
+but simply done in two steps
+and in two different environments.
+So the server and the client.
+We start with a component tree as always,
+and in the end, we have a tree
+of React elements generated in two steps.
+Now we're gonna summarize this whole thing in a moment,
+but for now, let's just ask ourselves the question,
+why do we need such a complex process
+with this RSC payload?
+Why not just render server components as HTML
+and sent that HTML to the browser?
+Well, the fundamental reason is
+that React really, really wants
+to always describe the UI as data
+and not as already finished HTML.
+That's the whole reason why data structures
+like the virtual DOM and the Fiber tree exists
+in the first place.
+Now in the case of RSC, representing the UI
+as data even on the server gives the React the ability
+to correctly react to re-renders of server components.
+So what this means is
+that whenever a server component re-renders
+and produces a new React element,
+that element can basically be merged seamlessly
+into the already existing virtual DOM on the client.
+So again, when a server component is re-rendered,
+a new RSC payload is generated and sent to the client
+where React can then reconcile the current tree
+on the client
+with the new tree that's coming from the server.
+So according to the mechanisms
+that we learned earlier in the course,
+in the section on how React works behind the scenes.
+Being able to reconcile a new tree,
+with an existing tree on re-render,
+is really what React is all about at its core.
+And so this core idea should also work
+with server components.
+And it's actually extremely important
+that this works correctly,
+because it allows React to preserve UI state
+as a new tree comes in from the server.
+If instead just HTML would be sent, the entire UI
+would have to be replaced with that new HTML,
+and all current UI state would be lost,
+leaving the user with a pretty bad and jarring experience.
+So to avoid that, the React team came up
+with this two-step rendering mechanism
+and the concept of the RSC payload,
+which I think is a pretty genius idea, all right.
+And now to summarize
+and consolidate all we just learned, let's go back again
+to how rendering works in traditional React
+and compare it with rendering in RSC.
+And I believe this will be pretty helpful.
+So in traditional React, it's all very simple.
+A component tree is simply rendered to the virtual DOM,
+which is then committed to the real DOM,
+which results in a bunch of DOM elements
+representing the original component instance tree.
+On the other hand, in React with React server components,
+we also start with a component tree,
+but a tree that usually has both server
+and client components, and is located on the server.
+Now in the RSC architecture,
+the render process is split into two steps
+where the first step is to render only server components.
+The result of this is a virtual DOM
+of these already rendered server components,
+plus the un-rendered sub trees of client components.
+So server components are rendered
+and client components are not,
+and they both exist in the same data structure,
+which we call the RSC payload.
+Now in this RSC payload, there is some information
+for each client component that is essential for React
+to render these components on the client later.
+So for each client component,
+the RSC payload has a placeholder or a hole
+where the client component will render later.
+The serialized props passed
+from a parent server component, if that's the case.
+And finally, the URL pointing to the script
+that contains the component code.
+Again, this is the data that React will need on the client
+in order to render each client component.
+And speaking of the client,
+that's where the RSC payload will travel next.
+So both the executed server components
+and unexecuted client components are now on the client,
+which brings us to step two of the rendering process.
+And from now on, the process is basically identical
+to traditional React.
+So in step two, it's time
+to now also render the client components.
+As a result, React will now have the complete virtual DOM
+ready to be committed to the actual DOM.
+So again, these last steps are exactly the same
+as in traditional React,
+and in fact, the entire process is not that different.
+So this comparison really allows us to see
+that RSC is not this super confusing thing
+that no one will be able to understand
+as some developers claim for some reason.
+No, it is actually basically the same rendering process,
+but split up between two different environments
+with the RSC payload bridging the gap
+between server and client.
+Now, to finish, just two more observations.
+First, these steps are not as sequential
+and as blocking as it may appear from this diagram.
+So actually one step doesn't really wait
+for the other one to finish.
+Instead completed render work on the server is streamed
+to the client right away, and integrated seamlessly
+into the tree on the client over time.
+So this makes the whole process a lot more fluid
+and faster for the user.
+And the second thing I wanted to do is
+to come back to the initial idea
+that UI is a function of both data and state.
+That was the whole starting point
+of this entire conversation about RSC, remember?
+But anyway, and this is gonna be really nerdy,
+but I think interesting,
+this way of describing how a UI is generated
+is actually not 100% correct
+based on what we learned here.
+So UI is not a function
+of data and UI state at the same time,
+which is essentially what this function implies.
+Instead, given this two-step process,
+UI is first a function of data
+and only then later of UI state,
+or in other words, data is the input
+of the hypothetical function and state is the input
+or the function that is returned from that first step.
+Now, of course, this doesn't really matter for you,
+but I like these kinds of more accurate representations
+of reality, and just wanted to share that here quickly.
+But with that being said,
+I think we now have a pretty good idea
+of how React renders components in the RSC architecture
+and how all the details work behind the scenes.
+All that's left to do is
+to understand how server-side rendering
+fits into this picture.
+And so let's do that after a quick break in the next video.

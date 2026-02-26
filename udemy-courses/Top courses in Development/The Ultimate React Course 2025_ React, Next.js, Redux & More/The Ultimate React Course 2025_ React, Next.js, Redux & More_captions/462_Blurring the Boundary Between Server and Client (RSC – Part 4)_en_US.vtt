@@ -1,0 +1,1122 @@
+WEBVTT
+
+1
+00:00:01.080 --> 00:00:02.730
+<v Jonas>Welcome back.</v>
+
+2
+00:00:02.730 --> 00:00:06.330
+So this section is all about possible interactions
+
+3
+00:00:06.330 --> 00:00:07.770
+between the client
+
+4
+00:00:07.770 --> 00:00:10.319
+and the server part of applications
+
+5
+00:00:10.319 --> 00:00:14.880
+that follow the React server component's architecture.
+
+6
+00:00:14.880 --> 00:00:18.570
+And so let's begin this section by taking a look
+
+7
+00:00:18.570 --> 00:00:22.470
+at how this new architecture really blurs the lines
+
+8
+00:00:22.470 --> 00:00:26.793
+between our traditional notions of server and client.
+
+9
+00:00:28.140 --> 00:00:30.450
+And to start, let's just review
+
+10
+00:00:30.450 --> 00:00:33.270
+what those traditional notions of server
+
+11
+00:00:33.270 --> 00:00:35.850
+and client actually are.
+
+12
+00:00:35.850 --> 00:00:39.540
+So in our traditional model, we have a server
+
+13
+00:00:39.540 --> 00:00:43.830
+where our back-end runs, for example, a node JS API
+
+14
+00:00:43.830 --> 00:00:48.660
+and a client where each user runs our front-end application,
+
+15
+00:00:48.660 --> 00:00:52.080
+like for example, a React application.
+
+16
+00:00:52.080 --> 00:00:53.640
+So in this slide,
+
+17
+00:00:53.640 --> 00:00:57.210
+I really want to focus on the applications themselves,
+
+18
+00:00:57.210 --> 00:01:00.480
+which is why in the diagrams we have back-end
+
+19
+00:01:00.480 --> 00:01:04.320
+and front-end instead of server and client.
+
+20
+00:01:04.320 --> 00:01:06.750
+But anyway, these back-end
+
+21
+00:01:06.750 --> 00:01:11.130
+and front-end are very well separated in our minds
+
+22
+00:01:11.130 --> 00:01:14.160
+and they usually also have different code bases
+
+23
+00:01:14.160 --> 00:01:17.940
+and might even be hosted on different platforms.
+
+24
+00:01:17.940 --> 00:01:20.460
+So there is a very clear boundary
+
+25
+00:01:20.460 --> 00:01:23.700
+between the server and the client here.
+
+26
+00:01:23.700 --> 00:01:25.200
+Now the communication
+
+27
+00:01:25.200 --> 00:01:29.640
+between these two parties usually happens using an API
+
+28
+00:01:29.640 --> 00:01:32.280
+that we implement on the back-end.
+
+29
+00:01:32.280 --> 00:01:35.700
+And with that API, the front-end will be able
+
+30
+00:01:35.700 --> 00:01:39.960
+to make get requests to fetch some data from the API
+
+31
+00:01:39.960 --> 00:01:42.990
+usually in the format of JSON.
+
+32
+00:01:42.990 --> 00:01:47.100
+Now as soon as that JSON data arrives from the back-end,
+
+33
+00:01:47.100 --> 00:01:49.650
+the front-end completely takes over
+
+34
+00:01:49.650 --> 00:01:53.328
+and the back-end is no longer involved in rendering the data
+
+35
+00:01:53.328 --> 00:01:56.460
+and the UI at all.
+
+36
+00:01:56.460 --> 00:01:59.820
+In most cases, the back-end is still needed though
+
+37
+00:01:59.820 --> 00:02:03.625
+because usually APIs also allow the front-end app
+
+38
+00:02:03.625 --> 00:02:06.840
+to perform mutations on the data.
+
+39
+00:02:06.840 --> 00:02:10.140
+So to change the data in the back-end database
+
+40
+00:02:10.140 --> 00:02:12.630
+by making post, put, delete
+
+41
+00:02:12.630 --> 00:02:15.810
+or other types of requests.
+
+42
+00:02:15.810 --> 00:02:19.020
+So again, all communication between back-
+
+43
+00:02:19.020 --> 00:02:22.410
+and front-end happens through this API
+
+44
+00:02:22.410 --> 00:02:25.320
+in the traditional model now, right?
+
+45
+00:02:25.320 --> 00:02:29.580
+But now let's move on to how things work in Next.js
+
+46
+00:02:29.580 --> 00:02:33.480
+with React server components and server actions,
+
+47
+00:02:33.480 --> 00:02:36.540
+which is something we will learn about later.
+
+48
+00:02:36.540 --> 00:02:39.960
+So in this RSC model that we've been using,
+
+49
+00:02:39.960 --> 00:02:43.260
+a component tree might look something like this
+
+50
+00:02:43.260 --> 00:02:46.140
+where the yellow components are server components
+
+51
+00:02:46.140 --> 00:02:48.870
+and the blue ones client components.
+
+52
+00:02:48.870 --> 00:02:51.442
+And that's what's so interesting about this
+
+53
+00:02:51.442 --> 00:02:55.105
+is that we can imagine these types of components,
+
+54
+00:02:55.105 --> 00:02:57.630
+SR applications, back-end
+
+55
+00:02:57.630 --> 00:03:01.740
+and front-end spread all throughout the component tree.
+
+56
+00:03:01.740 --> 00:03:04.680
+So there is no clear separation
+
+57
+00:03:04.680 --> 00:03:06.750
+between the application's front-end
+
+58
+00:03:06.750 --> 00:03:10.710
+and back-end like we have in a more traditional model.
+
+59
+00:03:10.710 --> 00:03:12.510
+The lines between the front-end
+
+60
+00:03:12.510 --> 00:03:15.540
+and back-end are completely blurred,
+
+61
+00:03:15.540 --> 00:03:19.800
+and the boundaries between them are flexible and dynamic.
+
+62
+00:03:19.800 --> 00:03:24.120
+For example, at the top of the tree, we are on the back-end
+
+63
+00:03:24.120 --> 00:03:25.827
+with this server component.
+
+64
+00:03:25.827 --> 00:03:27.540
+And then on the left,
+
+65
+00:03:27.540 --> 00:03:30.360
+there's a child that's a client component.
+
+66
+00:03:30.360 --> 00:03:32.483
+And so we're on the front-end now
+
+67
+00:03:32.483 --> 00:03:36.856
+and then below that we are suddenly on the back-end again.
+
+68
+00:03:36.856 --> 00:03:39.510
+So the pieces of server code
+
+69
+00:03:39.510 --> 00:03:42.960
+and client code are kind of interweaved here,
+
+70
+00:03:42.960 --> 00:03:45.990
+which is a pattern that has been called knitting.
+
+71
+00:03:45.990 --> 00:03:47.339
+This interweaving,
+
+72
+00:03:47.339 --> 00:03:50.580
+so this knitting is a powerful mechanism
+
+73
+00:03:50.580 --> 00:03:53.040
+to compose the domains of server
+
+74
+00:03:53.040 --> 00:03:57.870
+and client all into one true full-stack application
+
+75
+00:03:57.870 --> 00:04:02.870
+living in just one code base and one React component tree.
+
+76
+00:04:02.880 --> 00:04:05.220
+And this is the true beauty
+
+77
+00:04:05.220 --> 00:04:07.598
+of the React server component's architecture
+
+78
+00:04:07.598 --> 00:04:09.297
+that we've been using
+
+79
+00:04:09.297 --> 00:04:13.590
+and that will explore even deeper in this section.
+
+80
+00:04:13.590 --> 00:04:16.200
+So we've learned about the many advantages
+
+81
+00:04:16.200 --> 00:04:18.876
+that the React server components paradigm brings
+
+82
+00:04:18.876 --> 00:04:23.040
+to the table, but the fact that there is no clear boundary
+
+83
+00:04:23.040 --> 00:04:25.395
+between back-end and front-end anymore
+
+84
+00:04:25.395 --> 00:04:28.518
+is what makes this so special.
+
+85
+00:04:28.518 --> 00:04:30.480
+Now, you might be thinking,
+
+86
+00:04:30.480 --> 00:04:33.213
+isn't separation actually a good thing?
+
+87
+00:04:33.213 --> 00:04:35.513
+Well, not always.
+
+88
+00:04:35.513 --> 00:04:39.330
+So we used to think that a separation of concerns
+
+89
+00:04:39.330 --> 00:04:43.957
+between HTML, CSS and JavaScript was very important,
+
+90
+00:04:43.957 --> 00:04:47.640
+but then React came along with its component model
+
+91
+00:04:47.640 --> 00:04:50.220
+and allowed us to write all three of them
+
+92
+00:04:50.220 --> 00:04:54.510
+in just one single component, mixing everything together.
+
+93
+00:04:54.510 --> 00:04:55.900
+And this was great
+
+94
+00:04:55.900 --> 00:04:58.260
+and is now the dominant way
+
+95
+00:04:58.260 --> 00:05:01.740
+of building any front-end apps in any framework.
+
+96
+00:05:01.740 --> 00:05:04.560
+And I'm sure that the same thing will happen here
+
+97
+00:05:04.560 --> 00:05:06.870
+with React server components.
+
+98
+00:05:06.870 --> 00:05:08.910
+It'll take some time getting used
+
+99
+00:05:08.910 --> 00:05:13.080
+to this mixing of server and client, but I'm absolutely sure
+
+100
+00:05:13.080 --> 00:05:15.990
+that it will be beneficial in the end.
+
+101
+00:05:15.990 --> 00:05:19.350
+Now, one immediate consequence of all this
+
+102
+00:05:19.350 --> 00:05:24.350
+is that in many cases we no longer need to even build an API
+
+103
+00:05:24.360 --> 00:05:29.160
+that acts as an intermediary between back-end and front-end.
+
+104
+00:05:29.160 --> 00:05:30.960
+We can just easily switch
+
+105
+00:05:30.960 --> 00:05:34.170
+between these domains at any point in the tree.
+
+106
+00:05:34.170 --> 00:05:37.380
+And so we don't need an artificial API boundary
+
+107
+00:05:37.380 --> 00:05:39.810
+to fetch and mutate data.
+
+108
+00:05:39.810 --> 00:05:42.677
+So here's how these two operations work instead
+
+109
+00:05:42.677 --> 00:05:45.390
+in the RSC model.
+
+110
+00:05:45.390 --> 00:05:49.050
+So, as for fetching data, as we already know,
+
+111
+00:05:49.050 --> 00:05:52.714
+we can simply get some data into a server component,
+
+112
+00:05:52.714 --> 00:05:56.100
+for example, reading straight from a database
+
+113
+00:05:56.100 --> 00:06:00.236
+and then render the data directly in the server component.
+
+114
+00:06:00.236 --> 00:06:05.190
+Or as an alternative, if we need that data on the front-end,
+
+115
+00:06:05.190 --> 00:06:06.420
+we can just send it
+
+116
+00:06:06.420 --> 00:06:10.020
+to a client component in the form of props.
+
+117
+00:06:10.020 --> 00:06:13.230
+Again, no need for an API here.
+
+118
+00:06:13.230 --> 00:06:17.250
+And this of course works between any combination of server
+
+119
+00:06:17.250 --> 00:06:18.933
+and client components.
+
+120
+00:06:19.920 --> 00:06:23.232
+Now, about mutating data, we have never talked about how
+
+121
+00:06:23.232 --> 00:06:26.423
+to do mutations in a Next.js application
+
+122
+00:06:26.423 --> 00:06:29.160
+within the RSC model.
+
+123
+00:06:29.160 --> 00:06:33.180
+So as part of React's full stack architecture vision,
+
+124
+00:06:33.180 --> 00:06:36.450
+we have something called server actions that we can use
+
+125
+00:06:36.450 --> 00:06:39.510
+to mutate data on the server directly
+
+126
+00:06:39.510 --> 00:06:41.580
+from client components,
+
+127
+00:06:41.580 --> 00:06:45.090
+but more about what server actions are a bit later.
+
+128
+00:06:45.090 --> 00:06:49.290
+But, essentially using them replaces the post, put,
+
+129
+00:06:49.290 --> 00:06:52.316
+and so on requests that we would typically make
+
+130
+00:06:52.316 --> 00:06:54.920
+to the back-end API.
+
+131
+00:06:54.920 --> 00:06:58.783
+Alright, now this isn't the most practical stuff,
+
+132
+00:06:58.783 --> 00:07:01.440
+but I believe that it's highly important
+
+133
+00:07:01.440 --> 00:07:04.200
+that you understand this fundamental difference
+
+134
+00:07:04.200 --> 00:07:07.740
+between the traditional and the RSC paradigm.
+
+135
+00:07:07.740 --> 00:07:10.980
+Now if you do want something more practical,
+
+136
+00:07:10.980 --> 00:07:13.140
+we also have to talk about the difference
+
+137
+00:07:13.140 --> 00:07:16.994
+between importing components and rendering them.
+
+138
+00:07:16.994 --> 00:07:19.950
+So here we have the same component tree
+
+139
+00:07:19.950 --> 00:07:21.720
+as in the previous slide,
+
+140
+00:07:21.720 --> 00:07:24.600
+but now I gave them names from A to E,
+
+141
+00:07:24.600 --> 00:07:28.230
+and one component is now a client component.
+
+142
+00:07:28.230 --> 00:07:31.650
+And in this component tree, it's important to remember
+
+143
+00:07:31.650 --> 00:07:33.270
+that a line means
+
+144
+00:07:33.270 --> 00:07:36.540
+that the parent component renders the child component
+
+145
+00:07:36.540 --> 00:07:38.550
+that it's connected to.
+
+146
+00:07:38.550 --> 00:07:41.280
+Now to start, I want to draw your attention
+
+147
+00:07:41.280 --> 00:07:43.710
+to this situation right here
+
+148
+00:07:43.710 --> 00:07:47.850
+where a client component renders a server component.
+
+149
+00:07:47.850 --> 00:07:50.550
+And this seems kind of counterintuitive
+
+150
+00:07:50.550 --> 00:07:52.314
+and impossible, right?
+
+151
+00:07:52.314 --> 00:07:54.737
+I mean, once we're on the client,
+
+152
+00:07:54.737 --> 00:07:58.230
+there should be no going back to the server.
+
+153
+00:07:58.230 --> 00:08:01.440
+Well, there's actually an important trick
+
+154
+00:08:01.440 --> 00:08:04.380
+that allows us to do just this.
+
+155
+00:08:04.380 --> 00:08:06.930
+So we can render a server component
+
+156
+00:08:06.930 --> 00:08:11.014
+inside a client component if we pass the server component
+
+157
+00:08:11.014 --> 00:08:12.990
+as a prop.
+
+158
+00:08:12.990 --> 00:08:17.460
+And this can be the children prop or any other regular prop.
+
+159
+00:08:17.460 --> 00:08:20.250
+But let's look at some code.
+
+160
+00:08:20.250 --> 00:08:23.911
+So here, first we're using client component B,
+
+161
+00:08:23.911 --> 00:08:27.090
+so we're creating an instance of B
+
+162
+00:08:27.090 --> 00:08:31.830
+and pass into it an instance of server component D
+
+163
+00:08:31.830 --> 00:08:33.630
+as the children prop.
+
+164
+00:08:33.630 --> 00:08:36.180
+And this is where the magic lies.
+
+165
+00:08:36.180 --> 00:08:39.780
+So this whole thing works because at the point
+
+166
+00:08:39.780 --> 00:08:43.470
+in which the server component instance D is passed
+
+167
+00:08:43.470 --> 00:08:46.013
+as a prop, it has already been imported
+
+168
+00:08:46.013 --> 00:08:49.350
+and executed on the server.
+
+169
+00:08:49.350 --> 00:08:52.080
+So for this scenario to be possible,
+
+170
+00:08:52.080 --> 00:08:55.556
+component A needs to import not only B,
+
+171
+00:08:55.556 --> 00:08:58.920
+but also component D.
+
+172
+00:08:58.920 --> 00:09:03.210
+And this brings us to something we call the dependency tree.
+
+173
+00:09:03.210 --> 00:09:07.230
+So this is a tree that shows modules being imported
+
+174
+00:09:07.230 --> 00:09:08.460
+by other modules.
+
+175
+00:09:08.460 --> 00:09:10.350
+And so here, the lines mean
+
+176
+00:09:10.350 --> 00:09:14.340
+that the parent module imports the child module.
+
+177
+00:09:14.340 --> 00:09:17.460
+Notice how this tree is actually different
+
+178
+00:09:17.460 --> 00:09:19.050
+from the component tree
+
+179
+00:09:19.050 --> 00:09:22.350
+because again, component A actually needs
+
+180
+00:09:22.350 --> 00:09:27.350
+to import component B and D for this code to work.
+
+181
+00:09:27.390 --> 00:09:30.870
+Otherwise without first importing component D,
+
+182
+00:09:30.870 --> 00:09:33.874
+D could not be passed as a prop.
+
+183
+00:09:33.874 --> 00:09:35.043
+Okay.
+
+184
+00:09:36.563 --> 00:09:39.570
+Now before recapping what just happened here, it's important
+
+185
+00:09:39.570 --> 00:09:43.170
+to understand that in the React server components model,
+
+186
+00:09:43.170 --> 00:09:46.230
+it's actually in this dependency tree
+
+187
+00:09:46.230 --> 00:09:50.070
+where the client server boundaries are established,
+
+188
+00:09:50.070 --> 00:09:54.575
+not in a component tree, but really in this dependency tree.
+
+189
+00:09:54.575 --> 00:09:57.270
+This means that client components
+
+190
+00:09:57.270 --> 00:10:00.150
+cannot import server components,
+
+191
+00:10:00.150 --> 00:10:02.820
+only other client components.
+
+192
+00:10:02.820 --> 00:10:04.200
+So it's not possible
+
+193
+00:10:04.200 --> 00:10:07.620
+to go back over the client server boundary
+
+194
+00:10:07.620 --> 00:10:11.160
+and import server components from the client.
+
+195
+00:10:11.160 --> 00:10:15.390
+Client components can, however, render server components
+
+196
+00:10:15.390 --> 00:10:18.092
+as long as these have been passed as props
+
+197
+00:10:18.092 --> 00:10:20.400
+as we just learned.
+
+198
+00:10:20.400 --> 00:10:23.617
+And let's now recap why that is possible.
+
+199
+00:10:23.617 --> 00:10:26.280
+So in our example, again,
+
+200
+00:10:26.280 --> 00:10:31.260
+component A is importing both component B and D.
+
+201
+00:10:31.260 --> 00:10:35.250
+This way, server component D can be executed right here
+
+202
+00:10:35.250 --> 00:10:39.600
+in server component A before being passed to the client.
+
+203
+00:10:39.600 --> 00:10:42.120
+So, into client component B.
+
+204
+00:10:42.120 --> 00:10:46.110
+So we are in fact not going back to the server
+
+205
+00:10:46.110 --> 00:10:47.940
+in order to render D.
+
+206
+00:10:47.940 --> 00:10:49.770
+Again, because an instance
+
+207
+00:10:49.770 --> 00:10:54.450
+of server component D has already been created on the server
+
+208
+00:10:54.450 --> 00:10:57.377
+and only then it's passed to the client,
+
+209
+00:10:57.377 --> 00:11:01.830
+therefore it appears below B in the component tree
+
+210
+00:11:01.830 --> 00:11:06.000
+because it's clearly and effectively a child component.
+
+211
+00:11:06.000 --> 00:11:11.000
+But in the dependency tree, it has been imported inside A.
+
+212
+00:11:11.250 --> 00:11:15.060
+This way the client server boundary has not been crossed,
+
+213
+00:11:15.060 --> 00:11:18.213
+which is the only thing that matters to React.
+
+214
+00:11:18.213 --> 00:11:20.675
+And now just to finish this table,
+
+215
+00:11:20.675 --> 00:11:24.060
+server components can of course import
+
+216
+00:11:24.060 --> 00:11:26.760
+and render all components.
+
+217
+00:11:26.760 --> 00:11:30.120
+And by the way, we already had this exact part
+
+218
+00:11:30.120 --> 00:11:32.550
+of the table in the very first video
+
+219
+00:11:32.550 --> 00:11:35.190
+about React server components.
+
+220
+00:11:35.190 --> 00:11:38.280
+Back then, this probably didn't make any sense,
+
+221
+00:11:38.280 --> 00:11:42.139
+but hopefully now it does make at least some sense.
+
+222
+00:11:42.139 --> 00:11:46.470
+All right, but we're still not done with this slide
+
+223
+00:11:46.470 --> 00:11:50.550
+because I want to show you another interesting thing here.
+
+224
+00:11:50.550 --> 00:11:52.230
+So notice how here,
+
+225
+00:11:52.230 --> 00:11:56.235
+component E is importing a client component C.
+
+226
+00:11:56.235 --> 00:11:59.271
+However, if we look closely at the tree,
+
+227
+00:11:59.271 --> 00:12:03.896
+we see that component C is also a server component.
+
+228
+00:12:03.896 --> 00:12:07.290
+So how can that be?
+
+229
+00:12:07.290 --> 00:12:11.172
+Is C a server component or a client component?
+
+230
+00:12:11.172 --> 00:12:15.600
+Well, the quick answer is that it can be both.
+
+231
+00:12:15.600 --> 00:12:19.288
+But let's try to understand this from the start.
+
+232
+00:12:19.288 --> 00:12:23.790
+So a component is really just a definition,
+
+233
+00:12:23.790 --> 00:12:25.350
+like a blueprint.
+
+234
+00:12:25.350 --> 00:12:29.430
+We can use a component multiple times throughout our app,
+
+235
+00:12:29.430 --> 00:12:32.730
+which will create a component instance each time
+
+236
+00:12:32.730 --> 00:12:35.250
+that we use that component.
+
+237
+00:12:35.250 --> 00:12:37.290
+Now in the RSC model,
+
+238
+00:12:37.290 --> 00:12:40.710
+if a component doesn't have the used client directive
+
+239
+00:12:40.710 --> 00:12:42.510
+at the top of the module,
+
+240
+00:12:42.510 --> 00:12:46.170
+then by default it will become an instance
+
+241
+00:12:46.170 --> 00:12:49.920
+of a server component as soon as it's used.
+
+242
+00:12:49.920 --> 00:12:52.410
+And that's exactly what's happening here
+
+243
+00:12:52.410 --> 00:12:56.635
+as component C is imported by server component A.
+
+244
+00:12:56.635 --> 00:13:01.635
+So again, C has no use client directive,
+
+245
+00:13:01.830 --> 00:13:03.930
+and therefore by default,
+
+246
+00:13:03.930 --> 00:13:08.730
+this instance of the component is a server component.
+
+247
+00:13:08.730 --> 00:13:12.374
+But what about the second time component C is used
+
+248
+00:13:12.374 --> 00:13:14.815
+at the bottom of the tree?
+
+249
+00:13:14.815 --> 00:13:18.711
+Well, first of all, we know that components B
+
+250
+00:13:18.711 --> 00:13:22.320
+and E have the use client directive
+
+251
+00:13:22.320 --> 00:13:26.916
+because they clearly create client server boundaries, right?
+
+252
+00:13:26.916 --> 00:13:31.916
+So again, client component E has the use client directive.
+
+253
+00:13:32.940 --> 00:13:35.340
+Now it's this client component
+
+254
+00:13:35.340 --> 00:13:37.818
+that is importing component C here.
+
+255
+00:13:37.818 --> 00:13:40.337
+So what's gonna happen now?
+
+256
+00:13:40.337 --> 00:13:44.370
+Well, this time component C is used,
+
+257
+00:13:44.370 --> 00:13:48.116
+a client component instance will be created.
+
+258
+00:13:48.116 --> 00:13:53.116
+Again, because C is imported by a client component.
+
+259
+00:13:53.610 --> 00:13:55.410
+And as we already know,
+
+260
+00:13:55.410 --> 00:13:58.950
+children of client components will automatically
+
+261
+00:13:58.950 --> 00:14:02.160
+become client components as well.
+
+262
+00:14:02.160 --> 00:14:03.670
+And so that's how we end up
+
+263
+00:14:05.186 --> 00:14:07.380
+with component C being a server component instance
+
+264
+00:14:07.380 --> 00:14:11.190
+in one place and a client component instance
+
+265
+00:14:11.190 --> 00:14:13.920
+in another place off the tree.
+
+266
+00:14:13.920 --> 00:14:17.790
+And again, for this to make sense, it's very important
+
+267
+00:14:17.790 --> 00:14:21.465
+to understand that components actually create instances
+
+268
+00:14:21.465 --> 00:14:23.460
+when they are used
+
+269
+00:14:23.460 --> 00:14:27.030
+and that therefore the type of component instance
+
+270
+00:14:27.030 --> 00:14:30.332
+that will be created is not set in stone
+
+271
+00:14:30.332 --> 00:14:33.240
+when we write the component code.
+
+272
+00:14:33.240 --> 00:14:35.430
+If the component is imported
+
+273
+00:14:35.430 --> 00:14:37.754
+and used by a client component,
+
+274
+00:14:37.754 --> 00:14:41.100
+so inside the client server boundary,
+
+275
+00:14:41.100 --> 00:14:46.100
+it'll end up creating an instance of a client component too.
+
+276
+00:14:46.110 --> 00:14:47.700
+Otherwise an instance
+
+277
+00:14:47.700 --> 00:14:50.970
+of a server component is created instead.
+
+278
+00:14:50.970 --> 00:14:55.970
+So just like at the first usage of C at the top of the tree.
+
+279
+00:14:56.340 --> 00:15:00.270
+All right, that's all I have for you in this lecture.
+
+280
+00:15:00.270 --> 00:15:02.733
+And so let's go back to our project now.
+

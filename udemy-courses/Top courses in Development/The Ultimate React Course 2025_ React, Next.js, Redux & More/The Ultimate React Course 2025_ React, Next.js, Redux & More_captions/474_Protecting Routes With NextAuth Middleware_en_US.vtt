@@ -1,0 +1,782 @@
+WEBVTT
+
+1
+00:00:00.316 --> 00:00:05.047
+<v Jonas>Alright, so now that we know what middleware is,</v>
+
+2
+00:00:05.047 --> 00:00:07.470
+let's use a middleware function
+
+3
+00:00:07.470 --> 00:00:10.330
+provided by NextAuth in order to protect
+
+4
+00:00:10.330 --> 00:00:15.060
+our guest area routes from unauthorized users.
+
+5
+00:00:15.060 --> 00:00:18.060
+So from users that are not logged in,
+
+6
+00:00:18.060 --> 00:00:19.944
+in our example.
+
+7
+00:00:19.944 --> 00:00:24.532
+Now, as always, in Next.js, there is a convention file
+
+8
+00:00:24.532 --> 00:00:27.060
+for creating something new.
+
+9
+00:00:27.060 --> 00:00:32.060
+So in this case, for middleware, that is middleware.js.
+
+10
+00:00:32.100 --> 00:00:34.080
+Now what's special about this one
+
+11
+00:00:34.080 --> 00:00:36.180
+is that it's not in the app folder,
+
+12
+00:00:36.180 --> 00:00:38.313
+but really in the root folder.
+
+13
+00:00:39.300 --> 00:00:42.150
+So, well, not like that.
+
+14
+00:00:42.150 --> 00:00:43.860
+So let's just come out here
+
+15
+00:00:43.860 --> 00:00:46.791
+or really out here, at the new file
+
+16
+00:00:46.791 --> 00:00:50.073
+middleware.js.
+
+17
+00:00:51.720 --> 00:00:53.460
+So again, it needs to be here on the same level
+
+18
+00:00:53.460 --> 00:00:55.533
+as all of these other files.
+
+19
+00:00:56.640 --> 00:00:58.530
+Now, before we use the middleware
+
+20
+00:00:58.530 --> 00:01:03.120
+provided by NextAuth, let's quickly create our own,
+
+21
+00:01:03.120 --> 00:01:05.643
+just to experiment around a little bit.
+
+22
+00:01:06.626 --> 00:01:10.200
+So we need to export a function, which again needs
+
+23
+00:01:10.200 --> 00:01:13.590
+to be called middleware.
+
+24
+00:01:13.590 --> 00:01:15.420
+So that is the convention,
+
+25
+00:01:15.420 --> 00:01:19.896
+and this gets access to the incoming request.
+
+26
+00:01:19.896 --> 00:01:23.347
+So let's try to log
+
+27
+00:01:23.347 --> 00:01:27.933
+that request for now and nothing else.
+
+28
+00:01:29.310 --> 00:01:33.120
+So, let's reload here.
+
+29
+00:01:33.120 --> 00:01:35.430
+And so then that code should have run,
+
+30
+00:01:35.430 --> 00:01:37.530
+and indeed, there it is.
+
+31
+00:01:37.530 --> 00:01:40.443
+So here we get the cookies,
+
+32
+00:01:41.310 --> 00:01:46.310
+we get some geolocation stuff, we get the HRF, the origin,
+
+33
+00:01:46.350 --> 00:01:50.493
+and really all kinds of stuff about the incoming request.
+
+34
+00:01:51.840 --> 00:01:56.550
+Now, one thing that we can do here is to redirect the user.
+
+35
+00:01:56.550 --> 00:01:59.254
+And so for that, we can return
+
+36
+00:01:59.254 --> 00:02:04.254
+and not as a comment, so we can return next response.
+
+37
+00:02:07.746 --> 00:02:12.720
+So we need to manually import that, I guess.
+
+38
+00:02:12.720 --> 00:02:15.723
+So import next response,
+
+39
+00:02:18.360 --> 00:02:20.430
+which is basically a wrapper around
+
+40
+00:02:20.430 --> 00:02:24.430
+that native web response that I mentioned earlier.
+
+41
+00:02:24.430 --> 00:02:28.500
+So this would be an export like this
+
+42
+00:02:28.500 --> 00:02:33.500
+from next server.
+
+43
+00:02:33.900 --> 00:02:36.930
+And again, we're just experimenting around here.
+
+44
+00:02:36.930 --> 00:02:41.100
+So here on this we can call the redirect method.
+
+45
+00:02:41.100 --> 00:02:44.130
+And then we need to construct a new URL
+
+46
+00:02:44.130 --> 00:02:47.010
+using the URL web API.
+
+47
+00:02:47.010 --> 00:02:50.973
+Then here, let's say we want to go to /about always,
+
+48
+00:02:52.181 --> 00:02:55.413
+and then here we also need to provide the current URL.
+
+49
+00:02:57.090 --> 00:02:57.923
+Alright?
+
+50
+00:02:57.923 --> 00:03:00.840
+And so here we are now indeed returning a response,
+
+51
+00:03:00.840 --> 00:03:03.120
+and in this case, redirecting the user.
+
+52
+00:03:03.120 --> 00:03:05.134
+So no matter where the user is now,
+
+53
+00:03:05.134 --> 00:03:08.130
+they will always go to about,
+
+54
+00:03:08.130 --> 00:03:12.870
+but then we get this too many redirects errors.
+
+55
+00:03:12.870 --> 00:03:15.780
+And the reason for that is that the middleware,
+
+56
+00:03:15.780 --> 00:03:18.600
+by default, runs for every single route.
+
+57
+00:03:18.600 --> 00:03:19.443
+Remember that?
+
+58
+00:03:22.520 --> 00:03:24.848
+And so we were at / account,
+
+59
+00:03:24.848 --> 00:03:27.768
+and so then we were redirected to / about,
+
+60
+00:03:27.768 --> 00:03:28.601
+but then on / about we are redirected again
+
+61
+00:03:29.904 --> 00:03:32.162
+to / about.
+
+62
+00:03:32.162 --> 00:03:35.878
+And so then that creates like an infinite loop
+
+63
+00:03:35.878 --> 00:03:37.558
+where we're always redirected to / about.
+
+64
+00:03:37.558 --> 00:03:38.565
+And so in order to make this stop,
+
+65
+00:03:38.565 --> 00:03:41.970
+we need to basically only run this middleware
+
+66
+00:03:41.970 --> 00:03:44.100
+here for certain routes.
+
+67
+00:03:44.100 --> 00:03:48.150
+And so this is a good time to also introduce the concept
+
+68
+00:03:48.150 --> 00:03:50.730
+of matcher, which we also talked about
+
+69
+00:03:50.730 --> 00:03:52.560
+in the previous lecture.
+
+70
+00:03:52.560 --> 00:03:57.153
+So for that, we can export a config object.
+
+71
+00:04:00.990 --> 00:04:05.990
+And so here, we can create that matcher, like this.
+
+72
+00:04:08.637 --> 00:04:11.400
+And here we can then specify an array
+
+73
+00:04:11.400 --> 00:04:14.070
+of all the routes in which this middleware
+
+74
+00:04:14.070 --> 00:04:15.870
+should actually run.
+
+75
+00:04:15.870 --> 00:04:20.870
+So let's say only at /account.
+
+76
+00:04:20.977 --> 00:04:23.534
+So let's go back here.
+
+77
+00:04:23.534 --> 00:04:27.300
+And so if we click here,
+
+78
+00:04:27.300 --> 00:04:29.430
+then the middleware is not being applied
+
+79
+00:04:29.430 --> 00:04:33.475
+because well, we're not being redirected to /account
+
+80
+00:04:33.475 --> 00:04:35.930
+or actually to /about.
+
+81
+00:04:35.930 --> 00:04:39.210
+So the same with cabins,
+
+82
+00:04:39.210 --> 00:04:41.242
+but now if we go to the guest area,
+
+83
+00:04:41.242 --> 00:04:46.242
+then see how we got back to the about page.
+
+84
+00:04:46.860 --> 00:04:49.200
+And so, again,
+
+85
+00:04:49.200 --> 00:04:53.280
+going to the guest area now leads us always back here.
+
+86
+00:04:53.280 --> 00:04:55.598
+And we can add some more.
+
+87
+00:04:55.598 --> 00:04:59.040
+So for example, we can also say that we want
+
+88
+00:04:59.040 --> 00:05:02.407
+to get redirected from cabin
+
+89
+00:05:02.407 --> 00:05:05.623
+or cabins actually.
+
+90
+00:05:05.623 --> 00:05:08.790
+So if we're here, then everything works.
+
+91
+00:05:08.790 --> 00:05:11.670
+But if we go to cabins, then that redirects us
+
+92
+00:05:11.670 --> 00:05:14.520
+to about, now, okay?
+
+93
+00:05:14.520 --> 00:05:16.530
+So that's just one of the many examples
+
+94
+00:05:16.530 --> 00:05:18.341
+that we can do with middleware.
+
+95
+00:05:18.341 --> 00:05:22.179
+Remember how we can also just send some back
+
+96
+00:05:22.179 --> 00:05:25.592
+as a response, but let's not waste any more time.
+
+97
+00:05:25.592 --> 00:05:29.040
+And instead, working on authorization,
+
+98
+00:05:29.040 --> 00:05:32.340
+so that an unauthorized user in this case,
+
+99
+00:05:32.340 --> 00:05:36.450
+one that is not logged in, is not allowed to go here
+
+100
+00:05:36.450 --> 00:05:38.671
+to this guest area.
+
+101
+00:05:38.671 --> 00:05:41.790
+So let's just comment out this part here.
+
+102
+00:05:41.790 --> 00:05:44.279
+I'll not delete it so that you can
+
+103
+00:05:44.279 --> 00:05:47.430
+keep it here as a reference.
+
+104
+00:05:47.430 --> 00:05:49.720
+And so now let's use that middleware
+
+105
+00:05:49.720 --> 00:05:52.650
+that comes from NextAuth,
+
+106
+00:05:52.650 --> 00:05:56.220
+or from Auth.js to be more precise.
+
+107
+00:05:56.220 --> 00:05:58.350
+Now actually, we are going
+
+108
+00:05:58.350 --> 00:06:01.590
+to use this auth function here once again.
+
+109
+00:06:01.590 --> 00:06:06.000
+So this auth function has many different functionalities.
+
+110
+00:06:06.000 --> 00:06:08.160
+So it serves to get to current session
+
+111
+00:06:08.160 --> 00:06:10.290
+as we already did previously,
+
+112
+00:06:10.290 --> 00:06:13.800
+but it also serves right as a middleware.
+
+113
+00:06:13.800 --> 00:06:18.673
+And so let's import auth here once again.
+
+114
+00:06:18.673 --> 00:06:22.700
+So from app/
+
+115
+00:06:24.870 --> 00:06:27.690
+and then app and then lib
+
+116
+00:06:27.690 --> 00:06:31.197
+and then auth, now, right?
+
+117
+00:06:31.197 --> 00:06:36.120
+And then immediately we export cons
+
+118
+00:06:36.120 --> 00:06:39.960
+middleware, which we set equal to auth.
+
+119
+00:06:39.960 --> 00:06:41.460
+So basically we just import
+
+120
+00:06:41.460 --> 00:06:43.500
+and then export this auth here,
+
+121
+00:06:43.500 --> 00:06:46.230
+but change the name to middleware.
+
+122
+00:06:46.230 --> 00:06:48.540
+So there would be other ways of doing this,
+
+123
+00:06:48.540 --> 00:06:51.150
+but this way it's really explicit.
+
+124
+00:06:51.150 --> 00:06:54.780
+So right now this works for account and cabins,
+
+125
+00:06:54.780 --> 00:06:58.779
+but remember how we only want to protect the account page.
+
+126
+00:06:58.779 --> 00:06:59.940
+Alright?
+
+127
+00:06:59.940 --> 00:07:02.130
+So this is actually already all we have
+
+128
+00:07:02.130 --> 00:07:03.840
+to do here in the middleware.
+
+129
+00:07:03.840 --> 00:07:07.632
+So again, this auth serves as a middleware function as well,
+
+130
+00:07:07.632 --> 00:07:10.854
+but it's actually not all we have to do.
+
+131
+00:07:10.854 --> 00:07:15.060
+So we also need to add something here to the configuration,
+
+132
+00:07:15.060 --> 00:07:17.910
+which is a, so-called callback.
+
+133
+00:07:17.910 --> 00:07:20.130
+So besides the providers,
+
+134
+00:07:20.130 --> 00:07:23.671
+we need to specify some callbacks here.
+
+135
+00:07:23.671 --> 00:07:27.060
+So this is gonna be an object
+
+136
+00:07:27.060 --> 00:07:31.630
+and one that we need to specify now is the authorized one.
+
+137
+00:07:31.630 --> 00:07:36.630
+And so this authorized needs to return either true or false.
+
+138
+00:07:37.500 --> 00:07:42.240
+If we return true, then the current user is authorized to go
+
+139
+00:07:42.240 --> 00:07:45.753
+through onto that route that is being protected.
+
+140
+00:07:47.460 --> 00:07:50.252
+But if we return false, well then, then not of course.
+
+141
+00:07:50.252 --> 00:07:54.810
+So basically NextAuth is going to call this function here
+
+142
+00:07:54.810 --> 00:07:59.160
+whenever one user tries to access this page
+
+143
+00:07:59.160 --> 00:08:01.437
+or this route that has been protected here.
+
+144
+00:08:01.437 --> 00:08:03.030
+And so in this case,
+
+145
+00:08:03.030 --> 00:08:07.020
+we're only matching the /account route.
+
+146
+00:08:07.020 --> 00:08:10.440
+And so of course this middleware here, so this middleware
+
+147
+00:08:10.440 --> 00:08:14.550
+that does the authorization only runs for /account.
+
+148
+00:08:14.550 --> 00:08:18.000
+So that's how we know that we're only protecting that route.
+
+149
+00:08:18.000 --> 00:08:20.640
+So again, once the user hits this route,
+
+150
+00:08:20.640 --> 00:08:24.090
+then the authorized callback will be called
+
+151
+00:08:24.090 --> 00:08:26.790
+and it will be called by passing in some data
+
+152
+00:08:26.790 --> 00:08:28.830
+where the first one is called off,
+
+153
+00:08:28.830 --> 00:08:31.290
+but which is actually the current session.
+
+154
+00:08:31.290 --> 00:08:33.450
+And then we also get access
+
+155
+00:08:33.450 --> 00:08:37.980
+to the request, object, now, right?
+
+156
+00:08:37.980 --> 00:08:41.820
+And here again, we return true if there is a user
+
+157
+00:08:41.820 --> 00:08:43.890
+and false if not,
+
+158
+00:08:43.890 --> 00:08:48.890
+and one nice trick to just convert auth.user
+
+159
+00:08:49.740 --> 00:08:53.370
+to true false is to use this trick right here.
+
+160
+00:08:53.370 --> 00:08:57.420
+So this is a trick to convert any value to a bullion.
+
+161
+00:08:57.420 --> 00:09:00.570
+But of course, we could also just say basically,
+
+162
+00:09:00.570 --> 00:09:03.930
+if auth.user exists, then return true
+
+163
+00:09:03.930 --> 00:09:06.600
+and otherwise return false.
+
+164
+00:09:06.600 --> 00:09:10.140
+Now here you could do some more advanced authorization stuff
+
+165
+00:09:10.140 --> 00:09:13.230
+based on the request that you get as well,
+
+166
+00:09:13.230 --> 00:09:16.140
+but usually we just keep it very simple.
+
+167
+00:09:16.140 --> 00:09:19.830
+So if there is a user, then they will be authorized.
+
+168
+00:09:19.830 --> 00:09:22.920
+And if not, well they're not.
+
+169
+00:09:22.920 --> 00:09:24.840
+So let's test this.
+
+170
+00:09:24.840 --> 00:09:28.271
+This is all that we need in order to set this up.
+
+171
+00:09:28.271 --> 00:09:31.137
+So let's just reload, then let's go to guest area
+
+172
+00:09:31.137 --> 00:09:34.020
+and, nice.
+
+173
+00:09:34.020 --> 00:09:37.645
+We are automatically redirected to a sign in page
+
+174
+00:09:37.645 --> 00:09:40.050
+and that makes sense.
+
+175
+00:09:40.050 --> 00:09:42.870
+So we are indeed not authorized to access
+
+176
+00:09:42.870 --> 00:09:44.130
+that protected page
+
+177
+00:09:44.130 --> 00:09:48.030
+and are instead redirected to a page where we can sign in.
+
+178
+00:09:48.030 --> 00:09:49.907
+So let's do that.
+
+179
+00:09:49.907 --> 00:09:52.740
+And beautiful.
+
+180
+00:09:52.740 --> 00:09:55.410
+Now we're in. Nice.
+
+181
+00:09:55.410 --> 00:09:59.442
+So immediately we see that user right here.
+
+182
+00:09:59.442 --> 00:10:02.089
+And so now this part here will return through
+
+183
+00:10:02.089 --> 00:10:05.334
+and then we are allowed to pass through.
+
+184
+00:10:05.334 --> 00:10:06.890
+Great.
+
+185
+00:10:06.890 --> 00:10:10.597
+Now let's sign out again.
+
+186
+00:10:10.597 --> 00:10:15.597
+So API or sign out.
+
+187
+00:10:16.553 --> 00:10:19.920
+And so this was just to show you
+
+188
+00:10:19.920 --> 00:10:22.464
+that we will now in the next two lectures
+
+189
+00:10:22.464 --> 00:10:26.970
+create our own sign out button so that we no longer have
+
+190
+00:10:26.970 --> 00:10:31.260
+to see that page and also our own sign in page.
+
+191
+00:10:31.260 --> 00:10:35.340
+Because while this here looks a bit nice already,
+
+192
+00:10:35.340 --> 00:10:38.430
+we want this to be kind of embedded in our own site,
+
+193
+00:10:38.430 --> 00:10:41.670
+but we don't want just to get this whole blue thing
+
+194
+00:10:41.670 --> 00:10:46.110
+and lose all of our own styling, right?
+
+195
+00:10:46.110 --> 00:10:50.103
+And so let's actually go do that in the next lecture.
+

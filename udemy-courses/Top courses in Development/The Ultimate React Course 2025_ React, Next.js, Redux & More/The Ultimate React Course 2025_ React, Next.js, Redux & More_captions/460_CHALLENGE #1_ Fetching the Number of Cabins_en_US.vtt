@@ -1,0 +1,282 @@
+WEBVTT
+
+1
+00:00:01.080 --> 00:00:02.010
+<v Jonas>Now, okay.</v>
+
+2
+00:00:02.010 --> 00:00:05.280
+And now, before we close off this section,
+
+3
+00:00:05.280 --> 00:00:08.580
+let's just very quickly practice some things
+
+4
+00:00:08.580 --> 00:00:10.833
+that we learned in this section.
+
+5
+00:00:12.030 --> 00:00:14.940
+So very quickly, what I want you to do
+
+6
+00:00:14.940 --> 00:00:17.640
+is here in the About page,
+
+7
+00:00:17.640 --> 00:00:20.670
+to basically fetch the number of cabins
+
+8
+00:00:20.670 --> 00:00:22.350
+that is displayed here.
+
+9
+00:00:22.350 --> 00:00:25.173
+So right now, in our About page,
+
+10
+00:00:27.030 --> 00:00:29.160
+so right here,
+
+11
+00:00:29.160 --> 00:00:32.190
+we have this number 8 actually hardcoded,
+
+12
+00:00:32.190 --> 00:00:35.880
+but if ever any cabins are added to this hotel,
+
+13
+00:00:35.880 --> 00:00:38.190
+then this number will be out-of-date,
+
+14
+00:00:38.190 --> 00:00:42.480
+and so therefore it should of course be fetched dynamically.
+
+15
+00:00:42.480 --> 00:00:45.510
+All right, and so, just replace that here
+
+16
+00:00:45.510 --> 00:00:48.540
+with the actual number of cabins,
+
+17
+00:00:48.540 --> 00:00:50.970
+which is still actually 8,
+
+18
+00:00:50.970 --> 00:00:55.970
+but now that number 8 will be fetched from the database.
+
+19
+00:00:56.010 --> 00:01:00.420
+Now this number of cabins will probably almost never change,
+
+20
+00:01:00.420 --> 00:01:04.020
+but it might still change at some point in the future.
+
+21
+00:01:04.020 --> 00:01:05.910
+And so, just like before,
+
+22
+00:01:05.910 --> 00:01:09.870
+this shouldn't be a 100% statically-rendered page
+
+23
+00:01:09.870 --> 00:01:11.970
+where the data never changes.
+
+24
+00:01:11.970 --> 00:01:14.340
+So instead, configure this route
+
+25
+00:01:14.340 --> 00:01:18.720
+so that the data is gonna be refetched once per day.
+
+26
+00:01:18.720 --> 00:01:22.350
+So I think that's a good amount of time, all right?
+
+27
+00:01:22.350 --> 00:01:25.050
+So, pause the video here, take a few minutes,
+
+28
+00:01:25.050 --> 00:01:27.333
+and then I'll see you back here very soon.
+
+29
+00:01:29.550 --> 00:01:33.660
+All right, now first of all, let's go back here actually
+
+30
+00:01:33.660 --> 00:01:38.550
+and remove this random number.
+
+31
+00:01:38.550 --> 00:01:43.170
+Then here, we also need to quit this process right here
+
+32
+00:01:43.170 --> 00:01:46.563
+and go back to npm run dev.
+
+33
+00:01:47.580 --> 00:01:49.623
+All right, but now moving on here.
+
+34
+00:01:51.060 --> 00:01:55.320
+All right, so this was indeed an extremely simple challenge,
+
+35
+00:01:55.320 --> 00:01:57.960
+but I just wanted to practice a little bit
+
+36
+00:01:57.960 --> 00:02:00.510
+some of these simple concepts,
+
+37
+00:02:00.510 --> 00:02:01.680
+so, like fetching data,
+
+38
+00:02:01.680 --> 00:02:05.043
+using async/await in a server component.
+
+39
+00:02:06.630 --> 00:02:08.340
+So let's call this, cabins,
+
+40
+00:02:08.340 --> 00:02:13.340
+and then we can await getCabins, all of them.
+
+41
+00:02:14.040 --> 00:02:17.880
+Then we make this an async function, of course,
+
+42
+00:02:17.880 --> 00:02:22.880
+and then here we just replace this hard-coded number
+
+43
+00:02:22.890 --> 00:02:26.283
+with cabins.length.
+
+44
+00:02:27.180 --> 00:02:28.770
+So that's pretty simple.
+
+45
+00:02:28.770 --> 00:02:33.423
+And of course we still will see that number 8 there,
+
+46
+00:02:34.890 --> 00:02:38.133
+because indeed that's the number of cabins that we have.
+
+47
+00:02:39.060 --> 00:02:40.620
+So that was one part,
+
+48
+00:02:40.620 --> 00:02:42.760
+and now let's
+
+49
+00:02:44.400 --> 00:02:47.013
+export the revalidate const,
+
+50
+00:02:48.720 --> 00:02:51.150
+and set to something other than zero,
+
+51
+00:02:51.150 --> 00:02:54.330
+because, remember, that will then refetch
+
+52
+00:02:54.330 --> 00:02:56.190
+the data in the data cache
+
+53
+00:02:56.190 --> 00:02:59.400
+and also in the full route cache
+
+54
+00:02:59.400 --> 00:03:02.400
+whatever number of seconds that we place here.
+
+55
+00:03:02.400 --> 00:03:04.290
+So I said once per day,
+
+56
+00:03:04.290 --> 00:03:09.290
+and so that's 86,400 seconds
+
+57
+00:03:09.300 --> 00:03:10.383
+if you did the math.
+
+58
+00:03:11.310 --> 00:03:12.840
+And that's it.
+
+59
+00:03:12.840 --> 00:03:15.480
+This is all we had to do in this challenge.
+
+60
+00:03:15.480 --> 00:03:18.060
+And again, we're no longer in that production mode,
+
+61
+00:03:18.060 --> 00:03:20.670
+so we are not gonna be able to see that here.
+
+62
+00:03:20.670 --> 00:03:22.410
+And, well, one day...
+
+63
+00:03:22.410 --> 00:03:25.890
+it's actually too much to write here anyway.
+
+64
+00:03:25.890 --> 00:03:27.930
+But, yeah, this is going to work,
+
+65
+00:03:27.930 --> 00:03:31.170
+and it will ensure that this data here,
+
+66
+00:03:31.170 --> 00:03:33.210
+so that the information on this page,
+
+67
+00:03:33.210 --> 00:03:35.970
+stays correct over time.
+
+68
+00:03:35.970 --> 00:03:37.290
+Now, all right, and with this,
+
+69
+00:03:37.290 --> 00:03:40.140
+we actually finish this section off,
+
+70
+00:03:40.140 --> 00:03:43.443
+and so hopefully I see you soon in the next one.
+

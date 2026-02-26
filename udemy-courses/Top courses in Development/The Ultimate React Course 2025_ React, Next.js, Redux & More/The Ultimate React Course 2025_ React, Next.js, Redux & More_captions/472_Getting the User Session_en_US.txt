@@ -1,0 +1,250 @@
+<v Jonas>So, now that our basic authentication works,</v>
+let's start customizing our website
+according to the logged in user.
+So, the first thing that we want to do
+is to render here, close to the guest area,
+the image of the user.
+So that will then let the user know
+that they are currently logged in.
+We could also display some different text here,
+but let's only display the avatar here.
+So, basically an image of the currently logged in user.
+So that's a pretty nice feature
+and that only works with authentication in place.
+And so since we have that now,
+that's a really cool feature that we can add to our website.
+So that is in the navigation.
+So let's add that component
+or actually open that component right here.
+And so now the big question is,
+how do we actually get that data
+about the currently logged in user into a component?
+Well, remember that here we exported from this file,
+not only the handlers that we use for logging in
+and signing out, but also this auth function.
+And so this auth function,
+we can call in any server component that we want.
+So that function unlocks a lot of different stuff for us.
+So, the way this works
+is that we await this auth function.
+So you then need to make this an async function,
+and this will then return the session for us.
+So the current session of the currently logged in user.
+And so let's add or log that to the console.
+Give it a safe, let's reload,
+or we actually don't even need to do that.
+So, as we see, we get an object which has the user property,
+which in there then has the name, email,
+and a link to an image,
+so to the avatar that we actually want to display up there.
+And so we can now make use of that.
+So let's do some conditional rendering
+here in this last one.
+So let's wrap the whole thing here into JavaScript mode.
+So let's say session, if it has a user image,
+in that case, display one link
+and otherwise display another one.
+So for now, I'm just going to copy this one here
+and then make some changes to it.
+Now, okay.
+And so here, let's wrap that into a span
+and close that here.
+And then besides that, we're gonna have the image.
+So this image will have the source of session.image.
+or actually the user.image.
+Let's also give it some style, of course.
+So in height of eight,
+and then we can use a rounded full
+to make it into a circle.
+And already we see that it is up there. Beautiful.
+So really nice.
+Now here, next JS yells at us
+because it wants us to use the built-in image component,
+but let's just leave it like this.
+We should also give it the alt text, like this.
+And then here, let's use the actual name.
+And finally, we should specify a prop here.
+This one called refer policy called set to no refer.
+So that is actually necessary in some situations
+to correctly display these images coming from Google.
+All right, and now let's just add some styles here.
+Let's make this a flex container, items center,
+and a gap of four, and beautiful.
+Really, really great.
+Now let's try again /api/auth and then /signout,
+which is the other one.
+So here we can just click here, sign out,
+and that will then redirect us to our app.
+And now we see that we do not have the image there.
+And if we scroll down here,
+then you see that this session right here is now null.
+All right, but let's go back and let's sign in again.
+So for now, we're doing this manually.
+Of course, later on we're gonna have some buttons for this.
+But for now, let's keep doing this.
+Let's sign in again.
+And I think the second time you're doing it, yeah,
+it's gonna be automatic.
+So here again is that avatar.
+So we are now correctly logged in.
+So that's the first part that we customized of our website.
+Now the second part
+is that only logged in users
+should be able to actually see this form right here.
+So if the user is not logged in,
+then they might see the calendar
+with all the available dates,
+but they can not do the reservation.
+And also here,
+we're then going to display the logged in user.
+Now, just one important thing that I forgot to mention
+is that whenever we do this here in a component,
+it will actually make the entire route dynamic
+because this authentication works with cookies and headers.
+And so this auth function
+needs to read these cookies from the incoming request.
+And if you remember what we learned
+in one of the previous lectures,
+reading cookies actually switches the route
+to dynamic rendering
+because, of course, these cookies
+can only be known at runtime, so never at build time.
+So if we just statically built this site,
+we cannot know all the users
+that might eventually be logged in.
+So, of course, this needs to be dynamic.
+Now in this situation,
+since we're calling this auth function in the navigation,
+which is part of the layout,
+so it is part of every single route,
+this makes it so that, basically,
+our entire website becomes dynamic.
+So every single route here is now dynamic, basically,
+because of this image right here,
+because we called the auth function.
+And so indirectly we are reading headers
+right here in this navigation now.
+Again, switching the route to dynamic.
+And so that's every single route
+because this component is on every single route.
+So if you didn't want that,
+then here you would have to go back and not do that.
+So that's just something very, very important
+to keep in mind.
+All right, and now let's actually go down there
+to the reservation.js
+because this is actually the server component
+that includes these reservation form,
+which is a client component.
+Now, there is a way of using auth.js on client components.
+So in getting the current session on the client components,
+but I'm not gonna go into that here.
+I think that it's highly beneficial
+to keep this stuff on the server.
+So, basically only dealing with logged in
+and logged out users right on the server.
+And so what we're gonna do is to just get the user here,
+so right here in the reservation component,
+which is again this entire thing
+which is rendered on the server,
+and then we can conditionally render this form
+and also pass the user in here
+so that we can then render the user here in logged in S.
+So that makes sense, I hope.
+And so let's do the same thing as before.
+So creating a variable called session,
+and then just await auth import that off course.
+And so here, let's do that conditional rendering.
+So let's say if there is session.user,
+because if there is no session,
+then session just becomes null, right?
+So actually we could just leave it like this,
+but let's make it a bit more explicit.
+So if there is session.user,
+then we want to render this reservation form,
+but if not, then we actually want another component
+that is yet again in our starter files.
+So that's this login message right here.
+So let's grab that, place it in here,
+and let's check it out.
+And so all this does is,
+"Please log in to reserve this cabin right now."
+And so this will then take the user to this login page,
+which we didn't set up yet, but we will soon.
+But in any case,
+we should already change this here to a link.
+And again, import that link from next link.
+So let's close that and then log in message.
+Now, okay, later on we can then log out again
+just to see what that's gonna look like.
+But in any case, here, now we need to pass in the user,
+which is at session.user.
+So let's open that form.
+Let's grab that here.
+And so once again,
+we're passing here the server client boundary.
+So we're passing some data right from the server
+onto the client, so we can now use that here.
+And actually the code is already here,
+so it's commented out.
+So let's just remove that.
+Let's give it a safe and beautiful.
+So that reads the username and the user image,
+just like up here.
+Nice. Since we're here,
+let's also remove this ugly paragraph.
+And with this, we are done.
+So, you can now experiment
+here with the signing out function,
+but I'm not gonna do that right now.
+If you do that,
+you will see that then you get this login message,
+so prompting the user to log in again.
+All right, so our website is getting better and better,
+now, already supporting
+and working with authenticated users.
+So users that we call guests in our application, remember.
+So that is authentication,
+but notice how we can actually still go here
+even if we are not logged in.
+And actually let me then do that just to make that point.
+So API auth sign out.
+Let's do it.
+First, let me then show you that here we get that message.
+Oh, actually there is some problem.
+And of course there is,
+because earlier I just said that this is null.
+So here, of course, we need to do optional chaining.
+So if there is no session,
+then of course we cannot read session.user.
+So we need optional chaining here, now that should work.
+Let's reload, and there we go.
+So, "Please log in to reserve this cabin."
+Again, this doesn't exist yet, but it will soon.
+So, this is authentication,
+which is basically getting the right information
+about the current user
+and making sure that the user actually is
+who they claim to be.
+So that's authentication again.
+But then there's also authorization,
+which is a close cousin
+and always comes coupled with authentication.
+So authorization is basically to only allow access
+of certain areas of our website or application
+to users that are actually logged in
+and have the right privilege to visit that part.
+So in this case, to visit a route.
+And in this application, the route that we want to protect,
+so that needs some authorization, is this guest area.
+So right now we are not logged in.
+So there's no logged in user,
+but still that user that is not logged in
+can access the guest area, which doesn't make any sense.
+So this area here should be protected.
+So it should only work when we authorize logged in users
+to come here.
+And for that we need something called middleware.
+And so in the next lecture,
+let's start by learning
+what middleware actually is in Next.js.

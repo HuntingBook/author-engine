@@ -1,0 +1,466 @@
+WEBVTT
+
+1
+00:00:01.230 --> 00:00:04.290
+<v Jonas>So the page that we server-side rendered</v>
+
+2
+00:00:04.290 --> 00:00:08.490
+in the previous lecture doesn't really work at this point
+
+3
+00:00:08.490 --> 00:00:11.130
+because it's not interactive yet,
+
+4
+00:00:11.130 --> 00:00:15.300
+so the button doesn't do anything when we click it.
+
+5
+00:00:15.300 --> 00:00:18.720
+And so let's now see how we can fix that
+
+6
+00:00:18.720 --> 00:00:22.080
+by learning about a concept that is essential
+
+7
+00:00:22.080 --> 00:00:23.850
+to server-side rendering,
+
+8
+00:00:23.850 --> 00:00:26.943
+and that concept is called hydration.
+
+9
+00:00:28.710 --> 00:00:31.380
+So let's say that we have a React app
+
+10
+00:00:31.380 --> 00:00:34.080
+with its React component tree
+
+11
+00:00:34.080 --> 00:00:37.350
+that we want to render on the server.
+
+12
+00:00:37.350 --> 00:00:39.960
+So this app is typically written
+
+13
+00:00:39.960 --> 00:00:42.810
+using something like Next.js.
+
+14
+00:00:42.810 --> 00:00:45.330
+And so using Next.js,
+
+15
+00:00:45.330 --> 00:00:48.180
+we basically render out our app
+
+16
+00:00:48.180 --> 00:00:52.020
+as server-side rendered HTML markup.
+
+17
+00:00:52.020 --> 00:00:55.890
+Now, of course, this is a huge oversimplification
+
+18
+00:00:55.890 --> 00:01:00.270
+because there is a lot more stuff that's gonna be generated,
+
+19
+00:01:00.270 --> 00:01:04.830
+but it works well enough to understand this mental model.
+
+20
+00:01:04.830 --> 00:01:09.830
+So anyway, it's this HTML that is then sent to the client,
+
+21
+00:01:10.770 --> 00:01:12.240
+and then, of course,
+
+22
+00:01:12.240 --> 00:01:15.450
+rendered in the browser as a webpage,
+
+23
+00:01:15.450 --> 00:01:18.600
+so just like we talked about in our first video
+
+24
+00:01:18.600 --> 00:01:20.820
+on server-side rendering.
+
+25
+00:01:20.820 --> 00:01:25.200
+Back then, we also learned that at this point in time,
+
+26
+00:01:25.200 --> 00:01:28.440
+we have the largest content paint event
+
+27
+00:01:28.440 --> 00:01:30.360
+where all the content that's relevant
+
+28
+00:01:30.360 --> 00:01:35.160
+to the user has been painted on the screen, right?
+
+29
+00:01:35.160 --> 00:01:37.590
+However, at this point,
+
+30
+00:01:37.590 --> 00:01:41.760
+the website which resulted from our initial React app
+
+31
+00:01:41.760 --> 00:01:43.890
+is not interactive,
+
+32
+00:01:43.890 --> 00:01:48.150
+so just like we saw at the end of the previous lecture.
+
+33
+00:01:48.150 --> 00:01:52.140
+So it doesn't work like the React app that we started with
+
+34
+00:01:52.140 --> 00:01:55.170
+because it is just HTML.
+
+35
+00:01:55.170 --> 00:01:57.060
+And so that's where the process
+
+36
+00:01:57.060 --> 00:01:59.913
+of hydration comes into play.
+
+37
+00:02:00.960 --> 00:02:03.030
+So in simple terms,
+
+38
+00:02:03.030 --> 00:02:07.260
+in the context of server-side rendering a React app,
+
+39
+00:02:07.260 --> 00:02:12.260
+hydration is the process that adds back the interactivity
+
+40
+00:02:12.390 --> 00:02:16.830
+and the event handlers that the initial React app had
+
+41
+00:02:16.830 --> 00:02:19.350
+but that were lost in the process
+
+42
+00:02:19.350 --> 00:02:22.290
+of server-side rendering it.
+
+43
+00:02:22.290 --> 00:02:26.250
+So again, rendering HTML on the server
+
+44
+00:02:26.250 --> 00:02:30.390
+will remove all the interactivity from the React app
+
+45
+00:02:30.390 --> 00:02:34.050
+and will generate only the markup itself.
+
+46
+00:02:34.050 --> 00:02:37.980
+So that's why we need hydration to give back
+
+47
+00:02:37.980 --> 00:02:42.980
+that interactivity to our rendered HTML webpage.
+
+48
+00:02:43.260 --> 00:02:45.120
+And the perfect analogy here
+
+49
+00:02:45.120 --> 00:02:49.980
+is that hydration is like watering the dry HTML
+
+50
+00:02:49.980 --> 00:02:54.390
+or the dry DOM with the water of interactivity
+
+51
+00:02:54.390 --> 00:02:56.460
+and event handlers.
+
+52
+00:02:56.460 --> 00:03:01.110
+Essentially, the idea is to make the render to webpage work
+
+53
+00:03:01.110 --> 00:03:05.013
+exactly like the React app that we started with,
+
+54
+00:03:05.880 --> 00:03:08.790
+and here is how that works.
+
+55
+00:03:08.790 --> 00:03:10.590
+So the HTML page
+
+56
+00:03:10.590 --> 00:03:14.340
+that we got on the client will also download
+
+57
+00:03:14.340 --> 00:03:18.420
+the React bundle of our initial React app,
+
+58
+00:03:18.420 --> 00:03:20.190
+and it's this bundle
+
+59
+00:03:20.190 --> 00:03:24.090
+that will then hydrate the rendered static DOM
+
+60
+00:03:24.090 --> 00:03:26.310
+of our webpage.
+
+61
+00:03:26.310 --> 00:03:28.110
+So in this process,
+
+62
+00:03:28.110 --> 00:03:32.550
+React will build back the component tree on the client
+
+63
+00:03:32.550 --> 00:03:37.140
+and will compare it to the actual server-side rendered DOM
+
+64
+00:03:37.140 --> 00:03:39.660
+that's currently on the page.
+
+65
+00:03:39.660 --> 00:03:44.340
+And if they match, so if they produce the exact same DOM,
+
+66
+00:03:44.340 --> 00:03:47.880
+then React will simply adopt the existing DOM
+
+67
+00:03:47.880 --> 00:03:52.880
+and attach all event handlers and fire off existing effects.
+
+68
+00:03:53.220 --> 00:03:57.600
+So again, instead of creating brand new DOM elements,
+
+69
+00:03:57.600 --> 00:03:59.760
+which can take a long time,
+
+70
+00:03:59.760 --> 00:04:02.610
+in hydration, React simply attempts
+
+71
+00:04:02.610 --> 00:04:05.403
+to adopt the already existing DOM.
+
+72
+00:04:06.240 --> 00:04:09.090
+So basically, if we think about this,
+
+73
+00:04:09.090 --> 00:04:11.700
+hydration simply continues
+
+74
+00:04:11.700 --> 00:04:16.500
+and also finishes the process of server-side rendering
+
+75
+00:04:16.500 --> 00:04:18.180
+so that in the end,
+
+76
+00:04:18.180 --> 00:04:22.650
+we have the exact same React app that we started with
+
+77
+00:04:22.650 --> 00:04:24.663
+but now on the client.
+
+78
+00:04:25.500 --> 00:04:28.860
+Then after this whole process has finished,
+
+79
+00:04:28.860 --> 00:04:31.470
+the page becomes interactive,
+
+80
+00:04:31.470 --> 00:04:36.000
+which is another important metric for page performance.
+
+81
+00:04:36.000 --> 00:04:38.460
+Now remember how I said earlier
+
+82
+00:04:38.460 --> 00:04:40.770
+that this process only works
+
+83
+00:04:40.770 --> 00:04:43.650
+when the existing server rendered DOM
+
+84
+00:04:43.650 --> 00:04:45.780
+fits exactly to the DOM
+
+85
+00:04:45.780 --> 00:04:49.620
+that React would output on the client.
+
+86
+00:04:49.620 --> 00:04:53.370
+That's because hydration can take a few seconds,
+
+87
+00:04:53.370 --> 00:04:56.940
+and if there were differences between the two DOMs,
+
+88
+00:04:56.940 --> 00:04:59.610
+then the page content would change
+
+89
+00:04:59.610 --> 00:05:01.590
+after hydration finishes,
+
+90
+00:05:01.590 --> 00:05:05.340
+which would be a pretty bad user experience.
+
+91
+00:05:05.340 --> 00:05:08.760
+Therefore, if there is actually a mismatch
+
+92
+00:05:08.760 --> 00:05:10.590
+between the page that we have
+
+93
+00:05:10.590 --> 00:05:14.130
+and the page that client-side React thinks
+
+94
+00:05:14.130 --> 00:05:15.660
+that we should have,
+
+95
+00:05:15.660 --> 00:05:19.350
+we get something called an hydration error.
+
+96
+00:05:19.350 --> 00:05:22.170
+Now these errors are not very common,
+
+97
+00:05:22.170 --> 00:05:24.660
+and we usually do not need to worry
+
+98
+00:05:24.660 --> 00:05:26.640
+about hydration problems,
+
+99
+00:05:26.640 --> 00:05:30.570
+but sometimes you do see an error in Next.js,
+
+100
+00:05:30.570 --> 00:05:34.770
+and so then it's nice to know what might have gone wrong.
+
+101
+00:05:34.770 --> 00:05:38.280
+So the most common cases for hydration errors
+
+102
+00:05:38.280 --> 00:05:42.360
+include incorrect nesting of HTML elements.
+
+103
+00:05:42.360 --> 00:05:46.740
+For example, like using a diff inside a paragraph,
+
+104
+00:05:46.740 --> 00:05:51.150
+rendering different data on the server and on the client,
+
+105
+00:05:51.150 --> 00:05:53.400
+using APIs or variables
+
+106
+00:05:53.400 --> 00:05:55.710
+that exist only in the browser,
+
+107
+00:05:55.710 --> 00:05:58.319
+like window or local storage,
+
+108
+00:05:58.319 --> 00:06:03.300
+incorrect use of side effects, and so on.
+
+109
+00:06:03.300 --> 00:06:08.220
+Now this is just a conceptual overview of what hydration is
+
+110
+00:06:08.220 --> 00:06:09.570
+and how it works.
+
+111
+00:06:09.570 --> 00:06:14.040
+So it's not exactly how hydration works in Next.js,
+
+112
+00:06:14.040 --> 00:06:16.890
+especially with the new app Router.
+
+113
+00:06:16.890 --> 00:06:19.680
+But anyway, with this new knowledge,
+
+114
+00:06:19.680 --> 00:06:23.910
+let's go back to our small server-side rendering experiment
+
+115
+00:06:23.910 --> 00:06:26.940
+and implement hydration manually
+
+116
+00:06:26.940 --> 00:06:29.883
+by using React's hydration APIs.
+

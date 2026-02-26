@@ -1,0 +1,866 @@
+WEBVTT
+
+1
+00:00:01.560 --> 00:00:02.430
+<v Instructor>Let's now learn</v>
+
+2
+00:00:02.430 --> 00:00:06.060
+about a very important feature of the Pages Router,
+
+3
+00:00:06.060 --> 00:00:08.403
+which are API routes.
+
+4
+00:00:09.570 --> 00:00:13.260
+So, API routes are similar to route handlers
+
+5
+00:00:13.260 --> 00:00:15.690
+that we learned about in the App Router,
+
+6
+00:00:15.690 --> 00:00:17.700
+but here in the Pages Router,
+
+7
+00:00:17.700 --> 00:00:21.180
+API routes are actually a lot more used
+
+8
+00:00:21.180 --> 00:00:23.520
+because they are the only way
+
+9
+00:00:23.520 --> 00:00:27.360
+in which we can do data mutations on the server.
+
+10
+00:00:27.360 --> 00:00:29.580
+But before we talk more about them,
+
+11
+00:00:29.580 --> 00:00:33.780
+let's actually learn how we create API routes.
+
+12
+00:00:33.780 --> 00:00:38.220
+So, to create multiple or one API routes,
+
+13
+00:00:38.220 --> 00:00:42.483
+we need to create a folder called API in the Pages folder.
+
+14
+00:00:44.340 --> 00:00:47.250
+So unlike route handlers in the App Router,
+
+15
+00:00:47.250 --> 00:00:49.260
+we cannot create them anywhere.
+
+16
+00:00:49.260 --> 00:00:52.020
+We really need to create an API folder.
+
+17
+00:00:52.020 --> 00:00:53.550
+And then every single file
+
+18
+00:00:53.550 --> 00:00:56.220
+that we create in this folder will be treated
+
+19
+00:00:56.220 --> 00:01:00.362
+as an API endpoint and not as a page,
+
+20
+00:01:00.362 --> 00:01:02.790
+so unlike these other more regular folders.
+
+21
+00:01:02.790 --> 00:01:07.020
+So this is a Next.js convention that we're basically using,
+
+22
+00:01:07.020 --> 00:01:10.680
+and so let's create an API route here.
+
+23
+00:01:10.680 --> 00:01:14.230
+And again, the file name will actually define the URL
+
+24
+00:01:15.206 --> 00:01:17.730
+of that API endpoint.
+
+25
+00:01:17.730 --> 00:01:21.660
+So the goal here will be to create an API endpoint
+
+26
+00:01:21.660 --> 00:01:25.470
+where we can submit the contact form.
+
+27
+00:01:25.470 --> 00:01:29.173
+And so let's call this contact.js.
+
+28
+00:01:31.890 --> 00:01:33.660
+So let's check that out here.
+
+29
+00:01:33.660 --> 00:01:35.340
+So we have this contact form.
+
+30
+00:01:35.340 --> 00:01:38.280
+And so once we send this message,
+
+31
+00:01:38.280 --> 00:01:41.790
+then we want these four pieces of data to get sent
+
+32
+00:01:41.790 --> 00:01:45.180
+to our Supabase API, into a new database table
+
+33
+00:01:45.180 --> 00:01:47.670
+that we're gonna create in a minute.
+
+34
+00:01:47.670 --> 00:01:52.670
+So, here, all we need to do is to export default
+
+35
+00:01:53.280 --> 00:01:56.910
+and then an async function.
+
+36
+00:01:56.910 --> 00:01:59.760
+And once again, unlike in route handlers,
+
+37
+00:01:59.760 --> 00:02:02.820
+these do not have any predefined names.
+
+38
+00:02:02.820 --> 00:02:07.820
+So we do not create one for get or one for post and so on.
+
+39
+00:02:08.250 --> 00:02:11.040
+Instead, we only create one function,
+
+40
+00:02:11.040 --> 00:02:14.643
+which will then be called once the API endpoint is hit.
+
+41
+00:02:15.990 --> 00:02:17.820
+So let's call this one handler,
+
+42
+00:02:17.820 --> 00:02:20.910
+and the handler function automatically gets passed
+
+43
+00:02:20.910 --> 00:02:25.230
+a request object and a response object.
+
+44
+00:02:25.230 --> 00:02:28.890
+And so to test this, let's use the response object
+
+45
+00:02:28.890 --> 00:02:33.660
+to just very quickly send some JSON as a result.
+
+46
+00:02:33.660 --> 00:02:37.830
+So first, we usually set the HTTP status code,
+
+47
+00:02:37.830 --> 00:02:42.000
+so that's 200 for OK, which is the most common one.
+
+48
+00:02:42.000 --> 00:02:45.540
+And then we can use the JSON function on that.
+
+49
+00:02:45.540 --> 00:02:48.060
+And so here we can pass in an object,
+
+50
+00:02:48.060 --> 00:02:52.020
+which will then be transformed to JSON.
+
+51
+00:02:52.020 --> 00:02:55.830
+So here, I automatically imported something,
+
+52
+00:02:55.830 --> 00:02:56.883
+which I didn't want.
+
+53
+00:02:59.490 --> 00:03:01.500
+So here we're just specifying some object,
+
+54
+00:03:01.500 --> 00:03:03.300
+which can be whatever we want,
+
+55
+00:03:03.300 --> 00:03:06.810
+but here we're just doing a test object.
+
+56
+00:03:06.810 --> 00:03:10.530
+And so let's just duplicate this here.
+
+57
+00:03:10.530 --> 00:03:15.120
+And then we just follow the file system structure
+
+58
+00:03:15.120 --> 00:03:19.380
+of slash API and then slash contact.
+
+59
+00:03:19.380 --> 00:03:21.360
+So again, this will now not be a page,
+
+60
+00:03:21.360 --> 00:03:26.250
+but an API endpoint that now returns exactly the JSON data
+
+61
+00:03:26.250 --> 00:03:28.380
+that we specified here.
+
+62
+00:03:28.380 --> 00:03:29.940
+All right.
+
+63
+00:03:29.940 --> 00:03:34.230
+So these endpoints like this, they run on the server.
+
+64
+00:03:34.230 --> 00:03:36.090
+And so here we're basically back
+
+65
+00:03:36.090 --> 00:03:38.610
+to doing backend development,
+
+66
+00:03:38.610 --> 00:03:42.210
+so similar to a server action actually.
+
+67
+00:03:42.210 --> 00:03:44.760
+However, since here in the Pages Router,
+
+68
+00:03:44.760 --> 00:03:48.210
+we do not have the React server components architecture,
+
+69
+00:03:48.210 --> 00:03:51.360
+we of course do not have server actions.
+
+70
+00:03:51.360 --> 00:03:54.990
+And so where in the App Router, we would use server actions
+
+71
+00:03:54.990 --> 00:03:59.580
+for data mutations, here, we need to create one API endpoint
+
+72
+00:03:59.580 --> 00:04:03.750
+for each data mutation that we want to run on the server.
+
+73
+00:04:03.750 --> 00:04:07.650
+So in this case, the data mutation that we want to make is
+
+74
+00:04:07.650 --> 00:04:11.490
+that whenever this API here is called as a post request,
+
+75
+00:04:11.490 --> 00:04:14.730
+we want to create a new role in a new table
+
+76
+00:04:14.730 --> 00:04:18.060
+that we have here, or at least I have it here.
+
+77
+00:04:18.060 --> 00:04:20.550
+So please go ahead in your Supabase,
+
+78
+00:04:20.550 --> 00:04:23.700
+create a new table here like this,
+
+79
+00:04:23.700 --> 00:04:26.850
+and then let's specify a few fields.
+
+80
+00:04:26.850 --> 00:04:29.820
+So, I want you to add more columns here.
+
+81
+00:04:29.820 --> 00:04:32.550
+The first one should be called full name,
+
+82
+00:04:32.550 --> 00:04:36.090
+set here to text like this.
+
+83
+00:04:36.090 --> 00:04:37.290
+And I'm not gonna do this now
+
+84
+00:04:37.290 --> 00:04:39.300
+because I already have the table,
+
+85
+00:04:39.300 --> 00:04:41.400
+but you go ahead and do one.
+
+86
+00:04:41.400 --> 00:04:43.680
+Again, full name, then one for email,
+
+87
+00:04:43.680 --> 00:04:46.890
+one for subject, and one for message.
+
+88
+00:04:46.890 --> 00:04:49.290
+So just add these four columns here like this,
+
+89
+00:04:49.290 --> 00:04:52.023
+set them all to text, and then again, these four.
+
+90
+00:04:54.810 --> 00:04:56.910
+Well yeah, let's discard this here.
+
+91
+00:04:56.910 --> 00:04:58.890
+And so then in the end, you will end up with a table
+
+92
+00:04:58.890 --> 00:05:03.300
+that has an ID, create at email, subject, message,
+
+93
+00:05:03.300 --> 00:05:04.833
+and full name.
+
+94
+00:05:06.090 --> 00:05:09.753
+All right, so let's just create some test data here for now.
+
+95
+00:05:11.970 --> 00:05:14.250
+Let's say contact data,
+
+96
+00:05:14.250 --> 00:05:16.230
+because for now we don't have any way
+
+97
+00:05:16.230 --> 00:05:18.310
+of calling this API endpoint
+
+98
+00:05:19.320 --> 00:05:21.810
+unless we would use a tool like Postman,
+
+99
+00:05:21.810 --> 00:05:23.733
+but let's not bother with that here.
+
+100
+00:05:25.260 --> 00:05:28.653
+So let's just do something very quick here.
+
+101
+00:05:31.320 --> 00:05:33.153
+Then a subject,
+
+102
+00:05:34.740 --> 00:05:39.153
+let's say booking and then message.
+
+103
+00:05:42.990 --> 00:05:44.340
+All right.
+
+104
+00:05:44.340 --> 00:05:47.610
+And so now we want to use our Supabase API
+
+105
+00:05:47.610 --> 00:05:51.840
+to basically create a new role here in this database
+
+106
+00:05:51.840 --> 00:05:55.080
+each time that a post request comes in here,
+
+107
+00:05:55.080 --> 00:05:57.540
+and let's actually deal with the fact
+
+108
+00:05:57.540 --> 00:06:00.330
+that we only want post requests here later.
+
+109
+00:06:00.330 --> 00:06:02.190
+So for now, this is just going to run
+
+110
+00:06:02.190 --> 00:06:04.920
+on each and every request.
+
+111
+00:06:04.920 --> 00:06:09.300
+So what we want here is to call our Supabase function,
+
+112
+00:06:09.300 --> 00:06:14.190
+and then we select the contacts table
+
+113
+00:06:14.190 --> 00:06:18.000
+that we just created, and then we do insert,
+
+114
+00:06:18.000 --> 00:06:19.350
+and then we need an array,
+
+115
+00:06:19.350 --> 00:06:21.690
+and then in there the actual object.
+
+116
+00:06:21.690 --> 00:06:25.770
+So contact, so contact data.
+
+117
+00:06:25.770 --> 00:06:29.340
+And so this will then return the data and an error
+
+118
+00:06:29.340 --> 00:06:32.250
+at the data we don't really need here,
+
+119
+00:06:32.250 --> 00:06:35.643
+but we will want to manage potential errors.
+
+120
+00:06:36.780 --> 00:06:40.020
+All right, now let's grab this one here
+
+121
+00:06:40.020 --> 00:06:42.840
+because we can only send one response
+
+122
+00:06:42.840 --> 00:06:45.330
+in each API call.
+
+123
+00:06:45.330 --> 00:06:48.270
+And so we don't want to do that in the beginning.
+
+124
+00:06:48.270 --> 00:06:50.040
+So let's send it here on Success.
+
+125
+00:06:50.040 --> 00:06:54.090
+Let's say here, Success message.
+
+126
+00:06:54.090 --> 00:06:56.400
+So then we have status code 200,
+
+127
+00:06:56.400 --> 00:06:59.823
+and then let's specify a Success flag here,
+
+128
+00:07:00.720 --> 00:07:05.720
+set it to true, and then also let's do a message field here.
+
+129
+00:07:09.240 --> 00:07:14.240
+And so let's say, "Thanks for your message.
+
+130
+00:07:14.820 --> 00:07:19.710
+We will be in touch soon."
+
+131
+00:07:19.710 --> 00:07:21.270
+So this might be the text
+
+132
+00:07:21.270 --> 00:07:24.180
+that we will then render on our page
+
+133
+00:07:24.180 --> 00:07:27.210
+once the user has successfully submitted the message.
+
+134
+00:07:27.210 --> 00:07:31.350
+So whenever this request here has been successful.
+
+135
+00:07:31.350 --> 00:07:33.093
+And if not, so if there is an error,
+
+136
+00:07:33.093 --> 00:07:34.773
+then let's send something else.
+
+137
+00:07:36.300 --> 00:07:38.073
+So let's copy this here.
+
+138
+00:07:43.241 --> 00:07:47.408
+So let's do a 500, which is internal server error,
+
+139
+00:07:48.420 --> 00:07:49.500
+and let's say false,
+
+140
+00:07:49.500 --> 00:07:54.500
+and "Could not send your message.
+
+141
+00:07:58.530 --> 00:08:01.830
+Please try again."
+
+142
+00:08:01.830 --> 00:08:06.830
+All right, so this is just some basic backend development.
+
+143
+00:08:07.260 --> 00:08:09.420
+And even if you're not familiar with that,
+
+144
+00:08:09.420 --> 00:08:11.160
+that's no problem at all.
+
+145
+00:08:11.160 --> 00:08:13.320
+So this is just a very simple API point,
+
+146
+00:08:13.320 --> 00:08:14.727
+which does some stuff here,
+
+147
+00:08:14.727 --> 00:08:17.520
+and then it sends back a response,
+
+148
+00:08:17.520 --> 00:08:19.770
+which usually contains a status code
+
+149
+00:08:19.770 --> 00:08:21.990
+and then some JSON data.
+
+150
+00:08:21.990 --> 00:08:24.360
+And so let's now actually test this
+
+151
+00:08:24.360 --> 00:08:28.560
+simply by hitting this endpoint again.
+
+152
+00:08:28.560 --> 00:08:31.590
+So right now this works for all kinds of requests.
+
+153
+00:08:31.590 --> 00:08:35.400
+And so this will then probably work, I guess.
+
+154
+00:08:35.400 --> 00:08:36.753
+So let's try to run this,
+
+155
+00:08:38.550 --> 00:08:41.250
+and we get, "Could not send your message."
+
+156
+00:08:41.250 --> 00:08:43.320
+So maybe something is wrong here.
+
+157
+00:08:43.320 --> 00:08:44.153
+Let's see.
+
+158
+00:08:45.300 --> 00:08:47.943
+Ah, actually it's called contact not contacts.
+
+159
+00:08:49.320 --> 00:08:50.880
+So then of course it cannot work.
+
+160
+00:08:50.880 --> 00:08:52.890
+Let's try that again.
+
+161
+00:08:52.890 --> 00:08:56.167
+And nice, so we have success, true,
+
+162
+00:08:56.167 --> 00:08:57.870
+"Thanks for your message."
+
+163
+00:08:57.870 --> 00:09:00.900
+And let's come back here, and beautiful.
+
+164
+00:09:00.900 --> 00:09:04.440
+There we have our first row in this database.
+
+165
+00:09:04.440 --> 00:09:07.170
+And so then the team at the Wild Oasis Hotel
+
+166
+00:09:07.170 --> 00:09:09.600
+could potentially go check this out.
+
+167
+00:09:09.600 --> 00:09:11.970
+Or of course, we could also implement some way
+
+168
+00:09:11.970 --> 00:09:13.980
+of sending an actual email here.
+
+169
+00:09:13.980 --> 00:09:16.530
+But of course, this is outside the scope
+
+170
+00:09:16.530 --> 00:09:18.540
+of this small tutorial here.
+
+171
+00:09:18.540 --> 00:09:21.990
+We could also do stuff like redirecting, setting cookies,
+
+172
+00:09:21.990 --> 00:09:23.610
+and other stuff like that.
+
+173
+00:09:23.610 --> 00:09:26.550
+So just like in server actions, the difference
+
+174
+00:09:26.550 --> 00:09:29.790
+between server actions and these API endpoints
+
+175
+00:09:29.790 --> 00:09:32.130
+is that later we're gonna have to call
+
+176
+00:09:32.130 --> 00:09:34.260
+these API endpoints manually
+
+177
+00:09:34.260 --> 00:09:38.040
+from our React components in the Next.js app.
+
+178
+00:09:38.040 --> 00:09:40.290
+But let's leave that for the next lecture.
+
+179
+00:09:40.290 --> 00:09:42.030
+For now, let's deal with the fact
+
+180
+00:09:42.030 --> 00:09:46.200
+that we actually only want this to work for post requests
+
+181
+00:09:46.200 --> 00:09:49.170
+because that post request should then contain
+
+182
+00:09:49.170 --> 00:09:50.670
+this actual data.
+
+183
+00:09:50.670 --> 00:09:52.740
+So of course we don't want to hard code this,
+
+184
+00:09:52.740 --> 00:09:56.070
+but we want to get this data here from the body.
+
+185
+00:09:56.070 --> 00:09:59.823
+And so that body we can only send along in a post request.
+
+186
+00:10:00.750 --> 00:10:03.870
+So, before we actually do any of this,
+
+187
+00:10:03.870 --> 00:10:06.840
+let's check if the request that we're receiving
+
+188
+00:10:06.840 --> 00:10:09.543
+is of the method post.
+
+189
+00:10:10.380 --> 00:10:15.380
+So let's say if request.method is not post,
+
+190
+00:10:18.660 --> 00:10:23.073
+then let's immediately send back against a method like this.
+
+191
+00:10:26.880 --> 00:10:30.810
+So let's here use the status code 405,
+
+192
+00:10:30.810 --> 00:10:33.180
+which stands for method not allowed,
+
+193
+00:10:33.180 --> 00:10:34.860
+and then success is false,
+
+194
+00:10:34.860 --> 00:10:39.860
+and here, let's say, "Please make a post request."
+
+195
+00:10:42.720 --> 00:10:45.810
+And so if we now reload this page here again,
+
+196
+00:10:45.810 --> 00:10:48.150
+then we will get this error here
+
+197
+00:10:48.150 --> 00:10:51.690
+because just making the request in the browser like this,
+
+198
+00:10:51.690 --> 00:10:55.503
+will send a get request and of course not a post request.
+
+199
+00:10:57.210 --> 00:11:00.300
+All right, so we're done with that.
+
+200
+00:11:00.300 --> 00:11:02.130
+Well, actually not, because notice
+
+201
+00:11:02.130 --> 00:11:06.150
+how here we still got a new row in the database.
+
+202
+00:11:06.150 --> 00:11:08.583
+So I guess we need to return here.
+
+203
+00:11:09.810 --> 00:11:11.730
+So let's return.
+
+204
+00:11:11.730 --> 00:11:13.683
+Let's test this again, actually.
+
+205
+00:11:15.330 --> 00:11:19.083
+So that's API slash contact.
+
+206
+00:11:20.310 --> 00:11:22.140
+Let's also reload.
+
+207
+00:11:22.140 --> 00:11:27.140
+Then we immediately get that reply, so that error message.
+
+208
+00:11:27.270 --> 00:11:30.270
+And then yeah, so now this is not making any request,
+
+209
+00:11:30.270 --> 00:11:31.800
+and so this is what we want.
+
+210
+00:11:31.800 --> 00:11:34.800
+So basically we want an early return.
+
+211
+00:11:34.800 --> 00:11:38.310
+That's why we have this guard clause right here.
+
+212
+00:11:38.310 --> 00:11:40.950
+Now, okay, so we have this API endpoint
+
+213
+00:11:40.950 --> 00:11:43.020
+nicely working and implemented.
+
+214
+00:11:43.020 --> 00:11:46.740
+And so in the next lecture, let's then connect that API
+
+215
+00:11:46.740 --> 00:11:50.040
+with this form so that the data here actually comes
+
+216
+00:11:50.040 --> 00:11:53.193
+from that form and not in the hard coded like this.
+

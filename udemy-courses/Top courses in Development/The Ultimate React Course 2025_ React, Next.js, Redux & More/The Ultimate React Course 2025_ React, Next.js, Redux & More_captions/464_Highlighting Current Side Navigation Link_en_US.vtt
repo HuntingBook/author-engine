@@ -1,0 +1,558 @@
+WEBVTT
+
+1
+00:00:01.440 --> 00:00:06.000
+<v Jonas>Let's now use a Next.js provided hook in order</v>
+
+2
+00:00:06.000 --> 00:00:10.293
+to highlight the current link in the site navigation.
+
+3
+00:00:11.790 --> 00:00:15.180
+But first of all, I actually ended up switching
+
+4
+00:00:15.180 --> 00:00:17.340
+to another window here
+
+5
+00:00:17.340 --> 00:00:21.090
+so that we can now see the component tree right here.
+
+6
+00:00:21.090 --> 00:00:24.000
+And so if you analyze the tree,
+
+7
+00:00:24.000 --> 00:00:27.000
+and maybe you already did in the previous lecture,
+
+8
+00:00:27.000 --> 00:00:31.440
+you'll see that you have a bunch of components here,
+
+9
+00:00:31.440 --> 00:00:34.500
+which are all provided by Next.js.
+
+10
+00:00:34.500 --> 00:00:36.540
+So you have all these ErrorBoundaries,
+
+11
+00:00:36.540 --> 00:00:38.790
+you have these NotFoundBoundaries.
+
+12
+00:00:38.790 --> 00:00:43.790
+So all these are set up from our error.js files
+
+13
+00:00:43.890 --> 00:00:47.190
+and our loading.js files and all of those.
+
+14
+00:00:47.190 --> 00:00:50.490
+So they will create all of these boundaries here
+
+15
+00:00:50.490 --> 00:00:53.310
+and we have a bunch of other components.
+
+16
+00:00:53.310 --> 00:00:56.430
+But what's interesting here is that indeed,
+
+17
+00:00:56.430 --> 00:01:00.150
+we cannot see any of the component names
+
+18
+00:01:00.150 --> 00:01:03.360
+that we created here as server components.
+
+19
+00:01:03.360 --> 00:01:08.160
+So nowhere here it has like a page component
+
+20
+00:01:08.160 --> 00:01:12.660
+or maybe if we go here, right here.
+
+21
+00:01:12.660 --> 00:01:16.653
+So here we actually have like a CabinList component,
+
+22
+00:01:17.760 --> 00:01:21.510
+but if we scroll down here, even all the way down,
+
+23
+00:01:21.510 --> 00:01:23.880
+we cannot see anywhere a component
+
+24
+00:01:23.880 --> 00:01:26.130
+that is called CabinsList.
+
+25
+00:01:26.130 --> 00:01:30.060
+And so again, that's because that has already been rendered
+
+26
+00:01:30.060 --> 00:01:31.350
+on the server.
+
+27
+00:01:31.350 --> 00:01:35.460
+And this component tree right here is only the client part
+
+28
+00:01:35.460 --> 00:01:38.463
+that is indeed rendered on the client.
+
+29
+00:01:40.380 --> 00:01:42.690
+Now, just coming back here, we can notice
+
+30
+00:01:42.690 --> 00:01:45.420
+that indeed, we have the TextExpander component
+
+31
+00:01:45.420 --> 00:01:48.870
+that we just created in the previous lecture.
+
+32
+00:01:48.870 --> 00:01:52.620
+And so this, of course, is now rendered on the client.
+
+33
+00:01:52.620 --> 00:01:56.340
+And so it shows here exactly the name of the component
+
+34
+00:01:56.340 --> 00:01:58.200
+that we gave it.
+
+35
+00:01:58.200 --> 00:02:03.090
+And what's also interesting here is that notice right here
+
+36
+00:02:03.090 --> 00:02:06.510
+that this component has been rendered by hydrateRoot,
+
+37
+00:02:06.510 --> 00:02:10.440
+meaning that this component was first rendered on the server
+
+38
+00:02:10.440 --> 00:02:13.290
+and then it has been hydrated here on the client
+
+39
+00:02:13.290 --> 00:02:17.790
+just as we have learned many times before in the course.
+
+40
+00:02:17.790 --> 00:02:20.400
+So in any other app that we built before,
+
+41
+00:02:20.400 --> 00:02:23.820
+it would only say rendered by React, something here
+
+42
+00:02:23.820 --> 00:02:26.610
+but not hydrateRoot.
+
+43
+00:02:26.610 --> 00:02:29.550
+So this is only for a server-side rendered application
+
+44
+00:02:29.550 --> 00:02:33.270
+that is then hydrated on the client.
+
+45
+00:02:33.270 --> 00:02:35.910
+Now another thing since we're already here that I wanted
+
+46
+00:02:35.910 --> 00:02:40.800
+to quickly show you is that here,
+
+47
+00:02:40.800 --> 00:02:43.607
+notice how we have a suspense boundary.
+
+48
+00:02:43.607 --> 00:02:46.380
+Maybe up here another one.
+
+49
+00:02:46.380 --> 00:02:47.213
+Well, no.
+
+50
+00:02:47.213 --> 00:02:52.213
+And so this suspense is well, now we can see it,
+
+51
+00:02:52.440 --> 00:02:55.500
+but anyway, we still have that suspense there.
+
+52
+00:02:55.500 --> 00:02:58.620
+And here we can manually set that to true.
+
+53
+00:02:58.620 --> 00:03:01.770
+And so then we will see that loading spinner again.
+
+54
+00:03:01.770 --> 00:03:05.190
+So we can actually manipulate also,
+
+55
+00:03:05.190 --> 00:03:09.030
+or we can play around with the suspense boundary here.
+
+56
+00:03:09.030 --> 00:03:11.560
+Then here you have a bunch of like internal stuff
+
+57
+00:03:15.300 --> 00:03:17.430
+and as soon as we type false,
+
+58
+00:03:17.430 --> 00:03:19.863
+then our content is back again.
+
+59
+00:03:20.940 --> 00:03:24.480
+All right, so that was just a small piece
+
+60
+00:03:24.480 --> 00:03:27.510
+about the developer tools here.
+
+61
+00:03:27.510 --> 00:03:30.240
+But moving back now, the goal of this lecture
+
+62
+00:03:30.240 --> 00:03:33.330
+is to highlight the currently active link.
+
+63
+00:03:33.330 --> 00:03:35.520
+So right now, we're basically here in this home,
+
+64
+00:03:35.520 --> 00:03:38.130
+so we want this one to be highlighted.
+
+65
+00:03:38.130 --> 00:03:40.890
+Then when we're here, we want this one to be highlighted
+
+66
+00:03:40.890 --> 00:03:43.140
+and here the same.
+
+67
+00:03:43.140 --> 00:03:46.860
+So let's move to that component file.
+
+68
+00:03:46.860 --> 00:03:51.570
+And the way in which we can do that is using a React hook
+
+69
+00:03:51.570 --> 00:03:56.310
+or actually a custom hook that Next.js provides to us.
+
+70
+00:03:56.310 --> 00:03:57.390
+So there's no way
+
+71
+00:03:57.390 --> 00:04:00.390
+of doing this using server-side rendering.
+
+72
+00:04:00.390 --> 00:04:03.960
+Again, instead, Next.js provides us with a hook
+
+73
+00:04:03.960 --> 00:04:06.480
+that will give us the current URL.
+
+74
+00:04:06.480 --> 00:04:09.600
+And so then we can compare that with the URL of each
+
+75
+00:04:09.600 --> 00:04:11.490
+of these links and then mark them
+
+76
+00:04:11.490 --> 00:04:13.473
+as active correspondingly.
+
+77
+00:04:15.060 --> 00:04:15.893
+All right.
+
+78
+00:04:17.280 --> 00:04:22.200
+So let's call this the pathname,
+
+79
+00:04:22.200 --> 00:04:25.893
+and we're going to use the hook called usePathname.
+
+80
+00:04:27.150 --> 00:04:30.540
+And so since this is indeed a hook,
+
+81
+00:04:30.540 --> 00:04:32.970
+let's see what happens when we save this.
+
+82
+00:04:32.970 --> 00:04:34.170
+And there we go.
+
+83
+00:04:34.170 --> 00:04:37.740
+usePathname only works in client components,
+
+84
+00:04:37.740 --> 00:04:39.000
+and that makes sense.
+
+85
+00:04:39.000 --> 00:04:41.520
+So it is, in the end, a React hook,
+
+86
+00:04:41.520 --> 00:04:43.950
+even if it's a custom one.
+
+87
+00:04:43.950 --> 00:04:47.883
+And so that means that this needs to be a client component,
+
+88
+00:04:49.380 --> 00:04:54.380
+so use client and then we should be back.
+
+89
+00:04:54.570 --> 00:04:56.715
+So everything works the same.
+
+90
+00:04:56.715 --> 00:05:00.120
+And now let's just log this pathname to the console
+
+91
+00:05:00.120 --> 00:05:02.823
+so that we see what we're actually working with here.
+
+92
+00:05:05.580 --> 00:05:09.630
+And so indeed, we get a /account/reservations,
+
+93
+00:05:09.630 --> 00:05:13.200
+so exactly this and here just /account.
+
+94
+00:05:13.200 --> 00:05:16.950
+And so those basically are exactly the same
+
+95
+00:05:16.950 --> 00:05:19.500
+as these paths right here.
+
+96
+00:05:19.500 --> 00:05:20.580
+So what we can do
+
+97
+00:05:20.580 --> 00:05:24.480
+is to just have some conditional styling basically.
+
+98
+00:05:24.480 --> 00:05:29.480
+So if the current pathname is equal to the one
+
+99
+00:05:29.580 --> 00:05:33.390
+that is in the link, then it should be highlighted.
+
+100
+00:05:33.390 --> 00:05:36.150
+So here we have that class name.
+
+101
+00:05:36.150 --> 00:05:38.809
+So this Tailwind string right here.
+
+102
+00:05:38.809 --> 00:05:40.650
+And this is already a template literal.
+
+103
+00:05:40.650 --> 00:05:43.350
+And so here we can just now do
+
+104
+00:05:43.350 --> 00:05:44.910
+that conditional styling,
+
+105
+00:05:44.910 --> 00:05:46.833
+like we have done many times before.
+
+106
+00:05:48.360 --> 00:05:50.310
+So we can just say pathname,
+
+107
+00:05:50.310 --> 00:05:54.750
+if that is equal to the current link.href,
+
+108
+00:05:55.890 --> 00:05:58.650
+because remember, we are actually building this navigation
+
+109
+00:05:58.650 --> 00:06:01.893
+by looping over this array right here.
+
+110
+00:06:02.970 --> 00:06:05.883
+So here we just have to write all of this stuff once.
+
+111
+00:06:06.870 --> 00:06:09.780
+So if the pathname is equal
+
+112
+00:06:09.780 --> 00:06:12.540
+to the current links.href,
+
+113
+00:06:12.540 --> 00:06:16.170
+which again is this right here, well,
+
+114
+00:06:16.170 --> 00:06:20.340
+then let's give it some additional style.
+
+115
+00:06:20.340 --> 00:06:22.830
+And if not, then no additional style.
+
+116
+00:06:22.830 --> 00:06:27.690
+And in this case, this style is bg-primary-900,
+
+117
+00:06:27.690 --> 00:06:31.773
+which is just slightly lighter, and beautiful.
+
+118
+00:06:33.030 --> 00:06:34.440
+So that stays there.
+
+119
+00:06:34.440 --> 00:06:36.150
+And the same here.
+
+120
+00:06:36.150 --> 00:06:40.410
+And with this, our work is actually already done.
+
+121
+00:06:40.410 --> 00:06:44.160
+So in this case, it might have seemed
+
+122
+00:06:44.160 --> 00:06:47.820
+that we could add this functionality already on the server,
+
+123
+00:06:47.820 --> 00:06:51.810
+but for some reason, we need to actually use a React hook,
+
+124
+00:06:51.810 --> 00:06:55.890
+even though this doesn't seem like a very dynamic feature.
+
+125
+00:06:55.890 --> 00:06:58.620
+So what this means is that sometimes we just need
+
+126
+00:06:58.620 --> 00:07:03.000
+to switch to a client component only in order to be able
+
+127
+00:07:03.000 --> 00:07:05.100
+to use a React hook.
+
+128
+00:07:05.100 --> 00:07:08.703
+And so then just to come back to this part right here,
+
+129
+00:07:09.660 --> 00:07:14.130
+this site navigation should show up somewhere
+
+130
+00:07:14.130 --> 00:07:15.603
+here in our component tree.
+
+131
+00:07:16.530 --> 00:07:21.530
+Well, not here because this contains all of this stuff,
+
+132
+00:07:21.660 --> 00:07:23.820
+but yeah, here it is.
+
+133
+00:07:23.820 --> 00:07:26.280
+Nice. So that works.
+
+134
+00:07:26.280 --> 00:07:27.990
+We no longer need this one.
+
+135
+00:07:27.990 --> 00:07:31.830
+And now it's time to move on to another client component
+
+136
+00:07:31.830 --> 00:07:34.200
+that we're gonna need in the next lecture,
+
+137
+00:07:34.200 --> 00:07:37.260
+which is gonna be one of the most important ones
+
+138
+00:07:37.260 --> 00:07:38.580
+of this section
+
+139
+00:07:38.580 --> 00:07:42.663
+and maybe even off this entire Next.js development.
+

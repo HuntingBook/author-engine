@@ -1,0 +1,990 @@
+WEBVTT
+
+1
+00:00:01.260 --> 00:00:02.760
+<v Instructor>So in this section,</v>
+
+2
+00:00:02.760 --> 00:00:06.000
+we're really gonna start building our project.
+
+3
+00:00:06.000 --> 00:00:09.180
+And so, as in all our other big apps,
+
+4
+00:00:09.180 --> 00:00:12.150
+let's start by coming up with a solid plan
+
+5
+00:00:12.150 --> 00:00:16.083
+on how to actually implement this project.
+
+6
+00:00:17.940 --> 00:00:22.050
+Now, first of all, let's remember how previously,
+
+7
+00:00:22.050 --> 00:00:24.510
+in the previous part of this course,
+
+8
+00:00:24.510 --> 00:00:27.990
+we built the website for The Wild Oasis,
+
+9
+00:00:27.990 --> 00:00:30.150
+which is a small boutique hotel
+
+10
+00:00:30.150 --> 00:00:32.550
+that has eight wooden cabins.
+
+11
+00:00:32.550 --> 00:00:34.770
+So what we did in that project
+
+12
+00:00:34.770 --> 00:00:38.490
+was to build basically their internal application
+
+13
+00:00:38.490 --> 00:00:42.450
+where the staff can manage everything about this hotel.
+
+14
+00:00:42.450 --> 00:00:45.510
+So that includes the bookings, cabins,
+
+15
+00:00:45.510 --> 00:00:47.940
+and also incoming guests.
+
+16
+00:00:47.940 --> 00:00:50.760
+So one of the most important things there to store
+
+17
+00:00:50.760 --> 00:00:54.330
+all this data was that we created an API
+
+18
+00:00:54.330 --> 00:00:57.210
+using the Supabase service.
+
+19
+00:00:57.210 --> 00:01:01.440
+So there we have a database which contains all of this data.
+
+20
+00:01:01.440 --> 00:01:04.980
+So again, that's bookings, cabins, and guests.
+
+21
+00:01:04.980 --> 00:01:09.840
+So we have all of this now, and so what this company,
+
+22
+00:01:09.840 --> 00:01:13.110
+so this fictional business now needs
+
+23
+00:01:13.110 --> 00:01:16.800
+is a customer facing website.
+
+24
+00:01:16.800 --> 00:01:18.270
+So on that website,
+
+25
+00:01:18.270 --> 00:01:21.330
+guests should be able to learn about the hotel,
+
+26
+00:01:21.330 --> 00:01:23.790
+they should be able to look at the cabins
+
+27
+00:01:23.790 --> 00:01:28.530
+and even reserve cabins and create and update a profile,
+
+28
+00:01:28.530 --> 00:01:30.540
+so before even booking
+
+29
+00:01:30.540 --> 00:01:33.750
+or before even checking into the hotel.
+
+30
+00:01:33.750 --> 00:01:37.560
+Now of course, it makes sense that the underlying data,
+
+31
+00:01:37.560 --> 00:01:40.260
+for example, about the cabins and bookings
+
+32
+00:01:40.260 --> 00:01:43.830
+that we had in the internal application
+
+33
+00:01:43.830 --> 00:01:47.730
+that we built earlier should be exactly the same data
+
+34
+00:01:47.730 --> 00:01:50.130
+that will be on the website.
+
+35
+00:01:50.130 --> 00:01:54.090
+So for example, if they change something about a cabin
+
+36
+00:01:54.090 --> 00:01:56.280
+in that application that we built earlier,
+
+37
+00:01:56.280 --> 00:02:00.000
+then that should immediately be reflected on the website
+
+38
+00:02:00.000 --> 00:02:01.350
+for the customers.
+
+39
+00:02:01.350 --> 00:02:06.120
+And so it needs to use the exact same database and API.
+
+40
+00:02:06.120 --> 00:02:09.330
+All right, so that sounds great, right?
+
+41
+00:02:09.330 --> 00:02:10.860
+And the good news for us
+
+42
+00:02:10.860 --> 00:02:14.760
+is that we were hired again to do this job,
+
+43
+00:02:14.760 --> 00:02:17.490
+so to develop this nice project
+
+44
+00:02:17.490 --> 00:02:19.443
+and it's gonna be a really cool one.
+
+45
+00:02:20.370 --> 00:02:24.420
+Now, what does this business actually need from us?
+
+46
+00:02:24.420 --> 00:02:28.203
+Well, that's where the project requirements come into play.
+
+47
+00:02:29.070 --> 00:02:31.740
+So in order to plan this application,
+
+48
+00:02:31.740 --> 00:02:34.080
+we're gonna use a similar structure
+
+49
+00:02:34.080 --> 00:02:37.860
+to the one that we used earlier in other apps.
+
+50
+00:02:37.860 --> 00:02:41.160
+So you can go back and review that if you want
+
+51
+00:02:41.160 --> 00:02:44.670
+but basically, what we're gonna do is to start
+
+52
+00:02:44.670 --> 00:02:49.080
+by gathering all the feature requirements of the application
+
+53
+00:02:49.080 --> 00:02:51.750
+or of a website, in this case.
+
+54
+00:02:51.750 --> 00:02:53.220
+But again, these two things
+
+55
+00:02:53.220 --> 00:02:55.650
+are actually a pretty similar thing
+
+56
+00:02:55.650 --> 00:02:58.770
+and the lines are kind of blurry between those.
+
+57
+00:02:58.770 --> 00:03:02.760
+So I will just call this a website from now on but in a way,
+
+58
+00:03:02.760 --> 00:03:05.130
+it's also still a web application
+
+59
+00:03:05.130 --> 00:03:07.530
+because users will be able to log in
+
+60
+00:03:07.530 --> 00:03:09.900
+and perform certain actions.
+
+61
+00:03:09.900 --> 00:03:14.340
+But anyway, once we have gathered these feature requirements
+
+62
+00:03:14.340 --> 00:03:15.780
+for the project,
+
+63
+00:03:15.780 --> 00:03:19.020
+we categorize these features into categories
+
+64
+00:03:19.020 --> 00:03:20.850
+and then we try to understand
+
+65
+00:03:20.850 --> 00:03:25.650
+which pages we need to implement based on those categories.
+
+66
+00:03:25.650 --> 00:03:27.630
+So again, that's what we did earlier
+
+67
+00:03:27.630 --> 00:03:31.410
+and we'll do a similar thing now here just very quickly.
+
+68
+00:03:31.410 --> 00:03:33.780
+So this is not gonna be a huge project
+
+69
+00:03:33.780 --> 00:03:37.290
+and so in a few minutes, we'll be done with this plan.
+
+70
+00:03:37.290 --> 00:03:40.800
+So first of all, the users of this application
+
+71
+00:03:40.800 --> 00:03:45.090
+should simply be potential guests and actual guests,
+
+72
+00:03:45.090 --> 00:03:49.470
+so guests that have already planned a reservation.
+
+73
+00:03:49.470 --> 00:03:50.303
+So in this case,
+
+74
+00:03:50.303 --> 00:03:53.550
+it's no longer about this staff of this hotel
+
+75
+00:03:53.550 --> 00:03:57.390
+but really the guests that might want to go there.
+
+76
+00:03:57.390 --> 00:03:59.700
+Now these guests should be able to learn
+
+77
+00:03:59.700 --> 00:04:03.960
+about The Wild Oasis Hotel while browsing the website,
+
+78
+00:04:03.960 --> 00:04:06.900
+and they should be able to gather information
+
+79
+00:04:06.900 --> 00:04:08.910
+about each of the cabins
+
+80
+00:04:08.910 --> 00:04:12.450
+and also see which dates have already been booked
+
+81
+00:04:12.450 --> 00:04:13.680
+or reserved
+
+82
+00:04:13.680 --> 00:04:17.310
+so that they can then plan their vacation accordingly.
+
+83
+00:04:17.310 --> 00:04:20.310
+Now one feature that the hotel wants us to implement
+
+84
+00:04:20.310 --> 00:04:23.250
+is for guests to filter the cabins
+
+85
+00:04:23.250 --> 00:04:25.680
+by the maximum guest capacity
+
+86
+00:04:25.680 --> 00:04:29.760
+so that they can find a perfect fit for themselves.
+
+87
+00:04:29.760 --> 00:04:32.190
+And probably the most important feature
+
+88
+00:04:32.190 --> 00:04:36.300
+is that guests should also be able to reserve a cabin,
+
+89
+00:04:36.300 --> 00:04:37.830
+and so in the usual way
+
+90
+00:04:37.830 --> 00:04:40.590
+as we're used to seeing on booking websites,
+
+91
+00:04:40.590 --> 00:04:42.870
+so by selecting a date range
+
+92
+00:04:42.870 --> 00:04:47.870
+and then simply be able to reserve for that range.
+
+93
+00:04:48.330 --> 00:04:51.990
+Now since this is a very simple and small business,
+
+94
+00:04:51.990 --> 00:04:55.110
+reservations are actually not paid online,
+
+95
+00:04:55.110 --> 00:04:58.530
+so they don't want to deal with that extra step
+
+96
+00:04:58.530 --> 00:05:00.990
+of having some online reservation system
+
+97
+00:05:00.990 --> 00:05:04.590
+which accepts payment and then having to deal with all that.
+
+98
+00:05:04.590 --> 00:05:08.130
+And so, payments will simply be made at the property
+
+99
+00:05:08.130 --> 00:05:10.860
+upon the arrival of the guest.
+
+100
+00:05:10.860 --> 00:05:14.340
+So this means that new bookings or new reservations
+
+101
+00:05:14.340 --> 00:05:18.240
+should initially simply be set to unconfirmed,
+
+102
+00:05:18.240 --> 00:05:22.140
+which if you did basically the first part of this project,
+
+103
+00:05:22.140 --> 00:05:25.830
+you'll remember that that means that it has been booked
+
+104
+00:05:25.830 --> 00:05:30.830
+or reserved but not yet checked in, all right?
+
+105
+00:05:30.960 --> 00:05:34.650
+Now we also want the guests to be able to see
+
+106
+00:05:34.650 --> 00:05:37.770
+all of their past and future reservations
+
+107
+00:05:37.770 --> 00:05:40.080
+probably in some accounts page,
+
+108
+00:05:40.080 --> 00:05:42.180
+and they should also be able to update
+
+109
+00:05:42.180 --> 00:05:45.750
+or delete a reservation that they made.
+
+110
+00:05:45.750 --> 00:05:50.070
+So this probably needs that guests should be able to sign in
+
+111
+00:05:50.070 --> 00:05:54.120
+and then log into their account in order to reserve a cabin
+
+112
+00:05:54.120 --> 00:05:57.540
+and then in order to perform these operations,
+
+113
+00:05:57.540 --> 00:06:01.920
+so like a deletion or an updating of a reservation.
+
+114
+00:06:01.920 --> 00:06:03.720
+So once the user signs up,
+
+115
+00:06:03.720 --> 00:06:07.230
+it makes sense that each guest will then get a profile
+
+116
+00:06:07.230 --> 00:06:10.050
+in our database on Supabase.
+
+117
+00:06:10.050 --> 00:06:12.240
+And if guests have a profile,
+
+118
+00:06:12.240 --> 00:06:14.370
+it also makes sense that they should be able
+
+119
+00:06:14.370 --> 00:06:17.670
+to set some basic data about their profile
+
+120
+00:06:17.670 --> 00:06:20.850
+in order to make check-in at the hotel faster.
+
+121
+00:06:20.850 --> 00:06:25.410
+So if the hotel already has some data like the national ID
+
+122
+00:06:25.410 --> 00:06:27.480
+or what country they're coming from,
+
+123
+00:06:27.480 --> 00:06:32.070
+then that might make the check-in process a bit smoother.
+
+124
+00:06:32.070 --> 00:06:33.840
+All right, and now with this,
+
+125
+00:06:33.840 --> 00:06:37.020
+we're ready to categorize these features.
+
+126
+00:06:37.020 --> 00:06:40.110
+So the first one is not really a feature.
+
+127
+00:06:40.110 --> 00:06:41.433
+Then this one here,
+
+128
+00:06:42.270 --> 00:06:47.270
+we can say that it is basically the about feature category.
+
+129
+00:06:47.640 --> 00:06:51.540
+So this is the only one that is about the hotel.
+
+130
+00:06:51.540 --> 00:06:54.330
+Then these two are about cabins,
+
+131
+00:06:54.330 --> 00:06:57.900
+so where they can read information about cabins
+
+132
+00:06:57.900 --> 00:06:59.640
+and filter them.
+
+133
+00:06:59.640 --> 00:07:01.380
+Then we have all of these features
+
+134
+00:07:01.380 --> 00:07:04.110
+which are all about the reservations.
+
+135
+00:07:04.110 --> 00:07:06.990
+Then here we have some authentication stuff,
+
+136
+00:07:06.990 --> 00:07:09.360
+which is very important.
+
+137
+00:07:09.360 --> 00:07:13.200
+And then finally, we have some things about their profile,
+
+138
+00:07:13.200 --> 00:07:16.980
+or actually, just this one feature here in the end.
+
+139
+00:07:16.980 --> 00:07:20.550
+So basically, these are the five big feature categories
+
+140
+00:07:20.550 --> 00:07:22.110
+that we can understand
+
+141
+00:07:22.110 --> 00:07:26.010
+so that we can summarize these features into.
+
+142
+00:07:26.010 --> 00:07:28.470
+And so now let's go figure out what pages
+
+143
+00:07:28.470 --> 00:07:33.150
+we actually need to implement for these categories.
+
+144
+00:07:33.150 --> 00:07:36.270
+So here there are again, so about cabins, reservations,
+
+145
+00:07:36.270 --> 00:07:38.670
+authentication, and profile.
+
+146
+00:07:38.670 --> 00:07:41.850
+And so the necessary pages are first of all,
+
+147
+00:07:41.850 --> 00:07:44.610
+of course, a homepage as always.
+
+148
+00:07:44.610 --> 00:07:47.040
+Then we should have an about page
+
+149
+00:07:47.040 --> 00:07:49.860
+and a page where we can see all the cabins,
+
+150
+00:07:49.860 --> 00:07:52.590
+so that's gonna be a cabin overview.
+
+151
+00:07:52.590 --> 00:07:56.100
+Then remember that we also had one of the features
+
+152
+00:07:56.100 --> 00:07:59.880
+saying that the users should be able to get information
+
+153
+00:07:59.880 --> 00:08:02.880
+about each individual cabin as well,
+
+154
+00:08:02.880 --> 00:08:06.660
+and so we probably need a page for that as well,
+
+155
+00:08:06.660 --> 00:08:10.710
+so basically, one page for each of the cabins.
+
+156
+00:08:10.710 --> 00:08:13.140
+And this will be pretty interesting to implement
+
+157
+00:08:13.140 --> 00:08:15.003
+as we'll see a bit later.
+
+158
+00:08:15.840 --> 00:08:18.000
+Now about the reservations,
+
+159
+00:08:18.000 --> 00:08:21.660
+we're actually also gonna use this cabin detail page
+
+160
+00:08:21.660 --> 00:08:25.260
+to reserve the cabin as well.
+
+161
+00:08:25.260 --> 00:08:27.990
+So basically on each individual cabin page
+
+162
+00:08:27.990 --> 00:08:31.890
+is where the user will be able to reserve that cabin,
+
+163
+00:08:31.890 --> 00:08:34.620
+which I think makes a lot of sense.
+
+164
+00:08:34.620 --> 00:08:39.180
+Then for authentication, all we need is a login page,
+
+165
+00:08:39.180 --> 00:08:43.950
+which will also serve for the initial signup of guests.
+
+166
+00:08:43.950 --> 00:08:47.160
+Finally, remember how one of the feature requirement
+
+167
+00:08:47.160 --> 00:08:50.730
+was that guests should be able to see all the reservations
+
+168
+00:08:50.730 --> 00:08:51.780
+that they made.
+
+169
+00:08:51.780 --> 00:08:55.530
+And so for that, let's create a page called reservation list
+
+170
+00:08:55.530 --> 00:09:00.180
+with the URL of /account and then /reservations.
+
+171
+00:09:00.180 --> 00:09:03.600
+So basically we're gonna create a account page here
+
+172
+00:09:03.600 --> 00:09:06.210
+in which we can see both the reservations
+
+173
+00:09:06.210 --> 00:09:09.930
+and also allow users to edit their reservations
+
+174
+00:09:09.930 --> 00:09:13.050
+and even to update their profile.
+
+175
+00:09:13.050 --> 00:09:17.820
+So these three pages will basically be a private guest area,
+
+176
+00:09:17.820 --> 00:09:22.820
+and so we're placing them under the common /account URL
+
+177
+00:09:22.950 --> 00:09:25.050
+or the account segment.
+
+178
+00:09:25.050 --> 00:09:28.470
+But anyway, this will all become more clear, of course,
+
+179
+00:09:28.470 --> 00:09:30.390
+once we really implement this here
+
+180
+00:09:30.390 --> 00:09:32.760
+in the application with code.
+
+181
+00:09:32.760 --> 00:09:35.970
+But it's nice again to have a plan like this
+
+182
+00:09:35.970 --> 00:09:39.810
+before we even get started, now, okay?
+
+183
+00:09:39.810 --> 00:09:42.900
+And now it's time to assemble our tech stack again,
+
+184
+00:09:42.900 --> 00:09:46.470
+and so we need to make some technology decisions.
+
+185
+00:09:46.470 --> 00:09:49.800
+And the most important one has been already taken for us,
+
+186
+00:09:49.800 --> 00:09:54.800
+which is that our framework of choice is gonna be Next.js.
+
+187
+00:09:54.870 --> 00:09:59.220
+So Next.js is the most popular meta-framework for React,
+
+188
+00:09:59.220 --> 00:10:02.430
+which handles a lot of stuff as we already saw.
+
+189
+00:10:02.430 --> 00:10:06.840
+So routing, server-side rendering, data fetching, and more.
+
+190
+00:10:06.840 --> 00:10:10.410
+So since this tool already includes so many things,
+
+191
+00:10:10.410 --> 00:10:14.430
+we will need to take a lot less decisions in this case,
+
+192
+00:10:14.430 --> 00:10:17.130
+which is actually one of the huge upsides
+
+193
+00:10:17.130 --> 00:10:19.950
+of using a framework in the first place.
+
+194
+00:10:19.950 --> 00:10:22.650
+So we don't need, for example, React Router
+
+195
+00:10:22.650 --> 00:10:26.040
+because Next.js does already handle routing.
+
+196
+00:10:26.040 --> 00:10:29.760
+And also we're not gonna need React Query, for example,
+
+197
+00:10:29.760 --> 00:10:31.140
+in this case.
+
+198
+00:10:31.140 --> 00:10:34.440
+Now what we might need is still some solution
+
+199
+00:10:34.440 --> 00:10:36.960
+for global UI state.
+
+200
+00:10:36.960 --> 00:10:39.870
+So just because we're building a React application
+
+201
+00:10:39.870 --> 00:10:41.520
+using Next.js,
+
+202
+00:10:41.520 --> 00:10:45.390
+that doesn't mean that we no longer need any global state.
+
+203
+00:10:45.390 --> 00:10:49.800
+And so for that, let's actually use the Context API again,
+
+204
+00:10:49.800 --> 00:10:53.430
+and we could also use other solutions like Redux
+
+205
+00:10:53.430 --> 00:10:56.460
+or Zustand or any of these other libraries
+
+206
+00:10:56.460 --> 00:10:59.730
+that are available in the React ecosystem.
+
+207
+00:10:59.730 --> 00:11:02.070
+But for a small project like this,
+
+208
+00:11:02.070 --> 00:11:05.310
+the Context API should be more than enough.
+
+209
+00:11:05.310 --> 00:11:08.100
+Now, as for the database and API,
+
+210
+00:11:08.100 --> 00:11:11.790
+as I already mentioned, we'll again, use Supabase
+
+211
+00:11:11.790 --> 00:11:15.030
+and we're gonna use the data that we already have
+
+212
+00:11:15.030 --> 00:11:19.080
+from the first parts of The Wild Oasis project.
+
+213
+00:11:19.080 --> 00:11:21.960
+Now, if you did skip that project,
+
+214
+00:11:21.960 --> 00:11:25.050
+then I need you to go back to the Supabase section
+
+215
+00:11:25.050 --> 00:11:29.040
+because that's where we set everything up for that project
+
+216
+00:11:29.040 --> 00:11:31.650
+and therefore also for this project.
+
+217
+00:11:31.650 --> 00:11:36.450
+So there we set up all our tables, load all the data,
+
+218
+00:11:36.450 --> 00:11:39.120
+so basically, all the default data
+
+219
+00:11:39.120 --> 00:11:42.030
+that we're still gonna need for this one.
+
+220
+00:11:42.030 --> 00:11:45.690
+But if you did do that project, which I hope you did,
+
+221
+00:11:45.690 --> 00:11:48.270
+then you're good to go for this next project.
+
+222
+00:11:48.270 --> 00:11:50.040
+So it's gonna be really easy
+
+223
+00:11:50.040 --> 00:11:53.580
+to just continue where we left off
+
+224
+00:11:53.580 --> 00:11:55.293
+for building this website.
+
+225
+00:11:56.160 --> 00:11:59.040
+But anyway, this time for styling,
+
+226
+00:11:59.040 --> 00:12:02.340
+we're actually gonna be using Tailwind CSS,
+
+227
+00:12:02.340 --> 00:12:07.340
+which is, I would say, the most modern way of writing CSS.
+
+228
+00:12:07.530 --> 00:12:11.970
+Now, I'm aware that many people do not like Tailwind at all
+
+229
+00:12:11.970 --> 00:12:14.070
+but that's gonna be no problem
+
+230
+00:12:14.070 --> 00:12:18.090
+because all the styles will actually be pre-written anyway
+
+231
+00:12:18.090 --> 00:12:19.230
+in this project.
+
+232
+00:12:19.230 --> 00:12:21.810
+So we're not gonna be writing any Tailwind
+
+233
+00:12:21.810 --> 00:12:26.460
+or at least not much Tailwind CSS by hand anyway,
+
+234
+00:12:26.460 --> 00:12:28.770
+and so this would be no problem at all.
+
+235
+00:12:28.770 --> 00:12:30.300
+So I went for Tailwind
+
+236
+00:12:30.300 --> 00:12:33.810
+first because it is extremely popular right now,
+
+237
+00:12:33.810 --> 00:12:36.660
+and second, because it's so easy to integrate
+
+238
+00:12:36.660 --> 00:12:38.400
+into a Next.js app.
+
+239
+00:12:38.400 --> 00:12:42.030
+And in fact, we already did that when we set up the project
+
+240
+00:12:42.030 --> 00:12:45.930
+and selected the Tailwind option to be true.
+
+241
+00:12:45.930 --> 00:12:49.380
+So basically, to be automatically set up
+
+242
+00:12:49.380 --> 00:12:52.110
+by the Next.js Starter.
+
+243
+00:12:52.110 --> 00:12:54.960
+All right, and with this, we're good to go
+
+244
+00:12:54.960 --> 00:12:56.850
+and are finally ready
+
+245
+00:12:56.850 --> 00:13:00.090
+to really start building this amazing project.
+
+246
+00:13:00.090 --> 00:13:04.800
+I can't wait for us to get started together on this website.
+
+247
+00:13:04.800 --> 00:13:06.933
+So hopefully, I see you very soon.
+

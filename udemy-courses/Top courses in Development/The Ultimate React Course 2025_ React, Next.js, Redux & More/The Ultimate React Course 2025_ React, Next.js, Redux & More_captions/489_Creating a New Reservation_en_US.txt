@@ -1,0 +1,625 @@
+<v Jonas>Welcome to the last video</v>
+of building the Wild Oasis Website Project.
+And so in this one,
+let's now implement the feature
+of creating a new reservation.
+So let's now open up this component right here,
+which is the reservation form.
+Like this.
+And now actually,
+the first thing that I want to do
+is to go back to super base
+and check out all the different data
+that we need for bookings.
+So of course, we need the start and end date,
+which we're gonna get from the range
+that we have in context.
+Then we need the number of nights,
+the number of guests, the cabin price,
+extra price, total price, status, has breakfast,
+is paid, observations, at the cabin, and guest IDs.
+So those are all the informations that we need
+about a booking that we need to either compute
+or get from somewhere that we already have it.
+So let's just go back.
+So this was just,
+again, to get all the information
+of what we now need to gather.
+So first of all, let's get the regular price
+and also the discount from the cabin.
+And then let's also, compute the start and end date.
+So start date is just the range that we already have
+coming from the youth reservation, so from the context,
+so that's range.from,
+and then we also have the end date.
+I guess, we could also have destructured this,
+let's keep it simple.
+So that's range.to.
+Next we need the number of nights,
+and so this is actually exactly the same code
+as we have written in the last video.
+So in the date selector, but let's just do it again here.
+So that's difference in days,
+and then between the end date and the start date,
+and finally the cabin price.
+So that's once again the number of nights,
+times the regular price, minus the discount.
+All right. Now from all those pieces of data,
+the user is only going to provide the dates,
+which we already have,
+and then here the number of guests from this select,
+and then the observations.
+So let's see if those already have names
+so that we can pass them to the server action
+that we're gonna write in a minute.
+So we have a select and indeed that is numb guests.
+And once again, this name is exactly the same
+as we have in the super base table.
+And then we also have here the text area,
+which is called observations.
+And so these will get picked up by the form data variable
+that the server action is gonna receive.
+And so with everything in place now
+let's go and let's place it here first maybe,
+let's do export, async, function, create booking.
+And so this will once again receive the form data
+because this one will be passed as the action of a form.
+Now we're actually using the name booking here
+because that's the name also in the database.
+So we have create booking,
+down here we have update booking,
+but for some reason then here we have delete reservation.
+So let's change this.
+Let's do delete booking as well.
+And then all we have to do is to come here to,
+well to the reservation list I believe.
+Yeah, so here we are using the lead reservation,
+which we did just two or three lectures ago.
+So let's do delete booking.
+So just to keep everything consistent.
+So that's it.
+Just a small detour.
+And so as always, let's start by seeing
+what we get in our form data here.
+And yeah, then of course in our form,
+we need to pass that as the action prop.
+So let's create booking here from the actions,
+not from the data service.
+Let's give it a save and then let's try it.
+So all the way back here.
+So select the number of guests, then write some text here.
+And beautiful, there is the data that we need,
+at least two points of the data.
+So only the number of guests
+and observations can be passed into the form action
+using these fields as we have them right now.
+However, what about all these other pieces of data
+that we also need?
+We also need the start date, the end date,
+the number of nights, the cabin price.
+And I already forgot some of the other stuff
+that we also need, I guess also the cabin ID.
+And so how do we pass all of this data also
+into the server action?
+And remember how we had this exact same problem before
+when we updated a booking.
+There, we also needed to pass in some additional data
+besides just the input fields.
+Now in that form, we solve this problem
+by adding a hidden field.
+And that's a great solution
+for the situation in which we only have
+one or two pieces of data
+because then we can just create one or two
+additional hidden fields.
+But in this case, we actually have all this different data.
+Let's actually create an object with this first.
+And so then I will tell you the alternative solution
+that we need to use in this case.
+So let's say that this one here is called the booking data.
+And so here we're gonna place everything that we need.
+So the start date, the end date, the number of nights,
+the cabin price, and also the cabin ID.
+So that's one of the two foreign keys, remember.
+So the booking needs the foreign keys of the cabin ID
+and of the guest ID,
+but the guest ID we're going to get
+right in the server action,
+but the cabin ID, we have to pass it in like this.
+So let's also destructure that here from the cabin,
+like this, and there we go.
+So I think these are the five data points
+that we need to now also somehow pass into the form action.
+So basically into the server action
+that we are writing right now.
+So how do we do that?
+What's the second alternative?
+Well, the second alternative
+besides creating a hidden field
+is to use the bind method.
+And I bet you haven't seen this one in a long time.
+So what the bind method does when you call it on a function
+is to basically set the disc keyword of that function.
+And plus, which is the part that interests us,
+is that it allows us to pass
+some additional arguments into the function.
+So that's what we need to do now.
+And actually let's define the variable later.
+Let's first do the bind itself.
+So we're doing it on the create booking function
+that we're writing and which is here, or server action.
+But now we will bind it.
+So we use bind.
+And then here the first argument that we pass in
+is the new value of the dis keyword,
+but we're not interested in that at all,
+so we just passed in null.
+But then again, we can set some additional arguments here.
+And so what we're gonna do
+is to here pass in the booking data.
+So it's called date for some reason,
+but it should be data like this.
+And so this will now create a brand new function.
+So let's store that function
+and then use that as the form action.
+So create booking with data.
+And so this is now basically a function
+which already has the booking data bound to it.
+So we're gonna use that as the form action next.
+But first, let's do something very important.
+So as we use the bind function,
+this first argument,
+or actually the second one that we passed in here,
+will become the first argument
+of the function that we are binding.
+So basically these are getting set by order.
+Now right now the first parameter
+of the function is form data.
+And so right now this form data here
+would be set as this booking data.
+Let me actually show that to you.
+So let's now instead use create booking data here
+with data.
+Let's give this a save,
+let's maybe clear this here altogether.
+And if I now do this,
+we should no longer see what we have here,
+so the form data, but instead this booking data.
+So let's see and yeah, there it is.
+And we no longer see the form data,
+again, because now this bound the first parameter
+of the function as this.
+So basically this has been passed into the function
+as a first argument,
+but our create booking is not prepared for that.
+So that function is expecting the form data
+to be the first argument.
+And so we need to change this here
+and simply add that booking data
+as the first argument first.
+So again, this function here
+will now basically be pre-populated
+with the first argument.
+And that first argument is gonna become booking data.
+So this one right here.
+And so then in the end we get a new function.
+And there the only argument will be the remaining one,
+which is the form data.
+So that will then be passed in here
+and then we should get the correct one again.
+Let's check that.
+And there it is.
+Nice.
+So this is kind of a workaround
+that the next JS documentation suggests us to do,
+even though it is indeed a bit annoying.
+I wish there was just another way
+of passing in additional data,
+but this is how we need to do it.
+So again, if you use the bind function,
+just make sure that the form data
+comes as the second argument.
+And of course we could pass it even more here,
+like even a second and a third argument,
+but then the form data
+would always need to be the last one.
+But in any case, let's now actually build
+that server action.
+Now here in the delete booking,
+let's just get rid of this promise
+and then I'm just gonna start by copying this one.
+Now, right.
+Then this authorization part that we had earlier,
+making sure that the correct user
+or the correct guest is doing the operation,
+here is not necessary.
+'Cause we're not talking about updating or deleting.
+And so let's just build here the new booking object
+based on all the information that we got
+so that we can then make the API call
+to our super base database.
+So first of all, let's add all the booking data.
+So spread it out here.
+Then we need the guest ID
+as I had already mentioned earlier.
+And so that we can get from session.user.guestID.
+Then the number of guests will come from the form data.
+So that's to formData.get,
+and then number of guests.
+And by the way, if we had a lot of data
+in that form data,
+instead of always doing formData.get, and then the key,
+we could just do object.entries,
+and then formData.entries.
+So this would then basically create an object
+which contains all the data that is in a form data.
+So again, that makes sense if we have a huge object,
+but that's not the case here.
+And so let's just do now the same with the observations.
+So just duplicating that line there,
+observations.
+And here we actually need to convert this to a number.
+And then let's see again what we're still missing here.
+So number of nights, guests, we have,
+also the cabin price, the extras price,
+let's just set it to zero,
+and then the total price will be equal the cabin price.
+So let's do those.
+So extras price should be zero,
+and then the total price is simply bookingData.cabinPrice.
+Let's keep going here.
+Yeah, the status is also very important.
+This needs to be also set to unconfirmed.
+Has breakfast will be false and is paid also false.
+So is paid, false,
+has breakfast, also false.
+And if you want, here's a challenge,
+you could also like even add some other input element here,
+which allows the user to select breakfast or not,
+but that will be a lot more logic then.
+And so here, I wanted to just keep it simple,
+but again, if you want, feel free to implement this
+as an additional challenge here, unconfirmed.
+All right. And we could also as always
+validate all this data here.
+And since we have so much of it,
+we could even use a library like Zod,
+which is very popular these days.
+Zod like this Z-O-D.
+But again, let's keep it simple here.
+The only thing that I'm gonna do
+is maybe cut the observations,
+which we also already did in the edit booking.
+So let's just take the first thousand characters
+and with this we're safe
+from the user submitting like 10 million characters
+or something like that.
+Okay, so let's now lock this to the console, new booking.
+So let's select some dates here.
+Let's reserve, and this looks nice.
+We have all the stuff that we need
+and in the formats that we need also.
+So all these are numbers,
+and here we have a string, some more numbers,
+false, false, and unconfirmed.
+So that's all the data that we need
+to create a new booking.
+And so now it's time to actually create that booking.
+And so once more, let's come to our actions
+or actually to our data service.
+And there we already have that code.
+So somewhere down there.
+Here, create booking.
+So we also need to comment this one out as the other ones.
+And then we just need once more this code.
+So let's give it a save.
+And now here, let's get rid of this here.
+And once again, we actually do not even need
+the data afterwards.
+And so we don't need to select it
+and then return it.
+So all we want to do is to insert it
+into the bookings table.
+And remember how this here needs to be an array.
+And here it's already called new booking.
+And so this is all the code that we need.
+Now talking about validation here, again,
+we should actually also on the server side validate
+that no one has already booked these dates.
+So we did that in the previous lecture
+here on the client side,
+so we can no longer select them here on the client side,
+but if some malicious user wanted,
+they could just remove the disabled prop here I guess,
+and then they would be selectable again.
+So let's see if just removing this here is enough.
+And indeed it is, and indeed was very easy.
+So all I had to do now was the same thing with these,
+and then I could book these dates again.
+All right, now I'm not gonna do that here,
+that's just a bit too much work
+for just an educational project.
+But you could of course again, do that if you'd like.
+But in any case, we are done now here,
+at least for now.
+So we're ready to test this now
+and create our very first booking.
+So this is something that we were not even able to do
+in the first part of the Wild Oasis project
+that we did earlier using just client side React.
+And so this is pretty cool.
+So let's test this.
+We'll just just reserve one week for two guests.
+Let's do test.
+Let's click here.
+And for now, we don't have any visual feedback,
+that's coming later.
+But let's see if we got the data here.
+And it looks like we have.
+So this is the ID of my guest.
+Remember that's 544.
+So here we have the test,
+and then the dates that I selected were exactly this.
+Yep. So this is the one
+that has just been successfully created.
+Great. So this is working,
+guests are now able to create new bookings.
+However, there are still a few problems.
+So first of all, we don't have any visual feedback here
+that it is happening, but even worse,
+I think, is that these dates are now still selected,
+which is also not ideal.
+Plus if we clear them manually,
+then they're also not grayed out like these ones here.
+So now they are booked,
+and so they should also be grayed out and disabled.
+So there's some stuff that we need to do.
+And so let's do them one by one
+starting with then disabling the range
+that had previously been selected.
+So of course that doesn't happen automatically
+because nowhere we told our code to do that.
+So how can we actually do that?
+Well, basically we want to call the reset range function
+that we also export from use reservation.
+So here we pass in range, set range and reset range.
+And so this reset range is what we want to call here.
+Now we do not have access
+to that function on the server, of course,
+first because the server doesn't have access to the context,
+but even more importantly,
+that function actually resets state.
+And so of course that state function
+is only available on the client anyway.
+So somehow we're gonna have to call
+that reset range function here.
+So basically after the server action has been called.
+So how can we do that?
+Well, we're gonna have to use a trick here.
+So instead of this,
+we will have to basically manually call this function here.
+So let's duplicate this
+and leave this one here commented out
+just to let you know that this was the first version.
+And now as the second version,
+let's create basically here our own callback function.
+So let's do this,
+then here at the end like this.
+But remember that here we now need to call this
+with the form data.
+So that form data will of course be the argument
+for this function because as we already know,
+this action will call whatever function here
+automatically with the form data.
+So this function will always receive that.
+So we can just do that here manually.
+So receiving it here
+and then passing that into create booking with data.
+So right now, this is exactly what we had before.
+Let's just make this an async function
+and then await this one here.
+And then once the server action is done,
+we can simply call that other function.
+So reset range.
+Now, right.
+Now, in the meantime, after some time, of course here,
+the dates that I selected earlier
+have also been disabled.
+But first, let's test that other feature.
+So let's go to some other random month here.
+Let's do a booking here, one guest,
+and nice.
+So now the range gets reset.
+And if we reload,
+then of course these dates will also be grayed out.
+I think that was July.
+Yeah, so now they are disabled,
+but of course we would like them
+to become disabled immediately.
+Or in other words,
+what we want is to basically
+re-render this component here
+with all its data based on an action.
+So how do we do that?
+And we did it many times already.
+So the solution for that
+is just to revalidate the data once again.
+So let's do that here at the end.
+So very important, you will almost always
+have to revalidate
+so that you can actually see the result
+of your action on the page
+so that the browser cache gets reset
+and then refilled with the fresh data.
+And remember that this on-demand revalidation
+with revalidate path does not only clear the browser cache,
+which is also called the Router cache,
+but also at least for static sites,
+the data cache and full route cache,
+which are located on the server.
+But again, these only apply for statically generated pages,
+and this one is dynamic.
+And so in this case, this will only clear here,
+of course, the browser cache,
+'cause that's the only one that exists.
+So the only path that we want to revalidate
+is basically this page right here.
+So this url.
+So we need to build that dynamically.
+So that's at cabins.
+And now we need that current cabin ID.
+So where is that?
+Well, it is actually in the data
+that we have passed in here.
+So in bookingdata.cabinID.
+Okay, so let's create a new reservation.
+So we're doing a lot of them.
+Let's do a shorter one here in August, now with two guests.
+Let's see. And great.
+So did you see it?
+First the range got deselected,
+and then after like a second or so,
+also all of these dates become disabled.
+So it took some time
+because this data needed to be refetched in the background.
+So these effects are not immediate,
+but it works well enough like this.
+Now the next problem that we had
+remember is that we did not get any loading indication here.
+So this again should gray out
+and maybe even display some alternative text.
+So for that, let's replace this button that we have here,
+which the client, or what's what it called?
+So with this one,
+so with the submit button that we created earlier.
+So this one has a pending label and the children,
+and so let's use that here.
+So submit a button,
+and here the text is reserve now,
+and the pending label,
+let's say reserving.
+All right, let's remove that here,
+like this.
+And we also want this to be kind of disabled
+in the beginning.
+Now that's a bit difficult here
+because then we would have to change the implementation
+of the button completely,
+even this part down here, and we don't want that.
+So let's instead simply not render the button
+if we don't have the required data here yet,
+which is, yeah, actually just the dates, I guess.
+So that's why it says down here, start by selecting dates.
+And so here we can just create a condition
+and then render these conditionally.
+So let's enter our JavaScript mode,
+and then let's say basically if there are no dates,
+then do not render the reserve now button.
+So if there is no start date
+and no end date,
+then render this text
+and otherwise render the button.
+So let's see, let's maybe manually reload.
+And yeah, that looks nice actually.
+So we don't even need the button if we cannot click it.
+So as we click now, one date,
+we don't get the button yet,
+but now there it is.
+But this creates a small jump here in the UI,
+but well nevermind.
+So we select the guests like one guest.
+And this one I guess we can't even leave empty.
+Probably, we could also leave this one empty
+and it would still work.
+So let's make this a required field,
+or maybe it doesn't work then.
+Let's check.
+Yeah, so it is already required, I guess.
+Let's see.
+Oh yeah, so we need to select this one, this one not,
+and let's again see what happens down there.
+So we saw reserving and beautiful.
+Nice.
+So this we are kind of already done,
+but I want to do something else.
+So usually, or at least many times
+after you finish some kind of reservation
+or even some online shopping,
+you'll get redirected to a different page,
+which will kind of thank you for your purchase
+or something like that.
+And so I also want to do that here.
+And so let's create actually a new Route,
+which I'm going to call ThankYou, like all together.
+And then in our starter folder,
+let's get one final page, which is the thank you page.
+So let's drag that in there.
+Of course, we need to change it to page,
+and this will then simply take you to your reservations
+where you can manage them.
+So here we need a link actually.
+So import link from next link,
+as we have done so many times.
+This is indeed the right path, and so that works.
+And so let's do that redirection here at the end,
+as we had already done also earlier.
+So redirect to ThankYou.
+Now, maybe this actually makes a bit more sense
+if it is inside the cabins.
+I mean, having this thank you as a top level Route
+maybe doesn't make so much sense.
+So let's drag this here into the cabins.
+And so this will then become a nested route in here,
+so it'll become cabins/ThankYou.
+All right. Now, it was still important
+that we then did this revalidation.
+So to turn these dates invalid
+because if we then move to another page
+and came back here without having done this first,
+then we would still see the old dates.
+So again, pretty important.
+Let's just reload one final time.
+Let's maybe now do some other month
+like this two guests.
+Let's wait for it.
+And yeah, once everything is done,
+thank you for your reservation.
+And here you can manage your reservations.
+Now we have all of these here.
+(Jonas giggles)
+So all the ones that we created,
+so we can check if
+or optimistic UI after leading these still works,
+and it looks like it does.
+So if we now come back here also
+to this other month,
+then yeah, they are now still blocked here
+because we revalidated that browser cache.
+So with this, we are actually feature complete.
+This is everything I had for you in this project,
+and it is a really, really cool project.
+I think one of my all time favorites in any of my courses.
+So the design is beautiful.
+There are so many functionalities and features,
+and it feels like a real world website.
+The only thing that might maybe be missing here
+is to accept online payments with Stripe, for example.
+But once again, you can do that maybe as a challenge.
+This is something that changes all the time.
+And so I didn't want to make this course
+obsolete in a month from now
+when Stripe decides to change something again.
+But in any case, I hope you like this project
+as much as I did,
+building it and then building it again
+with you here together.
+So this was a really nice time
+and I hope we'll see you back in the next section very soon,
+where we will actually deploy this to production
+so that you can actually share this with the world
+and have a real world website hosted on the internet.
+So if that sounds like fun,
+then let's just quickly move on to the next section
+where we just have two or three lectures
+and then we are really done.
+So see you there soon.

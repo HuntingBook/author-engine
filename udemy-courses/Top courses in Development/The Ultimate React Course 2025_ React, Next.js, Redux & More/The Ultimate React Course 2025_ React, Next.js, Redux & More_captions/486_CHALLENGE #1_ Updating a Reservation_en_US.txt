@@ -1,0 +1,533 @@
+<v ->[Jonas Schmedtmann] Next up, let's implement a feature</v>
+where users can update their reservations.
+And this one you can actually do as a challenge,
+because we have already learned most of the things
+that you need to implement this yourself.
+and so let me show you how.
+Now, first of all,
+this is actually a pretty difficult challenge.
+So if you don't want to do it as a challenge,
+you can just follow the video as normal.
+But I think that is actually a good idea to now try out
+many of the concepts that we have learned
+throughout all these past sections
+because we need many of them to implement this feature.
+And so you can try to do at least part of this challenge.
+And so even to help you,
+let me give you a few directions on how to do this,
+'cause otherwise I believe it would be even too difficult,
+then you might not even be able to do it at all.
+So first of all,
+notice here in the reservation card component
+that we have a brand new page to edit the reservation.
+So we have account/reservations/edit
+and then here the ID of this booking
+or of this reservation, right?
+And so what you need to do first is to implement a route
+for this and then also get the corresponding page
+from the starter files.
+So it's this reservation added page right here.
+Then in that page
+you probably need to get the current booking
+that you are trying to edit.
+And so for that, there should already be a function
+right here in data service.
+So we already saw get bookings,
+but you also have get booking,
+where you just pass in one single booking ID,
+so this is the one you're looking for in this case.
+Now since you want to update that booking,
+you should probably create a new server action here
+and probably that should be called update reservation.
+Then you can add that server action to the form
+that you will find in the edit page
+and also make sure that all the fields get passed
+with the correct name pro#mpt.
+So just as we did previously with the form
+that we had in the guest profile update.
+Now just make sure
+that in the update reservation server action,
+you're as careful as here in the lead reservation
+when it comes to the correct user authentication
+and authorization, so that the user can really only edit
+their own reservations.
+Now at some point you will notice
+that you need to pass the booking ID
+into the update reservation server action.
+So, well not this one,
+let me check out actually the page,
+the reservation edit page.
+So this is the page and this is the form
+that we're talking about.
+And so again, you're gonna need to pass the booking ID
+into the form action.
+So how do we do that?
+Well, there are two options,
+but in this challenge you should probably go
+with the easy one which works great for single values.
+So all you need to do is to add a hidden field to this form.
+So a hidden field is simply an input element
+with the type set to hidden,
+and then you can also set the value prompt
+to the booking ID.
+And so then that value will get sent along
+to the server action in the form data.
+Then once you are here
+in the server action that you're building,
+when it comes to really update the booking,
+there is once again some code that you can use here.
+So this one right here,
+this is the one that you're gonna choose.
+Then in the end of the server action,
+once the booking has been updated,
+you should redirect back to the reservations page,
+so back to this one right here
+and for that you can use the redirect function
+that we never used, but you can just import it
+from next/navigation.
+And if you want, you can even read the documentation on it,
+but basically all you have to do
+is to just pass in the path that you want to redirect to.
+Then of course you'll also need to think
+about what cash needs to be revalidated.
+Just keep in mind that revalidation should happen
+before the redirecting,
+but these two things are a bit connected
+and so just think about them together.
+And again, there's no need to make this perfect
+or get everything right,
+so just try out some of the steps
+and then if you get stuck or if it's too difficult,
+then you just start watching the video
+and follow along as I do it.
+In any case, please make sure to try out this challenge
+by pausing the video right now
+and then I see you back here soon.
+All right, so I already laid out all the steps
+that we're gonna take
+and so now I will just do them one by one.
+So now I don't need so much explanation anymore,
+because I already explained exactly what we're gonna do.
+And the first thing that we will do is to set up this route.
+So we already have reservation
+and then in there we create a new folder
+for the edit part of the route
+and then in there we create a new folder for the ID.
+And so this one is called booking ID.
+And so then inside the corresponding page
+we're gonna be able to get the params
+with the name of booking ID,
+so the one that we just specified here.
+So let's get that page, so this one right here
+and I'll actually just drag and drop it,
+but you could also just copy it.
+So just copy the code.
+So let's call this Page.js.
+Let's see what we have here.
+Yeah, so this is exactly the path that we just created
+and so now by clicking here on the edit button,
+which now we cannot see, but by clicking there
+we will then move to exactly that path that we just created
+and that ID that we then passed in
+which will be part of the URL
+can then be read here on this Page.js,
+which actually has the wrong name,
+one .js too much.
+So as I was just saying,
+here we can then read that ID from params
+and so let's then destructure that
+and again, it is called bookingId = params.
+And then let's actually place that here
+instead of this reservation ID.
+So booking ID is more correct, let's delete this one here
+and this one we're gonna delete in a second.
+All right, now to see this,
+we need to create a new booking here.
+Well now there have some technical issue.
+Hopefully what I'm attempting to do here
+is still gonna work.
+So let me just change maybe this one right here, 544
+and I need to set it also to the future,
+otherwise we cannot see it.
+Let's do June
+and let's do August or July here and here we go.
+So this is booking 202, now, let's reload and there it is.
+So if we click on edit now,
+then we will go to the URL with 202
+and indeed there is 202 and we correctly read the ID also
+from the params and rendered it here.
+So that's this booking ID right here,
+again, which we just read from the params.
+Now all we can edit here about the reservation
+is the number of guests and then here, these observations.
+Now, right now we can go all the way to 23 guests,
+because we hard coded that max capacity here to 23
+and so then this is generated based on that.
+And so yeah, I guess I forgot to tell you
+that here you also need to get the max capacity
+for this cabin, but this is also not so important.
+But anyway, what we need to do next
+is to actually get the corresponding booking object
+from the database
+so that we can then pre-populate these fields here.
+So let's do const booking is equal to a weight
+and immediately I make this an async function
+so I don't forget and then get booking, just a single one,
+with the booking.Id that we just specified.
+And let's actually immediately destructure this
+into the only thing that we need,
+so that's again the number of guests
+and the observations.
+So that's what these are called in the database.
+And you can as always just go here, to,
+well actually we can do it right now.
+So you cannot, of course not change the number of nights,
+I mean you could, but that would be pretty complex
+to implement and the price and the status.
+So maybe we could also do this as breakfast,
+but here we're just keeping it simple,
+so we're just allowed to change the observations
+and then at some point, or at some place here,
+should also be the number of guests.
+Yeah, this one right here.
+So these are the only two
+that the user is able to update later.
+Now, since we're already here fetching data,
+let's then get the max capacity from this cabin.
+So let's immediately destructure that into max capacity
+from awaiting get cabin and here we need the cabin ID,
+so we also need to get that from the booking.
+So let's destructure that here, one more.
+So it is called cabin.Id in there.
+And so let's pass it in.
+And so then at this point, this part here,
+if we reload, should yeah, now it's rendered dynamically.
+So that cabin that we're currently editing
+only allows two guests.
+And so then of course we should not be allowed
+to change this to four or something.
+But then we have those bigger cabins
+which allow even eight guests
+and so in those cases,
+here, we will have those options from one to eight.
+Now, next up we need to make sure
+that we have the right names,
+so number of guests, which needs to match this one.
+Then we have the name with observations,
+or actually, yeah, right here.
+And then here we have that button.
+All right, now we also need
+to set the default values here again,
+which I didn't mention earlier,
+but maybe you did that, anyway.
+So here are the number of guests that we set
+and here are the observations.
+So default value observations, let's see...
+Yeah, it should be here.
+Let's reload, yeah,
+so now we get the default value of two guests
+and the guests here, we don't have anything written yet.
+So if we just place that here,
+just write something,
+then if we reload here, we should get that in.
+Beautiful and so now I guess it's time
+to create the server action.
+So let's do that right here below.
+So export, async, update, booking.
+Then here we will get in the form data,
+just like before,
+because here we will actually use this as a form action.
+So let's log that form data
+and here, I forgot the function keyword once again.
+Alright, so well let's immediately grab this code here
+so that we can then get rid of this file,
+so update booking, what we need is just this piece of code.
+So let's just comment it out here very shortly.
+Also, no longer need this one
+and I like to keep this a bit cleaner up here
+and especially while you're watching the video,
+I think it's nicer like this.
+But anyway, let's now specify that action here
+and so that is called update booking.
+All right, nice.
+And so now if we do this, we should already see
+these two values there in the console.
+So let's see and indeed numGuests
+and observations set to those two values.
+Now next up, let's also pass in the booking ID
+as I mentioned earlier in those instructions.
+And so, let's do it actually right at the very beginning
+with that input field, so that hidden input field.
+So that's very easy, input set to,
+well actually type of hidden
+then the value of the booking ID.
+And as always, it also needs a name,
+so let's again use booking.Id.
+And so now we should also get that 202 down here.
+So let's see and there we go, nice!
+And this is by the way, necessary
+because these server actions,
+they of course do not have access to the URL.
+So again, they're basically just API endpoints
+that run completely independently of the current URL
+and so we cannot really get any of the params
+that we get in a server component here in a server action.
+So here in the server component,
+we just get that ID using the params,
+but in the server actions, that doesn't work like that.
+But in any case, let's keep going here
+and so now we reach again that part
+with the authentication and authorization.
+So as I mentioned, we need to be just as careful as here
+in the lead reservation
+and so what I'm gonna do is to just copy this entire part,
+so basically making sure the user is actually authenticated
+and that they are trying to update their own booking.
+Now, we could also abstract this here into its own function
+since we're doing this over and over again,
+but let's keep it simple here.
+So sometimes it's best to just copy paste code
+then to create abstractions too soon.
+So to delete here it would be to update this booking,
+but if there is no error,
+then we can just run this code right here.
+Just get rid of this stuff right here,
+the data we don't need,
+ah, but of course we also need to first create
+the update data again.
+So let's do that, so that we can then pass that
+into the super base update, update data.
+So the first one is again called number of guests.
+And here we need to then get from the form data
+again using the get method numGuests.
+And notice how this is a string right here
+and so let's just quickly and easily convert this
+to a number.
+And then finally also the observations.
+So that is in formData.get then observations
+and here again we have that problem
+where some user could spam our database
+by writing like a million characters in here
+and by that filling up our entire database.
+So let's slice this string here,
+it only takes the first a thousand characters,
+'cause no one I guess is gonna write more than that.
+So with this here we add some more protection
+and this is all the protection that we need,
+because super base itself already protects us a lot
+about stuff like SQL injection.
+So we don't need to think about that stuff,
+because super base has our back there.
+So here we now use the update data
+and then all we need is finally the ID.
+So booking.Id, which again is coming from the formData.get.
+So remember this is that hidden field.
+So this one right here, which very important,
+we also need to convert to a number again.
+So this form data, it stores everything as strings
+as you can see here.
+So then when we're back here on the server,
+once we receive that data,
+we need to in many times convert it back to numbers.
+So with this we are almost done
+and remember that in the end we want to redirect
+back to the reservations page.
+So let's say redirect
+and we don't want to import this one here,
+so let's do it just manually in the end.
+So we want to redirect back to account/reservations.
+So as I mentioned, this redirect
+comes from next/navigation, I believe,
+if not, we will probably get an error very soon.
+But let's just come back here
+and so I think we have everything we need.
+So we're doing the authentication,
+then this is basically like an authorization.
+So seeing if we are actually authorized to do this.
+And since this is pretty long
+and since you're maybe doing this as a challenge,
+let's write actually those steps here.
+So first we are doing authentication.
+So this is always nice when you have your own code,
+I just don't do this here usually,
+because then we take even longer to do this.
+So authorization,
+then building update data,
+then here is finally the mutation.
+Let's say here we have some error handling
+and finally we have redirecting
+and we're also gonna have later revalidation.
+But first let's check out what we already have,
+I think we're looking good here,
+is it the right data, the right ID?
+And yeah, let's reload
+and let's maybe set this to one guest.
+Let's go and...
+"Cannot access booking ID before initialization."
+Okay, so I guess we're using this somewhere.
+Ah, yeah, of course, this one needs the booking ID.
+So let's place that at the very top,
+this is very important information
+that we need all the time.
+So let's just place that there
+and so try again, set this to one guest,
+update and bam, at the end we go back here.
+Now here, I actually was expecting
+that this value hadn't changed.
+Let's see if it changed here on this page.
+Well actually it did.
+Let's do this again.
+So let's update the reservation, go back
+and for some reason we don't even need
+to do the re-validation apparently.
+So it is apparently re-fetching the data here
+and when we go here, yeah,
+but now we have the old stale data.
+So we're still at just one guest what we had before
+and it's even inconsistent now.
+So we have two guests here and then one guest here,
+which is still the old data.
+And so of course what we need to do is to revalidate
+and remember how I said
+that revalidation should happen before redirecting?
+So revalidation and then this one I guess is number seven.
+So revalidate path
+and so let's revalidate account/reservations.
+Let's reload.
+So now we get of course the two,
+because that's our new data.
+Now let's do something entirely different here.
+Let's update and then let's go back there
+and we still have the old data.
+So why is that?
+Well, it's because this right here is really only updating
+this path right here, but not any child path.
+So it is not updating actually this path right here,
+so reservations/edit/202.
+So we need in addition to this,
+also revalidate that part, so add it
+and then I guess we need a template literal for this one
+so that we can now dynamically read in that booking ID here.
+So let's reload and indeed now there is our data,
+and now I will change this again
+to something else just so we recognize it.
+And so now it's doing two revalidations,
+this route and also the one that we were just on.
+And so if we go back now, then we should see
+that a huge number here in the observations
+and indeed there it is, beautiful.
+Let's change this back to one guest and test like this
+and then we get the right data here
+and indeed also here, great.
+So was actually everything that I had told you to do
+in the challenge.
+And in fact, here in these actions we are done.
+So this is working correctly and so let's close this.
+And so if you did this like this or at least part,
+then a huge congratulations,
+you just wrote some very important Next.js code
+and used a lot of important and different concepts.
+So very well done, even if you just did part of it,
+because of course there's always some additional challenges
+and small things that you didn't realize you had to do,
+like converting this year back to a number.
+But now there's just one final thing that I want to do,
+which is to also have a loading indicator right here
+telling us that we are updating.
+So how can we do that?
+Well, just in exactly the same way
+as here in the guest profile, so let's open that one up.
+So where is that?
+Ah, update profile.
+So remember that here we had this button
+which uses the use form status
+in order to change the text here
+and the color of the button while it is pending.
+So while the use form status can identify
+that the form in which it is being rendered
+is actually performing some work right now.
+Now the thing is that this needs to be a client component,
+but this one here is not.
+So this page is of course a server component
+and so we cannot just copy and paste this component
+and place it into this file,
+again, because that uses a hook
+and so therefore it needs to be a client component.
+So since we want to completely reuse this button,
+I will now cut it from here
+and create a new component for this.
+So let's call this one here, the SubmitButton.js,
+then export, default, and then the function name
+and of course use client.
+Now here the text will not always be update profile,
+so here it is like update reservation.
+And so let's see,
+first of all, we need to now import this here, submit,
+are we even exporting it?
+I guess we did.
+Alright, we need to also call it SubmitButton, SubmitButton
+and so yeah, there we go.
+And so now here we want to use it like an actual button
+where we just write the text then here.
+So we are again here first in this update profile form
+where we first had the button
+and so here the text is update profile and then we close.
+And so here we need to accept the children,
+and then this becomes dynamic.
+So here we can then place the children.
+And since we're here, let's also make this part dynamic.
+Let's maybe grab some other prompt here.
+Let's say the pendingLabel, yeah, let's call it that
+and so here, we will call this updating in this case.
+So the pendingLabel
+and then we need to of course pass that in.
+So we just did some basic refactoring here,
+so this is nothing new, at least I hope so.
+And so here we are done and are now ready to reuse this here
+in different components or in different forms rather.
+And so one of them will be this one right here.
+So let's just grab this code, then we can close this again
+and then let's just place that button there
+and here it is, update reservation.
+And here, the pendingLabel can be the same.
+And of course, just to finish,
+we need to update or import this as well, did we?
+Maybe we didn't.
+Let's try to reload.
+Ah, I guess in this button, we didn't import the new hook.
+So let's go again here to where this actually came from,
+so update profile form and grab it from here.
+So here we no longer need that,
+let's just cut it and paste it into the button.
+And by the way,
+remember how we made this update profile form here
+a client component on purpose earlier
+so that we could pass in the client component
+or actually the server component as children.
+Now, we'd never ended up using this state here
+and so I guess this actually
+didn't have to be a client component,
+but it was important for educational purposes
+so that I could show you how to pass a server component
+as prompts into a client component.
+So let's just leave it like this
+again for educational purposes.
+But anyway, now we should finally be done here.
+Let's change this to two and beautiful,
+we get our button and once we're done, we move back.
+Yeah, I think we did change it to two, right?
+And yeah, so we get two in two places.
+Let's put it back to one, just to be sure
+and yeah, now we have one guest
+and beautiful, we're done now.
+We can delete each single reservation
+and we can edit each reservation.
+So well done, this was a huge video
+where we covered a lot of ground,
+but it was also a very important one.
+So we're doing great progress
+and are actually almost done with our app.
+There's just one small bug that might happen
+with these buttons here
+and if you want to know what bug that is,
+then I'll see you in the next lecture soon.

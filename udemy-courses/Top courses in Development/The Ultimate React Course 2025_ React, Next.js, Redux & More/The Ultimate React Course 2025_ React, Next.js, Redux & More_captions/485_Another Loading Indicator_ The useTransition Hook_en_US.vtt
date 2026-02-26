@@ -1,0 +1,550 @@
+WEBVTT
+
+1
+00:00:01.260 --> 00:00:03.870
+<v Lecturer>Let's now learn about a different way</v>
+
+2
+00:00:03.870 --> 00:00:06.150
+of rendering a loading indicator
+
+3
+00:00:06.150 --> 00:00:09.033
+while a server action is happening.
+
+4
+00:00:10.500 --> 00:00:14.670
+So remember how back in the update profile form,
+
+5
+00:00:14.670 --> 00:00:19.560
+we used the new hook called useFormStatus
+
+6
+00:00:19.560 --> 00:00:22.170
+in order to render a loading indicator.
+
+7
+00:00:22.170 --> 00:00:26.280
+In this case, it was just a button that says updating,
+
+8
+00:00:26.280 --> 00:00:29.670
+but the point is that the user got some visual feedback
+
+9
+00:00:29.670 --> 00:00:31.410
+that something was happening.
+
+10
+00:00:31.410 --> 00:00:32.700
+And so again,
+
+11
+00:00:32.700 --> 00:00:37.320
+if we use a server action as the action prop of a form,
+
+12
+00:00:37.320 --> 00:00:38.970
+then this is the way to go.
+
+13
+00:00:38.970 --> 00:00:42.720
+So we use the useFormStatus as we did here.
+
+14
+00:00:42.720 --> 00:00:47.040
+However, here we're not using a form, right?
+
+15
+00:00:47.040 --> 00:00:51.570
+And therefore we can also not use that useFormStatus hook
+
+16
+00:00:51.570 --> 00:00:53.610
+that just doesn't work here.
+
+17
+00:00:53.610 --> 00:00:56.550
+And so instead we can do a similar thing
+
+18
+00:00:56.550 --> 00:00:59.490
+by using the useTransition hook.
+
+19
+00:00:59.490 --> 00:01:02.130
+Now, useTransition is a hook
+
+20
+00:01:02.130 --> 00:01:05.610
+that was actually introduced in React 18
+
+21
+00:01:05.610 --> 00:01:08.700
+as being a so-called concurrent feature.
+
+22
+00:01:08.700 --> 00:01:12.240
+Now we didn't talk about this hook yet in the course
+
+23
+00:01:12.240 --> 00:01:16.890
+because it's a bit difficult to actually see it in action
+
+24
+00:01:16.890 --> 00:01:20.520
+where it is actually useful, but now it will be useful.
+
+25
+00:01:20.520 --> 00:01:23.733
+And so this is the right time to talk about useTransition.
+
+26
+00:01:24.960 --> 00:01:28.140
+So at the core, useTransition allows us
+
+27
+00:01:28.140 --> 00:01:32.130
+to mark a state update as a so-called transition.
+
+28
+00:01:32.130 --> 00:01:35.640
+And when a state update is marked as a transition
+
+29
+00:01:35.640 --> 00:01:38.160
+by using the useTransition hook,
+
+30
+00:01:38.160 --> 00:01:42.300
+that state update will happen without blocking the UI.
+
+31
+00:01:42.300 --> 00:01:45.450
+So, which means that the UI will stay responsive
+
+32
+00:01:45.450 --> 00:01:46.920
+during a re-render,
+
+33
+00:01:46.920 --> 00:01:48.870
+and we also get an indication
+
+34
+00:01:48.870 --> 00:01:51.900
+that a state transition is happening.
+
+35
+00:01:51.900 --> 00:01:54.990
+So this can be useful in vanilla React for very,
+
+36
+00:01:54.990 --> 00:01:58.650
+very state updates that might block the UI.
+
+37
+00:01:58.650 --> 00:02:02.460
+And so again, we can basically do those in the background
+
+38
+00:02:02.460 --> 00:02:05.280
+so that the UI stays responsive.
+
+39
+00:02:05.280 --> 00:02:09.330
+So that's what the useTransition is and how it works.
+
+40
+00:02:09.330 --> 00:02:12.720
+Now in Next.js, we can actually use this hook
+
+41
+00:02:12.720 --> 00:02:16.170
+to mark a server action as a transition too,
+
+42
+00:02:16.170 --> 00:02:19.350
+which is gonna allow us to get that indication
+
+43
+00:02:19.350 --> 00:02:21.870
+that something is happening in the background.
+
+44
+00:02:21.870 --> 00:02:24.033
+So that's exactly what we want.
+
+45
+00:02:25.560 --> 00:02:27.600
+So delete reservation.
+
+46
+00:02:27.600 --> 00:02:29.670
+And so let's now use that hook.
+
+47
+00:02:29.670 --> 00:02:33.990
+So useTransition imported from React.
+
+48
+00:02:33.990 --> 00:02:38.280
+And what this is going to give us is two things.
+
+49
+00:02:38.280 --> 00:02:40.680
+So we immediately destructure that
+
+50
+00:02:40.680 --> 00:02:45.330
+and these two things are first and is pending flag,
+
+51
+00:02:45.330 --> 00:02:47.670
+or we could also just call it pending here,
+
+52
+00:02:47.670 --> 00:02:49.920
+but let's call it is pending.
+
+53
+00:02:49.920 --> 00:02:52.170
+So this is just a bullion,
+
+54
+00:02:52.170 --> 00:02:55.290
+which is gonna be true while the state transition
+
+55
+00:02:55.290 --> 00:02:56.490
+is happening.
+
+56
+00:02:56.490 --> 00:03:00.120
+And so in that case we can display some loading indicator.
+
+57
+00:03:00.120 --> 00:03:01.380
+And then the second part
+
+58
+00:03:01.380 --> 00:03:05.283
+that we're gonna get is a startTransition function.
+
+59
+00:03:06.301 --> 00:03:07.634
+StartTransition.
+
+60
+00:03:09.840 --> 00:03:12.030
+And so this is actually the function that we use
+
+61
+00:03:12.030 --> 00:03:15.720
+to wrap the heavy state update into.
+
+62
+00:03:15.720 --> 00:03:18.030
+So what do I actually mean by that?
+
+63
+00:03:18.030 --> 00:03:21.300
+So how do we wrap that stateTransition
+
+64
+00:03:21.300 --> 00:03:24.000
+into the startTransition function?
+
+65
+00:03:24.000 --> 00:03:26.580
+Well first of all, let's export this here into
+
+66
+00:03:26.580 --> 00:03:28.470
+its own function.
+
+67
+00:03:28.470 --> 00:03:33.213
+Let's create a function called handle delete.
+
+68
+00:03:35.790 --> 00:03:38.343
+And in there we just place this.
+
+69
+00:03:40.410 --> 00:03:42.093
+And so we use that instead.
+
+70
+00:03:43.560 --> 00:03:46.420
+And now all we need to do is to
+
+71
+00:03:47.610 --> 00:03:51.540
+wrap this into start transition.
+
+72
+00:03:51.540 --> 00:03:54.150
+And then in there we pass actually a callback.
+
+73
+00:03:54.150 --> 00:03:56.590
+So let's just do an arrow function like this
+
+74
+00:03:58.200 --> 00:03:59.643
+and this is it.
+
+75
+00:04:01.200 --> 00:04:04.320
+Now actually another thing that we might want to do here is
+
+76
+00:04:04.320 --> 00:04:07.830
+to have a confirm alert.
+
+77
+00:04:07.830 --> 00:04:10.560
+So we can say confirm are
+
+78
+00:04:10.560 --> 00:04:15.560
+you sure you want to delete this
+
+79
+00:04:16.020 --> 00:04:20.410
+reservation so that users don't accidentally remove
+
+80
+00:04:21.360 --> 00:04:26.360
+their own reservations just by clicking there by accident.
+
+81
+00:04:26.550 --> 00:04:30.240
+But anyway, what is happening here is that again,
+
+82
+00:04:30.240 --> 00:04:32.580
+we wrap the function that is
+
+83
+00:04:32.580 --> 00:04:35.820
+or heavy stateTransition, which in the case
+
+84
+00:04:35.820 --> 00:04:40.440
+of Next.js might just be a server action that is happening.
+
+85
+00:04:40.440 --> 00:04:43.650
+So we just place that into a callback function
+
+86
+00:04:43.650 --> 00:04:46.020
+that we then pass into startTransition.
+
+87
+00:04:46.020 --> 00:04:47.760
+And so then by doing that,
+
+88
+00:04:47.760 --> 00:04:50.250
+this is now marked as a transition.
+
+89
+00:04:50.250 --> 00:04:53.940
+So basically this function here doing its work.
+
+90
+00:04:53.940 --> 00:04:56.430
+And so while that work is being done,
+
+91
+00:04:56.430 --> 00:04:59.910
+the is pending Boolean here, which corresponds also to
+
+92
+00:04:59.910 --> 00:05:02.820
+that transition will become true.
+
+93
+00:05:02.820 --> 00:05:06.090
+And so we can use that to our advantage.
+
+94
+00:05:06.090 --> 00:05:10.770
+So inside the button here, let's render a spinner
+
+95
+00:05:10.770 --> 00:05:12.660
+if there is a transition happening.
+
+96
+00:05:12.660 --> 00:05:16.380
+And if not, then we just render what we already had.
+
+97
+00:05:16.380 --> 00:05:21.380
+So let's say if there is no is pending, then do this.
+
+98
+00:05:22.470 --> 00:05:26.340
+And these are again two elements.
+
+99
+00:05:26.340 --> 00:05:31.023
+So we need some some fragment here.
+
+100
+00:05:32.070 --> 00:05:34.260
+Just be careful there with the curly braces.
+
+101
+00:05:34.260 --> 00:05:37.380
+And otherwise, let's then render a spinner.
+
+102
+00:05:37.380 --> 00:05:40.203
+And that spinner should first be inside a spin.
+
+103
+00:05:41.430 --> 00:05:44.130
+So here we need some centering,
+
+104
+00:05:44.130 --> 00:05:47.070
+which we do by mx-auto.
+
+105
+00:05:47.070 --> 00:05:49.713
+So by setting margin left and right to auto.
+
+106
+00:05:50.700 --> 00:05:54.690
+And so then in here we place a spinner mini
+
+107
+00:05:54.690 --> 00:05:55.690
+that we already have
+
+108
+00:05:57.810 --> 00:05:59.893
+and this should work now.
+
+109
+00:05:59.893 --> 00:06:04.500
+And so now I'm going to delete my last remaining reservation
+
+110
+00:06:04.500 --> 00:06:06.250
+to show that this is going to work.
+
+111
+00:06:07.200 --> 00:06:12.200
+So just to make sure everything is right, it looks correct.
+
+112
+00:06:12.660 --> 00:06:16.290
+And so let's click here and as soon as I hit okay,
+
+113
+00:06:16.290 --> 00:06:17.853
+watch what happens there.
+
+114
+00:06:19.830 --> 00:06:22.410
+See that spinner there, and it's gone.
+
+115
+00:06:22.410 --> 00:06:24.480
+So the reservation has been deleted
+
+116
+00:06:24.480 --> 00:06:27.480
+and the cache has also been revalidated,
+
+117
+00:06:27.480 --> 00:06:30.333
+and so now it disappeared from the UI.
+
+118
+00:06:31.380 --> 00:06:33.000
+Great.
+
+119
+00:06:33.000 --> 00:06:34.770
+So this is basically the recipe
+
+120
+00:06:34.770 --> 00:06:35.970
+that you need to follow
+
+121
+00:06:35.970 --> 00:06:39.210
+if you want to render a loading indicator in case
+
+122
+00:06:39.210 --> 00:06:43.230
+that you directly call a server action from a button,
+
+123
+00:06:43.230 --> 00:06:46.230
+so not from a form, you need to wrap
+
+124
+00:06:46.230 --> 00:06:48.330
+that function into a transition
+
+125
+00:06:48.330 --> 00:06:50.490
+by using this hook right here
+
+126
+00:06:50.490 --> 00:06:52.690
+or actually this function, which is a result
+
+127
+00:06:53.850 --> 00:06:56.370
+of calling the useTransition hook.
+
+128
+00:06:56.370 --> 00:06:57.990
+Now behind the scenes this works
+
+129
+00:06:57.990 --> 00:07:01.080
+because Next.js is using suspense boundaries
+
+130
+00:07:01.080 --> 00:07:02.820
+for all of this.
+
+131
+00:07:02.820 --> 00:07:06.390
+And also remember how earlier I have already mentioned
+
+132
+00:07:06.390 --> 00:07:10.500
+that all navigations in Next.js are wrapped into transitions
+
+133
+00:07:10.500 --> 00:07:12.720
+by the framework automatically.
+
+134
+00:07:12.720 --> 00:07:16.350
+So transitions are a big part of modern React
+
+135
+00:07:16.350 --> 00:07:19.560
+and so now we use them here for the very first time.
+
+136
+00:07:19.560 --> 00:07:22.080
+So Next.js, they are actually really useful
+
+137
+00:07:22.080 --> 00:07:24.393
+and have really practical effects.
+

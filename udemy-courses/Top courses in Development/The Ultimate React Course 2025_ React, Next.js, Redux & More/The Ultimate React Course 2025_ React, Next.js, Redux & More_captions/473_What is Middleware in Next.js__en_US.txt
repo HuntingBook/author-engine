@@ -1,0 +1,80 @@
+<v Jonas>So, one important feature of Next.js</v>
+that we're gonna need
+to implement authorization, is middleware.
+And so let's now learn what Next.js middleware is
+and how it works.
+Now, as usual, middleware is some sort of program
+that sits between two things.
+In the case of Next.js, a middleware is a function
+that sits between the incoming request and the response,
+or, in other words, Next.js middleware allows us
+to run some code based on the incoming request
+but before the response is completed.
+But let's go into a bit more detail,
+because it's actually not this simple.
+So, the way this works is that by default,
+middleware runs before every single route
+in our Next.js app.
+Now, we can use a so-called matcher to specify
+for which routes the middleware should run.
+But the important point is that middleware
+always runs after the request,
+but before the route the user is visiting
+is rendered and sent back.
+So, essentially, we can imagine a middleware
+as being a chunk of code
+that we paste into every single route,
+so into every page.js component.
+But, of course, instead of doing that,
+that chunk of code is in one central place
+that runs before every route,
+which is exactly the middleware.
+This way we can keep our components clean
+and leave that common logic in a central place,
+which needs to be one, and exactly one, middleware function.
+This function, called middleware,
+needs to be exported from middleware.js,
+or .ts, if you're using TypeScript,
+and this file needs to be in the root folder
+of the Next.js project,
+not the app folder, but really the root folder.
+Okay, but now the question is,
+why do we actually need this?
+Well, the main function of middleware,
+which powers many different use cases,
+is reading incoming cookies and headers,
+as well as setting cookies
+and headers on the response.
+This enables us to implement features
+such as authentication and authorization,
+server-side analytics, redirects based on geolocation,
+for example, for internationalization, A/B testing,
+and many more.
+Now, there is actually one exception to the idea
+that middleware runs before a route is rendered.
+And so let's not talk about the fact
+that the middleware function
+always needs to produce a response,
+which can happen in two ways.
+The first and most common way to produce a response
+is indeed everything we just talked about,
+which is that the middleware function redirects
+or rewrites to some route in our app,
+or in other words,
+that the middleware runs before routes are rendered.
+Now, the second way to produce a response
+is to directly send a JSON response to the client.
+Now, we can still read and set cookies,
+and headers, of course,
+but in this case,
+the route won't ever be reached and rendered,
+so it's completely bypassed.
+This can be useful when all you want to do
+is to send some data as JSON, like an API,
+even though we already have route handlers for that
+as we learned previously.
+So most of the time we won't be using this,
+but I still wanted to mention this feature
+and this possibility of middleware.
+But, anyway, the best way to understand this is with code,
+and so, let's go back there.

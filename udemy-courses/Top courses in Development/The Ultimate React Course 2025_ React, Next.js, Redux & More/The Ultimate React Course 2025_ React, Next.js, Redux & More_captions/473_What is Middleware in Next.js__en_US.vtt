@@ -1,0 +1,322 @@
+WEBVTT
+
+1
+00:00:01.290 --> 00:00:04.710
+<v Jonas>So, one important feature of Next.js</v>
+
+2
+00:00:04.710 --> 00:00:05.640
+that we're gonna need
+
+3
+00:00:05.640 --> 00:00:09.390
+to implement authorization, is middleware.
+
+4
+00:00:09.390 --> 00:00:12.930
+And so let's now learn what Next.js middleware is
+
+5
+00:00:12.930 --> 00:00:14.643
+and how it works.
+
+6
+00:00:15.780 --> 00:00:19.920
+Now, as usual, middleware is some sort of program
+
+7
+00:00:19.920 --> 00:00:22.680
+that sits between two things.
+
+8
+00:00:22.680 --> 00:00:27.000
+In the case of Next.js, a middleware is a function
+
+9
+00:00:27.000 --> 00:00:32.000
+that sits between the incoming request and the response,
+
+10
+00:00:32.100 --> 00:00:35.610
+or, in other words, Next.js middleware allows us
+
+11
+00:00:35.610 --> 00:00:39.630
+to run some code based on the incoming request
+
+12
+00:00:39.630 --> 00:00:43.470
+but before the response is completed.
+
+13
+00:00:43.470 --> 00:00:45.870
+But let's go into a bit more detail,
+
+14
+00:00:45.870 --> 00:00:49.710
+because it's actually not this simple.
+
+15
+00:00:49.710 --> 00:00:53.160
+So, the way this works is that by default,
+
+16
+00:00:53.160 --> 00:00:56.400
+middleware runs before every single route
+
+17
+00:00:56.400 --> 00:00:58.860
+in our Next.js app.
+
+18
+00:00:58.860 --> 00:01:02.700
+Now, we can use a so-called matcher to specify
+
+19
+00:01:02.700 --> 00:01:05.760
+for which routes the middleware should run.
+
+20
+00:01:05.760 --> 00:01:08.310
+But the important point is that middleware
+
+21
+00:01:08.310 --> 00:01:10.800
+always runs after the request,
+
+22
+00:01:10.800 --> 00:01:13.860
+but before the route the user is visiting
+
+23
+00:01:13.860 --> 00:01:16.770
+is rendered and sent back.
+
+24
+00:01:16.770 --> 00:01:19.980
+So, essentially, we can imagine a middleware
+
+25
+00:01:19.980 --> 00:01:22.590
+as being a chunk of code
+
+26
+00:01:22.590 --> 00:01:25.530
+that we paste into every single route,
+
+27
+00:01:25.530 --> 00:01:29.250
+so into every page.js component.
+
+28
+00:01:29.250 --> 00:01:32.610
+But, of course, instead of doing that,
+
+29
+00:01:32.610 --> 00:01:36.030
+that chunk of code is in one central place
+
+30
+00:01:36.030 --> 00:01:38.310
+that runs before every route,
+
+31
+00:01:38.310 --> 00:01:41.310
+which is exactly the middleware.
+
+32
+00:01:41.310 --> 00:01:44.010
+This way we can keep our components clean
+
+33
+00:01:44.010 --> 00:01:47.730
+and leave that common logic in a central place,
+
+34
+00:01:47.730 --> 00:01:52.730
+which needs to be one, and exactly one, middleware function.
+
+35
+00:01:53.070 --> 00:01:54.840
+This function, called middleware,
+
+36
+00:01:54.840 --> 00:01:58.320
+needs to be exported from middleware.js,
+
+37
+00:01:58.320 --> 00:02:01.560
+or .ts, if you're using TypeScript,
+
+38
+00:02:01.560 --> 00:02:04.860
+and this file needs to be in the root folder
+
+39
+00:02:04.860 --> 00:02:07.110
+of the Next.js project,
+
+40
+00:02:07.110 --> 00:02:11.340
+not the app folder, but really the root folder.
+
+41
+00:02:11.340 --> 00:02:14.400
+Okay, but now the question is,
+
+42
+00:02:14.400 --> 00:02:16.770
+why do we actually need this?
+
+43
+00:02:16.770 --> 00:02:19.320
+Well, the main function of middleware,
+
+44
+00:02:19.320 --> 00:02:21.990
+which powers many different use cases,
+
+45
+00:02:21.990 --> 00:02:25.410
+is reading incoming cookies and headers,
+
+46
+00:02:25.410 --> 00:02:27.210
+as well as setting cookies
+
+47
+00:02:27.210 --> 00:02:30.090
+and headers on the response.
+
+48
+00:02:30.090 --> 00:02:32.610
+This enables us to implement features
+
+49
+00:02:32.610 --> 00:02:36.120
+such as authentication and authorization,
+
+50
+00:02:36.120 --> 00:02:40.560
+server-side analytics, redirects based on geolocation,
+
+51
+00:02:40.560 --> 00:02:44.760
+for example, for internationalization, A/B testing,
+
+52
+00:02:44.760 --> 00:02:46.620
+and many more.
+
+53
+00:02:46.620 --> 00:02:50.310
+Now, there is actually one exception to the idea
+
+54
+00:02:50.310 --> 00:02:54.060
+that middleware runs before a route is rendered.
+
+55
+00:02:54.060 --> 00:02:56.070
+And so let's not talk about the fact
+
+56
+00:02:56.070 --> 00:02:57.780
+that the middleware function
+
+57
+00:02:57.780 --> 00:03:00.810
+always needs to produce a response,
+
+58
+00:03:00.810 --> 00:03:03.600
+which can happen in two ways.
+
+59
+00:03:03.600 --> 00:03:07.020
+The first and most common way to produce a response
+
+60
+00:03:07.020 --> 00:03:10.080
+is indeed everything we just talked about,
+
+61
+00:03:10.080 --> 00:03:13.140
+which is that the middleware function redirects
+
+62
+00:03:13.140 --> 00:03:16.950
+or rewrites to some route in our app,
+
+63
+00:03:16.950 --> 00:03:18.030
+or in other words,
+
+64
+00:03:18.030 --> 00:03:22.590
+that the middleware runs before routes are rendered.
+
+65
+00:03:22.590 --> 00:03:25.350
+Now, the second way to produce a response
+
+66
+00:03:25.350 --> 00:03:30.120
+is to directly send a JSON response to the client.
+
+67
+00:03:30.120 --> 00:03:32.730
+Now, we can still read and set cookies,
+
+68
+00:03:32.730 --> 00:03:34.170
+and headers, of course,
+
+69
+00:03:34.170 --> 00:03:35.490
+but in this case,
+
+70
+00:03:35.490 --> 00:03:38.700
+the route won't ever be reached and rendered,
+
+71
+00:03:38.700 --> 00:03:41.340
+so it's completely bypassed.
+
+72
+00:03:41.340 --> 00:03:44.070
+This can be useful when all you want to do
+
+73
+00:03:44.070 --> 00:03:48.060
+is to send some data as JSON, like an API,
+
+74
+00:03:48.060 --> 00:03:51.390
+even though we already have route handlers for that
+
+75
+00:03:51.390 --> 00:03:53.250
+as we learned previously.
+
+76
+00:03:53.250 --> 00:03:56.160
+So most of the time we won't be using this,
+
+77
+00:03:56.160 --> 00:03:58.890
+but I still wanted to mention this feature
+
+78
+00:03:58.890 --> 00:04:02.190
+and this possibility of middleware.
+
+79
+00:04:02.190 --> 00:04:06.810
+But, anyway, the best way to understand this is with code,
+
+80
+00:04:06.810 --> 00:04:08.913
+and so, let's go back there.
+

@@ -1,0 +1,1122 @@
+WEBVTT
+
+1
+00:00:01.140 --> 00:00:03.870
+<v Jonas>Let's now implement a new small feature</v>
+
+2
+00:00:03.870 --> 00:00:06.630
+which will require us to listen globally
+
+3
+00:00:06.630 --> 00:00:08.643
+to a keypress event.
+
+4
+00:00:10.230 --> 00:00:14.550
+So let's check out what that feature is in our demo.
+
+5
+00:00:14.550 --> 00:00:16.590
+And so basically it's very simple.
+
+6
+00:00:16.590 --> 00:00:19.830
+When we open up a movie here to see the details,
+
+7
+00:00:19.830 --> 00:00:23.400
+instead of clicking here on this button to go back,
+
+8
+00:00:23.400 --> 00:00:25.260
+we want to now implement a feature
+
+9
+00:00:25.260 --> 00:00:29.250
+that the user can also just click on the Escape key.
+
+10
+00:00:29.250 --> 00:00:30.390
+So you can't see that,
+
+11
+00:00:30.390 --> 00:00:32.460
+but I'm doing it now.
+
+12
+00:00:32.460 --> 00:00:33.540
+And so with this,
+
+13
+00:00:33.540 --> 00:00:36.510
+the movie detail was then closed.
+
+14
+00:00:36.510 --> 00:00:38.700
+And so again, for that,
+
+15
+00:00:38.700 --> 00:00:43.700
+we basically need to globally listen to that keypress event.
+
+16
+00:00:44.190 --> 00:00:46.380
+So let's get to work.
+
+17
+00:00:46.380 --> 00:00:48.630
+And the way in which we can react
+
+18
+00:00:48.630 --> 00:00:51.510
+to a keypress event in the entire app
+
+19
+00:00:51.510 --> 00:00:54.840
+is basically by simply attaching an event listener
+
+20
+00:00:54.840 --> 00:00:56.763
+to the entire document.
+
+21
+00:00:58.050 --> 00:01:02.010
+So let's do that here, right in the App component.
+
+22
+00:01:02.010 --> 00:01:05.160
+And so since this is clearly a side effect
+
+23
+00:01:05.160 --> 00:01:08.100
+because we will be directly touching the DOM,
+
+24
+00:01:08.100 --> 00:01:09.753
+we need another effect.
+
+25
+00:01:11.400 --> 00:01:16.400
+So just to show you that we are indeed in the App component.
+
+26
+00:01:16.770 --> 00:01:19.773
+And so let's create that effect right here.
+
+27
+00:01:21.030 --> 00:01:22.347
+So useEffect,
+
+28
+00:01:24.000 --> 00:01:26.130
+then our effect function,
+
+29
+00:01:26.130 --> 00:01:27.540
+and then as always,
+
+30
+00:01:27.540 --> 00:01:31.020
+we start by saying basically
+
+31
+00:01:31.020 --> 00:01:34.320
+that this effect should run on mount.
+
+32
+00:01:34.320 --> 00:01:35.970
+And so now all we need to do
+
+33
+00:01:35.970 --> 00:01:38.613
+is to write document.addEventListener,
+
+34
+00:01:40.920 --> 00:01:44.490
+which, remember, is simply a DOM function,
+
+35
+00:01:44.490 --> 00:01:48.660
+so we are really doing basically now some DOM manipulation.
+
+36
+00:01:48.660 --> 00:01:52.920
+And so we are stepping really outside of React here,
+
+37
+00:01:52.920 --> 00:01:55.200
+which is the reason why the React team
+
+38
+00:01:55.200 --> 00:01:59.370
+also calls the useEffect hook here an escape hatch.
+
+39
+00:01:59.370 --> 00:02:01.740
+So basically a way of escaping
+
+40
+00:02:01.740 --> 00:02:05.283
+having to write all the code using the React way.
+
+41
+00:02:06.955 --> 00:02:07.788
+Okay.
+
+42
+00:02:08.760 --> 00:02:13.043
+But anyway, here let's now listen for the keydown event,
+
+43
+00:02:14.880 --> 00:02:17.133
+and then as our callback function here,
+
+44
+00:02:18.420 --> 00:02:19.920
+we just pass in a function
+
+45
+00:02:19.920 --> 00:02:22.410
+which receives the event.
+
+46
+00:02:22.410 --> 00:02:27.240
+And now we can simply say if the event.code,
+
+47
+00:02:27.240 --> 00:02:30.183
+which is basically the code of the keypress,
+
+48
+00:02:31.440 --> 00:02:34.053
+so if that is equal Escape,
+
+49
+00:02:35.520 --> 00:02:40.520
+then we will want to call our handleCloseMovie function.
+
+50
+00:02:41.730 --> 00:02:44.310
+So we already have that functionality
+
+51
+00:02:44.310 --> 00:02:45.930
+and so all we have to do
+
+52
+00:02:45.930 --> 00:02:48.573
+is to call that function right here.
+
+53
+00:02:49.410 --> 00:02:52.890
+And let's also just, for some experiment,
+
+54
+00:02:52.890 --> 00:02:55.143
+log something to the console.
+
+55
+00:02:56.790 --> 00:02:58.263
+So just like this.
+
+56
+00:03:01.948 --> 00:03:03.540
+And let's reload here,
+
+57
+00:03:03.540 --> 00:03:07.470
+but let's first actually come back to our network
+
+58
+00:03:07.470 --> 00:03:09.273
+and disable any throttling.
+
+59
+00:03:10.290 --> 00:03:11.910
+So let's reload,
+
+60
+00:03:11.910 --> 00:03:13.920
+then let's open up a movie,
+
+61
+00:03:13.920 --> 00:03:17.313
+and then let's see what happens when I hit the Escape key.
+
+62
+00:03:18.180 --> 00:03:21.330
+And indeed, the movie here was closed
+
+63
+00:03:21.330 --> 00:03:25.620
+and we also got our closing logged to the console.
+
+64
+00:03:25.620 --> 00:03:27.930
+But watch what happens right now
+
+65
+00:03:27.930 --> 00:03:29.793
+as I hit the Escape key again.
+
+66
+00:03:30.990 --> 00:03:33.270
+So you see we get closing again,
+
+67
+00:03:33.270 --> 00:03:34.920
+and actually even twice.
+
+68
+00:03:34.920 --> 00:03:37.770
+But again, that's simply because in strict mode
+
+69
+00:03:37.770 --> 00:03:40.233
+these effects here are running twice.
+
+70
+00:03:41.700 --> 00:03:45.030
+So again, as I keep hitting the Escape key,
+
+71
+00:03:45.030 --> 00:03:46.980
+we see here by this log
+
+72
+00:03:46.980 --> 00:03:50.610
+that actually this callback function here,
+
+73
+00:03:50.610 --> 00:03:52.020
+so the event listener,
+
+74
+00:03:52.020 --> 00:03:55.650
+is still listening for the keydown event
+
+75
+00:03:55.650 --> 00:03:57.930
+and it will then execute this function
+
+76
+00:03:57.930 --> 00:04:00.420
+each time that the keypress happens,
+
+77
+00:04:00.420 --> 00:04:04.920
+which is, however, not really what we want in this situation
+
+78
+00:04:04.920 --> 00:04:08.403
+because we actually don't even have a movie opened here.
+
+79
+00:04:09.690 --> 00:04:12.510
+So basically what we want instead
+
+80
+00:04:12.510 --> 00:04:16.920
+is to only attach this event listener here to the document
+
+81
+00:04:16.920 --> 00:04:21.600
+whenever we actually have the movie details in our tree,
+
+82
+00:04:21.600 --> 00:04:25.233
+so whenever that component instance is actually mounted.
+
+83
+00:04:26.400 --> 00:04:28.230
+So that's easy enough,
+
+84
+00:04:28.230 --> 00:04:31.260
+we just cut the effect from here.
+
+85
+00:04:31.260 --> 00:04:32.610
+And so after all,
+
+86
+00:04:32.610 --> 00:04:36.273
+we want it in our MovieDetails component.
+
+87
+00:04:37.670 --> 00:04:38.550
+All right.
+
+88
+00:04:38.550 --> 00:04:40.560
+I just started to place it there
+
+89
+00:04:40.560 --> 00:04:43.833
+so that we could understand why we actually need it here.
+
+90
+00:04:45.330 --> 00:04:46.560
+And now here, of course,
+
+91
+00:04:46.560 --> 00:04:48.753
+this function is called onCloseMovie,
+
+92
+00:04:50.250 --> 00:04:52.320
+which, again, we had already passed
+
+93
+00:04:52.320 --> 00:04:54.453
+into this component right here.
+
+94
+00:04:55.350 --> 00:04:59.640
+Now, here you see that actually ESLint is complaining
+
+95
+00:04:59.640 --> 00:05:00.900
+and the reason for that
+
+96
+00:05:00.900 --> 00:05:04.170
+is that we must actually include this function here
+
+97
+00:05:04.170 --> 00:05:06.690
+also in our dependency array.
+
+98
+00:05:06.690 --> 00:05:09.150
+So that doesn't seem to make a lot of sense,
+
+99
+00:05:09.150 --> 00:05:11.703
+but we will later learn why that is.
+
+100
+00:05:12.600 --> 00:05:14.790
+So again, when React tells us
+
+101
+00:05:14.790 --> 00:05:17.580
+that we need to include something here in the array,
+
+102
+00:05:17.580 --> 00:05:19.713
+we actually must do that.
+
+103
+00:05:20.580 --> 00:05:23.580
+Otherwise, there might be some consequences
+
+104
+00:05:23.580 --> 00:05:25.530
+that we do not want.
+
+105
+00:05:25.530 --> 00:05:28.980
+And so, again, whenever you see some warning here
+
+106
+00:05:28.980 --> 00:05:31.950
+coming from ESLint about a missing dependency,
+
+107
+00:05:31.950 --> 00:05:34.260
+you must include that in the array.
+
+108
+00:05:34.260 --> 00:05:37.530
+So otherwise, React says that you are lying
+
+109
+00:05:37.530 --> 00:05:39.090
+about your dependencies
+
+110
+00:05:39.090 --> 00:05:41.283
+and that, of course, we don't want.
+
+111
+00:05:42.300 --> 00:05:43.133
+But anyway,
+
+112
+00:05:43.133 --> 00:05:45.720
+let's not try to hit the Escape key again
+
+113
+00:05:45.720 --> 00:05:50.250
+while the MovieDetails component is not mounted.
+
+114
+00:05:50.250 --> 00:05:53.820
+And so now we didn't get that console.log,
+
+115
+00:05:53.820 --> 00:05:56.700
+and so therefore, now this function is, of course,
+
+116
+00:05:56.700 --> 00:05:58.260
+not being executed.
+
+117
+00:05:58.260 --> 00:06:02.640
+But as I open up the movie and then I hit the key again,
+
+118
+00:06:02.640 --> 00:06:04.800
+then you see that we get the closing log,
+
+119
+00:06:04.800 --> 00:06:06.993
+and of course, the movie has closed.
+
+120
+00:06:08.250 --> 00:06:10.113
+Okay, let's do that again.
+
+121
+00:06:11.070 --> 00:06:14.250
+And notice how now we are getting even more
+
+122
+00:06:14.250 --> 00:06:15.873
+of these logs here.
+
+123
+00:06:16.711 --> 00:06:19.623
+And let's clean that and do that again,
+
+124
+00:06:20.640 --> 00:06:21.993
+and a few more times.
+
+125
+00:06:23.190 --> 00:06:26.430
+And so you see that we get dozens of these logs here
+
+126
+00:06:26.430 --> 00:06:27.660
+saying closing,
+
+127
+00:06:27.660 --> 00:06:30.123
+which don't really seem to make much sense.
+
+128
+00:06:31.290 --> 00:06:34.920
+So if we reload the page and then do that again,
+
+129
+00:06:34.920 --> 00:06:37.950
+then we are back to only having these two logs,
+
+130
+00:06:37.950 --> 00:06:42.333
+which again, come because the effect is executed twice.
+
+131
+00:06:43.200 --> 00:06:45.420
+But now if I close another movie,
+
+132
+00:06:45.420 --> 00:06:48.960
+then all of a sudden we get three logs.
+
+133
+00:06:48.960 --> 00:06:50.070
+And so it seems
+
+134
+00:06:50.070 --> 00:06:53.793
+like these are basically accumulating, right?
+
+135
+00:06:54.840 --> 00:06:58.140
+So the reason for that is that, actually,
+
+136
+00:06:58.140 --> 00:07:01.980
+each time that a new MovieDetails component mounts,
+
+137
+00:07:01.980 --> 00:07:05.700
+a new event listener is added to the document,
+
+138
+00:07:05.700 --> 00:07:08.010
+so basically always an additional one
+
+139
+00:07:08.010 --> 00:07:10.023
+to the ones that we already have.
+
+140
+00:07:11.100 --> 00:07:15.480
+So again, each time that this effect here is executed,
+
+141
+00:07:15.480 --> 00:07:19.620
+it'll basically add one more event listener to the document.
+
+142
+00:07:19.620 --> 00:07:23.700
+And so if we open up 10 movies and then close them all,
+
+143
+00:07:23.700 --> 00:07:26.760
+we will end up with 10 of the same event listeners
+
+144
+00:07:26.760 --> 00:07:28.770
+attached to the document,
+
+145
+00:07:28.770 --> 00:07:31.650
+which, of course, is not what we want.
+
+146
+00:07:31.650 --> 00:07:33.210
+And so what this means
+
+147
+00:07:33.210 --> 00:07:38.210
+is that here we also need to clean up our event listeners,
+
+148
+00:07:38.790 --> 00:07:42.370
+or in other words, we need to return a function here
+
+149
+00:07:46.620 --> 00:07:48.610
+which will call
+
+150
+00:07:49.920 --> 00:07:53.463
+or which will execute document.removeEventListener.
+
+151
+00:07:56.040 --> 00:07:56.873
+So basically,
+
+152
+00:07:56.873 --> 00:08:00.240
+as soon as the MovieDetails component unmounts,
+
+153
+00:08:00.240 --> 00:08:03.300
+the event listener will then, again, be removed
+
+154
+00:08:03.300 --> 00:08:05.220
+from the document,
+
+155
+00:08:05.220 --> 00:08:08.970
+and so then we will avoid having so many event listeners
+
+156
+00:08:08.970 --> 00:08:10.050
+in our DOM,
+
+157
+00:08:10.050 --> 00:08:14.250
+which might become a memory problem in a larger application
+
+158
+00:08:14.250 --> 00:08:18.540
+with hundreds or thousands of event listeners.
+
+159
+00:08:18.540 --> 00:08:20.880
+So again, in this small app, of course,
+
+160
+00:08:20.880 --> 00:08:22.350
+this wouldn't be a problem,
+
+161
+00:08:22.350 --> 00:08:24.810
+but this is just to teach you,
+
+162
+00:08:24.810 --> 00:08:28.353
+so to prepare you for the real life later.
+
+163
+00:08:29.370 --> 00:08:32.250
+Now here, the function that we pass in,
+
+164
+00:08:32.250 --> 00:08:34.140
+so the one that we want to remove,
+
+165
+00:08:34.140 --> 00:08:37.713
+must be exactly the same as here in the addEventListener.
+
+166
+00:08:39.001 --> 00:08:41.430
+And so we cannot simply copy and paste
+
+167
+00:08:41.430 --> 00:08:42.930
+this function right here.
+
+168
+00:08:42.930 --> 00:08:45.240
+So it must be, again, the same.
+
+169
+00:08:45.240 --> 00:08:46.720
+And so let's cut it from here
+
+170
+00:08:47.970 --> 00:08:51.180
+and create a brand-new function here.
+
+171
+00:08:51.180 --> 00:08:54.363
+Let's just give it a name of callback.
+
+172
+00:08:55.950 --> 00:09:00.813
+And then let's use that here and here.
+
+173
+00:09:02.010 --> 00:09:03.450
+Give it a save.
+
+174
+00:09:03.450 --> 00:09:05.043
+Let's reload here.
+
+175
+00:09:06.450 --> 00:09:07.590
+Okay.
+
+176
+00:09:07.590 --> 00:09:09.510
+I hit Escape.
+
+177
+00:09:09.510 --> 00:09:12.270
+And let's try it a couple more times.
+
+178
+00:09:12.270 --> 00:09:15.810
+And you see that now we only get one closing
+
+179
+00:09:15.810 --> 00:09:18.990
+each time that I hit the Escape key,
+
+180
+00:09:18.990 --> 00:09:20.190
+or in other words,
+
+181
+00:09:20.190 --> 00:09:24.780
+actually our event listener is only executed exactly once,
+
+182
+00:09:24.780 --> 00:09:28.593
+which was exactly the goal of our cleanup function here.
+
+183
+00:09:29.670 --> 00:09:30.750
+Great.
+
+184
+00:09:30.750 --> 00:09:33.510
+So this is how we handle keypress events
+
+185
+00:09:33.510 --> 00:09:35.730
+in a React application.
+
+186
+00:09:35.730 --> 00:09:40.020
+So again, we need to basically step out of the React way
+
+187
+00:09:40.020 --> 00:09:43.950
+and back into classical DOM stuff.
+
+188
+00:09:43.950 --> 00:09:47.010
+And so for that, we need an effect.
+
+189
+00:09:47.010 --> 00:09:48.840
+So we specify our effect,
+
+190
+00:09:48.840 --> 00:09:50.760
+we listen for the event,
+
+191
+00:09:50.760 --> 00:09:53.490
+and each time that the component unmounts,
+
+192
+00:09:53.490 --> 00:09:56.280
+or even each time that it re-renders,
+
+193
+00:09:56.280 --> 00:09:59.220
+we will then remove the old event listener
+
+194
+00:09:59.220 --> 00:10:00.603
+from the document.
+
+195
+00:10:01.650 --> 00:10:02.610
+All right.
+
+196
+00:10:02.610 --> 00:10:06.150
+And this is actually going to be the last lecture
+
+197
+00:10:06.150 --> 00:10:07.530
+of this section.
+
+198
+00:10:07.530 --> 00:10:10.680
+And so let's clean up the application here a little bit
+
+199
+00:10:10.680 --> 00:10:12.660
+before we leave this section,
+
+200
+00:10:12.660 --> 00:10:15.840
+even though we will actually keep working on it
+
+201
+00:10:15.840 --> 00:10:17.250
+in the next one,
+
+202
+00:10:17.250 --> 00:10:20.730
+but still, let's do some stuff here now,
+
+203
+00:10:20.730 --> 00:10:24.960
+which is to, for example, remove all of these redundant
+
+204
+00:10:24.960 --> 00:10:27.363
+and unnecessary console.logs.
+
+205
+00:10:28.620 --> 00:10:33.000
+We also have some other cleanup here like this.
+
+206
+00:10:33.000 --> 00:10:34.260
+So this one we don't need,
+
+207
+00:10:34.260 --> 00:10:36.510
+but maybe let's just comment this one out
+
+208
+00:10:36.510 --> 00:10:40.680
+because this was nice for the explanation of the closure,
+
+209
+00:10:40.680 --> 00:10:41.970
+remember?
+
+210
+00:10:41.970 --> 00:10:46.710
+And then, of course, also when we open up the app,
+
+211
+00:10:46.710 --> 00:10:49.770
+of course we don't want to display search results
+
+212
+00:10:49.770 --> 00:10:51.990
+for a predefined movie,
+
+213
+00:10:51.990 --> 00:10:55.443
+so in this case for the "Inception" movie.
+
+214
+00:10:57.090 --> 00:11:00.450
+So let's remove that from state
+
+215
+00:11:00.450 --> 00:11:03.663
+and simply start with no search term at all.
+
+216
+00:11:05.286 --> 00:11:06.420
+All right.
+
+217
+00:11:06.420 --> 00:11:10.720
+Then here we should probably not log these errors
+
+218
+00:11:12.810 --> 00:11:14.490
+here as console.error,
+
+219
+00:11:14.490 --> 00:11:16.410
+but as a console.log.
+
+220
+00:11:16.410 --> 00:11:19.650
+And also when the error is an abort error,
+
+221
+00:11:19.650 --> 00:11:22.020
+we don't even need to log anything
+
+222
+00:11:22.020 --> 00:11:23.940
+because, again, for us,
+
+223
+00:11:23.940 --> 00:11:27.060
+those are actually not really errors.
+
+224
+00:11:27.060 --> 00:11:30.840
+And finally, let's now search for a movie here.
+
+225
+00:11:30.840 --> 00:11:34.443
+So "Interstellar", for example.
+
+226
+00:11:36.210 --> 00:11:37.200
+All right.
+
+227
+00:11:37.200 --> 00:11:38.910
+So I selected the movie
+
+228
+00:11:38.910 --> 00:11:42.240
+and now let's say that I search for something else.
+
+229
+00:11:42.240 --> 00:11:43.680
+And so in this situation,
+
+230
+00:11:43.680 --> 00:11:45.300
+I think that it would be best
+
+231
+00:11:45.300 --> 00:11:48.030
+to close the current movie here.
+
+232
+00:11:48.030 --> 00:11:50.130
+So whenever there is a new search,
+
+233
+00:11:50.130 --> 00:11:52.530
+we simply want to close the movie.
+
+234
+00:11:52.530 --> 00:11:54.750
+And so that's pretty simple.
+
+235
+00:11:54.750 --> 00:11:57.660
+We just have to, before we fetch the movie,
+
+236
+00:11:57.660 --> 00:12:00.393
+simply call handleCloseMovie.
+
+237
+00:12:04.500 --> 00:12:05.643
+And so with this,
+
+238
+00:12:07.440 --> 00:12:08.283
+let's see.
+
+239
+00:12:09.630 --> 00:12:12.720
+So we open up this one and then let's search.
+
+240
+00:12:12.720 --> 00:12:15.663
+Let's see what actually turns up for Jonas.
+
+241
+00:12:16.530 --> 00:12:18.303
+Something about the Jonas Brothers.
+
+242
+00:12:19.680 --> 00:12:20.760
+Yeah, but anyway,
+
+243
+00:12:20.760 --> 00:12:23.760
+you saw that as I did a new search,
+
+244
+00:12:23.760 --> 00:12:27.210
+then the movie here actually disappeared,
+
+245
+00:12:27.210 --> 00:12:28.533
+and the same now again.
+
+246
+00:12:30.420 --> 00:12:31.410
+Okay.
+
+247
+00:12:31.410 --> 00:12:34.440
+Now, as we load the application right now,
+
+248
+00:12:34.440 --> 00:12:37.710
+so on the initial render of the entire app,
+
+249
+00:12:37.710 --> 00:12:42.300
+we notice that right now we are no longer fetching any data,
+
+250
+00:12:42.300 --> 00:12:43.133
+right?
+
+251
+00:12:43.133 --> 00:12:46.350
+So we are only fetching data as a result
+
+252
+00:12:46.350 --> 00:12:50.220
+of searching here for movies in the search bar,
+
+253
+00:12:50.220 --> 00:12:53.397
+so basically only as a response to this event.
+
+254
+00:12:53.397 --> 00:12:54.600
+And so therefore,
+
+255
+00:12:54.600 --> 00:12:57.180
+we could now actually transform
+
+256
+00:12:57.180 --> 00:12:59.400
+this useEffect that we have here
+
+257
+00:12:59.400 --> 00:13:02.370
+into a regular event handler function,
+
+258
+00:13:02.370 --> 00:13:05.730
+because remember, that is actually the preferred way
+
+259
+00:13:05.730 --> 00:13:08.310
+of handling events in React.
+
+260
+00:13:08.310 --> 00:13:12.720
+And again, this is actually now more of an event handler
+
+261
+00:13:12.720 --> 00:13:15.900
+than anything else, right?
+
+262
+00:13:15.900 --> 00:13:18.090
+So again, if you think about that,
+
+263
+00:13:18.090 --> 00:13:20.700
+then maybe you come to the same conclusion
+
+264
+00:13:20.700 --> 00:13:23.520
+that maybe this shouldn't be an effect anymore
+
+265
+00:13:23.520 --> 00:13:25.860
+and really an event handler function.
+
+266
+00:13:25.860 --> 00:13:26.693
+So if you want,
+
+267
+00:13:26.693 --> 00:13:28.860
+you can go ahead and convert that,
+
+268
+00:13:28.860 --> 00:13:31.380
+but it's also not really necessary
+
+269
+00:13:31.380 --> 00:13:35.160
+because the main point of this section here was to learn
+
+270
+00:13:35.160 --> 00:13:37.050
+about the useEffect hook.
+
+271
+00:13:37.050 --> 00:13:38.370
+And in many situations,
+
+272
+00:13:38.370 --> 00:13:42.540
+we do actually want to start fetching on mount.
+
+273
+00:13:42.540 --> 00:13:44.370
+And so in those situations,
+
+274
+00:13:44.370 --> 00:13:48.600
+this is still a perfectly valid way of doing that,
+
+275
+00:13:48.600 --> 00:13:51.453
+at least in small applications like this one.
+
+276
+00:13:52.470 --> 00:13:54.120
+But anyway, with this,
+
+277
+00:13:54.120 --> 00:13:56.100
+we wrap up the section,
+
+278
+00:13:56.100 --> 00:13:59.700
+and so now all there's left to do is, as always,
+
+279
+00:13:59.700 --> 00:14:01.500
+a nice coding challenge
+
+280
+00:14:01.500 --> 00:14:03.693
+so that you can practice on your own.
+

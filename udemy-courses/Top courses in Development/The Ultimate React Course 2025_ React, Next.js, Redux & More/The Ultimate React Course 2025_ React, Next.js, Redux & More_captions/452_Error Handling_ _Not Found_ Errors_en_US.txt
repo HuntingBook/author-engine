@@ -1,0 +1,98 @@
+<v Jonas>All right, welcome back.</v>
+And now let's talk about how we can handle not found errors
+and even actually manually creating them.
+So let's go.
+So in the previous video, I briefly mentioned
+that this error right here
+should be more of a no found error,
+but actually let's not start with this one,
+but with the more common not found error,
+which is if the user tries to go to some route,
+which we never even defined like this,
+so then Next.js will automatically give us this 404 error
+saying that the page could not be found.
+And once again, we do maybe not want this default error
+that's coming from Next.js, but our own one.
+So it looks more according to our own style.
+And so yet another convention for that
+is the not, well, that's not working,
+so not-found.js.
+All right, so here, as always, we need to export something.
+And I already have the code right here.
+Let's just grab that.
+Place that here.
+Here it should be a link.
+And then we just import that as always from next/link.
+And now, like magic, our own error will appear here.
+So this page could not be found, beautiful.
+So that's already way better than before.
+Then we just click there and can go back.
+Okay, but now back to that other error
+that we had previously.
+And first of all, let's of course get rid of that error
+that we have here we added manually.
+Nice, but now let's go back to this
+where we go to some cabin here,
+so basically to an ID that doesn't exist.
+And so this is where I said that this here
+is also more of a no found error,
+because really what's happening here
+is that this cabin with this ID doesn't exist.
+So then basically we also want to display
+that this page could not be found.
+So basically something similar to this one right here.
+So how could we do that?
+Well, in Next.js,
+the not found page can actually be shown in two ways.
+First, an automatic way, simply if the URL doesn't exist,
+so what I showed you a bit earlier.
+And second, we can also manually basically trigger this page
+by calling the notFound function.
+And so that's what we're going to do here in this case.
+So let's go to where we fetch the data.
+So right here getCabin.
+And so here, let's actually say that if there is an error,
+we don't want to do this,
+or maybe we can also log it to the console.
+But really what we want is to call manually
+that notFound function,
+actually with a lower case here.
+And then we need to import that from Next.js.
+So this is yet another API
+that is provided to us by Next.js.
+So, again, the notFound function we just call it here.
+And first we need to import that.
+import notFound from next and this time /navigation.
+Okay, give that a save.
+Let's reload here.
+And now we get an error that this is not a function.
+So I guess this is a named export then.
+Let's retry that, and beautiful.
+So now we get what we wanted.
+This page cannot be found.
+So I think that is a lot better error message here
+in this situation.
+Now, to take this one step further,
+we can create a more personalized error message here
+only for the cabins.
+So how do you think we're gonna do that?
+Well, as you might have guessed,
+we're just going to create another NotFound,
+but right here inside this cabinId folder.
+So basically a not found error
+that only works on this route.
+So just like we can do with all the other ones,
+so with the loading, with the layout and so on.
+So just pasting that here.
+And so here, let's say, "This cabin can not be found,"
+and then here back to all cabins
+and changing the href here to /cabins.
+And so that looks even better.
+All right, and with this,
+we actually finish kind of the first part of the section,
+which was about data fetching and data streaming.
+And so next up we're gonna enter
+the topic of data rendering,
+which is another pretty important thing in Next.js
+and in web development in general.
+And so I can't wait to see you there in the next video soon.

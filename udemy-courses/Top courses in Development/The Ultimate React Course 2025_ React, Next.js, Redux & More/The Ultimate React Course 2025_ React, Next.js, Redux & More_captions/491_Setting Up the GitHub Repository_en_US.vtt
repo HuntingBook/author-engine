@@ -1,0 +1,262 @@
+WEBVTT
+
+1
+00:00:01.530 --> 00:00:04.020
+<v Jonas>So the first step in setting up</v>
+
+2
+00:00:04.020 --> 00:00:07.950
+a Professional Continuous Deployment with Vercel
+
+3
+00:00:07.950 --> 00:00:12.603
+is to set up a GitHub Repository with our project files.
+
+4
+00:00:13.950 --> 00:00:16.890
+Now, way back when we set up this project
+
+5
+00:00:16.890 --> 00:00:20.370
+with Create-Next-App, remember how I told you
+
+6
+00:00:20.370 --> 00:00:24.330
+that Create-Next-App actually automatically creates
+
+7
+00:00:24.330 --> 00:00:27.330
+a Git Repository for your project.
+
+8
+00:00:27.330 --> 00:00:30.450
+And we can see this because first of all,
+
+9
+00:00:30.450 --> 00:00:33.690
+these files here, we get these markers
+
+10
+00:00:33.690 --> 00:00:36.810
+as a modified and untracked.
+
+11
+00:00:36.810 --> 00:00:38.040
+And also down here we can see
+
+12
+00:00:38.040 --> 00:00:39.590
+that we are in the main branch.
+
+13
+00:00:41.018 --> 00:00:44.930
+And yeah, so we are right now in a Git Repository.
+
+14
+00:00:47.130 --> 00:00:49.860
+And so let's now add all the files that we have here
+
+15
+00:00:49.860 --> 00:00:51.570
+and also commit them.
+
+16
+00:00:51.570 --> 00:00:54.120
+And if you don't know how Git works at all,
+
+17
+00:00:54.120 --> 00:00:57.150
+or if you don't even have it installed on your machine,
+
+18
+00:00:57.150 --> 00:01:01.050
+you can go back to the previous Deployment Section
+
+19
+00:01:01.050 --> 00:01:03.270
+that is in Part Four of the course,
+
+20
+00:01:03.270 --> 00:01:06.180
+and there we set all of this up from scratch.
+
+21
+00:01:06.180 --> 00:01:07.830
+But at this point, I will just assume
+
+22
+00:01:07.830 --> 00:01:11.580
+that you already know Git and GitHub as well.
+
+23
+00:01:11.580 --> 00:01:15.330
+So let's first of all add all the files,
+
+24
+00:01:15.330 --> 00:01:19.350
+so that's, git add, and then like this.
+
+25
+00:01:19.350 --> 00:01:22.020
+So they're now in the staging area.
+
+26
+00:01:22.020 --> 00:01:25.230
+And so now let's also commit them.
+
+27
+00:01:25.230 --> 00:01:30.150
+So git commit -M for the message.
+
+28
+00:01:30.150 --> 00:01:33.420
+And here I'm just gonna say, Initial Commit,
+
+29
+00:01:33.420 --> 00:01:36.330
+even though it's technically not the Initial Commit here,
+
+30
+00:01:36.330 --> 00:01:37.680
+but maybe for you it is.
+
+31
+00:01:37.680 --> 00:01:40.860
+But of course, you can also just call this something else.
+
+32
+00:01:40.860 --> 00:01:43.590
+But usually when you do the very first commit,
+
+33
+00:01:43.590 --> 00:01:45.490
+then you just call it, Initial Commit.
+
+34
+00:01:46.620 --> 00:01:49.170
+So that's not really that important.
+
+35
+00:01:49.170 --> 00:01:52.470
+What matters is that now all of our files are committed,
+
+36
+00:01:52.470 --> 00:01:55.380
+the staging area is empty.
+
+37
+00:01:55.380 --> 00:01:59.430
+And so now we also no longer see any markers here.
+
+38
+00:01:59.430 --> 00:02:02.070
+So we have no more modified files here.
+
+39
+00:02:02.070 --> 00:02:04.950
+So files that are not clean basically.
+
+40
+00:02:04.950 --> 00:02:09.480
+And so now let's create a new repository also on GitHub,
+
+41
+00:02:09.480 --> 00:02:11.280
+so that we can then push our code
+
+42
+00:02:11.280 --> 00:02:14.070
+from the local repository here to GitHub.
+
+43
+00:02:14.070 --> 00:02:17.610
+So then we can connect this GitHub Repository
+
+44
+00:02:17.610 --> 00:02:19.023
+to Vercel next.
+
+45
+00:02:20.310 --> 00:02:23.820
+So give this some valid name.
+
+46
+00:02:23.820 --> 00:02:28.410
+So I'm gonna call it, the-wild-oasis-website,
+
+47
+00:02:28.410 --> 00:02:33.240
+and then video, because video is what I'm doing right now.
+
+48
+00:02:33.240 --> 00:02:34.800
+Let's make it Private.
+
+49
+00:02:34.800 --> 00:02:36.120
+Then don't do any of these
+
+50
+00:02:36.120 --> 00:02:38.667
+because you already have a gitignore and the README
+
+51
+00:02:38.667 --> 00:02:40.500
+and all of that.
+
+52
+00:02:40.500 --> 00:02:44.160
+Otherwise, that's just gonna create some conflict.
+
+53
+00:02:44.160 --> 00:02:45.093
+And there we go.
+
+54
+00:02:46.380 --> 00:02:48.870
+So we already have an existing repository,
+
+55
+00:02:48.870 --> 00:02:52.800
+so let's just copy all of this stuff here.
+
+56
+00:02:52.800 --> 00:02:53.793
+Let's clean this.
+
+57
+00:02:55.050 --> 00:02:58.083
+And so basically this will add the remote branch,
+
+58
+00:02:59.490 --> 00:03:02.790
+and then it will push our code there.
+
+59
+00:03:02.790 --> 00:03:04.440
+Let's just hit Enter.
+
+60
+00:03:04.440 --> 00:03:06.660
+And so that will then do all the work.
+
+61
+00:03:06.660 --> 00:03:09.510
+It's gonna take some time because of all the images.
+
+62
+00:03:09.510 --> 00:03:11.703
+And now if we reload,
+
+63
+00:03:13.080 --> 00:03:14.133
+there is our code.
+
+64
+00:03:15.270 --> 00:03:17.550
+Beautiful, and so now with this in place,
+
+65
+00:03:17.550 --> 00:03:21.497
+we can move on and connect this repository to Vercel.
+

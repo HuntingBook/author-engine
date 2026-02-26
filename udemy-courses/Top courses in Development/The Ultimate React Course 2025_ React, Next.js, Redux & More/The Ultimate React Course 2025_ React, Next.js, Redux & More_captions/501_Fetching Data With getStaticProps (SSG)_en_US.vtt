@@ -1,0 +1,602 @@
+WEBVTT
+
+1
+00:00:01.440 --> 00:00:02.760
+<v Lecturer>Now let's learn</v>
+
+2
+00:00:02.760 --> 00:00:05.550
+how we can fetch data on the server
+
+3
+00:00:05.550 --> 00:00:07.920
+in the Next.js pages Router
+
+4
+00:00:07.920 --> 00:00:11.130
+using one of the two Next.js APIs
+
+5
+00:00:11.130 --> 00:00:13.860
+that are specific for data fetching.
+
+6
+00:00:13.860 --> 00:00:15.600
+And the one we're gonna learn now
+
+7
+00:00:15.600 --> 00:00:17.943
+is called getStaticProps.
+
+8
+00:00:19.440 --> 00:00:21.900
+So what we want to do in this lecture
+
+9
+00:00:21.900 --> 00:00:23.970
+is to fetch all the cabins
+
+10
+00:00:23.970 --> 00:00:26.850
+and then render them here on the cabins page
+
+11
+00:00:26.850 --> 00:00:30.450
+just like we did previously in the app Router.
+
+12
+00:00:30.450 --> 00:00:33.600
+Now in the app Router, we could very easily,
+
+13
+00:00:33.600 --> 00:00:37.560
+directly fetch the data right from the server component.
+
+14
+00:00:37.560 --> 00:00:40.680
+So we could just make this an async function
+
+15
+00:00:40.680 --> 00:00:42.420
+and then fetch right here.
+
+16
+00:00:42.420 --> 00:00:44.940
+But now data's of course not possible
+
+17
+00:00:44.940 --> 00:00:48.090
+because these are just regular React components.
+
+18
+00:00:48.090 --> 00:00:52.500
+And regular React components cannot be async functions
+
+19
+00:00:52.500 --> 00:00:56.130
+and cannot run data fetching right at the top level.
+
+20
+00:00:56.130 --> 00:00:57.690
+And even if they could,
+
+21
+00:00:57.690 --> 00:01:00.480
+then that data would be fetched on the client
+
+22
+00:01:00.480 --> 00:01:03.510
+and not on the server where we want it.
+
+23
+00:01:03.510 --> 00:01:05.550
+So again, just to recap
+
+24
+00:01:05.550 --> 00:01:09.480
+before we start building here, what we want to do is
+
+25
+00:01:09.480 --> 00:01:12.630
+to still being able to fetch data on the server
+
+26
+00:01:12.630 --> 00:01:15.510
+so that this page can then be server site rendered
+
+27
+00:01:15.510 --> 00:01:18.330
+and send SHTML to the browser.
+
+28
+00:01:18.330 --> 00:01:20.700
+So basically being pre-rendered instead
+
+29
+00:01:20.700 --> 00:01:23.730
+of being client side rendered in the browser,
+
+30
+00:01:23.730 --> 00:01:26.640
+like we do it in traditional React.
+
+31
+00:01:26.640 --> 00:01:30.630
+Now, since React had no way of doing that natively
+
+32
+00:01:30.630 --> 00:01:33.900
+before the React server components architecture,
+
+33
+00:01:33.900 --> 00:01:37.230
+Next.js had to come up with its own API.
+
+34
+00:01:37.230 --> 00:01:40.590
+So basically with its own functions that we could use
+
+35
+00:01:40.590 --> 00:01:43.290
+to fetch that data on the server.
+
+36
+00:01:43.290 --> 00:01:46.290
+And one of them, which is the one that we're gonna use now,
+
+37
+00:01:46.290 --> 00:01:48.884
+is called getStaticProps.
+
+38
+00:01:48.884 --> 00:01:51.153
+And so let me show you how to use it.
+
+39
+00:01:52.470 --> 00:01:55.420
+So the way this works is that we export
+
+40
+00:01:57.270 --> 00:02:01.980
+an async function that is called getStaticProps
+
+41
+00:02:07.680 --> 00:02:09.060
+just like this.
+
+42
+00:02:09.060 --> 00:02:13.200
+And so in here we can now write basically our server code.
+
+43
+00:02:13.200 --> 00:02:14.580
+So whatever we write
+
+44
+00:02:14.580 --> 00:02:17.550
+inside this getStaticProps will be executed
+
+45
+00:02:17.550 --> 00:02:19.470
+by Next.js on the server,
+
+46
+00:02:19.470 --> 00:02:22.620
+and then whatever we export from here will be passed into
+
+47
+00:02:22.620 --> 00:02:25.380
+the cabins and then we can use it there.
+
+48
+00:02:25.380 --> 00:02:27.453
+So that's what we're gonna do now.
+
+49
+00:02:28.320 --> 00:02:31.803
+So here we'll want to get our cabins.
+
+50
+00:02:33.780 --> 00:02:38.400
+And so just like before we do a weight get cabins,
+
+51
+00:02:38.400 --> 00:02:42.120
+which you should already have in your data service file
+
+52
+00:02:42.120 --> 00:02:44.883
+if you set up everything correctly in the beginning.
+
+53
+00:02:46.500 --> 00:02:50.580
+So now we have our data, but what do we do with it?
+
+54
+00:02:50.580 --> 00:02:55.580
+Well, we need to return it from here in this way.
+
+55
+00:02:56.130 --> 00:03:00.690
+So we return an object where we specify the props key,
+
+56
+00:03:00.690 --> 00:03:05.530
+and then here another object, and then we pass in the cabins
+
+57
+00:03:07.530 --> 00:03:10.110
+and then here comes the magic part.
+
+58
+00:03:10.110 --> 00:03:14.460
+So we then get these cabins data in here by receiving
+
+59
+00:03:14.460 --> 00:03:16.743
+that prop in this component.
+
+60
+00:03:18.660 --> 00:03:21.060
+So this needs to be here exactly the same name
+
+61
+00:03:21.060 --> 00:03:23.130
+as we specified here.
+
+62
+00:03:23.130 --> 00:03:26.850
+And so then let's lock this here to the console
+
+63
+00:03:26.850 --> 00:03:29.193
+just so we see if this is actually working.
+
+64
+00:03:32.070 --> 00:03:34.810
+So let's open up our dev tools
+
+65
+00:03:36.240 --> 00:03:37.620
+and then we need to rerun this
+
+66
+00:03:37.620 --> 00:03:39.900
+because it gets static props function will
+
+67
+00:03:39.900 --> 00:03:43.290
+of course called only on the server.
+
+68
+00:03:43.290 --> 00:03:47.103
+And so now here is our cabins data.
+
+69
+00:03:48.090 --> 00:03:49.143
+Beautiful.
+
+70
+00:03:50.070 --> 00:03:52.110
+So we have that data now.
+
+71
+00:03:52.110 --> 00:03:56.310
+And so let's move on here to our pages folder
+
+72
+00:03:56.310 --> 00:03:59.013
+and get the cabins page from here.
+
+73
+00:04:01.080 --> 00:04:04.110
+So let's grab this div,
+
+74
+00:04:04.110 --> 00:04:05.463
+just this div here,
+
+75
+00:04:08.520 --> 00:04:09.750
+place that here.
+
+76
+00:04:09.750 --> 00:04:12.960
+So we have that text that we also had previously,
+
+77
+00:04:12.960 --> 00:04:17.370
+but now we also need the actual list of the cabins.
+
+78
+00:04:17.370 --> 00:04:20.880
+And for that we have a component
+
+79
+00:04:20.880 --> 00:04:22.830
+in our starter files as well,
+
+80
+00:04:22.830 --> 00:04:25.680
+which is this cabin list right here,
+
+81
+00:04:25.680 --> 00:04:29.463
+which of course simply takes the cabins in.
+
+82
+00:04:32.310 --> 00:04:34.170
+So cabin list.
+
+83
+00:04:34.170 --> 00:04:37.023
+And then as a prop called cabins,
+
+84
+00:04:37.890 --> 00:04:41.700
+we passed in the cabins that we just fetched on the server.
+
+85
+00:04:41.700 --> 00:04:44.190
+And now here we get an error.
+
+86
+00:04:44.190 --> 00:04:46.350
+I think I did the same mistake
+
+87
+00:04:46.350 --> 00:04:50.520
+that I did earlier when I specified the Next.js config
+
+88
+00:04:50.520 --> 00:04:52.770
+options for the images.
+
+89
+00:04:52.770 --> 00:04:53.850
+So here the host name needs
+
+90
+00:04:53.850 --> 00:04:56.820
+to be just this without the HTTPS.
+
+91
+00:04:56.820 --> 00:05:01.413
+So let's just to make sure, copy this, place that here,
+
+92
+00:05:05.400 --> 00:05:07.773
+and reload once again.
+
+93
+00:05:09.030 --> 00:05:12.450
+And so now these images should get optimized.
+
+94
+00:05:12.450 --> 00:05:14.827
+And there we have our beautiful page now.
+
+95
+00:05:18.090 --> 00:05:21.183
+All right, so let's quickly recap what happened here.
+
+96
+00:05:22.050 --> 00:05:25.950
+So we needed a way of fetching data on the server
+
+97
+00:05:25.950 --> 00:05:27.750
+so that this entire page here,
+
+98
+00:05:27.750 --> 00:05:30.930
+so that it could be pre-rendered on the server
+
+99
+00:05:30.930 --> 00:05:33.690
+before it was sent to the browser.
+
+100
+00:05:33.690 --> 00:05:36.648
+And since React itself doesn't have a native way
+
+101
+00:05:36.648 --> 00:05:38.010
+of doing so,
+
+102
+00:05:38.010 --> 00:05:41.610
+so of fetching data right on the server,
+
+103
+00:05:41.610 --> 00:05:45.150
+we need to use the getStaticProps function
+
+104
+00:05:45.150 --> 00:05:47.220
+that Next.js provides to us.
+
+105
+00:05:47.220 --> 00:05:49.620
+So this function will only run on the server
+
+106
+00:05:49.620 --> 00:05:51.510
+while the page is rendering.
+
+107
+00:05:51.510 --> 00:05:54.840
+And so it's here where we then fetch the data
+
+108
+00:05:54.840 --> 00:05:59.250
+and pass it as perhaps to the Kevin's component.
+
+109
+00:05:59.250 --> 00:06:01.710
+Now maybe you're wondering why this function
+
+110
+00:06:01.710 --> 00:06:04.860
+is called Static Props.
+
+111
+00:06:04.860 --> 00:06:07.080
+So what's the reason for that?
+
+112
+00:06:07.080 --> 00:06:08.910
+Well, in order to understand that,
+
+113
+00:06:08.910 --> 00:06:11.940
+we need to first understand one fundamental fact
+
+114
+00:06:11.940 --> 00:06:13.920
+about the pages Router.
+
+115
+00:06:13.920 --> 00:06:18.420
+So in the pages Router, the rendering strategy is determined
+
+116
+00:06:18.420 --> 00:06:21.270
+by the way in which we fetch data,
+
+117
+00:06:21.270 --> 00:06:24.660
+or in other words, Next.js will decide whether
+
+118
+00:06:24.660 --> 00:06:27.990
+to render a page statically or dynamically.
+
+119
+00:06:27.990 --> 00:06:31.500
+Depends whether we use getStaticProps
+
+120
+00:06:31.500 --> 00:06:34.560
+or if we use getServerSideProps.
+
+121
+00:06:34.560 --> 00:06:38.100
+So basically by using one of these two functions,
+
+122
+00:06:38.100 --> 00:06:40.380
+so again, getStaticProps
+
+123
+00:06:40.380 --> 00:06:42.630
+or getServerSideProps,
+
+124
+00:06:42.630 --> 00:06:46.920
+we developers can manually determine whether a route should
+
+125
+00:06:46.920 --> 00:06:49.590
+be static or dynamic.
+
+126
+00:06:49.590 --> 00:06:53.340
+So in this case, since we're using the getStaticProps,
+
+127
+00:06:53.340 --> 00:06:58.107
+this will then become statically generated,
+
+128
+00:06:59.760 --> 00:07:04.590
+which remember we can also call static site generation.
+
+129
+00:07:04.590 --> 00:07:08.970
+So in the pages Router, we're actually a lot more explicit
+
+130
+00:07:08.970 --> 00:07:12.540
+how we want to generate a certain page if we want it
+
+131
+00:07:12.540 --> 00:07:15.690
+to be generated dynamically or statically,
+
+132
+00:07:15.690 --> 00:07:19.350
+because again, we can now manually control that.
+
+133
+00:07:19.350 --> 00:07:21.600
+So there's no magic behind the scenes
+
+134
+00:07:21.600 --> 00:07:25.020
+where Next.js automatically decides about that.
+
+135
+00:07:25.020 --> 00:07:28.200
+So here it's really a lot more straightforward.
+
+136
+00:07:28.200 --> 00:07:31.620
+We simply, as developers take the decision whether a page
+
+137
+00:07:31.620 --> 00:07:33.600
+should be static or dynamic,
+
+138
+00:07:33.600 --> 00:07:36.930
+and then depending on that we use getStaticProps
+
+139
+00:07:36.930 --> 00:07:39.123
+or getServerSideProps.
+
+140
+00:07:40.108 --> 00:07:43.350
+Now, okay, so this is I think the fundamental
+
+141
+00:07:43.350 --> 00:07:45.180
+and most important thing that you need
+
+142
+00:07:45.180 --> 00:07:48.420
+to understand about the Next.js pages Router.
+
+143
+00:07:48.420 --> 00:07:51.540
+Everything else is pretty simple and straightforward,
+
+144
+00:07:51.540 --> 00:07:53.490
+but these two functions here,
+
+145
+00:07:53.490 --> 00:07:56.280
+they are the core of what you need to know
+
+146
+00:07:56.280 --> 00:07:59.580
+if you ever need to work with the pages Router.
+
+147
+00:07:59.580 --> 00:08:01.980
+And in order to understand this a little bit better,
+
+148
+00:08:01.980 --> 00:08:04.650
+let's know, in the next lecture also work
+
+149
+00:08:04.650 --> 00:08:06.387
+with getServerSideProps.
+
+150
+00:08:06.387 --> 00:08:09.393
+And so then we can see the difference between these two.
+

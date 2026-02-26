@@ -1,0 +1,195 @@
+<v Instructor>So let's now finally build</v>
+the individual cabin pages.
+And in order to be able to do that,
+we need to learn about something called
+dynamic route segments.
+So basically, whenever we click on one of these links here,
+it should take us to the individual cabin page.
+And so the URL that we built
+for that, is like this.
+So cabins slash and then the ID of the cabin.
+So 91 here, but if we click on this one,
+then we have 89, or this one here, for example, 90.
+So how can we do this?
+Because first of all,
+of course we do not know these IDs here in advance.
+And even if we knew, if we had like 20 IDs,
+then we are not going to create like 20 folders
+in here as a child route of cabins, right?
+That wouldn't make any sense.
+So we are in a situation where we don't know
+this segment here of the URL in advance.
+And so this is when we need to use dynamic route segments.
+And it's called dynamic because really this value here
+can be anything.
+It is not predetermined.
+Instead, this dynamic part here
+of the route is gonna be filled at request time,
+or it can also be pre-rendered.
+But that's for later.
+All right, so let me now show you
+how we can implement a dynamic segment.
+So first of all, it is of course a child segment,
+so a child route of cabins.
+And so it needs to be once again a folder inside cabins.
+So the way we do this is that we use square brackets.
+And then here, we will use the name
+that we want to give this part of the URL.
+So this here is the ID of the cabin.
+And so let's call this the cabin ID.
+Then close the square brackets.
+And well, I think I created
+a file-der, (chuckles) file accidentally.
+Not a folder, also not a file-der.
+Now, okay, so now we have this folder right here,
+which is a new route.
+And then as always, in there we need a Page.js.
+Which doesn't export anything.
+So we should get like an error here.
+Or well, still that 404.
+And so let's now grab the code here from cabin page.
+So just this one here.
+So here we actually have some placeholder data
+because otherwise we would get some errors.
+So let's actually grab everything here
+and then paste that here.
+So let's see what we have.
+We have a few icons.
+And then basically, we include
+a bunch of different variables here,
+which we're grabbing from this cabin object.
+Which is for now this placeholder.
+So in the beginning, this will be exactly the same page
+for all of them, but of course what we're gonna do then
+is to load in this data dynamically.
+So let's just save this, and here we go.
+Now we don't have the correct styling here yet.
+Once again, but let's worry about that later.
+Okay, so what matters now is that we can click
+on any of these links,
+and then we will get taken to this page.
+But as I was saying, of course, we do not want to use
+this placeholder data,
+but instead, fetch the actual cabin data.
+So for that, we again have a pre-written function here
+in data service.
+And so here, what we want is this
+get cabin function right here.
+Now of course, this will need the cabin ID of the cabin
+that we want to fetch, right?
+And so, we need the way of actually getting that ID.
+So let's actually start with that first.
+So the way this works is that any page,
+or even a layout for that matter,
+that is associated with a dynamic route segment,
+which is clearly the case in this page,
+gets access to a params argument.
+Or actually, a params prop.
+So we need to structure this as if it was a prop.
+And so, here we get this params.
+Well, let's log this to the console.
+Params like this.
+I'm not sure what's happening here,
+but this is from way back apparently.
+Let's go all the way down here.
+And immediately we get here,
+this params logged to the console.
+And so, what we see is that here we get this cabin ID,
+which is exactly the name that we gave to this folder.
+So name that we gave to this dynamic route segment.
+So here it was called just ID for example, or CID.
+Then that would be the name here in this object.
+All right, and so now it's very simple,
+we just need to use that to get
+the single cabin.
+So cabin, and so this now needs to become, again,
+an a-sync function.
+And then here we can just use 'await'
+in this nice server component.
+So hopefully, you're starting to get used to be able
+to use this nice syntax of a sync await
+in a regular React Component.
+Okay, and now here, again, we need to pass in D,
+ID, which we simply get from params dot cabin ID.
+No longer need this.
+And we can also get rid of this placeholder data,
+give it a safe.
+And now here we should get the cabin
+associated with the ID of 91.
+And there it is.
+Beautiful, so let's go back here.
+Let's click on four.
+And notice how we had that loading indicator there again.
+And if you look closely, so let's do that again,
+you will notice that it has also that text.
+And so that's exactly this loading indicator right here
+with the loading cabin data.
+Let's check that again.
+And there it is, right?
+And so, as I mentioned before, the reason for that
+is that this Loading.js file will apply
+to the current route segment.
+So that's cabin plus all of the child segments.
+So all the child routes as well.
+As long as they do not have their own Loading.js.
+So of course if we wanted, we could create
+yet another one in here.
+And so then that's the one that would be applied.
+But in this case, it actually makes sense to have this one.
+So, which says loading cabin data,
+because that's actually quite correct here.
+Now just one more thing, if we go again to one of the pages
+that we already went to,
+maybe we didn't go to this one.
+So let's go to cabin five again.
+Well, actually I thought
+that we would see some caching going on here,
+but I guess since we're in development mode,
+that doesn't really work.
+But that also doesn't really matter here right now.
+We're gonna talk more about caching later on.
+For now, let's just fix this image right here,
+using again, the built-in image component
+that for some reason, Next.js or VS code here
+doesn't automatically import for us.
+And so yeah, now we will get exactly the same problem
+as before where we do need to specify
+the height, or we can just use fill.
+And if we use fill, then remember
+that we need to do that whole technique
+with object cover.
+So that's why we already have here
+this parent dev with the relative class.
+So since we had already done this multiple times,
+here, we don't need to do the whole thing again and again.
+Okay, so that looks really nice,
+really cool design, I think.
+And yeah, I hope you feel the same.
+So if you ever add this to your portfolio,
+maybe then I'm sure this will look really,
+really great there.
+So just check if it works for all of them.
+Yeah, beautiful.
+And so that's actually all we had to learn in this lecture.
+So just as a quick recap,
+basically each of these pages here has its own ID.
+And so this part here is unknown at runtime.
+And so therefore we need to use a dynamic segment,
+which works for every possible case.
+And so that's why we use
+the square brackets convention here.
+And then this name that we give the folder here.
+So that's the name of the dynamic route, cabin ID.
+Then in the page that's associated to that,
+that value is read from the URL here
+and placed into params dot cabin ID.
+And so that's how we can then fetch the data
+specific for this page.
+And we did something similar earlier
+when we used React Router.
+So when we did a client-rendered application as well.
+But there of course, it worked a little bit different.
+Because here it's all about conventions.
+And so here you need to learn that this is how it works.
+But I think it's pretty straightforward,
+and you're gonna need this all the time.

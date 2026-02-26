@@ -1,0 +1,718 @@
+WEBVTT
+
+1
+00:00:01.500 --> 00:00:05.490
+<v Jonas>so now that our website is completely static,</v>
+
+2
+00:00:05.490 --> 00:00:09.120
+let's actually export it as a static site
+
+3
+00:00:09.120 --> 00:00:12.810
+through a process called static site generation
+
+4
+00:00:12.810 --> 00:00:16.260
+so that we could then very, very easily deploy it
+
+5
+00:00:16.260 --> 00:00:20.550
+to any hosting provider that supports static sites,
+
+6
+00:00:20.550 --> 00:00:24.123
+which is basically every hosting provider out there,
+
+7
+00:00:25.650 --> 00:00:28.800
+so the way we do static site generation
+
+8
+00:00:28.800 --> 00:00:32.430
+is actually with the exact same command as before,
+
+9
+00:00:32.430 --> 00:00:36.570
+so we still do npm run build,
+
+10
+00:00:36.570 --> 00:00:39.270
+however, don't run that yet
+
+11
+00:00:39.270 --> 00:00:41.520
+because first we need to change something
+
+12
+00:00:41.520 --> 00:00:44.490
+in the next config file,
+
+13
+00:00:44.490 --> 00:00:47.080
+so here we now need to specify output
+
+14
+00:00:49.380 --> 00:00:51.633
+and set it to export,
+
+15
+00:00:52.650 --> 00:00:54.990
+so that's because basically by doing this,
+
+16
+00:00:54.990 --> 00:00:59.070
+our site will kind of get exported completely
+
+17
+00:00:59.070 --> 00:01:02.763
+as static assets that we can deploy anywhere.
+
+18
+00:01:04.080 --> 00:01:08.340
+All right, and this will then create a brand-new folder
+
+19
+00:01:08.340 --> 00:01:09.510
+even here,
+
+20
+00:01:09.510 --> 00:01:11.970
+which is called out,
+
+21
+00:01:11.970 --> 00:01:14.280
+and we could also change that, for example,
+
+22
+00:01:14.280 --> 00:01:17.820
+to a more common folder name like dist,
+
+23
+00:01:17.820 --> 00:01:19.893
+but out also works just fine,
+
+24
+00:01:20.850 --> 00:01:25.030
+so here, again, we see what we already had earlier
+
+25
+00:01:25.890 --> 00:01:30.780
+so that all the pages are indeed statically rendered.
+
+26
+00:01:30.780 --> 00:01:33.120
+Now, if you would attempt to do this
+
+27
+00:01:33.120 --> 00:01:36.360
+while you actually had some dynamic routes,
+
+28
+00:01:36.360 --> 00:01:38.790
+for example because you didn't use
+
+29
+00:01:38.790 --> 00:01:42.510
+generate static params whenever that's possible,
+
+30
+00:01:42.510 --> 00:01:44.610
+like here,
+
+31
+00:01:44.610 --> 00:01:46.920
+so here we used generate static params,
+
+32
+00:01:46.920 --> 00:01:48.630
+but if we didn't do this,
+
+33
+00:01:48.630 --> 00:01:52.080
+or maybe if we did use cookies
+
+34
+00:01:52.080 --> 00:01:55.080
+or really if there was any reason
+
+35
+00:01:55.080 --> 00:01:57.720
+that made any of the static routes
+
+36
+00:01:57.720 --> 00:02:00.150
+switch to dynamic rendering,
+
+37
+00:02:00.150 --> 00:02:02.340
+then we would get an error
+
+38
+00:02:02.340 --> 00:02:06.030
+while attempting to do this, all right?
+
+39
+00:02:06.030 --> 00:02:10.140
+But since, again, our entire site is already static,
+
+40
+00:02:10.140 --> 00:02:11.610
+we got no problem,
+
+41
+00:02:11.610 --> 00:02:15.330
+and so we then got this out folder.
+
+42
+00:02:15.330 --> 00:02:18.900
+Now, let's actually click here on Reveal in Finder
+
+43
+00:02:18.900 --> 00:02:21.960
+or maybe on Windows that's Reveal in Explorer,
+
+44
+00:02:21.960 --> 00:02:23.640
+but in any case, what I want to do
+
+45
+00:02:23.640 --> 00:02:26.190
+is to just navigate in the file system
+
+46
+00:02:26.190 --> 00:02:28.650
+to this folder right here,
+
+47
+00:02:28.650 --> 00:02:31.500
+so it is this folder that you would now take
+
+48
+00:02:31.500 --> 00:02:36.390
+and just deploy it to any hosting provider out there,
+
+49
+00:02:36.390 --> 00:02:39.780
+so usually deploying a Next.js application
+
+50
+00:02:39.780 --> 00:02:44.160
+is a bit complicated if you do not use Vercel,
+
+51
+00:02:44.160 --> 00:02:46.620
+which we're going to do by the end of the course,
+
+52
+00:02:46.620 --> 00:02:47.453
+by the way,
+
+53
+00:02:47.453 --> 00:02:50.640
+but for static deployment, like what we have here,
+
+54
+00:02:50.640 --> 00:02:51.840
+like, it's really easy.
+
+55
+00:02:51.840 --> 00:02:54.420
+You can place this on GitHub pages
+
+56
+00:02:54.420 --> 00:02:57.330
+or on Netlify, on render.com,
+
+57
+00:02:57.330 --> 00:03:01.110
+or really, all these other services out there.
+
+58
+00:03:01.110 --> 00:03:01.943
+All you have to do
+
+59
+00:03:01.943 --> 00:03:06.150
+is to just basically drag and drop the folder on there,
+
+60
+00:03:06.150 --> 00:03:07.830
+and it would then work,
+
+61
+00:03:07.830 --> 00:03:11.160
+again, because there is no server side code
+
+62
+00:03:11.160 --> 00:03:12.270
+anywhere here now.
+
+63
+00:03:12.270 --> 00:03:14.433
+It's all static assets.
+
+64
+00:03:15.630 --> 00:03:19.710
+Now, we can actually not just run this index.html,
+
+65
+00:03:19.710 --> 00:03:23.670
+so if I just double-click this, then we get something,
+
+66
+00:03:23.670 --> 00:03:26.100
+but it doesn't really work,
+
+67
+00:03:26.100 --> 00:03:29.190
+so let me actually close this here,
+
+68
+00:03:29.190 --> 00:03:32.850
+and what I'm gonna do is to also open this here
+
+69
+00:03:32.850 --> 00:03:36.690
+as a separate VS Code window
+
+70
+00:03:36.690 --> 00:03:41.550
+because I have this Go Live extension here,
+
+71
+00:03:41.550 --> 00:03:42.963
+so let me show that to you,
+
+72
+00:03:44.460 --> 00:03:47.370
+so that's basically, yeah, this live server here,
+
+73
+00:03:47.370 --> 00:03:50.490
+so this is one of the most popular extensions out there,
+
+74
+00:03:50.490 --> 00:03:51.990
+so if you also have that,
+
+75
+00:03:51.990 --> 00:03:54.090
+then this will basically just create
+
+76
+00:03:54.090 --> 00:03:56.850
+a static server for you,
+
+77
+00:03:56.850 --> 00:03:59.430
+and so if you then click there in Go Live,
+
+78
+00:03:59.430 --> 00:04:01.743
+then here is our website,
+
+79
+00:04:03.960 --> 00:04:05.640
+so we can click around,
+
+80
+00:04:05.640 --> 00:04:09.330
+and all the pages are there except for the images,
+
+81
+00:04:09.330 --> 00:04:12.090
+but more about that in a second,
+
+82
+00:04:12.090 --> 00:04:15.180
+but what matters is that all the links still work,
+
+83
+00:04:15.180 --> 00:04:16.830
+and we actually still get
+
+84
+00:04:16.830 --> 00:04:19.320
+that single-page application feeling,
+
+85
+00:04:19.320 --> 00:04:23.790
+and so that's because Next.js actually ships some code
+
+86
+00:04:23.790 --> 00:04:26.970
+which makes all of this work here in the background,
+
+87
+00:04:26.970 --> 00:04:29.373
+and actually, in order for this to work,
+
+88
+00:04:30.540 --> 00:04:33.750
+notice how we have these text files here also
+
+89
+00:04:33.750 --> 00:04:35.910
+for each of the HTML files,
+
+90
+00:04:35.910 --> 00:04:38.520
+so if we open that one up,
+
+91
+00:04:38.520 --> 00:04:39.810
+then what we have
+
+92
+00:04:39.810 --> 00:04:44.160
+is actually a real React Server Components payload,
+
+93
+00:04:44.160 --> 00:04:46.230
+so an RSC payload,
+
+94
+00:04:46.230 --> 00:04:48.210
+so this is kind of the first time
+
+95
+00:04:48.210 --> 00:04:51.120
+we're looking at some real RSC payload,
+
+96
+00:04:51.120 --> 00:04:55.890
+so notice, though, here we have some link to a chunk,
+
+97
+00:04:55.890 --> 00:04:59.310
+so to a part of the bundle, here another one,
+
+98
+00:04:59.310 --> 00:05:02.310
+then here we have some actual content
+
+99
+00:05:02.310 --> 00:05:06.390
+in the form that looks very similar to a React element,
+
+100
+00:05:06.390 --> 00:05:08.620
+and yeah, so you can now really go ahead
+
+101
+00:05:10.757 --> 00:05:13.530
+and analyze this if you want it
+
+102
+00:05:13.530 --> 00:05:15.480
+and compare it maybe again
+
+103
+00:05:15.480 --> 00:05:16.920
+to what we learned in the lecture
+
+104
+00:05:16.920 --> 00:05:19.530
+about how React Server Components work,
+
+105
+00:05:19.530 --> 00:05:22.260
+but this is just what's necessary
+
+106
+00:05:22.260 --> 00:05:26.160
+for Next.js to implement the client side navigation,
+
+107
+00:05:26.160 --> 00:05:27.900
+so that makes it feel
+
+108
+00:05:27.900 --> 00:05:31.500
+like we are still on a single-page application,
+
+109
+00:05:31.500 --> 00:05:36.180
+so all that code here is in this _next folder,
+
+110
+00:05:36.180 --> 00:05:37.440
+so you can just check that out.
+
+111
+00:05:37.440 --> 00:05:41.013
+Here is some of the JavaScript.
+
+112
+00:05:41.910 --> 00:05:44.910
+Yeah, if you have the time or if you feel curious,
+
+113
+00:05:44.910 --> 00:05:49.910
+you can check out all these files, even the CSS,
+
+114
+00:05:49.950 --> 00:05:54.780
+so everything that is provided to you by Next.js,
+
+115
+00:05:54.780 --> 00:05:57.330
+so all of this has been bundled up nicely
+
+116
+00:05:57.330 --> 00:05:59.490
+so that it just works,
+
+117
+00:05:59.490 --> 00:06:01.800
+but speaking of working,
+
+118
+00:06:01.800 --> 00:06:06.800
+what actually doesn't work are our images, unfortunately,
+
+119
+00:06:06.990 --> 00:06:08.580
+and to be more precise,
+
+120
+00:06:08.580 --> 00:06:10.260
+actually, what doesn't work
+
+121
+00:06:10.260 --> 00:06:12.480
+is all the images that we optimized
+
+122
+00:06:12.480 --> 00:06:14.580
+using the image component.
+
+123
+00:06:14.580 --> 00:06:18.240
+so Next.js's image component that we used earlier,
+
+124
+00:06:18.240 --> 00:06:19.410
+and the reason for that
+
+125
+00:06:19.410 --> 00:06:23.040
+is because these images that we optimized
+
+126
+00:06:23.040 --> 00:06:26.370
+were optimized behind the scenes by Vercel
+
+127
+00:06:26.370 --> 00:06:28.290
+on the Vercel server
+
+128
+00:06:28.290 --> 00:06:31.650
+using their own image optimization API,
+
+129
+00:06:31.650 --> 00:06:34.560
+so that optimization basically happens
+
+130
+00:06:34.560 --> 00:06:36.840
+dynamically on a server,
+
+131
+00:06:36.840 --> 00:06:39.210
+which we now no longer have,
+
+132
+00:06:39.210 --> 00:06:42.150
+so therefore, we cannot use
+
+133
+00:06:42.150 --> 00:06:45.420
+this Vercel service anymore,
+
+134
+00:06:45.420 --> 00:06:48.210
+so we could fix this here in two ways.
+
+135
+00:06:48.210 --> 00:06:52.770
+First, we can choose to not optimize image at all,
+
+136
+00:06:52.770 --> 00:06:56.823
+and so then, in our code, we would just go back to,
+
+137
+00:06:58.290 --> 00:07:01.410
+well, to defining the images in the usual way,
+
+138
+00:07:01.410 --> 00:07:02.463
+so just like this,
+
+139
+00:07:04.050 --> 00:07:05.970
+so that would be one option,
+
+140
+00:07:05.970 --> 00:07:07.560
+but the other option would be
+
+141
+00:07:07.560 --> 00:07:10.620
+to create our own custom loader
+
+142
+00:07:10.620 --> 00:07:13.050
+that will then use a different service,
+
+143
+00:07:13.050 --> 00:07:15.510
+for example, Cloudinary,
+
+144
+00:07:15.510 --> 00:07:20.010
+so just Cloudinary,
+
+145
+00:07:20.010 --> 00:07:23.550
+so that's an image optimization service,
+
+146
+00:07:23.550 --> 00:07:24.780
+this one right here,
+
+147
+00:07:24.780 --> 00:07:26.940
+and so we could write a simple loader
+
+148
+00:07:26.940 --> 00:07:31.260
+which will then make our website work again
+
+149
+00:07:31.260 --> 00:07:33.030
+simply by optimizing the images
+
+150
+00:07:33.030 --> 00:07:36.600
+with this service or some other one.
+
+151
+00:07:36.600 --> 00:07:38.460
+Now, that's a bit complex,
+
+152
+00:07:38.460 --> 00:07:40.710
+but I will add a link to that
+
+153
+00:07:40.710 --> 00:07:44.250
+in the resources of this part 5,
+
+154
+00:07:44.250 --> 00:07:48.060
+so there's some lecture at the beginning of part 5,
+
+155
+00:07:48.060 --> 00:07:51.420
+and there I always place some important links,
+
+156
+00:07:51.420 --> 00:07:54.510
+and one of them is about this,
+
+157
+00:07:54.510 --> 00:07:57.450
+so you can also read about that in the documentation,
+
+158
+00:07:57.450 --> 00:07:58.950
+so if you just google
+
+159
+00:07:58.950 --> 00:08:03.780
+next.js static export,
+
+160
+00:08:03.780 --> 00:08:06.940
+then you will also learn
+
+161
+00:08:07.860 --> 00:08:09.843
+what needs to be in the App Router,
+
+162
+00:08:11.070 --> 00:08:13.890
+so then here you can also learn about that a bit better,
+
+163
+00:08:13.890 --> 00:08:16.833
+so of course, server components are supported,
+
+164
+00:08:18.450 --> 00:08:20.130
+and yeah, so here it talks
+
+165
+00:08:20.130 --> 00:08:23.370
+about using a different loader for images,
+
+166
+00:08:23.370 --> 00:08:25.653
+and with an example for Cloudinary.
+
+167
+00:08:27.840 --> 00:08:30.880
+Okay, but that is
+
+168
+00:08:32.010 --> 00:08:35.190
+all we wanted to do here for now,
+
+169
+00:08:35.190 --> 00:08:37.890
+so let's just close that.
+
+170
+00:08:37.890 --> 00:08:42.310
+Go back here, and then let's just
+
+171
+00:08:43.560 --> 00:08:46.470
+npm run dev again,
+
+172
+00:08:46.470 --> 00:08:50.130
+so we're done with this static site generation
+
+173
+00:08:50.130 --> 00:08:51.870
+with this deployment stuff
+
+174
+00:08:51.870 --> 00:08:56.670
+and also with analyzing our different types of rendering.
+
+175
+00:08:56.670 --> 00:08:57.960
+All we have to do next
+
+176
+00:08:57.960 --> 00:09:01.890
+is to quickly look at the hybrid rendering
+
+177
+00:09:01.890 --> 00:09:03.030
+that I mentioned earlier,
+
+178
+00:09:03.030 --> 00:09:05.820
+which is partial prerendering,
+
+179
+00:09:05.820 --> 00:09:09.153
+so let's quickly do that in the next video.
+

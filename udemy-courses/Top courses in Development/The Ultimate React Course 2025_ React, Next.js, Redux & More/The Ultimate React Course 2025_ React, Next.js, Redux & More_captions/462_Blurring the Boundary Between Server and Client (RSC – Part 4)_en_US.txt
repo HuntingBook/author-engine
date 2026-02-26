@@ -1,0 +1,280 @@
+<v Jonas>Welcome back.</v>
+So this section is all about possible interactions
+between the client
+and the server part of applications
+that follow the React server component's architecture.
+And so let's begin this section by taking a look
+at how this new architecture really blurs the lines
+between our traditional notions of server and client.
+And to start, let's just review
+what those traditional notions of server
+and client actually are.
+So in our traditional model, we have a server
+where our back-end runs, for example, a node JS API
+and a client where each user runs our front-end application,
+like for example, a React application.
+So in this slide,
+I really want to focus on the applications themselves,
+which is why in the diagrams we have back-end
+and front-end instead of server and client.
+But anyway, these back-end
+and front-end are very well separated in our minds
+and they usually also have different code bases
+and might even be hosted on different platforms.
+So there is a very clear boundary
+between the server and the client here.
+Now the communication
+between these two parties usually happens using an API
+that we implement on the back-end.
+And with that API, the front-end will be able
+to make get requests to fetch some data from the API
+usually in the format of JSON.
+Now as soon as that JSON data arrives from the back-end,
+the front-end completely takes over
+and the back-end is no longer involved in rendering the data
+and the UI at all.
+In most cases, the back-end is still needed though
+because usually APIs also allow the front-end app
+to perform mutations on the data.
+So to change the data in the back-end database
+by making post, put, delete
+or other types of requests.
+So again, all communication between back-
+and front-end happens through this API
+in the traditional model now, right?
+But now let's move on to how things work in Next.js
+with React server components and server actions,
+which is something we will learn about later.
+So in this RSC model that we've been using,
+a component tree might look something like this
+where the yellow components are server components
+and the blue ones client components.
+And that's what's so interesting about this
+is that we can imagine these types of components,
+SR applications, back-end
+and front-end spread all throughout the component tree.
+So there is no clear separation
+between the application's front-end
+and back-end like we have in a more traditional model.
+The lines between the front-end
+and back-end are completely blurred,
+and the boundaries between them are flexible and dynamic.
+For example, at the top of the tree, we are on the back-end
+with this server component.
+And then on the left,
+there's a child that's a client component.
+And so we're on the front-end now
+and then below that we are suddenly on the back-end again.
+So the pieces of server code
+and client code are kind of interweaved here,
+which is a pattern that has been called knitting.
+This interweaving,
+so this knitting is a powerful mechanism
+to compose the domains of server
+and client all into one true full-stack application
+living in just one code base and one React component tree.
+And this is the true beauty
+of the React server component's architecture
+that we've been using
+and that will explore even deeper in this section.
+So we've learned about the many advantages
+that the React server components paradigm brings
+to the table, but the fact that there is no clear boundary
+between back-end and front-end anymore
+is what makes this so special.
+Now, you might be thinking,
+isn't separation actually a good thing?
+Well, not always.
+So we used to think that a separation of concerns
+between HTML, CSS and JavaScript was very important,
+but then React came along with its component model
+and allowed us to write all three of them
+in just one single component, mixing everything together.
+And this was great
+and is now the dominant way
+of building any front-end apps in any framework.
+And I'm sure that the same thing will happen here
+with React server components.
+It'll take some time getting used
+to this mixing of server and client, but I'm absolutely sure
+that it will be beneficial in the end.
+Now, one immediate consequence of all this
+is that in many cases we no longer need to even build an API
+that acts as an intermediary between back-end and front-end.
+We can just easily switch
+between these domains at any point in the tree.
+And so we don't need an artificial API boundary
+to fetch and mutate data.
+So here's how these two operations work instead
+in the RSC model.
+So, as for fetching data, as we already know,
+we can simply get some data into a server component,
+for example, reading straight from a database
+and then render the data directly in the server component.
+Or as an alternative, if we need that data on the front-end,
+we can just send it
+to a client component in the form of props.
+Again, no need for an API here.
+And this of course works between any combination of server
+and client components.
+Now, about mutating data, we have never talked about how
+to do mutations in a Next.js application
+within the RSC model.
+So as part of React's full stack architecture vision,
+we have something called server actions that we can use
+to mutate data on the server directly
+from client components,
+but more about what server actions are a bit later.
+But, essentially using them replaces the post, put,
+and so on requests that we would typically make
+to the back-end API.
+Alright, now this isn't the most practical stuff,
+but I believe that it's highly important
+that you understand this fundamental difference
+between the traditional and the RSC paradigm.
+Now if you do want something more practical,
+we also have to talk about the difference
+between importing components and rendering them.
+So here we have the same component tree
+as in the previous slide,
+but now I gave them names from A to E,
+and one component is now a client component.
+And in this component tree, it's important to remember
+that a line means
+that the parent component renders the child component
+that it's connected to.
+Now to start, I want to draw your attention
+to this situation right here
+where a client component renders a server component.
+And this seems kind of counterintuitive
+and impossible, right?
+I mean, once we're on the client,
+there should be no going back to the server.
+Well, there's actually an important trick
+that allows us to do just this.
+So we can render a server component
+inside a client component if we pass the server component
+as a prop.
+And this can be the children prop or any other regular prop.
+But let's look at some code.
+So here, first we're using client component B,
+so we're creating an instance of B
+and pass into it an instance of server component D
+as the children prop.
+And this is where the magic lies.
+So this whole thing works because at the point
+in which the server component instance D is passed
+as a prop, it has already been imported
+and executed on the server.
+So for this scenario to be possible,
+component A needs to import not only B,
+but also component D.
+And this brings us to something we call the dependency tree.
+So this is a tree that shows modules being imported
+by other modules.
+And so here, the lines mean
+that the parent module imports the child module.
+Notice how this tree is actually different
+from the component tree
+because again, component A actually needs
+to import component B and D for this code to work.
+Otherwise without first importing component D,
+D could not be passed as a prop.
+Okay.
+Now before recapping what just happened here, it's important
+to understand that in the React server components model,
+it's actually in this dependency tree
+where the client server boundaries are established,
+not in a component tree, but really in this dependency tree.
+This means that client components
+cannot import server components,
+only other client components.
+So it's not possible
+to go back over the client server boundary
+and import server components from the client.
+Client components can, however, render server components
+as long as these have been passed as props
+as we just learned.
+And let's now recap why that is possible.
+So in our example, again,
+component A is importing both component B and D.
+This way, server component D can be executed right here
+in server component A before being passed to the client.
+So, into client component B.
+So we are in fact not going back to the server
+in order to render D.
+Again, because an instance
+of server component D has already been created on the server
+and only then it's passed to the client,
+therefore it appears below B in the component tree
+because it's clearly and effectively a child component.
+But in the dependency tree, it has been imported inside A.
+This way the client server boundary has not been crossed,
+which is the only thing that matters to React.
+And now just to finish this table,
+server components can of course import
+and render all components.
+And by the way, we already had this exact part
+of the table in the very first video
+about React server components.
+Back then, this probably didn't make any sense,
+but hopefully now it does make at least some sense.
+All right, but we're still not done with this slide
+because I want to show you another interesting thing here.
+So notice how here,
+component E is importing a client component C.
+However, if we look closely at the tree,
+we see that component C is also a server component.
+So how can that be?
+Is C a server component or a client component?
+Well, the quick answer is that it can be both.
+But let's try to understand this from the start.
+So a component is really just a definition,
+like a blueprint.
+We can use a component multiple times throughout our app,
+which will create a component instance each time
+that we use that component.
+Now in the RSC model,
+if a component doesn't have the used client directive
+at the top of the module,
+then by default it will become an instance
+of a server component as soon as it's used.
+And that's exactly what's happening here
+as component C is imported by server component A.
+So again, C has no use client directive,
+and therefore by default,
+this instance of the component is a server component.
+But what about the second time component C is used
+at the bottom of the tree?
+Well, first of all, we know that components B
+and E have the use client directive
+because they clearly create client server boundaries, right?
+So again, client component E has the use client directive.
+Now it's this client component
+that is importing component C here.
+So what's gonna happen now?
+Well, this time component C is used,
+a client component instance will be created.
+Again, because C is imported by a client component.
+And as we already know,
+children of client components will automatically
+become client components as well.
+And so that's how we end up
+with component C being a server component instance
+in one place and a client component instance
+in another place off the tree.
+And again, for this to make sense, it's very important
+to understand that components actually create instances
+when they are used
+and that therefore the type of component instance
+that will be created is not set in stone
+when we write the component code.
+If the component is imported
+and used by a client component,
+so inside the client server boundary,
+it'll end up creating an instance of a client component too.
+Otherwise an instance
+of a server component is created instead.
+So just like at the first usage of C at the top of the tree.
+All right, that's all I have for you in this lecture.
+And so let's go back to our project now.

@@ -1,0 +1,174 @@
+<v Jonas>Let's now quickly learn</v>
+how we can very easily add new routes and pages
+to any Next.js application.
+So in our app, let's say that we want to be able to go
+to /cabins /about and /account.
+So basically three routes that we want to set up here.
+Now, an earlier project,
+we used React Router in order to set up routes
+in or single page application.
+So that required a lot of boilerplate and set up code.
+But in Next.js, we don't need any of that.
+So remember how we learned that in the app router,
+all we need is to create some folders and some files
+in order to create pages and routes.
+And so let's do that right here in the app folder.
+Also notice how we earlier deleted layout.js,
+but now it is actually back.
+So that's what we have here in the console.
+So it says, did not have a root layout,
+so we created one for you,
+but we will learn later how layouts work.
+So let's just close that and take a look at it later.
+So now inside app, we just create a folder called cabins.
+Now, right.
+Now, this alone is not enough yet.
+So if we go to /cabins, that's not really gonna do anything.
+The reason for that is that inside this folder,
+we now need to create a JavaScript file,
+and that needs to be called by convention, page.js.
+So that error that we had earlier has gone away,
+but we have a different error, which simply says
+that we're not exporting any component here.
+So basically each page in Next.js
+is simply a React component
+that we export from a page.js file,
+which needs to be inside of some folder.
+So let's do that.
+Export, default, function.
+And here we can actually call it whatever we want.
+So we could call this cabins page,
+but by default I think it's kind of a convention
+that we always call them just page.
+And now this is again, just a component
+and actually a React server component,
+but more about that a bit later.
+But what this means is that
+whatever JavaScript that we write here
+will be server-side rendered.
+So let's write an H1 here.
+Let's just say this is the cabins page.
+All right.
+And so if we reload now, then beautiful,
+we are on our cabins page.
+And that's all we had to do to set up a new page.
+Now what if we wanted cabins and then slash test?
+Can you maybe guess how that would work?
+Because now that is gone again.
+Well, all we have to do is inside this folder,
+create another one.
+Test again, and then you guessed it
+in there, another page.js,
+and then export, default
+function, page.
+Let's return an H3 maybe.
+And there we go.
+So this is how we create longer URLs with multiple segments.
+So each folder is responsible
+for each of the segments in this URL.
+So we are here in the beginning at the root.
+So that's app.
+Then we want /cabins,
+for that we create the cabins folder,
+and then we want /test
+and for that we have the test folder.
+Okay, but this was just a demo, so let's delete this
+because we're not really interested in that.
+All right.
+And so let's actually create another one.
+Now we can do some more complex stuff with routes,
+but we're going to go into that a bit later,
+like dynamic routes
+where we can then like read a parameter from here,
+like an ID or something.
+But for now, we just want to set up some very simple routes.
+So we have the cabins route already.
+Next up, let's do,
+so let's do that again.
+So now we want the about route,
+and then we want
+an account route.
+Okay.
+Page.js
+And another page.js in here.
+So as you see, we are starting to have many page.js here,
+which can become quite confusing,
+but I will show you a nice small trick in a minute
+that can help us with this.
+So now I'm just going to copy
+and paste this here into all of them.
+So here we are in the accounts page.
+Let's give it some other name here or some other title.
+So your account.
+And here, this is about the wild oasis.
+And here in our homepage,
+so the page.js that is in the root folder,
+here let's say The Wild Oasis.
+Welcome to paradise.
+So let's check.
+Then we have account.
+And we should have the about page.
+Beautiful.
+Now, we don't have a way yet to link
+between these pages here
+so that we seamlessly move from one to the other,
+but let's leave that to another lecture.
+So now let me show you that trick that I was talking about.
+Where here we have all these page.js,
+which can become a little bit tricky to navigate.
+Now here we have actually the folder name,
+which I think is a default new setting from VS code.
+But we can make this even better
+with another brand new setting
+that was just released into VS code.
+And this is completely optional,
+so you don't need to do what going to do now,
+I just want to show you.
+So we have this new feature called custom labels.
+So here you need to enable this,
+and then here we can add a new item.
+So let's do like this,
+and then app, and then page.js.
+So basically we want to target all the page,js files
+that are inside any folder inside the app folder.
+This part maybe is not necessary.
+So then here we can write whatever we want.
+So I like to call it page.
+And then here we have access
+to these different basically variables.
+So here, then we need to use the DIR name
+because that's basically the name of the page, right?
+So here in the cabins page,
+the name of the actual page is cabins.
+So the name of the directory.
+So that's this one right here.
+And so now indeed here it says page cabins, page account,
+page about.
+So we could also just do like this.
+So you could really customize it
+in any way that you want it.
+And so then all the files called page.js
+would adopt this format right here.
+And with this, we have a lot easier time
+to actually identify what we are working on.
+All right, so I hope this will clear up any confusion
+that you might have
+about all these tabs that I have open.
+Okay, so let me actually close all of them.
+And so for this lecture, we are done.
+So we have learned how we can set up
+some very simple routes,
+how we can even have routes with multiple segments
+like the about or the cabins/test that we had before.
+And we know how we can use the convention of page.js.
+And there are other conventions like this,
+like we have a layout.js, a loading.js,
+we have error.js and some more.
+So these are all conventions
+that the Next.js team came up with
+and that we can use to build these different parts
+of a Next.js application.
+But more about those later in the course.
+For now, what we're gonna do
+is to learn how we can effectively navigate
+between these different routes.

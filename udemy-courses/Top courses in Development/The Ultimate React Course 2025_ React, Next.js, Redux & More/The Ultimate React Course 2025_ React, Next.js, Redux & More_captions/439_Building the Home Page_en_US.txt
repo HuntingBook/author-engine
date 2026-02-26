@@ -1,0 +1,175 @@
+<v Teacher>Let's keep going and now build our homepage.</v>
+So let's open deck one up.
+So again, that's the page.js in the root folder.
+So in the root app folder.
+And so right now all we have is this H one
+and this link right here.
+And so that's exactly what we see represented there.
+So as four pages, we have basically some starter code
+for all of them right here in this pages folder.
+So here what we want is the homepage.
+So I'm gonna open that one up,
+and then what I'll do is to just copy the entire JSX here.
+So let's close that and so we will replace all of this.
+And so we see that the H one is the same.
+We still have this button here basically,
+but now it will be styled.
+All right, so we have this H one again, the button,
+which is again, not a link yet, so let's fix that.
+Yeah, it's still imported from earlier.
+And so now if we click that, yeah, beautiful.
+We go to the cabins page.
+Okay, now the big task
+that we have in building this homepage is to style
+or to really format this image right here, again,
+using the built-in image component
+that we learned about in the previous lecture.
+So actually right away, next js warns us
+that we should not use this image tech here,
+but instead use the built-in image component.
+So again, to automatically optimize images,
+and here we can actually directly go
+to the documentation page here on next js.
+If you want to check out more about this image component,
+which you definitely should,
+so image here,
+and then let's import that as well, duplicating that,
+and then from image, but now we will get some errors
+because we didn't define the height and width property.
+However, we also do not want to do that.
+So we don't want to be required to specify the height
+and width because this should basically
+be a responsive image.
+So it should take up the entire width always of this screen
+and should then size accordingly.
+So if we don't want to specify those height and width,
+remember that instead of specifying the source like this,
+we need to statically import that image.
+So just like we did in the previous lecture with the logo,
+so import the bg from,
+and then here we go to public slash,
+let's see, it's called bg.png,
+then let's replace that here with bg.
+And so then that should look a bit better, alright?
+Still looks the same.
+And now here comes the magic to make this work.
+So instead of specifying a height and the width,
+we can also specify fill.
+So just fill without any value.
+And so then that looks like this.
+Nice, right?
+So it basically fills up the entire element.
+Oh, let's bring this back here actually,
+just to see what happens when we make this smaller.
+So this is still not ideal, some stuff to fix,
+but it already looks pretty nice.
+Alright, so what we need to fix is to use now CSS
+to make the object fit here to cover.
+So for that, again, we use of course,
+Tailwind and we use object cover.
+Well, not like this.
+Yeah.
+So as I said, if you don't use Tailwind,
+simply the property that you're going to need is this one.
+So object fit, set to cover.
+And so now that looks a lot nicer.
+Now, if we were using just CSS,
+and if we didn't have this image component here,
+then probably we would use this image here
+as a background image in CSS.
+However, since we want to use this image component here,
+we cannot do that.
+And so we use this fill right here.
+And then to preserve the dimensions of the image
+to the aspect ratio, we just make it object fit cover.
+So that's similar to the background image property
+of background size, set to cover as well.
+But again, that's going into CSS territory
+and that's not our main goal here.
+Now what I want to show you is that the image,
+the original one I think is like seven megabytes
+or something, but now see how it's down to 45 kilobytes.
+So that's a huge, huge difference.
+Like it's a world of difference for our users.
+Now, let's also adjust something else.
+So right now as we move, so basically
+as the viewport gets bigger and smaller,
+the image kind of shifts around here.
+So we don't want that.
+And instead we always, we want it to start from the top.
+So we can use here object top, which translates
+to object position, set to top.
+So then the image always stays at the same time
+at the same place, except the viewport gets really big,
+but then it starts scaling there from the top.
+Nice, let's keep going
+because can actually do some more stuff.
+So we can do placeholder,
+and here we can specify blur.
+And this only works with images
+that are statically imported.
+And so now as the image loads,
+we will see here this image blurred.
+So that's not really visible right now.
+Maybe it won't.
+So that happens very short.
+Maybe we can simulate it here with throttling and yeah,
+so see how the image is basically blurred
+and then at some point it loads
+and shows up in its original size and glory.
+Next, let's also specify the quality again.
+And since this is a background image,
+this doesn't need to be such high quality.
+So let's just give it 80 and that looks pretty much the same
+as before, now here in the console we have a warning.
+And so that's because here,
+we're using the fill attribute basically,
+but we don't have any parent element with a valid position.
+So let's go back to our layout and fix that.
+So let's basically make the whole body here
+and absolutely positioned element or a relative,
+actually that's better just position relative to the body.
+All right, let's see if that disappears.
+Well, not really maybe.
+Maybe we can just add that here.
+Yeah, but then the problem is that the image stays right,
+right here.
+So that's not what we want.
+And so that was the reason why we actually added
+it up there.
+So if we place that here,
+then it would basically be contained to all of this here
+below the navigation, which is again, also not what we want,
+and it would also not fix that.
+So just leave that here.
+Then it looks good.
+Now this is just a warning anyway,
+so let's just leave it there.
+Now, right now, if we make this bigger like this,
+and if we reload again,
+then we should probably get a different image here.
+And yeah,
+so then you see the image is actually 3000 by 2000 pixel,
+where before it was just a thousand pixels.
+And so that's again next js, optimizing the image on demand.
+So basically as the page is loaded, next js will figure out
+what the image should look like and what size it should be.
+So this is the size, and yeah,
+the file size is still very, very small.
+So this is really amazing how much bandwidth this saves
+and how easy the whole thing is.
+Alright, but now going back here can just reload.
+And so just to see again
+that now we are again at a much smaller image size
+and also size in terms of kilobytes alright beautiful,
+so I think this is a really beautiful homepage here.
+Now, in some situations it's not so easy
+to read the welcome here, but nevermind about that.
+So here we're just looking for a beautiful design.
+And so I think if you put this website on your portfolio,
+that will look quite stunning.
+So with this image here, generated by mid journey,
+by the way.
+So based on ai, you can do some pretty beautiful stuff.
+But anyway, that's it.
+Next up, let's build the cabins page and the about page.

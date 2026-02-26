@@ -1,0 +1,2010 @@
+WEBVTT
+
+1
+00:00:01.290 --> 00:00:02.400
+<v Jonas>Next up,</v>
+
+2
+00:00:02.400 --> 00:00:05.370
+we're moving on to the reservation section
+
+3
+00:00:05.370 --> 00:00:09.030
+that should be on each single cabin page.
+
+4
+00:00:09.030 --> 00:00:11.340
+Now, to implement this feature,
+
+5
+00:00:11.340 --> 00:00:14.430
+we need to fetch a few types of data,
+
+6
+00:00:14.430 --> 00:00:17.070
+but we can do so in multiple places
+
+7
+00:00:17.070 --> 00:00:18.570
+and multiple ways.
+
+8
+00:00:18.570 --> 00:00:22.290
+And so we need to decide between all of that.
+
+9
+00:00:22.290 --> 00:00:24.030
+So in this lecture,
+
+10
+00:00:24.030 --> 00:00:26.370
+I want to discuss the different strategies
+
+11
+00:00:26.370 --> 00:00:28.890
+that we can use when it comes to fetching
+
+12
+00:00:28.890 --> 00:00:32.520
+multiple pieces of data on a single page,
+
+13
+00:00:32.520 --> 00:00:34.530
+which is something very common
+
+14
+00:00:34.530 --> 00:00:37.470
+that you'll probably face in your own apps,
+
+15
+00:00:37.470 --> 00:00:40.200
+and which is vital to get right
+
+16
+00:00:40.200 --> 00:00:43.173
+in order to build a nice user experience.
+
+17
+00:00:44.550 --> 00:00:49.230
+So here is the code of our individual cabin page.
+
+18
+00:00:49.230 --> 00:00:50.670
+So this one right here.
+
+19
+00:00:50.670 --> 00:00:53.250
+And actually before we start
+
+20
+00:00:53.250 --> 00:00:56.656
+and go even further, there's something that I want to do,
+
+21
+00:00:56.656 --> 00:00:59.489
+which is right here in this title.
+
+22
+00:01:00.536 --> 00:01:04.203
+I want to add the name of the cabin as well.
+
+23
+00:01:06.120 --> 00:01:08.343
+So that's just cabin dot,
+
+24
+00:01:09.178 --> 00:01:12.183
+or actually not, it is just name.
+
+25
+00:01:14.820 --> 00:01:16.860
+Yeah, so that's a lot nicer
+
+26
+00:01:16.860 --> 00:01:21.660
+and makes it a bit more personalized for each page.
+
+27
+00:01:21.660 --> 00:01:23.760
+Alright, but now moving on
+
+28
+00:01:23.760 --> 00:01:26.850
+to the actual reservation section,
+
+29
+00:01:26.850 --> 00:01:30.630
+I already have built two components that we need for here.
+
+30
+00:01:30.630 --> 00:01:33.840
+So we're gonna have a date picker on the left side
+
+31
+00:01:33.840 --> 00:01:36.390
+where we can select a range of dates.
+
+32
+00:01:36.390 --> 00:01:39.180
+And on the right side there is gonna be a form
+
+33
+00:01:39.180 --> 00:01:44.160
+where the user can put in the name, the number of nights,
+
+34
+00:01:44.160 --> 00:01:46.950
+and some other details.
+
+35
+00:01:46.950 --> 00:01:48.300
+So let's start
+
+36
+00:01:48.300 --> 00:01:51.000
+by simply placing those components
+
+37
+00:01:51.000 --> 00:01:54.000
+right down here into a div.
+
+38
+00:01:54.000 --> 00:01:56.133
+So below this h2 here.
+
+39
+00:01:58.440 --> 00:01:59.970
+So just one div
+
+40
+00:01:59.970 --> 00:02:02.100
+and then let's get those two components
+
+41
+00:02:02.100 --> 00:02:04.053
+from the starter files.
+
+42
+00:02:04.950 --> 00:02:09.389
+So down here we have the DateSelector
+
+43
+00:02:09.389 --> 00:02:12.690
+and the ReservationForm.
+
+44
+00:02:12.690 --> 00:02:16.113
+So we're gonna grab these two, place them right here.
+
+45
+00:02:18.775 --> 00:02:22.537
+And so let's get the DateSelector first
+
+46
+00:02:26.940 --> 00:02:28.847
+and then the ReservationForm.
+
+47
+00:02:32.370 --> 00:02:36.900
+All right. And there immediately we get some error.
+
+48
+00:02:36.900 --> 00:02:38.730
+And the reason for that is that
+
+49
+00:02:38.730 --> 00:02:41.940
+this DateSelector here actually needs
+
+50
+00:02:41.940 --> 00:02:44.280
+the react-day-picker dependency.
+
+51
+00:02:44.280 --> 00:02:46.587
+So here we're using an external package,
+
+52
+00:02:46.587 --> 00:02:49.260
+and so let's install that here.
+
+53
+00:02:49.260 --> 00:02:52.990
+Npm install this
+
+54
+00:02:54.420 --> 00:02:55.803
+very nice package.
+
+55
+00:02:57.870 --> 00:03:01.650
+So let's reload here and now we get a problem.
+
+56
+00:03:01.650 --> 00:03:03.600
+So here it's not really explicit
+
+57
+00:03:03.600 --> 00:03:05.460
+why that problem is happening,
+
+58
+00:03:05.460 --> 00:03:09.900
+but the reason is that this should be a client component
+
+59
+00:03:09.900 --> 00:03:13.170
+because otherwise this create context that is necessary
+
+60
+00:03:13.170 --> 00:03:16.293
+for the day picker is not gonna work.
+
+61
+00:03:17.610 --> 00:03:22.443
+So let's add the use client directive here at the top.
+
+62
+00:03:23.550 --> 00:03:26.373
+Then let's hope it's gonna work this time.
+
+63
+00:03:27.810 --> 00:03:29.310
+And there we go.
+
+64
+00:03:29.310 --> 00:03:32.700
+So there's the date picker, can probably select some ranges.
+
+65
+00:03:32.700 --> 00:03:36.360
+Well, actually not yet, we haven't configured that yet.
+
+66
+00:03:36.360 --> 00:03:37.500
+And then here is the form.
+
+67
+00:03:37.500 --> 00:03:39.270
+Yeah, so just the number of guests
+
+68
+00:03:39.270 --> 00:03:40.830
+because here we're actually gonna get
+
+69
+00:03:40.830 --> 00:03:42.810
+the logged in user later.
+
+70
+00:03:42.810 --> 00:03:44.703
+And then here, just some other stuff.
+
+71
+00:03:46.200 --> 00:03:50.610
+Now we're missing here, some formatting, so,
+
+72
+00:03:50.610 --> 00:03:53.940
+so let's make this a grid with two columns.
+
+73
+00:03:53.940 --> 00:03:56.493
+So grid-cols-2.
+
+74
+00:03:58.200 --> 00:04:01.083
+And I also want to give this a nice border.
+
+75
+00:04:02.550 --> 00:04:05.440
+A border with the primary color
+
+76
+00:04:06.900 --> 00:04:10.170
+in the shade of 800.
+
+77
+00:04:10.170 --> 00:04:12.630
+And then also a minimum height.
+
+78
+00:04:12.630 --> 00:04:16.140
+And here I actually already had selected the value
+
+79
+00:04:16.140 --> 00:04:17.913
+of 400 pixels.
+
+80
+00:04:19.800 --> 00:04:22.080
+So this is how we do that manually
+
+81
+00:04:22.080 --> 00:04:25.850
+if we want to basically move out
+
+82
+00:04:25.850 --> 00:04:29.160
+of the Tailwind configured values.
+
+83
+00:04:29.160 --> 00:04:31.080
+And then it looks like here we need
+
+84
+00:04:31.080 --> 00:04:32.823
+some margin to the bottom.
+
+85
+00:04:34.800 --> 00:04:39.570
+So let's do that, mb, let's say 10.
+
+86
+00:04:39.570 --> 00:04:44.570
+And also since we're already here, let's add the text color
+
+87
+00:04:45.104 --> 00:04:47.493
+that all of our other headings also have.
+
+88
+00:04:48.420 --> 00:04:50.010
+And nice.
+
+89
+00:04:50.010 --> 00:04:52.020
+So this looks pretty nice here,
+
+90
+00:04:52.020 --> 00:04:54.660
+but of course nothing here is working yet,
+
+91
+00:04:54.660 --> 00:04:56.250
+so we don't have any data.
+
+92
+00:04:56.250 --> 00:04:59.610
+And so that's what we need to think about next.
+
+93
+00:04:59.610 --> 00:05:03.090
+So let's move into our DateSelector here.
+
+94
+00:05:03.090 --> 00:05:05.920
+And immediately we can see that
+
+95
+00:05:07.110 --> 00:05:09.270
+here we actually need from the settings
+
+96
+00:05:09.270 --> 00:05:12.870
+the minimum booking length and the max booking length.
+
+97
+00:05:12.870 --> 00:05:17.040
+So these are, remember from way back when we first built
+
+98
+00:05:17.040 --> 00:05:19.110
+the first part of this project,
+
+99
+00:05:19.110 --> 00:05:22.110
+we allowed the users to set some settings.
+
+100
+00:05:22.110 --> 00:05:24.690
+So two of those settings were the minimum
+
+101
+00:05:24.690 --> 00:05:26.610
+and the maximum booking length.
+
+102
+00:05:26.610 --> 00:05:30.240
+So here we're using those in the day picker.
+
+103
+00:05:30.240 --> 00:05:33.060
+So what this means is that we're gonna have
+
+104
+00:05:33.060 --> 00:05:37.230
+to fetch these settings from our Supabase API.
+
+105
+00:05:37.230 --> 00:05:39.270
+And then what we're also gonna need
+
+106
+00:05:39.270 --> 00:05:41.490
+is the already booked dates.
+
+107
+00:05:41.490 --> 00:05:43.560
+So that here in these calendars
+
+108
+00:05:43.560 --> 00:05:45.660
+we can basically block out the dates
+
+109
+00:05:45.660 --> 00:05:47.550
+that are already reserved
+
+110
+00:05:47.550 --> 00:05:48.930
+because it doesn't make sense
+
+111
+00:05:48.930 --> 00:05:51.690
+that the users can click here on dates
+
+112
+00:05:51.690 --> 00:05:55.800
+that aren't even available for this cabin anymore.
+
+113
+00:05:55.800 --> 00:05:57.450
+So these two pieces of data
+
+114
+00:05:57.450 --> 00:06:01.440
+are going to be needed right here in this component.
+
+115
+00:06:01.440 --> 00:06:02.910
+So keep those in mind.
+
+116
+00:06:02.910 --> 00:06:05.790
+And then here in the ReservationForm,
+
+117
+00:06:05.790 --> 00:06:08.010
+we also gonna need some stuff.
+
+118
+00:06:08.010 --> 00:06:10.860
+So for now, all we need is this maximum capacity,
+
+119
+00:06:10.860 --> 00:06:14.073
+which is going to come from the cabin itself.
+
+120
+00:06:16.260 --> 00:06:17.093
+Okay?
+
+121
+00:06:17.093 --> 00:06:19.890
+So basically in this one here, we need the settings
+
+122
+00:06:19.890 --> 00:06:21.300
+and the bookings.
+
+123
+00:06:21.300 --> 00:06:24.300
+And in here we need the cabin.
+
+124
+00:06:24.300 --> 00:06:27.180
+And that cabin is actually also needed here
+
+125
+00:06:27.180 --> 00:06:28.350
+in the DateSelector
+
+126
+00:06:28.350 --> 00:06:32.130
+because as you see here, we have some prices here.
+
+127
+00:06:32.130 --> 00:06:35.223
+So those prices are also gonna come from the cabin.
+
+128
+00:06:36.360 --> 00:06:39.690
+So this means that we need basically three pieces of data.
+
+129
+00:06:39.690 --> 00:06:41.710
+The current cabin that we already have
+
+130
+00:06:43.170 --> 00:06:46.110
+up here with getCabin,
+
+131
+00:06:46.110 --> 00:06:49.350
+then we need the bookings and the settings.
+
+132
+00:06:49.350 --> 00:06:50.500
+So
+
+133
+00:06:52.470 --> 00:06:54.150
+right here,
+
+134
+00:06:54.150 --> 00:06:55.353
+let's go all the way up.
+
+135
+00:06:57.180 --> 00:07:02.180
+So what we want here, yeah, getBookedDatesByCabinId.
+
+136
+00:07:02.490 --> 00:07:05.010
+So this is a nice function that I already created
+
+137
+00:07:05.010 --> 00:07:06.840
+where we pass in the cabinId
+
+138
+00:07:06.840 --> 00:07:09.210
+and that will then get all the dates
+
+139
+00:07:09.210 --> 00:07:11.040
+that have already been booked.
+
+140
+00:07:11.040 --> 00:07:14.070
+So it's gonna create this data structure right here,
+
+141
+00:07:14.070 --> 00:07:16.170
+so we don't have to worry about that.
+
+142
+00:07:16.170 --> 00:07:19.293
+And then the other one is this getSettings function.
+
+143
+00:07:20.430 --> 00:07:21.330
+All right?
+
+144
+00:07:21.330 --> 00:07:24.690
+So let's get this data here onto this page.
+
+145
+00:07:24.690 --> 00:07:27.810
+But first of all, why do we even fetch this data
+
+146
+00:07:27.810 --> 00:07:30.810
+in this page and not in these components?
+
+147
+00:07:30.810 --> 00:07:33.750
+Well, so not right here.
+
+148
+00:07:33.750 --> 00:07:34.920
+Well first of all,
+
+149
+00:07:34.920 --> 00:07:38.280
+the DateSelector is already a client component.
+
+150
+00:07:38.280 --> 00:07:41.880
+And this one here will also have to be a client component.
+
+151
+00:07:41.880 --> 00:07:43.650
+It is not yet one,
+
+152
+00:07:43.650 --> 00:07:46.650
+but it will become a client component in the future.
+
+153
+00:07:46.650 --> 00:07:49.860
+And so the idea is to not fetch the data
+
+154
+00:07:49.860 --> 00:07:51.240
+in the client components,
+
+155
+00:07:51.240 --> 00:07:54.360
+but on the server, and then pass it down as props.
+
+156
+00:07:54.360 --> 00:07:57.093
+So as we've discussed already many times before.
+
+157
+00:07:58.080 --> 00:08:01.053
+So let's then just fetch all this data.
+
+158
+00:08:03.000 --> 00:08:06.040
+So let's say settings
+
+159
+00:08:08.730 --> 00:08:10.420
+await getSettings
+
+160
+00:08:14.070 --> 00:08:18.360
+like this, and then also the booked dates.
+
+161
+00:08:18.360 --> 00:08:23.360
+So bookedDates equal await,
+
+162
+00:08:23.754 --> 00:08:26.280
+getBookedDatesByCabinId.
+
+163
+00:08:26.280 --> 00:08:29.070
+And so here, as we can imagine, we need to pass in again,
+
+164
+00:08:29.070 --> 00:08:32.523
+params.cabinID.
+
+165
+00:08:33.810 --> 00:08:37.290
+All right, so let's just see if this works.
+
+166
+00:08:37.290 --> 00:08:41.730
+And yeah, we don't get any error here, so that's nice.
+
+167
+00:08:41.730 --> 00:08:43.350
+But now let's try
+
+168
+00:08:43.350 --> 00:08:46.080
+to introduce some problems into this approach
+
+169
+00:08:46.080 --> 00:08:48.000
+that we have right here.
+
+170
+00:08:48.000 --> 00:08:49.980
+So let's say that
+
+171
+00:08:49.980 --> 00:08:53.670
+some of these queries here take a long time.
+
+172
+00:08:53.670 --> 00:08:57.090
+So where have we that code?
+
+173
+00:08:57.090 --> 00:09:00.720
+Yeah, let's use this one right here. Sorry.
+
+174
+00:09:00.720 --> 00:09:03.120
+Yeah, let's actually activate this one.
+
+175
+00:09:03.120 --> 00:09:05.373
+Let's make it two seconds.
+
+176
+00:09:06.840 --> 00:09:11.640
+And then let's see the settings also take a lot of time.
+
+177
+00:09:11.640 --> 00:09:13.330
+So also two
+
+178
+00:09:14.730 --> 00:09:17.703
+seconds right here.
+
+179
+00:09:19.500 --> 00:09:21.390
+So if we do this now,
+
+180
+00:09:21.390 --> 00:09:23.880
+then this is going to take a lot more time.
+
+181
+00:09:23.880 --> 00:09:28.413
+One, two, one, two seconds, or let's do that again.
+
+182
+00:09:29.250 --> 00:09:31.740
+So it takes already some seconds while it's loading here.
+
+183
+00:09:31.740 --> 00:09:33.840
+Then it takes all these additional seconds.
+
+184
+00:09:33.840 --> 00:09:36.600
+And so those should actually be more than just two
+
+185
+00:09:36.600 --> 00:09:39.390
+because, let's take a look,
+
+186
+00:09:39.390 --> 00:09:43.410
+because here we actually have a blocking waterfall.
+
+187
+00:09:43.410 --> 00:09:46.500
+So what this means is that we're fetching multiple pieces
+
+188
+00:09:46.500 --> 00:09:49.710
+of data that don't really depend on each other,
+
+189
+00:09:49.710 --> 00:09:52.410
+but that are still blocking one another.
+
+190
+00:09:52.410 --> 00:09:54.420
+So this one here takes two seconds,
+
+191
+00:09:54.420 --> 00:09:57.060
+so then everything else will have to wait.
+
+192
+00:09:57.060 --> 00:09:59.490
+Then this one also takes two seconds.
+
+193
+00:09:59.490 --> 00:10:01.230
+So then the next one will have to wait.
+
+194
+00:10:01.230 --> 00:10:04.410
+And only after those two plus two seconds
+
+195
+00:10:04.410 --> 00:10:07.620
+will this one here be able to get fetched.
+
+196
+00:10:07.620 --> 00:10:10.920
+And so that's why this took so long to load here,
+
+197
+00:10:10.920 --> 00:10:13.590
+which doesn't really make sense.
+
+198
+00:10:13.590 --> 00:10:18.180
+Now, one approach to fixing this is to use Promise.all.
+
+199
+00:10:18.180 --> 00:10:21.990
+And so then we can basically get this data in parallel.
+
+200
+00:10:21.990 --> 00:10:26.163
+So the way that would work is to use Promise.all,
+
+201
+00:10:27.060 --> 00:10:30.663
+and then here we pass in an array of promises.
+
+202
+00:10:32.580 --> 00:10:34.143
+So that's this one,
+
+203
+00:10:35.670 --> 00:10:38.943
+then this one,
+
+204
+00:10:40.680 --> 00:10:42.360
+and then this final one.
+
+205
+00:10:42.360 --> 00:10:45.060
+So these three here create promises,
+
+206
+00:10:45.060 --> 00:10:47.673
+right, which we then await.
+
+207
+00:10:49.170 --> 00:10:51.510
+Yeah, so without the await exactly,
+
+208
+00:10:51.510 --> 00:10:56.160
+and then we await all of that, await,
+
+209
+00:10:56.160 --> 00:11:00.150
+and then we can, so we then receive an array
+
+210
+00:11:00.150 --> 00:11:03.570
+with the results, which we can then immediately destructure,
+
+211
+00:11:03.570 --> 00:11:08.570
+so we can then create cabin, settings,
+
+212
+00:11:08.820 --> 00:11:10.303
+and bookedDates.
+
+213
+00:11:11.948 --> 00:11:13.653
+We then need to deactivate these.
+
+214
+00:11:14.790 --> 00:11:17.610
+And so let's see if we can visually already see
+
+215
+00:11:17.610 --> 00:11:19.380
+that this is a bit faster.
+
+216
+00:11:19.380 --> 00:11:21.450
+And yeah, I think it was faster.
+
+217
+00:11:21.450 --> 00:11:23.490
+However, this is still not perfect
+
+218
+00:11:23.490 --> 00:11:28.490
+because this can only be as fast as the slowest promise.
+
+219
+00:11:28.950 --> 00:11:33.753
+So if like getSettings takes like five seconds,
+
+220
+00:11:34.590 --> 00:11:39.213
+then this is still be a pretty long blocking operation.
+
+221
+00:11:40.620 --> 00:11:43.320
+So it now took probably five seconds,
+
+222
+00:11:43.320 --> 00:11:48.320
+while before it would've taken two plus five seconds.
+
+223
+00:11:48.510 --> 00:11:49.860
+So this is already better,
+
+224
+00:11:49.860 --> 00:11:53.010
+but we can do even better than this.
+
+225
+00:11:53.010 --> 00:11:56.910
+So instead of fetching all the data here on the parent page,
+
+226
+00:11:56.910 --> 00:11:59.850
+we can just create a bunch of different components
+
+227
+00:11:59.850 --> 00:12:03.090
+and then have each component fetch all the data
+
+228
+00:12:03.090 --> 00:12:07.050
+that it needs, and then those components can be streamed in
+
+229
+00:12:07.050 --> 00:12:08.940
+as they become ready.
+
+230
+00:12:08.940 --> 00:12:10.233
+So I believe that
+
+231
+00:12:10.233 --> 00:12:14.070
+that is a much better strategy than just doing this.
+
+232
+00:12:14.070 --> 00:12:17.013
+So again, fetching all the data here at the parent.
+
+233
+00:12:18.000 --> 00:12:20.043
+So let's do that.
+
+234
+00:12:21.960 --> 00:12:24.150
+So what I'm gonna do first here
+
+235
+00:12:24.150 --> 00:12:25.860
+is to create a component
+
+236
+00:12:25.860 --> 00:12:29.820
+which will contain these two client components here.
+
+237
+00:12:29.820 --> 00:12:32.973
+And so that component will then only fetch the data
+
+238
+00:12:32.973 --> 00:12:36.423
+that is required for this one and for this one.
+
+239
+00:12:37.890 --> 00:12:39.400
+So let's call that one
+
+240
+00:12:40.950 --> 00:12:45.933
+Reservation.js.
+
+241
+00:12:47.340 --> 00:12:49.050
+Let's do again this.
+
+242
+00:12:49.050 --> 00:12:51.400
+And so then I'm just gonna grab
+
+243
+00:12:52.410 --> 00:12:55.560
+this right here, place that here.
+
+244
+00:12:55.560 --> 00:12:57.970
+And then we need to of course, do these imports
+
+245
+00:13:02.280 --> 00:13:03.720
+just like this.
+
+246
+00:13:03.720 --> 00:13:05.883
+And then we place that here.
+
+247
+00:13:07.260 --> 00:13:09.483
+So Reservation.
+
+248
+00:13:13.080 --> 00:13:16.800
+And yeah, of course, we then should also get rid
+
+249
+00:13:16.800 --> 00:13:19.020
+of these imports right here.
+
+250
+00:13:19.020 --> 00:13:21.870
+And by the way, a nice shortcut in VS Code
+
+251
+00:13:21.870 --> 00:13:24.240
+that will help you to automatically get rid
+
+252
+00:13:24.240 --> 00:13:28.173
+of unused imports is shift + alt + O.
+
+253
+00:13:29.220 --> 00:13:32.190
+Okay, so I just clicked that,
+
+254
+00:13:32.190 --> 00:13:35.280
+and so this cleaned up my imports just nice.
+
+255
+00:13:35.280 --> 00:13:39.393
+I think it also kind of reoriented them a little bit.
+
+256
+00:13:40.740 --> 00:13:44.673
+But anyway, what matters is that now we have,
+
+257
+00:13:46.710 --> 00:13:49.380
+yeah, we now have the Reservation which contains
+
+258
+00:13:49.380 --> 00:13:51.930
+the DateSelector and the ReservationForm.
+
+259
+00:13:51.930 --> 00:13:54.960
+And so let's now grab the data that we need here.
+
+260
+00:13:54.960 --> 00:13:59.960
+And so what we need there is the settings.
+
+261
+00:14:00.180 --> 00:14:02.820
+Remember the booked dates,
+
+262
+00:14:02.820 --> 00:14:06.240
+but also the cabin itself.
+
+263
+00:14:06.240 --> 00:14:09.030
+Now there's no need to fetch the cabin twice.
+
+264
+00:14:09.030 --> 00:14:10.740
+And so what we're gonna do
+
+265
+00:14:10.740 --> 00:14:13.650
+is to leave the cabin actually here,
+
+266
+00:14:13.650 --> 00:14:18.000
+because we also need it right here, right?
+
+267
+00:14:18.000 --> 00:14:21.093
+And then let's take all of this,
+
+268
+00:14:24.330 --> 00:14:26.460
+or actually, I wanted to do the other way around.
+
+269
+00:14:26.460 --> 00:14:28.990
+So I wanted to just leave the cabin here
+
+270
+00:14:30.120 --> 00:14:34.500
+and place this one here,
+
+271
+00:14:34.500 --> 00:14:37.230
+make this an async function.
+
+272
+00:14:37.230 --> 00:14:40.800
+And then we're not gonna grab the cabin here,
+
+273
+00:14:40.800 --> 00:14:43.773
+but only the settings and the bookedDates.
+
+274
+00:14:48.390 --> 00:14:51.483
+So importing those functions here,
+
+275
+00:14:53.070 --> 00:14:55.083
+just like that.
+
+276
+00:14:56.670 --> 00:14:59.160
+Now we can remove them from here again with a shortcut
+
+277
+00:14:59.160 --> 00:15:02.733
+of shift + alt or shift + option + O.
+
+278
+00:15:04.890 --> 00:15:07.730
+Nice. Now, I'm not sure why the getCabins...
+
+279
+00:15:09.111 --> 00:15:10.080
+Oh yeah, of course here,
+
+280
+00:15:10.080 --> 00:15:12.153
+because of the generateStaticParams.
+
+281
+00:15:14.010 --> 00:15:16.953
+Okay, let's actually remove this entirely.
+
+282
+00:15:18.150 --> 00:15:21.180
+And now finally, in order to activate streaming
+
+283
+00:15:21.180 --> 00:15:25.080
+for only this component, remember how we do that.
+
+284
+00:15:25.080 --> 00:15:29.733
+So right now, probably nothing is really gonna change.
+
+285
+00:15:31.020 --> 00:15:32.670
+Well, first of all, we have this error
+
+286
+00:15:32.670 --> 00:15:35.130
+because of this params, and that makes sense.
+
+287
+00:15:35.130 --> 00:15:37.203
+So here that is not even defined.
+
+288
+00:15:38.040 --> 00:15:40.740
+So here, we're gonna need to accept the cabin,
+
+289
+00:15:40.740 --> 00:15:44.133
+because remember, we're gonna need this here anyway,
+
+290
+00:15:47.190 --> 00:15:49.050
+so let's do cabin.id.
+
+291
+00:15:49.050 --> 00:15:52.320
+And this should then work better.
+
+292
+00:15:52.320 --> 00:15:56.340
+And again, we are not fetching this cabin here also
+
+293
+00:15:56.340 --> 00:15:59.430
+because we also need it here in the page already,
+
+294
+00:15:59.430 --> 00:16:02.640
+so we can just pass it down as a prop.
+
+295
+00:16:02.640 --> 00:16:04.940
+And of course we need to pass it also in here.
+
+296
+00:16:07.560 --> 00:16:08.583
+And then, let's see.
+
+297
+00:16:11.100 --> 00:16:12.630
+So reloading that.
+
+298
+00:16:12.630 --> 00:16:16.260
+And now for now, still everything looks the same.
+
+299
+00:16:16.260 --> 00:16:18.480
+So we still have that blocking UI
+
+300
+00:16:18.480 --> 00:16:21.480
+where just fetching this data here
+
+301
+00:16:21.480 --> 00:16:23.790
+basically makes it so that the entire page
+
+302
+00:16:23.790 --> 00:16:25.503
+cannot be rendered in.
+
+303
+00:16:26.340 --> 00:16:28.950
+So yeah, here we still have the five seconds
+
+304
+00:16:28.950 --> 00:16:30.360
+for getting the settings,
+
+305
+00:16:30.360 --> 00:16:31.810
+but now I'm gonna remove
+
+306
+00:16:33.120 --> 00:16:35.970
+that waiting time from the getCabin,
+
+307
+00:16:35.970 --> 00:16:38.850
+but still this is going to take all that time
+
+308
+00:16:38.850 --> 00:16:41.010
+and the entire page is blocked
+
+309
+00:16:41.010 --> 00:16:42.990
+only because those settings
+
+310
+00:16:42.990 --> 00:16:45.603
+are taking five seconds to load in.
+
+311
+00:16:46.560 --> 00:16:50.550
+And so now it's time to fix that using streaming.
+
+312
+00:16:50.550 --> 00:16:53.970
+Alright, now we already have streaming active, of course,
+
+313
+00:16:53.970 --> 00:16:56.220
+because otherwise we wouldn't even have
+
+314
+00:16:56.220 --> 00:16:58.050
+that spinner there in the first place.
+
+315
+00:16:58.050 --> 00:17:01.890
+But that streaming is coming from the loading.js file,
+
+316
+00:17:01.890 --> 00:17:04.440
+which remember acts for the entire route.
+
+317
+00:17:04.440 --> 00:17:06.840
+But now we want something more granular
+
+318
+00:17:06.840 --> 00:17:10.740
+and therefore we use, remember, Suspense,
+
+319
+00:17:10.740 --> 00:17:13.860
+we already did that earlier,
+
+320
+00:17:13.860 --> 00:17:15.510
+but here it's time to use that again,
+
+321
+00:17:15.510 --> 00:17:17.670
+and remember how it works.
+
+322
+00:17:17.670 --> 00:17:19.140
+And so in the meantime,
+
+323
+00:17:19.140 --> 00:17:23.280
+while that data is still coming in into the reservation,
+
+324
+00:17:23.280 --> 00:17:26.250
+so while reservation is suspending,
+
+325
+00:17:26.250 --> 00:17:30.240
+here we want to render the loading spinner
+
+326
+00:17:30.240 --> 00:17:33.363
+that we have been used in other places as well.
+
+327
+00:17:34.410 --> 00:17:37.110
+So let's save, let's reload.
+
+328
+00:17:37.110 --> 00:17:39.900
+And immediately that data now comes in
+
+329
+00:17:39.900 --> 00:17:41.640
+and now the five seconds
+
+330
+00:17:41.640 --> 00:17:46.290
+pass while only this reservations component
+
+331
+00:17:46.290 --> 00:17:48.330
+is being fetched.
+
+332
+00:17:48.330 --> 00:17:51.960
+So huge, huge difference, right?
+
+333
+00:17:51.960 --> 00:17:53.070
+Let's see that again.
+
+334
+00:17:53.070 --> 00:17:55.830
+So as soon as the user arrives on this page,
+
+335
+00:17:55.830 --> 00:17:57.720
+they are immediately able
+
+336
+00:17:57.720 --> 00:18:01.140
+to read this data and then
+
+337
+00:18:01.140 --> 00:18:03.420
+if the settings stay five seconds,
+
+338
+00:18:03.420 --> 00:18:05.490
+then they will have to wait a little bit here.
+
+339
+00:18:05.490 --> 00:18:07.290
+But that's not a big deal.
+
+340
+00:18:07.290 --> 00:18:10.980
+At least the part in the beginning is already visible.
+
+341
+00:18:10.980 --> 00:18:13.230
+And so again, that happened
+
+342
+00:18:13.230 --> 00:18:17.400
+because we activated a more granular streaming experience
+
+343
+00:18:17.400 --> 00:18:21.540
+by wrapping this suspending component into Suspense.
+
+344
+00:18:21.540 --> 00:18:23.820
+And so this was one of the big reasons
+
+345
+00:18:23.820 --> 00:18:28.260
+why we moved all this data that is really only needed here
+
+346
+00:18:28.260 --> 00:18:30.213
+into this Reservation component.
+
+347
+00:18:31.140 --> 00:18:32.850
+So we couldn't move it into these two
+
+348
+00:18:32.850 --> 00:18:34.980
+because these are client components,
+
+349
+00:18:34.980 --> 00:18:37.650
+and so we cannot fetch there.
+
+350
+00:18:37.650 --> 00:18:40.710
+But here on the server in this one, we can fetch.
+
+351
+00:18:40.710 --> 00:18:43.440
+And so this is how we do it right now.
+
+352
+00:18:43.440 --> 00:18:46.800
+And so just to finish, let's just pass in all the data
+
+353
+00:18:46.800 --> 00:18:48.510
+that we actually need here.
+
+354
+00:18:48.510 --> 00:18:52.263
+So settings, set to settings,
+
+355
+00:18:53.910 --> 00:18:57.390
+bookedDates, set to bookedDates,
+
+356
+00:18:57.390 --> 00:19:01.380
+and cabin, set to cabin.
+
+357
+00:19:01.380 --> 00:19:02.670
+Now ideally,
+
+358
+00:19:02.670 --> 00:19:05.970
+client components should actually only be passed
+
+359
+00:19:05.970 --> 00:19:08.010
+the minimal amount of data.
+
+360
+00:19:08.010 --> 00:19:10.890
+So here we are passing in the entire objects,
+
+361
+00:19:10.890 --> 00:19:13.950
+like the entire settings and the entire cabin,
+
+362
+00:19:13.950 --> 00:19:18.270
+even though we probably are not going to need all of it.
+
+363
+00:19:18.270 --> 00:19:20.040
+But if we need still like
+
+364
+00:19:20.040 --> 00:19:22.140
+three or four things from the cabin,
+
+365
+00:19:22.140 --> 00:19:26.130
+then two or three settings, we end up with like 10 props.
+
+366
+00:19:26.130 --> 00:19:28.980
+And that seems a bit unmanageable.
+
+367
+00:19:28.980 --> 00:19:31.860
+And so in this case, we're just doing it like this.
+
+368
+00:19:31.860 --> 00:19:34.350
+But if for example, all we needed was two properties
+
+369
+00:19:34.350 --> 00:19:38.010
+of the cabin, for example, the capacity and the price,
+
+370
+00:19:38.010 --> 00:19:41.970
+then maybe we should only pass those two as props.
+
+371
+00:19:41.970 --> 00:19:42.900
+All right.
+
+372
+00:19:42.900 --> 00:19:46.563
+And now here in the form, we also need the cabin,
+
+373
+00:19:50.310 --> 00:19:53.040
+for example, here to generate the number of guests.
+
+374
+00:19:53.040 --> 00:19:55.140
+So this is now hard coded to 23,
+
+375
+00:19:55.140 --> 00:19:57.540
+but of course it's going to change
+
+376
+00:19:57.540 --> 00:20:01.383
+depending on each guest.
+
+377
+00:20:02.730 --> 00:20:04.443
+Or actually on each cabin.
+
+378
+00:20:05.700 --> 00:20:08.370
+Alright, so this part here is done for now.
+
+379
+00:20:08.370 --> 00:20:10.290
+Of course, we still need to work a lot
+
+380
+00:20:10.290 --> 00:20:12.690
+on the DateSelector and the ReservationForm
+
+381
+00:20:12.690 --> 00:20:14.160
+to actually make them work.
+
+382
+00:20:14.160 --> 00:20:16.230
+But for now, all we're gonna do
+
+383
+00:20:16.230 --> 00:20:18.663
+is to just accept those props here.
+
+384
+00:20:20.040 --> 00:20:25.040
+So that's the settings, the cabin,
+
+385
+00:20:25.170 --> 00:20:26.253
+and the bookedDates.
+
+386
+00:20:30.210 --> 00:20:32.640
+I think it's spelled like that.
+
+387
+00:20:32.640 --> 00:20:34.390
+And here we can also immediately
+
+388
+00:20:35.490 --> 00:20:40.490
+maybe grab these values out of there.
+
+389
+00:20:41.430 --> 00:20:42.580
+So out of the settings.
+
+390
+00:20:45.870 --> 00:20:47.610
+But then we're gonna take care
+
+391
+00:20:47.610 --> 00:20:49.920
+of the rest of the stuff later.
+
+392
+00:20:49.920 --> 00:20:51.690
+So the cabins and the bookedDates.
+
+393
+00:20:51.690 --> 00:20:56.037
+So for now, let's keep these placeholder values here.
+
+394
+00:20:56.037 --> 00:20:59.643
+And then finally, let's also accept the cabin right here.
+
+395
+00:21:02.730 --> 00:21:04.920
+Now, maybe let's grab the maxCapacity
+
+396
+00:21:04.920 --> 00:21:06.423
+out of the cabin already,
+
+397
+00:21:09.630 --> 00:21:12.450
+using the structuring as always,
+
+398
+00:21:12.450 --> 00:21:15.340
+just so we see that
+
+399
+00:21:17.315 --> 00:21:19.770
+now the values are gonna be read dynamically.
+
+400
+00:21:19.770 --> 00:21:24.770
+So now it can only be one or two guests. Beautiful.
+
+401
+00:21:26.490 --> 00:21:28.503
+So I hope all of this made sense,
+
+402
+00:21:29.400 --> 00:21:32.463
+all these different strategies that we just discussed here.
+
+403
+00:21:33.891 --> 00:21:36.030
+And let's now just remove this one from here
+
+404
+00:21:36.030 --> 00:21:41.030
+because of course this doesn't make any sense, right?
+
+405
+00:21:41.490 --> 00:21:44.040
+So when you're gonna build your own applications
+
+406
+00:21:44.040 --> 00:21:44.910
+in the future,
+
+407
+00:21:44.910 --> 00:21:48.300
+you'll always need to have these kinds of thoughts
+
+408
+00:21:48.300 --> 00:21:49.800
+and discussions
+
+409
+00:21:49.800 --> 00:21:53.130
+basically with yourself about these strategies
+
+410
+00:21:53.130 --> 00:21:57.450
+and patterns of data fetching in your own applications.
+
+411
+00:21:57.450 --> 00:21:59.760
+So this is what makes a great developer
+
+412
+00:21:59.760 --> 00:22:00.960
+and also leads
+
+413
+00:22:00.960 --> 00:22:02.880
+to a great user experience,
+
+414
+00:22:02.880 --> 00:22:05.010
+like the one that we just built here.
+
+415
+00:22:05.010 --> 00:22:08.250
+So again, we're not blocking the entire UI,
+
+416
+00:22:08.250 --> 00:22:11.520
+but instead immediately showing this one here.
+
+417
+00:22:11.520 --> 00:22:14.730
+And then later, as soon as all the data that's necessary
+
+418
+00:22:14.730 --> 00:22:17.850
+for this component here becomes necessary,
+
+419
+00:22:17.850 --> 00:22:19.890
+only then it can be rendered.
+
+420
+00:22:19.890 --> 00:22:22.830
+So only then it will no longer be suspending.
+
+421
+00:22:22.830 --> 00:22:25.180
+And now just one final thing I want to do here
+
+422
+00:22:26.370 --> 00:22:28.300
+is to grab all of this code here
+
+423
+00:22:29.670 --> 00:22:31.950
+and make this page a lot cleaner.
+
+424
+00:22:31.950 --> 00:22:33.000
+So taking this here
+
+425
+00:22:33.000 --> 00:22:37.653
+and exporting it into its own cabin component.
+
+426
+00:22:39.390 --> 00:22:41.283
+So let's make a new component here,
+
+427
+00:22:43.590 --> 00:22:47.463
+Cabin.js, RFC.
+
+428
+00:22:50.670 --> 00:22:54.240
+And so this one now also needs
+
+429
+00:22:54.240 --> 00:22:56.907
+to get the cabin.
+
+430
+00:22:56.907 --> 00:22:58.710
+And so then I guess we don't even need
+
+431
+00:22:58.710 --> 00:23:00.033
+this part here anymore.
+
+432
+00:23:01.260 --> 00:23:04.293
+So let's just take this cabin.
+
+433
+00:23:05.700 --> 00:23:06.590
+Well, maybe...
+
+434
+00:23:08.640 --> 00:23:11.010
+Well, I guess it should be exported,
+
+435
+00:23:11.010 --> 00:23:13.383
+but I guess there's some problem here.
+
+436
+00:23:15.480 --> 00:23:19.083
+So what's that? No corresponding closing tag.
+
+437
+00:23:21.810 --> 00:23:25.770
+So let's give it that closing tag then.
+
+438
+00:23:25.770 --> 00:23:28.270
+And so then we should be able to import that here.
+
+439
+00:23:29.970 --> 00:23:30.803
+Yep.
+
+440
+00:23:30.803 --> 00:23:33.303
+And let's pass in the entire cabin.
+
+441
+00:23:36.360 --> 00:23:39.873
+And then we no longer need this stuff right here.
+
+442
+00:23:43.050 --> 00:23:47.163
+We're just gonna need it here. So cabin.name.
+
+443
+00:23:48.780 --> 00:23:50.880
+So we're gonna fix this error there later.
+
+444
+00:23:55.110 --> 00:23:56.883
+Oh, come on. What's happening now?
+
+445
+00:24:00.990 --> 00:24:02.670
+Okay, let's go back.
+
+446
+00:24:02.670 --> 00:24:07.350
+So I'm gonna cut that here, paste it here.
+
+447
+00:24:07.350 --> 00:24:08.700
+Nice.
+
+448
+00:24:08.700 --> 00:24:10.053
+Accept the prop,
+
+449
+00:24:12.060 --> 00:24:13.953
+import the image component.
+
+450
+00:24:16.110 --> 00:24:18.850
+So import Image
+
+451
+00:24:20.550 --> 00:24:25.200
+from next/image.
+
+452
+00:24:25.200 --> 00:24:29.280
+And so, ah, it also, well, let's go here
+
+453
+00:24:29.280 --> 00:24:32.520
+and grab all the stuff that we actually need.
+
+454
+00:24:32.520 --> 00:24:35.823
+So that's this text expander and these icons.
+
+455
+00:24:36.960 --> 00:24:38.493
+So cut those from here.
+
+456
+00:24:41.910 --> 00:24:44.790
+And there we go. So that's no longer red.
+
+457
+00:24:44.790 --> 00:24:46.953
+So this one should work now.
+
+458
+00:24:49.200 --> 00:24:53.550
+And now we're probably missing some divs here,
+
+459
+00:24:53.550 --> 00:24:55.953
+or maybe we have one too much,
+
+460
+00:25:00.750 --> 00:25:03.600
+I guess more like this.
+
+461
+00:25:03.600 --> 00:25:06.120
+Yeah, and now finally, as we mentioned earlier,
+
+462
+00:25:06.120 --> 00:25:08.880
+here, we actually need cabin.name
+
+463
+00:25:08.880 --> 00:25:11.253
+'cause we are no longer destructuring.
+
+464
+00:25:12.690 --> 00:25:13.523
+All right.
+
+465
+00:25:13.523 --> 00:25:15.630
+And by the way, since we're already here,
+
+466
+00:25:15.630 --> 00:25:20.220
+this cabin.name right here is the reason why we cannot
+
+467
+00:25:20.220 --> 00:25:23.490
+fetch the cabin data right here in Cabin
+
+468
+00:25:23.490 --> 00:25:25.530
+and also inside Reservation.
+
+469
+00:25:25.530 --> 00:25:28.890
+So we need also cabin right here in the page.
+
+470
+00:25:28.890 --> 00:25:31.650
+So we need basically the cabin data in this page.
+
+471
+00:25:31.650 --> 00:25:34.440
+We need it inside this Cabin component,
+
+472
+00:25:34.440 --> 00:25:37.800
+and we need it inside this Reservation component.
+
+473
+00:25:37.800 --> 00:25:39.900
+So inside all of those.
+
+474
+00:25:39.900 --> 00:25:43.110
+Now remember from the cache lecture,
+
+475
+00:25:43.110 --> 00:25:46.140
+there is something called request memorization,
+
+476
+00:25:46.140 --> 00:25:49.230
+which allows us to do a similar fetch request
+
+477
+00:25:49.230 --> 00:25:51.180
+in multiple places of the tree,
+
+478
+00:25:51.180 --> 00:25:53.250
+and it will then get de-duplicated.
+
+479
+00:25:53.250 --> 00:25:54.840
+And so then only one request
+
+480
+00:25:54.840 --> 00:25:57.360
+to the original data source will be made.
+
+481
+00:25:57.360 --> 00:26:00.210
+So we could make use of that here.
+
+482
+00:26:00.210 --> 00:26:04.200
+But in situations like this, I like to just keep it simple
+
+483
+00:26:04.200 --> 00:26:09.060
+and fetch it once and yeah, then just pass it as a prop
+
+484
+00:26:09.060 --> 00:26:12.630
+because these components are really only one level deep.
+
+485
+00:26:12.630 --> 00:26:15.000
+If it was a big and deep tree,
+
+486
+00:26:15.000 --> 00:26:16.320
+then it would make sense
+
+487
+00:26:16.320 --> 00:26:18.210
+to just fetch it in multiple places.
+
+488
+00:26:18.210 --> 00:26:20.130
+But here it's just one level.
+
+489
+00:26:20.130 --> 00:26:23.010
+So we just fetch the data here in one place
+
+490
+00:26:23.010 --> 00:26:25.713
+and then just pass it as a prop.
+
+491
+00:26:26.940 --> 00:26:31.350
+So let's reload. Everything works, nice and beautiful.
+
+492
+00:26:31.350 --> 00:26:33.510
+And so we're finished here.
+
+493
+00:26:33.510 --> 00:26:34.710
+And in the next lecture,
+
+494
+00:26:34.710 --> 00:26:38.940
+we're finally gonna start working on making this here work.
+
+495
+00:26:38.940 --> 00:26:42.570
+So please make sure, once again, to understand really deeply
+
+496
+00:26:42.570 --> 00:26:43.680
+what we did here,
+
+497
+00:26:43.680 --> 00:26:45.540
+and to analyze the way
+
+498
+00:26:45.540 --> 00:26:48.000
+that the data flows throughout this page
+
+499
+00:26:48.000 --> 00:26:49.770
+and all these different components,
+
+500
+00:26:49.770 --> 00:26:52.260
+why we use Suspense and so on.
+
+501
+00:26:52.260 --> 00:26:54.570
+So this is again, really important stuff.
+
+502
+00:26:54.570 --> 00:26:57.363
+And so take your time to understand this.
+

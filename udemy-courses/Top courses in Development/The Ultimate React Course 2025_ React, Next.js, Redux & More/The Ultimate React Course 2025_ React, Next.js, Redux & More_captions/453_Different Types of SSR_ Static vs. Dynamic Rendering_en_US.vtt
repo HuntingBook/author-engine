@@ -1,0 +1,1058 @@
+WEBVTT
+
+1
+00:00:01.020 --> 00:00:04.080
+<v Jonas>All right, so now it's time to learn</v>
+
+2
+00:00:04.080 --> 00:00:07.200
+about the two types of server side rendering
+
+3
+00:00:07.200 --> 00:00:12.200
+that exist in Next.js, static and dynamic rendering.
+
+4
+00:00:13.140 --> 00:00:15.390
+And let's start with a quick overview
+
+5
+00:00:15.390 --> 00:00:20.390
+of how rendering happens on the server side in Next.js.
+
+6
+00:00:20.400 --> 00:00:25.110
+So since Next.js is a React framework, the rendering work
+
+7
+00:00:25.110 --> 00:00:29.310
+is of course done by React itself following the rules
+
+8
+00:00:29.310 --> 00:00:31.770
+about how components are rendered
+
+9
+00:00:31.770 --> 00:00:34.680
+in the new React server components model
+
+10
+00:00:34.680 --> 00:00:37.260
+that we have studied earlier.
+
+11
+00:00:37.260 --> 00:00:40.440
+Now, we also already talked about server side rendering
+
+12
+00:00:40.440 --> 00:00:44.820
+in general and about how server components are rendered.
+
+13
+00:00:44.820 --> 00:00:47.040
+And so here, let's just remember
+
+14
+00:00:47.040 --> 00:00:52.040
+that both server and client components are rendered actually
+
+15
+00:00:52.320 --> 00:00:55.740
+on the server on the initial page render.
+
+16
+00:00:55.740 --> 00:00:59.280
+But how does Next.js fit into this picture?
+
+17
+00:00:59.280 --> 00:01:00.720
+You might ask.
+
+18
+00:01:00.720 --> 00:01:03.780
+Well, Next.js uses the React
+
+19
+00:01:03.780 --> 00:01:07.890
+and react-dom libraries in order to render each route
+
+20
+00:01:07.890 --> 00:01:10.620
+one by one on the server
+
+21
+00:01:10.620 --> 00:01:14.730
+Or in other words, Next.js a splits the rendering work
+
+22
+00:01:14.730 --> 00:01:18.690
+by route, like these three routes of the same app,
+
+23
+00:01:18.690 --> 00:01:22.800
+and each route can be rendered in a different way.
+
+24
+00:01:22.800 --> 00:01:26.190
+In particular, each route can be either static,
+
+25
+00:01:26.190 --> 00:01:30.600
+which is also called pre-rendered or dynamic.
+
+26
+00:01:30.600 --> 00:01:33.030
+Now, we will learn about what each
+
+27
+00:01:33.030 --> 00:01:35.430
+of these are in just a moment,
+
+28
+00:01:35.430 --> 00:01:39.630
+but what matters for now is that it's not the entire app
+
+29
+00:01:39.630 --> 00:01:43.080
+that is either rendered statically or dynamically,
+
+30
+00:01:43.080 --> 00:01:46.560
+but really, each route individually.
+
+31
+00:01:46.560 --> 00:01:48.717
+In this example, we have the route
+
+32
+00:01:48.717 --> 00:01:51.510
+and the product page as static routes,
+
+33
+00:01:51.510 --> 00:01:54.660
+and the search page is dynamic.
+
+34
+00:01:54.660 --> 00:01:58.440
+Now, actually, besides these two rendering strategies,
+
+35
+00:01:58.440 --> 00:02:02.370
+there's also one that basically mixes these two,
+
+36
+00:02:02.370 --> 00:02:05.430
+and which is called partial pre-rendering,
+
+37
+00:02:05.430 --> 00:02:08.640
+but more about that later in this section.
+
+38
+00:02:08.640 --> 00:02:11.460
+But anyway, we've been talking about static
+
+39
+00:02:11.460 --> 00:02:14.070
+and dynamic rendering all this time,
+
+40
+00:02:14.070 --> 00:02:16.410
+but don't really know what they mean.
+
+41
+00:02:16.410 --> 00:02:18.363
+And so let's change that.
+
+42
+00:02:19.350 --> 00:02:22.320
+So in static rendering, the HTML
+
+43
+00:02:22.320 --> 00:02:25.830
+for the route is generated at build time,
+
+44
+00:02:25.830 --> 00:02:28.200
+which means that the markup is rendered
+
+45
+00:02:28.200 --> 00:02:32.400
+whenever we run the build command in our Next.js app.
+
+46
+00:02:32.400 --> 00:02:36.720
+So it's basically the developer who triggers the rendering.
+
+47
+00:02:36.720 --> 00:02:40.830
+Now, there's also a special flavor of static rendering,
+
+48
+00:02:40.830 --> 00:02:44.730
+which is called incremental static regeneration,
+
+49
+00:02:44.730 --> 00:02:48.030
+which is just the fancy way of saying
+
+50
+00:02:48.030 --> 00:02:51.240
+that a route can be re-rendered periodically
+
+51
+00:02:51.240 --> 00:02:52.500
+in the background.
+
+52
+00:02:52.500 --> 00:02:55.950
+So basically by refetching the routes data
+
+53
+00:02:55.950 --> 00:02:57.480
+from time to time.
+
+54
+00:02:57.480 --> 00:03:00.630
+But more about this by the end of the video.
+
+55
+00:03:00.630 --> 00:03:04.740
+What matters is that static essentially means rendered
+
+56
+00:03:04.740 --> 00:03:07.440
+just once at build time.
+
+57
+00:03:07.440 --> 00:03:08.970
+And this is useful
+
+58
+00:03:08.970 --> 00:03:12.060
+whenever the data for the route in question
+
+59
+00:03:12.060 --> 00:03:15.600
+doesn't change very often, and most importantly,
+
+60
+00:03:15.600 --> 00:03:18.990
+is not personalized to the user.
+
+61
+00:03:18.990 --> 00:03:22.260
+So in the previous slide, we had a product page
+
+62
+00:03:22.260 --> 00:03:25.470
+as a static page, which doesn't need any data
+
+63
+00:03:25.470 --> 00:03:29.190
+that belongs to or is generated by the user.
+
+64
+00:03:29.190 --> 00:03:31.770
+Now, on the other hand, dynamic rendering
+
+65
+00:03:31.770 --> 00:03:36.570
+means that the HTML is generated at request time.
+
+66
+00:03:36.570 --> 00:03:39.840
+Or in other words, the server renders a new version
+
+67
+00:03:39.840 --> 00:03:43.980
+of the page for each request that hits the server.
+
+68
+00:03:43.980 --> 00:03:47.130
+So in this strategy, it's actually the user
+
+69
+00:03:47.130 --> 00:03:48.810
+who triggers the rendering.
+
+70
+00:03:48.810 --> 00:03:52.410
+And this makes sense if the data changes constantly
+
+71
+00:03:52.410 --> 00:03:55.470
+and is personalized to the user.
+
+72
+00:03:55.470 --> 00:03:57.780
+And back to our e-commerce example,
+
+73
+00:03:57.780 --> 00:04:00.420
+a shopping cart might be a good candidate
+
+74
+00:04:00.420 --> 00:04:03.270
+for dynamic rendering because each user
+
+75
+00:04:03.270 --> 00:04:06.093
+will have a different shopping cart, right?
+
+76
+00:04:06.960 --> 00:04:09.600
+Dynamic rendering is also necessary
+
+77
+00:04:09.600 --> 00:04:12.930
+whenever rendering the route requires information
+
+78
+00:04:12.930 --> 00:04:15.720
+that depends on the request itself.
+
+79
+00:04:15.720 --> 00:04:20.400
+For example, the search params from the URL or a cookie
+
+80
+00:04:20.400 --> 00:04:22.920
+or something like a header.
+
+81
+00:04:22.920 --> 00:04:25.650
+Now by default in Next.js,
+
+82
+00:04:25.650 --> 00:04:28.320
+all routes are rendered statically,
+
+83
+00:04:28.320 --> 00:04:29.940
+even when the page component
+
+84
+00:04:29.940 --> 00:04:33.840
+or another component in the tree fetches some data.
+
+85
+00:04:33.840 --> 00:04:36.090
+It's only under certain conditions,
+
+86
+00:04:36.090 --> 00:04:38.640
+which we'll explore in the next slide
+
+87
+00:04:38.640 --> 00:04:41.700
+that Next.js will actually switch a route
+
+88
+00:04:41.700 --> 00:04:43.860
+to dynamic rendering.
+
+89
+00:04:43.860 --> 00:04:45.420
+And the idea behind this
+
+90
+00:04:45.420 --> 00:04:48.930
+is that static pages are way faster.
+
+91
+00:04:48.930 --> 00:04:51.960
+First, because they have already been pre-generated
+
+92
+00:04:51.960 --> 00:04:55.260
+and don't need to be rebuilt for every request,
+
+93
+00:04:55.260 --> 00:04:58.080
+which saves time and resources.
+
+94
+00:04:58.080 --> 00:05:01.260
+And second, because static assets like this
+
+95
+00:05:01.260 --> 00:05:05.310
+can very easily be hosted on a so-called CDN,
+
+96
+00:05:05.310 --> 00:05:07.950
+which means content delivery network.
+
+97
+00:05:07.950 --> 00:05:10.140
+And this is what happens automatically
+
+98
+00:05:10.140 --> 00:05:14.970
+for each route when we deploy our Next.js app to Vercel,
+
+99
+00:05:14.970 --> 00:05:19.500
+which is the company that built the Next.js framework.
+
+100
+00:05:19.500 --> 00:05:22.920
+On the other hand, each dynamic route when deployed
+
+101
+00:05:22.920 --> 00:05:27.630
+to Vercel will automatically become a serverless function.
+
+102
+00:05:27.630 --> 00:05:31.650
+And again, more about all this later in the lecture.
+
+103
+00:05:31.650 --> 00:05:33.570
+Finally, I just want to mention
+
+104
+00:05:33.570 --> 00:05:35.730
+that in certain situations
+
+105
+00:05:35.730 --> 00:05:39.780
+like when we have no personalized user data at all,
+
+106
+00:05:39.780 --> 00:05:43.050
+all routes in the app might actually be static.
+
+107
+00:05:43.050 --> 00:05:46.770
+In this case, the entire app can be exported
+
+108
+00:05:46.770 --> 00:05:49.140
+as a static site in a process
+
+109
+00:05:49.140 --> 00:05:54.140
+that we call static site generation or SSG for short.
+
+110
+00:05:55.350 --> 00:05:59.070
+Okay, but now, let's actually rewind
+
+111
+00:05:59.070 --> 00:06:03.360
+and understand when exactly Next.js switches a route
+
+112
+00:06:03.360 --> 00:06:06.630
+from static to dynamic rendering.
+
+113
+00:06:06.630 --> 00:06:09.390
+Now, just saying this already implies
+
+114
+00:06:09.390 --> 00:06:12.240
+that it's usually not us developers
+
+115
+00:06:12.240 --> 00:06:15.750
+who directly choose whether a route should be statically
+
+116
+00:06:15.750 --> 00:06:17.670
+or dynamically rendered.
+
+117
+00:06:17.670 --> 00:06:21.390
+Instead, there are a few scenarios in which Next.js
+
+118
+00:06:21.390 --> 00:06:25.020
+will automatically decide to switch from the default
+
+119
+00:06:25.020 --> 00:06:27.420
+to dynamic rendering.
+
+120
+00:06:27.420 --> 00:06:29.760
+The first one is that the route contains
+
+121
+00:06:29.760 --> 00:06:32.670
+one or more dynamic segments, which means
+
+122
+00:06:32.670 --> 00:06:35.880
+that the corresponding page uses the params prop
+
+123
+00:06:35.880 --> 00:06:38.040
+in order to render some data
+
+124
+00:06:38.040 --> 00:06:41.340
+that depends on the dynamic segments.
+
+125
+00:06:41.340 --> 00:06:44.100
+Now, these dynamic segments can only be known
+
+126
+00:06:44.100 --> 00:06:46.590
+at request time, and therefore,
+
+127
+00:06:46.590 --> 00:06:50.100
+the route needs to become dynamic.
+
+128
+00:06:50.100 --> 00:06:53.820
+The second scenario is that the routes page component reads
+
+129
+00:06:53.820 --> 00:06:58.820
+some search param or also called query param from the URL.
+
+130
+00:06:59.280 --> 00:07:02.250
+And an example of such a search param
+
+131
+00:07:02.250 --> 00:07:04.710
+could be this quantity per right here,
+
+132
+00:07:04.710 --> 00:07:08.340
+which is set to the value of 23.
+
+133
+00:07:08.340 --> 00:07:11.130
+Next, if any of the routes' server components
+
+134
+00:07:11.130 --> 00:07:14.040
+reads incoming headers or cookies,
+
+135
+00:07:14.040 --> 00:07:15.900
+the route will also be switched
+
+136
+00:07:15.900 --> 00:07:18.543
+to dynamic rendering as well.
+
+137
+00:07:19.440 --> 00:07:21.120
+Now, it might seem strange
+
+138
+00:07:21.120 --> 00:07:25.710
+that this alone makes Next.js render a route dynamically,
+
+139
+00:07:25.710 --> 00:07:29.460
+but if we think about it, this actually makes sense
+
+140
+00:07:29.460 --> 00:07:32.580
+because both the search params and headers
+
+141
+00:07:32.580 --> 00:07:37.560
+and cookies cannot be known by Next.js at build time.
+
+142
+00:07:37.560 --> 00:07:41.040
+They depend inherently on the incoming request,
+
+143
+00:07:41.040 --> 00:07:44.370
+which means that the route must be rendered anew
+
+144
+00:07:44.370 --> 00:07:48.150
+for each of these incoming requests, which is exactly
+
+145
+00:07:48.150 --> 00:07:50.670
+what dynamic rendering does.
+
+146
+00:07:50.670 --> 00:07:54.180
+But anyway, there is actually another factor
+
+147
+00:07:54.180 --> 00:07:56.280
+that turns on dynamic rendering,
+
+148
+00:07:56.280 --> 00:07:59.460
+which is an uncached data request in any
+
+149
+00:07:59.460 --> 00:08:01.800
+of the server components that are part
+
+150
+00:08:01.800 --> 00:08:03.870
+of the routes component tree.
+
+151
+00:08:03.870 --> 00:08:07.710
+And this caching behavior is something that we can influence
+
+152
+00:08:07.710 --> 00:08:10.350
+as we'll see later in this section.
+
+153
+00:08:10.350 --> 00:08:13.680
+This means that we can basically force Next.js
+
+154
+00:08:13.680 --> 00:08:15.930
+to render a route dynamically
+
+155
+00:08:15.930 --> 00:08:20.250
+simply by manipulating the way fetch requests are cached.
+
+156
+00:08:20.250 --> 00:08:24.210
+And so here are the different ways in which we can do that.
+
+157
+00:08:24.210 --> 00:08:27.330
+Now, I'll not go through these here one by one,
+
+158
+00:08:27.330 --> 00:08:30.360
+but I'll leave them here in this slide as a reference
+
+159
+00:08:30.360 --> 00:08:32.880
+for you because I would've really liked
+
+160
+00:08:32.880 --> 00:08:36.330
+to have one central place with all this information
+
+161
+00:08:36.330 --> 00:08:39.990
+when I first learned about the Next.js app router.
+
+162
+00:08:39.990 --> 00:08:42.630
+And of course, we're also going to use these
+
+163
+00:08:42.630 --> 00:08:44.283
+in practice later on.
+
+164
+00:08:45.600 --> 00:08:48.480
+And now to finish, we need to just define
+
+165
+00:08:48.480 --> 00:08:50.970
+a few important terms that are relevant
+
+166
+00:08:50.970 --> 00:08:54.540
+to this lecture and which are gonna pop up all the time.
+
+167
+00:08:54.540 --> 00:08:56.220
+So things like CDN
+
+168
+00:08:56.220 --> 00:08:59.970
+or serverless function that I mentioned earlier.
+
+169
+00:08:59.970 --> 00:09:03.180
+Now, this is gonna be just a big wall of text,
+
+170
+00:09:03.180 --> 00:09:07.920
+but please bear with me here as this is important stuff.
+
+171
+00:09:07.920 --> 00:09:12.840
+So first off is the Content Delivery Network or CDN.
+
+172
+00:09:12.840 --> 00:09:16.560
+So a CDN is a network of related servers
+
+173
+00:09:16.560 --> 00:09:19.260
+that are located at many different positions
+
+174
+00:09:19.260 --> 00:09:20.700
+around the globe.
+
+175
+00:09:20.700 --> 00:09:22.830
+And these servers all cache.
+
+176
+00:09:22.830 --> 00:09:26.220
+So they store a website's static content.
+
+177
+00:09:26.220 --> 00:09:30.480
+So things like HTML, CSS, JavaScript, and images.
+
+178
+00:09:30.480 --> 00:09:32.490
+And then deliver this content
+
+179
+00:09:32.490 --> 00:09:36.900
+to each user from a server located as close as possible
+
+180
+00:09:36.900 --> 00:09:38.820
+to that user.
+
+181
+00:09:38.820 --> 00:09:40.260
+The advantage of this
+
+182
+00:09:40.260 --> 00:09:42.930
+is that all this data then doesn't need
+
+183
+00:09:42.930 --> 00:09:47.400
+to travel across the entire planet from the website's host
+
+184
+00:09:47.400 --> 00:09:51.390
+to the user because it will just come from the server
+
+185
+00:09:51.390 --> 00:09:54.510
+that's physically closest to the user.
+
+186
+00:09:54.510 --> 00:09:58.290
+And most hosting providers like Vercel or Netlify
+
+187
+00:09:58.290 --> 00:10:01.560
+or render.com will automatically host
+
+188
+00:10:01.560 --> 00:10:03.960
+all your website's static assets
+
+189
+00:10:03.960 --> 00:10:06.573
+on a global CDN like this.
+
+190
+00:10:07.560 --> 00:10:10.620
+Another term that I used in a previous light,
+
+191
+00:10:10.620 --> 00:10:14.160
+but what you might not know is a serverless function,
+
+192
+00:10:14.160 --> 00:10:18.030
+which is related to serverless computing.
+
+193
+00:10:18.030 --> 00:10:20.640
+So in the serverless computing model,
+
+194
+00:10:20.640 --> 00:10:22.920
+we can run application code
+
+195
+00:10:22.920 --> 00:10:26.010
+and usually backend code without managing
+
+196
+00:10:26.010 --> 00:10:28.260
+the server ourselves.
+
+197
+00:10:28.260 --> 00:10:30.960
+Instead, we can just run single functions
+
+198
+00:10:30.960 --> 00:10:35.960
+on a cloud provider like AWS or Vercel or many others.
+
+199
+00:10:36.570 --> 00:10:40.560
+And we call these functions serverless functions.
+
+200
+00:10:40.560 --> 00:10:43.860
+So in this model, the server is initialized
+
+201
+00:10:43.860 --> 00:10:46.440
+and active only for the duration
+
+202
+00:10:46.440 --> 00:10:49.920
+that the serverless function is actually running.
+
+203
+00:10:49.920 --> 00:10:53.850
+And so this is very different from, for example,
+
+204
+00:10:53.850 --> 00:10:58.380
+a traditional Node.js app where the server is always running
+
+205
+00:10:58.380 --> 00:11:00.480
+and never stops.
+
+206
+00:11:00.480 --> 00:11:02.310
+Now, this is relevant to us
+
+207
+00:11:02.310 --> 00:11:06.330
+because as I mentioned earlier, when we deploy our website
+
+208
+00:11:06.330 --> 00:11:08.640
+to Vercel, each dynamic route
+
+209
+00:11:08.640 --> 00:11:12.090
+will simply become one serverless function.
+
+210
+00:11:12.090 --> 00:11:15.630
+So what this means is that our Next.js app
+
+211
+00:11:15.630 --> 00:11:18.870
+is not simply one huge Node.js app
+
+212
+00:11:18.870 --> 00:11:20.640
+that's running on a server,
+
+213
+00:11:20.640 --> 00:11:24.240
+but instead a collection of serverless functions
+
+214
+00:11:24.240 --> 00:11:27.870
+with the servers automatically managed by Vercel
+
+215
+00:11:27.870 --> 00:11:31.110
+if that's where we choose to deploy the app.
+
+216
+00:11:31.110 --> 00:11:33.420
+For example, if one of our routes
+
+217
+00:11:33.420 --> 00:11:36.240
+gets a huge sudden boost in traffic,
+
+218
+00:11:36.240 --> 00:11:39.840
+Vercel will automatically provide more resources
+
+219
+00:11:39.840 --> 00:11:43.170
+for that serverless function in order to handle
+
+220
+00:11:43.170 --> 00:11:45.720
+all that additional load.
+
+221
+00:11:45.720 --> 00:11:49.140
+Now, of course, if we only have static routes,
+
+222
+00:11:49.140 --> 00:11:51.240
+then none of this applies.
+
+223
+00:11:51.240 --> 00:11:55.020
+Because in that case, all of these static routes
+
+224
+00:11:55.020 --> 00:11:57.690
+will simply be built on build time
+
+225
+00:11:57.690 --> 00:12:01.443
+and will then be hosted on A CDN as we just learned.
+
+226
+00:12:02.400 --> 00:12:05.700
+Next up, one term you might hear from time to time
+
+227
+00:12:05.700 --> 00:12:07.770
+is the word edge.
+
+228
+00:12:07.770 --> 00:12:10.050
+Now, this one is a bit confusing,
+
+229
+00:12:10.050 --> 00:12:13.650
+but we can think of the edge as anything that happens
+
+230
+00:12:13.650 --> 00:12:16.890
+as close as possible to the user.
+
+231
+00:12:16.890 --> 00:12:21.450
+So a CDN is definitely part of an edge network
+
+232
+00:12:21.450 --> 00:12:24.090
+because files are indeed located
+
+233
+00:12:24.090 --> 00:12:27.270
+as close as possible to each user.
+
+234
+00:12:27.270 --> 00:12:31.140
+However, there is also serverless edge computing,
+
+235
+00:12:31.140 --> 00:12:33.960
+and this is simply serverless computing
+
+236
+00:12:33.960 --> 00:12:37.290
+that does not happen on a big central server
+
+237
+00:12:37.290 --> 00:12:38.850
+like it usually does,
+
+238
+00:12:38.850 --> 00:12:41.730
+but instead on a network that's distributed
+
+239
+00:12:41.730 --> 00:12:44.700
+around the globe so that the computing,
+
+240
+00:12:44.700 --> 00:12:46.380
+or in other words, the running
+
+241
+00:12:46.380 --> 00:12:49.020
+of the serverless function can happen
+
+242
+00:12:49.020 --> 00:12:52.050
+as close as possible to the user.
+
+243
+00:12:52.050 --> 00:12:56.640
+So essentially, we can think of edge computing like a CDN,
+
+244
+00:12:56.640 --> 00:13:01.080
+but for running code in the form of serverless functions.
+
+245
+00:13:01.080 --> 00:13:02.970
+Now, this is important to know
+
+246
+00:13:02.970 --> 00:13:04.920
+because if we choose to deploy
+
+247
+00:13:04.920 --> 00:13:09.150
+our app to Vercel, we can select certain dynamic routes
+
+248
+00:13:09.150 --> 00:13:13.590
+to actually run on the edge so that they become even faster
+
+249
+00:13:13.590 --> 00:13:18.270
+because again, they will run closer to the user.
+
+250
+00:13:18.270 --> 00:13:21.570
+Finally, incremental static regeneration
+
+251
+00:13:21.570 --> 00:13:25.680
+or ISR for short is a Next.js feature
+
+252
+00:13:25.680 --> 00:13:29.580
+that allows developers to essentially refetch
+
+253
+00:13:29.580 --> 00:13:33.750
+and update the content of a static page in the background
+
+254
+00:13:33.750 --> 00:13:36.000
+without the user ever noticing
+
+255
+00:13:36.000 --> 00:13:41.000
+long after the original website has been built and deployed.
+
+256
+00:13:41.100 --> 00:13:45.330
+This happens by re fetching the data of a certain component
+
+257
+00:13:45.330 --> 00:13:49.110
+or of an entire route after a certain interval
+
+258
+00:13:49.110 --> 00:13:52.920
+that we can define in our code has passed.
+
+259
+00:13:52.920 --> 00:13:56.700
+Now, this concept is closely related to static pages,
+
+260
+00:13:56.700 --> 00:13:59.940
+which is why I brought it up here as well.
+
+261
+00:13:59.940 --> 00:14:01.710
+But we'll explore this in practice
+
+262
+00:14:01.710 --> 00:14:04.650
+when we talk about caching later.
+
+263
+00:14:04.650 --> 00:14:08.820
+All right, and with all this new information in our mind,
+
+264
+00:14:08.820 --> 00:14:11.523
+let's now move on back to our app.
+

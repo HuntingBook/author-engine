@@ -1,0 +1,67 @@
+<v Jonas>Let's fix a problem</v>
+that we currently have with the Titles
+of our Individual Cabin Pages
+by generating metadata dynamically.
+So notice how, once again, we have the Title here now,
+set to Welcome, which remember is the default.
+So if we go back here, then we have Cabins.
+But in any of these pages, we then go back
+to the default of Welcome.
+So we should fix that.
+And a first valid attempt would be, once again,
+to export the metadata,
+just like before,
+setting a Title.
+And let's say, "Cabin" just like this.
+But this is still not ideal.
+So ideally we would also want
+the name of the Cabin like 004,
+up here in the Title.
+But how do we get that data here?
+Well, that's where that part
+that I said in the beginning comes into play.
+So generating metadata dynamically.
+So instead of exporting this variable called metadata,
+we can also export a function called, generateMetadata.
+So one more convention right there.
+So let me show you how that works.
+So this is gonna be an async function.
+Because here we are going to fetch basically,
+the name of the page so that we can then place it there
+in the Title.
+So again, export async function,
+and it needs to be called, generateMetadata.
+Now this function also gets access to the current params.
+So just like the page.
+And so then in here we can grab the name of this cabin.
+So let's just do exactly what we did here.
+So fetching this same data,
+and then let's immediately destructure and get the name.
+So we have the name now.
+And so all we have to do is to now return here
+an object with a similar shape of what we had before
+up here in the metadata.
+So we just return an object again with Title,
+and then here we can just
+do it like this.
+So Cabin and then with the name.
+So we give it a Save and beautiful.
+So there's our Cabin 004.
+Now next JS will wait for this data fetching here
+inside the generateMetadata function to complete
+before streaming the UI to the client.
+And so with this, we can always guarantee
+that the first part of the response
+that is streamed includes correct head text.
+Okay, and so if we go back to another one,
+then it takes a little bit here.
+So it shows that like ugly Title
+that we also saw previously.
+But as I mentioned earlier,
+there is really no way around that.
+I really hope the next JS fixes this at some point,
+because it can look pretty ugly.
+But again, we now get exactly that name up there.
+Nice, and that's actually all I had
+to tell you here in this lecture.
+Next up, we're gonna move on to some simple error handling.

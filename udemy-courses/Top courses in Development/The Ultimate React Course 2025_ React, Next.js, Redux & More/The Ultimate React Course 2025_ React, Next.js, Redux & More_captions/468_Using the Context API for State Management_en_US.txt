@@ -1,0 +1,469 @@
+<v Jonas>Next up, let's learn</v>
+how we can use the React context API
+for state management in a Next.js application.
+And let's start by working a little bit
+with this day picker right here.
+So right now, it doesn't really work,
+so we can't really select any dates here.
+So, if we just click, nothing is going to happen.
+And so, we need to configure
+this day picker component here just a little bit.
+So, I already actually pre-filled many
+of these different options here
+that you can definitely check out.
+So, the minimum amount of days and maximum amount
+of days that can be selected in this range,
+because we are using the range mode,
+so that we can basically select a start
+and an end date and not just a single date.
+Then here we also have the from month,
+which is the first month that can be selected here.
+So that's right now April this year,
+and so everything before will be grayed out.
+And also, the last one is in five years from now.
+And then here we can specify how many months
+are actually displayed in this date picker.
+But now let's see how we can
+actually select and store dates.
+So, the first one here is,
+so the first next prop that we want
+to talk about is on select.
+And so here we specify a callback function
+which will receive the selected range.
+So, we get a range, and then, for now,
+let's just log it to the console immediately.
+Well, let's reload that here, and we get an error.
+So why is that?
+That looks very strange.
+Let's see if it works without that prop.
+Well, I just tested this earlier, so this is a bit strange.
+Okay, so now it works for some reason.
+So, as we click here now, notice
+how we get this object here,
+which has the from property.
+So that's the date I just clicked,
+and then the to which is undefined.
+And right now, we cannot actually fill in this undefined,
+because we never store the state here anywhere.
+So, to store that date,
+we actually need first a piece of state.
+So, let's actually create that here.
+So, let's call that range and set range.
+And so, for that, let's use useState,
+and let's actually pass in an initial state
+where from is undefined and to
+is also undefined.
+So basically, just like we had down there.
+All right, so here we get this problem
+that we already had this range defined.
+So, let's delete that.
+And now here, let's then use the selected prop,
+and then we pass in the range here.
+All right, now this will not work yet
+because we're not storing the range yet.
+So again, if we click here, it will just log that down here.
+And so instead of the console.log,
+we can simply use the set range,
+so the setter function of the state variable.
+And so now that looks like something.
+So now that's actually getting stored.
+So stored in our state,
+which we could see if we inspected our component tree,
+but that's not really necessary.
+And here, it's also not necessary to have it like this.
+So, we just need to pass in the function
+that's gonna work exactly the same way.
+Okay, so we have this basic functionality
+of selecting some dates here and storing it in state.
+However, we also need that state here
+in this other component.
+So, in this reservation form component,
+because then here when we actually
+create a new reservation,
+we're gonna need that information
+about which dates the user has selected here
+on the left-hand side.
+So again, we're going to need that state right here
+that we created, the range,
+also in this other, let's see, in this,
+here it is, yeah, so in the reservation form component.
+Here, we will also need that date range.
+So how can we do that?
+How can we share the state between these two components?
+And as I mentioned earlier,
+this here will actually become a client component
+at some point.
+Let's actually already do that.
+So, use client.
+And so again, the question now
+becomes how can we share this piece of state
+between these two client components?
+So, we have different options for doing that.
+First is to store the date in the URL again,
+with the advantage that the page becomes shareable.
+So that's what we did earlier with the filter.
+The second option is to create another component.
+So, like a parent component of these two,
+which we would then place inside reservation.
+So basically here, having just a client component
+that is a parent of these two,
+and which can hold that state.
+And the third option is to
+actually use the React context API.
+So, let's analyze these three options.
+And especially, let's analyze why we should not store
+this data in the URL.
+So, storing the date range in the URL,
+so basically each time we would click here,
+then we would update the URL,
+that would create a new navigation,
+which in this case we do not want.
+So, remember again the filter component
+that we built earlier.
+So, whenever we clicked on one of the buttons there,
+the page would navigate to a different URL,
+which would then re-render the server component.
+And as we already know, re-rendering the server component
+will then re-fetch all the data that's on the page.
+And so that then creates a significant delay.
+And in this case, that makes no sense at all.
+So again, in this situation, if we were to click here
+and then store the date right here in the URL,
+then it would re-fetch all the data that is necessary
+in this server component page.
+So, we don't want that.
+So, this is definitely not an option this time.
+We could do the second option,
+which is to create a parent component for these two
+and then lift the state up like
+we are already used to doing,
+but that's not so much fun
+because we already know how to do that.
+And so instead, let's use the third option,
+which is to use the context API.
+Now, just keep in mind that the context API
+is only going to work for client components
+because only those can use the hooks that are necessary
+to read the values out of the context.
+So, if we wanted to share a state between client and server,
+then we would have to use the URL as we did in the filter.
+But right now, we can indeed use a context.
+And so, let's actually create that context right here
+in the components folder.
+So, there's no need to create a new folder just
+for one context.
+So, let's call this reservation context,
+and let's write all the code by hand.
+So, there's no starter file this time around.
+And basically, here, we're gonna follow
+the context API recipe
+that we have been using throughout the entire course.
+So, there's not much explaining necessary here in this case.
+Now, for some reason,
+this sometimes imports this using this wrong syntax.
+So, using the required JS syntax, which makes no sense.
+So, this is how we want it.
+So, we create the context first.
+And then, as always, we create a new component
+which will hold the state,
+and which will then provide the context value
+to the rest of the tree.
+So, this one is going to be called the reservation provider.
+And so again, this one is the one
+that will hold the state now.
+So, let's actually grab that from here.
+Why not?
+We already have it defined.
+Then let's just remove the useState from here.
+Then, of course, we're going to get some errors here
+because setRange is no longer defined,
+but we're going to worry about that later.
+useState like this.
+And let's actually also create a variable for this.
+Let's call it initialState.
+And then just use that here, initialState like that.
+And then here, we can just return
+the ReservationContext.Provider.
+We have done this again many, many times before.
+So, I'm not really goNNA explain how this works.
+So here we need to return a single value.
+And so, let's create a new object
+with the range and SetRange.
+And then here, what are we going to place here
+as a children?
+Well, we're going to use the children prop.
+And so here we need to accept
+that in this component, children.
+And then, also, as always,
+let's create our own custom hook
+to actually consume this context.
+So useReservation.
+So, we get the context value using useContext,
+even though there is now a newer hook that we can also use,
+which is gonna become part of React 19, I believe.
+That's just called use.
+So maybe by the time you're watching this,
+you can already use that one.
+But for now, let's just stick to use context,
+which is also more explicit.
+And so here we just pass in a ReservationContext.
+And then, first of all,
+if that doesn't exist, so if it's undefined,
+then let's throw a new error, like we always do.
+Context was used outside provider.
+And if not, we just return the context value.
+All right, and then, finally, we export both of them.
+So, the ReservationProvider and useReservation.
+And now, just one more thing,
+because we're using all of these hooks,
+and so therefore the component that we're exporting
+from here needs to become a client component.
+So useClient.
+All right, and so,
+with this reservation context now in place,
+we're ready to use this ReservationProvider component
+in order to provide this state right here
+to our client components of our application.
+So, how do we do that?
+Well, first of all, let's consider that usually a provider
+should always be placed as deep down as possible
+in the component tree in order
+to not cause unnecessary re-renders.
+And so that would be basically right here
+in the parent component
+of DateSelector and ReservationForm.
+So right here in reservation is
+where we could place this reservation context.
+However, let's pretend that we also need this data here
+in some other places of the app,
+which we're actually going to do a bit later.
+So, let's say that we want to provide this state here
+to our entire application tree,
+at least the client portion of that tree.
+And so, a good place to place
+this context is our global layout.
+So the root layout right here.
+So, we could actually place that here outside, for example,
+of the body, but I don't think the header
+is going to need that state.
+And so, let's just place it outside here
+of this main or even these children here.
+So, let's place it here inside this main.
+So ReservationProvider
+like this,
+and then we pass in these children right here.
+And this is actually going to work.
+But notice what we're actually doing here.
+So, this ReservationProvider here, remember,
+is actually a client component.
+And this children here is the page component
+of whatever page that we're visiting.
+And so, this is actually a server component.
+And so, what we're doing here is the same thing
+that we did earlier with that select country component.
+So, we're passing in a server component
+into a client component.
+But just like before, that is no problem at all,
+because these children here,
+these have already been generated
+and have already been rendered on the server.
+So, the result is already there.
+The React elements have been created.
+And so that's what we pass now into this client component.
+And that's, again, no problem at all.
+What we could not do is to completely set up
+the context right here in this root layout.
+So, we could not do like createContext
+and then use ReservationContext.Provider directly
+in the layout, because those are indeed client features.
+But this layout here needs to be a server component.
+So, in order to use the context API
+in a Next.js application,
+this is the only way in which that works.
+So, we need to create a component like this,
+as we did in this recipe here.
+And then we just provide it to our tree in this way,
+because then what we pass in here
+will already have been rendered on the server.
+And then the whole thing works.
+So, just as we learned at the beginning
+of this section, All right.
+And so now all the client components
+and only the client components, not server components.
+So, all the client components will now be able to use
+our custom hook that we also exported from here.
+So, use reservation.
+So, we're done with this one.
+And so first of all,
+let's make the date selector work again,
+because right now we broke it.
+So, we took away this range.
+And so, let's get it back now.
+So, let's get the range
+and also the setRange
+from useReservation.
+And hopefully, with this, it's back to working.
+And it seems like it is.
+Beautiful.
+This time, let's actually check out our component tree.
+So somewhere deep down here.
+Okay, so here we have the form.
+What I was interested in is actually the context.
+So that's probably way more up.
+We can even search here.
+So, the ReservationProvider.
+And so, this now contains indeed the state.
+So, the dates that I just clicked.
+Let's now also just make this button here work,
+this clear button.
+So, we get an error as we click there,
+because I think, yeah,
+so here I actually already have this resetRange function.
+For some reasons like this, that's not necessary.
+So here we have this resetRange function,
+but that doesn't actually exist.
+And so, well, let's first create it here.
+So, const resetRange.
+So, this is just going to be a helper function
+that we're going to also place into the context value.
+So SetRange, let's make it a very simple arrow function,
+which all it does is to set the range back
+to the initialState.
+And then we pass that in here.
+So resetRange.
+Let's close this here.
+Let's grab that.
+ResetRange.
+And you see that the button actually also only appears
+whenever there is at least one date selected.
+And so, as we click this now,
+then, well, now it's gone again.
+Let's search for reservation.
+Yeah, here we go.
+So now everything is undefined.
+But as soon as we click here, then we get a date there,
+and then the button is also here.
+And as we click that, then it goes back to undefined.
+Beautiful.
+And now just to see the sharing functionality,
+so the whole reason why we set up this context
+in the first place.
+So, let's also grab this range here.
+Let's even make it here first.
+So, range from useReservation.
+And then let's just
+temporarily display that here.
+So, range.from to,
+and then range.to.
+And if they don't exist, then we just get nothing.
+But that's no problem
+because we're gonna delete this here anyway later.
+Now we get an error.
+Let's just convert this here to a string then.
+All right, that's a bit better,
+even though it looks pretty ugly here.
+But again, we're going to get rid of that later.
+But now to finish, remember how I mentioned earlier
+that we're also gonna use this data
+from this context somewhere else on our page.
+And so, what I want to do now is that whenever some dates
+are selected, that here in the cabins, when we go back,
+then I want to display something here,
+which tells the user to not forget
+to reserve the dates.
+And to that end, I already created
+this reservation reminder component.
+Well, what's wrong now?
+Let's try that again.
+Okay, reservation reminder.
+And so, for now, this is also not going to work
+because we have this hard-coded.
+And so, let's also get the range here.
+UseReservation.
+And so basically, whenever there are some dates,
+so if this one here does not apply,
+then it will render this component right here,
+which says don't forget to reserve your dates.
+And then, with the dates that are currently in the context.
+So, here we should again replace this right here.
+And so, all we have to do now is to come to this cabin page.
+Let's close all these other ones.
+So, this one right here.
+And then, let's use that also here inside the suspense.
+So, the reservation reminder.
+And so now we have another component
+that also reads some data from the context.
+Now apparently, we have some problem here.
+So, it's not a function.
+All looks correct.
+Let's manually reload.
+And we still get that problem.
+Ah, but of course, how can I forget?
+We're using a React hook.
+So, we need to mark this as a client component, of course.
+All right, so right now,
+we don't have anything in the provider,
+and therefore, we don't see that component there.
+And so, let's say that the user browses
+to this cabin number one,
+and then they select some dates where they want to travel.
+But maybe then they think, oh, I don't want this cabin,
+so let me just go back.
+But then our application tells them here,
+don't forget to reserve your dates.
+And so basically, this reminds them to come
+to some other cabin right here.
+And actually, when they go there,
+the dates will still be selected.
+So, this is another nice bonus of having the context.
+So, of having the state stored in a global object
+that doesn't reset as soon as the user leaves this page.
+So, this reservation provider lives at the top of the tree.
+And so, of course, once we leave this page,
+the data will still be there.
+That's also why we can still display them right here.
+And so, this is really nice.
+So, whenever we go to another cabin,
+the dates remain selected.
+And here, actually, there is some button here.
+And the idea is that once we click it,
+it should then reset the range.
+So, it will then be closed, and the range will be reset.
+So, let's just quickly do that here.
+So, import, also resetRange,
+and then on click, resetRange.
+So, let's see.
+So, then it closes because now this data is no longer there.
+So, from and to are now undefined again.
+And so, of course, as soon as we delete that state,
+the entire client part of the application
+is going to get re-rendered.
+So just like in normal React,
+that we've done
+before introducing React server components.
+So, we can basically think like we have two types of trees.
+Even we have a server component tree
+and a client component tree.
+And if there is a component at the top
+of the client component tree,
+and if that component re-renders,
+then all the other client components will re-render as well.
+And so that's exactly what happened here.
+So, we reset the range state.
+And so, then, the app got re-rendered,
+at least all the client components.
+And so, therefore, then this component disappeared
+because it returns null when there is no range.
+And the same here.
+So, if you come here now, then, of course,
+these states are no longer selected.
+All right, and this is how you use the context API
+in Next.js.
+Again, just keep in mind that, of course,
+it's only gonna work for client components.
+If you want to share state between client and server,
+then you have to use the URL, all right.
+So once again, a pretty long lecture here,
+and another very important one.
+So, make sure to also review this one before we move on
+into the next lecture of this section.

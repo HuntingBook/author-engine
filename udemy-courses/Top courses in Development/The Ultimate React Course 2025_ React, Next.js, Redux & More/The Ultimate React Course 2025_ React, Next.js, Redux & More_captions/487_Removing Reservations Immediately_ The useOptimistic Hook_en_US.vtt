@@ -1,0 +1,1734 @@
+WEBVTT
+
+1
+00:00:01.010 --> 00:00:04.470
+<v Tutor>Let's now go back to deleting reservations,</v>
+
+2
+00:00:04.470 --> 00:00:08.610
+so that we can learn about another modern React hook.
+
+3
+00:00:08.610 --> 00:00:12.510
+So we're gonna use a technique called optimistic UI
+
+4
+00:00:12.510 --> 00:00:15.300
+in order to improve the perceived performance
+
+5
+00:00:15.300 --> 00:00:17.313
+of deleting a reservation.
+
+6
+00:00:18.750 --> 00:00:22.740
+So essentially, optimistic UI is a trick
+
+7
+00:00:22.740 --> 00:00:26.280
+and a technique that we can use in order to improve
+
+8
+00:00:26.280 --> 00:00:29.940
+the perceived performance of a user interface.
+
+9
+00:00:29.940 --> 00:00:32.850
+And it's called optimistic because we assume
+
+10
+00:00:32.850 --> 00:00:36.660
+that a certain asynchronous operation will be successful
+
+11
+00:00:36.660 --> 00:00:38.670
+before it has even finished,
+
+12
+00:00:38.670 --> 00:00:41.910
+so while it's still working in the background.
+
+13
+00:00:41.910 --> 00:00:45.510
+Now in this case, what we're gonna do is to remove a booking
+
+14
+00:00:45.510 --> 00:00:48.180
+here from the UI immediately
+
+15
+00:00:48.180 --> 00:00:51.450
+when the user clicks one of these delete buttons here.
+
+16
+00:00:51.450 --> 00:00:55.050
+So while it is actually still being deleted
+
+17
+00:00:55.050 --> 00:00:56.520
+in the background.
+
+18
+00:00:56.520 --> 00:00:59.460
+So in this situation, we're being optimistic
+
+19
+00:00:59.460 --> 00:01:02.520
+that the deletion will indeed be successful.
+
+20
+00:01:02.520 --> 00:01:05.610
+And if it's not, then the state will simply return
+
+21
+00:01:05.610 --> 00:01:10.350
+and the UI will come back to this current form.
+
+22
+00:01:10.350 --> 00:01:12.930
+So the goal of this technique
+
+23
+00:01:12.930 --> 00:01:16.140
+is to improve the user experience by a lot,
+
+24
+00:01:16.140 --> 00:01:18.990
+because it makes the app feel so much faster
+
+25
+00:01:18.990 --> 00:01:20.370
+and more responsive,
+
+26
+00:01:20.370 --> 00:01:22.950
+without having all these loading spinners
+
+27
+00:01:22.950 --> 00:01:24.480
+all over the place.
+
+28
+00:01:24.480 --> 00:01:25.950
+Now in this application,
+
+29
+00:01:25.950 --> 00:01:27.840
+that's of course not a huge problem.
+
+30
+00:01:27.840 --> 00:01:30.090
+But in really data intensive apps,
+
+31
+00:01:30.090 --> 00:01:33.300
+optimistic UI is a really, really nice trick
+
+32
+00:01:33.300 --> 00:01:37.440
+to make the app feel snappy, fast, and responsive.
+
+33
+00:01:37.440 --> 00:01:40.980
+Now, React can help us implement this common pattern
+
+34
+00:01:40.980 --> 00:01:45.450
+by using a new modern hook called useOptimistic.
+
+35
+00:01:45.450 --> 00:01:49.470
+And so this hook allows us to show a different new state
+
+36
+00:01:49.470 --> 00:01:53.280
+while some async action is still happening.
+
+37
+00:01:53.280 --> 00:01:56.670
+Now, okay, so with all that being said,
+
+38
+00:01:56.670 --> 00:02:00.660
+after understanding what this hook does in a nutshell,
+
+39
+00:02:00.660 --> 00:02:03.060
+let's now start using this hook
+
+40
+00:02:03.060 --> 00:02:07.320
+and implement it here in this list of reservations.
+
+41
+00:02:07.320 --> 00:02:09.420
+Now, since we're using a hook,
+
+42
+00:02:09.420 --> 00:02:11.550
+of course we need a client component
+
+43
+00:02:11.550 --> 00:02:14.253
+because hooks can only work in those.
+
+44
+00:02:15.480 --> 00:02:18.660
+Now, here we have basically this list of reservations,
+
+45
+00:02:18.660 --> 00:02:20.700
+but it is right here in the page,
+
+46
+00:02:20.700 --> 00:02:22.860
+so right in the server component.
+
+47
+00:02:22.860 --> 00:02:25.380
+And so we need to take it from here.
+
+48
+00:02:25.380 --> 00:02:29.640
+So let's cut it and create a new component here,
+
+49
+00:02:29.640 --> 00:02:32.877
+and let's call that just ReservationList.js.
+
+50
+00:02:37.170 --> 00:02:40.230
+Then let's use, again, this snippet right here,
+
+51
+00:02:40.230 --> 00:02:42.960
+and then just paste that here.
+
+52
+00:02:42.960 --> 00:02:45.570
+And of course, now we're going to need those bookings,
+
+53
+00:02:45.570 --> 00:02:49.950
+so we simply pass them in as a prop.
+
+54
+00:02:49.950 --> 00:02:53.640
+Again, passing data from the server to the client.
+
+55
+00:02:53.640 --> 00:02:57.573
+And here we need to, of course, get that in.
+
+56
+00:02:59.415 --> 00:03:04.080
+Then here we just use that reservation list
+
+57
+00:03:04.080 --> 00:03:07.563
+that we just created, and pass in these bookings.
+
+58
+00:03:09.900 --> 00:03:14.340
+And I hope I spelled it correctly here in the prop.
+
+59
+00:03:14.340 --> 00:03:16.143
+Actually it is bookings.
+
+60
+00:03:18.900 --> 00:03:23.900
+All right, let's just delete here this import,
+
+61
+00:03:24.420 --> 00:03:26.070
+as we no longer need it.
+
+62
+00:03:26.070 --> 00:03:29.010
+And now everything here works exactly in the same way,
+
+63
+00:03:29.010 --> 00:03:32.460
+with the only difference being that these reservations
+
+64
+00:03:32.460 --> 00:03:35.520
+here are now entirely rendered on the client
+
+65
+00:03:35.520 --> 00:03:37.500
+and no longer on the server.
+
+66
+00:03:37.500 --> 00:03:40.650
+All we're doing now on the server is to grab the data
+
+67
+00:03:40.650 --> 00:03:42.660
+and then we pass it onto the client,
+
+68
+00:03:42.660 --> 00:03:47.220
+which is now responsible for rendering the reservations.
+
+69
+00:03:47.220 --> 00:03:49.950
+Well, actually not yet because we didn't use
+
+70
+00:03:49.950 --> 00:03:51.963
+the used client directive yet.
+
+71
+00:03:53.820 --> 00:03:56.130
+But now everything that I mentioned
+
+72
+00:03:56.130 --> 00:03:57.870
+earlier does indeed apply.
+
+73
+00:03:57.870 --> 00:04:01.080
+So now all of this is rendered on the client.
+
+74
+00:04:01.080 --> 00:04:04.440
+So this was the first step that we needed to prepare this,
+
+75
+00:04:04.440 --> 00:04:08.463
+and so now we can use the useOptimistic hook right here.
+
+76
+00:04:09.390 --> 00:04:13.110
+Lemme just warn you that this is a pretty confusing one,
+
+77
+00:04:13.110 --> 00:04:14.670
+but we can do it.
+
+78
+00:04:14.670 --> 00:04:18.570
+So useOptimistic, and once again,
+
+79
+00:04:18.570 --> 00:04:21.270
+this one is so new that for some reason
+
+80
+00:04:21.270 --> 00:04:24.450
+we cannot even auto import it yet.
+
+81
+00:04:24.450 --> 00:04:26.340
+So let's do that here manually,
+
+82
+00:04:26.340 --> 00:04:30.000
+import useOptimistic, of course, from React.
+
+83
+00:04:34.650 --> 00:04:38.133
+'Cause once again, this is actually a React hook.
+
+84
+00:04:39.150 --> 00:04:42.150
+All right, so let's see what kind of data we need
+
+85
+00:04:42.150 --> 00:04:46.740
+to pass into this hook here, and also what we return.
+
+86
+00:04:46.740 --> 00:04:49.440
+So I meant that this hook is a bit confusing,
+
+87
+00:04:49.440 --> 00:04:51.690
+because now we always need to be thinking
+
+88
+00:04:51.690 --> 00:04:54.300
+basically about two types of state.
+
+89
+00:04:54.300 --> 00:04:58.110
+One is the actual state, so the actual booking data,
+
+90
+00:04:58.110 --> 00:05:00.630
+and one is the optimistic state.
+
+91
+00:05:00.630 --> 00:05:03.780
+So the one where we already deleted the booking
+
+92
+00:05:03.780 --> 00:05:06.630
+that is currently being deleted in the background.
+
+93
+00:05:06.630 --> 00:05:09.420
+So again, we're gonna click here on the delete button,
+
+94
+00:05:09.420 --> 00:05:12.600
+and so that will then immediately remove the booking here.
+
+95
+00:05:12.600 --> 00:05:16.950
+Which in technical terms in our code means that we update,
+
+96
+00:05:16.950 --> 00:05:20.130
+actually the state that is rendered here.
+
+97
+00:05:20.130 --> 00:05:22.110
+But let's do it step by step.
+
+98
+00:05:22.110 --> 00:05:25.593
+So first of all, we pass in basically the current state,
+
+99
+00:05:26.550 --> 00:05:27.960
+which is bookings.
+
+100
+00:05:27.960 --> 00:05:29.460
+And so this is the value
+
+101
+00:05:29.460 --> 00:05:31.770
+that's gonna be returned in the beginning,
+
+102
+00:05:31.770 --> 00:05:35.820
+and also while there is no asynchronous action running,
+
+103
+00:05:35.820 --> 00:05:38.643
+so while no server action is pending.
+
+104
+00:05:40.530 --> 00:05:41.820
+So that's the first part,
+
+105
+00:05:41.820 --> 00:05:44.340
+and then second, we need an update function,
+
+106
+00:05:44.340 --> 00:05:46.020
+but let's leave that for later
+
+107
+00:05:46.020 --> 00:05:48.423
+because this is the hardest part.
+
+108
+00:05:49.350 --> 00:05:52.770
+So for now, I'm just gonna place an empty function here.
+
+109
+00:05:52.770 --> 00:05:53.610
+So that is again,
+
+110
+00:05:53.610 --> 00:05:56.790
+the initial state and the updating function.
+
+111
+00:05:56.790 --> 00:06:01.020
+And then what we get back here is a bit similar
+
+112
+00:06:01.020 --> 00:06:02.910
+to use state.
+
+113
+00:06:02.910 --> 00:06:05.640
+And so we'll, it's two values that we can destructure here.
+
+114
+00:06:05.640 --> 00:06:08.730
+Where the first one is the optimistic state.
+
+115
+00:06:08.730 --> 00:06:13.083
+So let's call that optimistic bookings.
+
+116
+00:06:15.300 --> 00:06:17.760
+And so that's again, the state that's gonna be returned
+
+117
+00:06:17.760 --> 00:06:18.600
+in the beginning,
+
+118
+00:06:18.600 --> 00:06:23.280
+and also while there is no async action currently running.
+
+119
+00:06:23.280 --> 00:06:26.490
+And then the second part is a setter function,
+
+120
+00:06:26.490 --> 00:06:31.490
+and let's call this one here the optimistic delete.
+
+121
+00:06:31.500 --> 00:06:33.780
+And so this is the function that we're gonna use
+
+122
+00:06:33.780 --> 00:06:36.600
+basically whenever the user clicks here,
+
+123
+00:06:36.600 --> 00:06:39.930
+which will then make it so that the state disappears
+
+124
+00:06:39.930 --> 00:06:41.673
+immediately here from the page.
+
+125
+00:06:43.260 --> 00:06:46.620
+Alright, and so before we actually specify
+
+126
+00:06:46.620 --> 00:06:47.760
+this function right here,
+
+127
+00:06:47.760 --> 00:06:50.070
+which again is the heart of the whole thing,
+
+128
+00:06:50.070 --> 00:06:52.140
+let's actually see how we're gonna use
+
+129
+00:06:52.140 --> 00:06:54.750
+this optimistic delete function here.
+
+130
+00:06:54.750 --> 00:06:57.453
+So that's one of the most important parts of all.
+
+131
+00:06:58.290 --> 00:07:01.690
+Now, remember that here inside this reservation cart
+
+132
+00:07:02.820 --> 00:07:07.820
+is where we have the, all the way down here,
+
+133
+00:07:08.190 --> 00:07:10.860
+we have the delete reservation.
+
+134
+00:07:10.860 --> 00:07:12.720
+So this component right here.
+
+135
+00:07:12.720 --> 00:07:16.560
+And so here we have the handle delete function, right,
+
+136
+00:07:16.560 --> 00:07:19.740
+which is the server action that we created earlier.
+
+137
+00:07:19.740 --> 00:07:23.040
+And so we're now going to delete this function from here,
+
+138
+00:07:23.040 --> 00:07:25.290
+so delete the delete function.
+
+139
+00:07:25.290 --> 00:07:28.830
+So again, we're gonna remove it from here
+
+140
+00:07:28.830 --> 00:07:32.853
+and place it all the way here in the reservation list.
+
+141
+00:07:33.690 --> 00:07:35.190
+So this is where we're gonna be handling
+
+142
+00:07:35.190 --> 00:07:37.740
+all the state update for this list.
+
+143
+00:07:37.740 --> 00:07:40.950
+And so that's then where we need this.
+
+144
+00:07:40.950 --> 00:07:44.190
+And here we're gonna then do something else.
+
+145
+00:07:44.190 --> 00:07:49.173
+So let's grab it from here, place that here.
+
+146
+00:07:51.000 --> 00:07:55.140
+And for now, all we're gonna do is to restore
+
+147
+00:07:55.140 --> 00:07:57.150
+the functionality that we have right now.
+
+148
+00:07:57.150 --> 00:07:59.130
+So just gonna pass a function
+
+149
+00:07:59.130 --> 00:08:01.110
+here now into the reservation card,
+
+150
+00:08:01.110 --> 00:08:03.003
+and then into delete reservation.
+
+151
+00:08:04.260 --> 00:08:07.410
+But let's do that with the code
+
+152
+00:08:07.410 --> 00:08:09.150
+that makes it easier to understand.
+
+153
+00:08:09.150 --> 00:08:13.593
+So let's call this one here handle delete.
+
+154
+00:08:14.760 --> 00:08:17.673
+And this is gonna receive a booking ID.
+
+155
+00:08:18.630 --> 00:08:23.500
+And then all this one here does is to actually call
+
+156
+00:08:24.535 --> 00:08:29.190
+the delete reservation that we had earlier.
+
+157
+00:08:29.190 --> 00:08:32.280
+So here we then pass in that booking ID,
+
+158
+00:08:32.280 --> 00:08:36.750
+and now we can just pass in a prop here.
+
+159
+00:08:36.750 --> 00:08:38.520
+Let's do it here at the end.
+
+160
+00:08:38.520 --> 00:08:43.520
+So on delete, we want to pass in handle delete,
+
+161
+00:08:43.710 --> 00:08:46.560
+and now we just need to accept this prop here everywhere.
+
+162
+00:08:50.640 --> 00:08:52.773
+So doing some prop drilling now.
+
+163
+00:08:54.810 --> 00:08:56.040
+So reservation cards.
+
+164
+00:08:56.040 --> 00:08:57.870
+Then we'll simply take that
+
+165
+00:08:57.870 --> 00:09:00.820
+and pass it on into delete reservation
+
+166
+00:09:03.090 --> 00:09:08.040
+on delete here, let's close this one.
+
+167
+00:09:08.040 --> 00:09:12.660
+And now all we have to do is to accept that here.
+
+168
+00:09:12.660 --> 00:09:17.160
+And then just replace, so again, replace
+
+169
+00:09:17.160 --> 00:09:19.290
+that delete reservation that we had earlier,
+
+170
+00:09:19.290 --> 00:09:22.980
+which is the server action with the on delete prop,
+
+171
+00:09:22.980 --> 00:09:26.520
+which for now is basically exactly the same, right?
+
+172
+00:09:26.520 --> 00:09:29.190
+So all that this function does the on delete,
+
+173
+00:09:29.190 --> 00:09:30.870
+so the handle delete.
+
+174
+00:09:30.870 --> 00:09:33.871
+All this does is to call that delete reservation function
+
+175
+00:09:33.871 --> 00:09:36.360
+that we had here earlier.
+
+176
+00:09:36.360 --> 00:09:38.250
+And we can see that in action
+
+177
+00:09:38.250 --> 00:09:40.620
+because if I delete this now,
+
+178
+00:09:40.620 --> 00:09:43.350
+then everything will still be working as before.
+
+179
+00:09:43.350 --> 00:09:47.460
+So for now, we don't have any optimistic UI at all.
+
+180
+00:09:47.460 --> 00:09:49.860
+So we see the spinner, it takes some time
+
+181
+00:09:49.860 --> 00:09:51.694
+and only then it is gone.
+
+182
+00:09:51.694 --> 00:09:54.600
+So this is how we trigger the async operation
+
+183
+00:09:54.600 --> 00:09:56.850
+that will be running in the background.
+
+184
+00:09:56.850 --> 00:10:00.780
+But now we also want to implement the optimistic update,
+
+185
+00:10:00.780 --> 00:10:04.950
+so the one that immediately deletes this part
+
+186
+00:10:04.950 --> 00:10:08.490
+of the UI from here whenever it is deleted.
+
+187
+00:10:08.490 --> 00:10:12.900
+And so we're also gonna call that optimistic delete function
+
+188
+00:10:12.900 --> 00:10:15.150
+that we get from useOptimistic,
+
+189
+00:10:16.050 --> 00:10:19.200
+so optimistic delete.
+
+190
+00:10:19.200 --> 00:10:22.530
+And this one will also need of course the booking ID,
+
+191
+00:10:22.530 --> 00:10:25.470
+because otherwise how are we going to know
+
+192
+00:10:25.470 --> 00:10:26.703
+which one to delete.
+
+193
+00:10:28.080 --> 00:10:30.660
+So which of these bookings here we should remove?
+
+194
+00:10:30.660 --> 00:10:33.030
+So just like delete, reservation,
+
+195
+00:10:33.030 --> 00:10:37.053
+optimistic delete also needs that exact same information.
+
+196
+00:10:37.920 --> 00:10:41.070
+Now next up here, we then will replace the bookings
+
+197
+00:10:41.070 --> 00:10:43.113
+with the optimistic bookings.
+
+198
+00:10:45.510 --> 00:10:48.450
+So optimistic bookings, which
+
+199
+00:10:48.450 --> 00:10:51.720
+remember in the beginning will simply be exactly the same
+
+200
+00:10:51.720 --> 00:10:54.330
+as the bookings that we pass in here.
+
+201
+00:10:54.330 --> 00:10:56.220
+So basically this initial state
+
+202
+00:10:56.220 --> 00:10:59.760
+and the state, that will also be the current one while
+
+203
+00:10:59.760 --> 00:11:01.410
+nothing is happening.
+
+204
+00:11:01.410 --> 00:11:02.910
+And so now we're ready
+
+205
+00:11:02.910 --> 00:11:06.453
+to actually implement here this update function.
+
+206
+00:11:07.800 --> 00:11:09.930
+So this update function will always take
+
+207
+00:11:09.930 --> 00:11:11.400
+in the current state.
+
+208
+00:11:11.400 --> 00:11:14.190
+And so that's basically the current bookings
+
+209
+00:11:14.190 --> 00:11:18.123
+that's called its current bookings.
+
+210
+00:11:19.402 --> 00:11:22.413
+And then it'll also take in whatever we pass into
+
+211
+00:11:22.413 --> 00:11:24.060
+this function right here.
+
+212
+00:11:24.060 --> 00:11:26.043
+So into this setter function.
+
+213
+00:11:27.120 --> 00:11:30.750
+So I know it's a bit confusing, but this is how it works.
+
+214
+00:11:30.750 --> 00:11:35.280
+And it is actually a bit similar to the use reducer hook
+
+215
+00:11:35.280 --> 00:11:37.710
+and the reducer function.
+
+216
+00:11:37.710 --> 00:11:40.950
+So basically here we get in a value
+
+217
+00:11:40.950 --> 00:11:45.720
+that will help us determine the next optimistic state.
+
+218
+00:11:45.720 --> 00:11:47.370
+So we have the current state
+
+219
+00:11:47.370 --> 00:11:48.660
+and then some value
+
+220
+00:11:48.660 --> 00:11:52.290
+that will help us again determine the optimistic state.
+
+221
+00:11:52.290 --> 00:11:55.620
+So here what we're gonna do is to manually determine
+
+222
+00:11:55.620 --> 00:11:57.690
+what the state should be like.
+
+223
+00:11:57.690 --> 00:12:00.630
+So what should be rendered here optimistically.
+
+224
+00:12:00.630 --> 00:12:04.110
+So again, right after clicking one of the deletion buttons
+
+225
+00:12:04.110 --> 00:12:07.263
+and while that async work is happening in the background.
+
+226
+00:12:08.670 --> 00:12:11.193
+And so this is actually not that hard.
+
+227
+00:12:12.510 --> 00:12:15.870
+So again, here we return the next optimistic state.
+
+228
+00:12:15.870 --> 00:12:18.820
+And so that state is simply the current bookings
+
+229
+00:12:19.740 --> 00:12:23.580
+filtered in order to remove that booking
+
+230
+00:12:23.580 --> 00:12:26.130
+that we want to remove.
+
+231
+00:12:26.130 --> 00:12:27.570
+So that's the kind of logic
+
+232
+00:12:27.570 --> 00:12:29.433
+that we have done many times before.
+
+233
+00:12:30.990 --> 00:12:34.710
+So that's just a callback function
+
+234
+00:12:34.710 --> 00:12:38.460
+that gets the current booking and it filters out
+
+235
+00:12:38.460 --> 00:12:42.990
+whenever the booking.ID is different
+
+236
+00:12:42.990 --> 00:12:45.183
+to the one that we just passed in.
+
+237
+00:12:47.760 --> 00:12:51.150
+So again, what this filter here does is
+
+238
+00:12:51.150 --> 00:12:54.180
+to basically only keep all the bookings
+
+239
+00:12:54.180 --> 00:12:57.420
+where the booking ID is different
+
+240
+00:12:57.420 --> 00:12:59.220
+from the one that we just passed in.
+
+241
+00:12:59.220 --> 00:13:02.160
+And so basically when they are the same,
+
+242
+00:13:02.160 --> 00:13:04.470
+then we have the booking that we want to delete.
+
+243
+00:13:04.470 --> 00:13:07.950
+And so that will then no longer be included in the next
+
+244
+00:13:07.950 --> 00:13:10.830
+state, so in the optimistic state.
+
+245
+00:13:10.830 --> 00:13:13.830
+And so then as soon as the state here is returned,
+
+246
+00:13:13.830 --> 00:13:16.950
+the UI will immediately get update.
+
+247
+00:13:16.950 --> 00:13:18.720
+So because of this here,
+
+248
+00:13:18.720 --> 00:13:22.800
+and then here, we then start also deleting the reservation
+
+249
+00:13:22.800 --> 00:13:24.750
+actually from supabase.
+
+250
+00:13:24.750 --> 00:13:27.390
+So the asynchronous operation in the form
+
+251
+00:13:27.390 --> 00:13:31.440
+of the server action that we set up earlier.
+
+252
+00:13:31.440 --> 00:13:33.720
+So this server action right here.
+
+253
+00:13:33.720 --> 00:13:35.010
+Now, in order to test this,
+
+254
+00:13:35.010 --> 00:13:37.833
+let's actually add some artificial delay here.
+
+255
+00:13:38.880 --> 00:13:43.830
+So I think we had that somewhere here already,
+
+256
+00:13:43.830 --> 00:13:45.093
+a function that did that.
+
+257
+00:13:45.960 --> 00:13:48.810
+So while testing, this is something
+
+258
+00:13:48.810 --> 00:13:50.460
+pretty helpful that I like to do.
+
+259
+00:13:51.330 --> 00:13:54.573
+And this is not the one, yeah, right here.
+
+260
+00:13:55.980 --> 00:13:57.520
+So let's just add that there
+
+261
+00:14:00.300 --> 00:14:01.800
+and close this.
+
+262
+00:14:01.800 --> 00:14:05.643
+Let's leave that open. Can also close this one, I guess.
+
+263
+00:14:06.810 --> 00:14:10.380
+And so yeah, let's now use this and see if it works,
+
+264
+00:14:10.380 --> 00:14:11.730
+and then we can recap
+
+265
+00:14:11.730 --> 00:14:15.153
+and try to understand a bit better why this actually worked.
+
+266
+00:14:16.050 --> 00:14:17.970
+So if I click here now
+
+267
+00:14:17.970 --> 00:14:20.490
+and this will get immediately deleted,
+
+268
+00:14:20.490 --> 00:14:23.220
+then it means that our code is working because
+
+269
+00:14:23.220 --> 00:14:26.703
+otherwise it would take at least these two seconds here.
+
+270
+00:14:27.600 --> 00:14:29.040
+So let's see.
+
+271
+00:14:29.040 --> 00:14:30.540
+Let's try to delete this one here
+
+272
+00:14:30.540 --> 00:14:31.860
+with the 14 nights.
+
+273
+00:14:31.860 --> 00:14:35.340
+And so then the five nights should take the place.
+
+274
+00:14:35.340 --> 00:14:36.173
+So let's see.
+
+275
+00:14:37.110 --> 00:14:40.893
+Okay, and beautiful, it's gone.
+
+276
+00:14:41.730 --> 00:14:44.760
+And I'm sure that it will also be gone from here
+
+277
+00:14:44.760 --> 00:14:48.480
+because otherwise it should then be back.
+
+278
+00:14:48.480 --> 00:14:49.930
+And let's actually test that,
+
+279
+00:14:51.300 --> 00:14:54.570
+because this is the main goal of this whole hook
+
+280
+00:14:54.570 --> 00:14:56.250
+and of this whole pattern.
+
+281
+00:14:56.250 --> 00:14:59.520
+So as I mentioned in the beginning, we're being optimistic,
+
+282
+00:14:59.520 --> 00:15:02.940
+so we assume that this operation here will be successful.
+
+283
+00:15:02.940 --> 00:15:04.170
+And so that's why we immediately
+
+284
+00:15:04.170 --> 00:15:06.060
+delete the element from there.
+
+285
+00:15:06.060 --> 00:15:08.880
+But if the operation is not successful,
+
+286
+00:15:08.880 --> 00:15:11.670
+then the data should actually be put back.
+
+287
+00:15:11.670 --> 00:15:13.860
+And so that's basically
+
+288
+00:15:13.860 --> 00:15:16.680
+what this hook here handles in the background.
+
+289
+00:15:16.680 --> 00:15:19.530
+So it's probably keeping that state somewhere.
+
+290
+00:15:19.530 --> 00:15:22.770
+And in case that the operation is not successful,
+
+291
+00:15:22.770 --> 00:15:25.140
+it will then roll back the whole thing,
+
+292
+00:15:25.140 --> 00:15:27.480
+or at least that's what should happen.
+
+293
+00:15:27.480 --> 00:15:30.210
+So let's see if that does indeed work.
+
+294
+00:15:30.210 --> 00:15:33.120
+And so let's just manually throw an error here
+
+295
+00:15:33.120 --> 00:15:34.470
+after those two seconds.
+
+296
+00:15:34.470 --> 00:15:37.653
+And so then that element should be back.
+
+297
+00:15:38.610 --> 00:15:40.323
+It doesn't even matter what error.
+
+298
+00:15:41.670 --> 00:15:44.850
+Let's just reload, attempt to delete this one.
+
+299
+00:15:44.850 --> 00:15:48.750
+And then let's see if after two seconds it is back.
+
+300
+00:15:48.750 --> 00:15:50.520
+And beautiful.
+
+301
+00:15:50.520 --> 00:15:54.033
+You saw that, it disappeared and now it's back.
+
+302
+00:15:55.200 --> 00:15:56.730
+Let's just see that one more time.
+
+303
+00:15:56.730 --> 00:15:58.200
+So we're being optimistic.
+
+304
+00:15:58.200 --> 00:16:02.730
+Yeah, I'm sure it works, but it does not work.
+
+305
+00:16:02.730 --> 00:16:06.930
+And so it is back. We even get some error here.
+
+306
+00:16:06.930 --> 00:16:08.403
+So some error 500.
+
+307
+00:16:09.390 --> 00:16:12.353
+And so this is working beautifully.
+
+308
+00:16:12.353 --> 00:16:14.850
+This is a really, really great pattern
+
+309
+00:16:14.850 --> 00:16:17.100
+that we should use whenever we can.
+
+310
+00:16:17.100 --> 00:16:18.810
+And so that's why it's so important
+
+311
+00:16:18.810 --> 00:16:21.240
+that React introduced this new hook.
+
+312
+00:16:21.240 --> 00:16:24.060
+And so let's also now try to understand this so
+
+313
+00:16:24.060 --> 00:16:26.610
+that you can also implement it on your own
+
+314
+00:16:26.610 --> 00:16:29.760
+in your future Next.js projects.
+
+315
+00:16:29.760 --> 00:16:33.900
+So the useOptimistic hook takes two arguments.
+
+316
+00:16:33.900 --> 00:16:37.380
+It takes first the current state, which will be the one
+
+317
+00:16:37.380 --> 00:16:39.510
+that is usually rendered here,
+
+318
+00:16:39.510 --> 00:16:43.860
+unless there is currently an async operation happening.
+
+319
+00:16:43.860 --> 00:16:47.070
+But otherwise, this is the state that will be rendered.
+
+320
+00:16:47.070 --> 00:16:50.940
+And then the second argument is a state update function,
+
+321
+00:16:50.940 --> 00:16:54.330
+which will determine the next optimistic state.
+
+322
+00:16:54.330 --> 00:16:56.790
+So this always takes in the current state
+
+323
+00:16:56.790 --> 00:17:00.480
+and then some new information that is necessary to compute
+
+324
+00:17:00.480 --> 00:17:02.070
+that optimistic state.
+
+325
+00:17:02.070 --> 00:17:03.480
+And usually that piece
+
+326
+00:17:03.480 --> 00:17:06.780
+of information is exactly the same one that is necessary
+
+327
+00:17:06.780 --> 00:17:09.750
+for the actual async operation.
+
+328
+00:17:09.750 --> 00:17:11.670
+So exactly what we have here.
+
+329
+00:17:11.670 --> 00:17:14.850
+So this here is the actual asynchronous operation
+
+330
+00:17:14.850 --> 00:17:17.310
+that happens in the server action.
+
+331
+00:17:17.310 --> 00:17:19.500
+And so of course this needs the booking ID,
+
+332
+00:17:19.500 --> 00:17:22.740
+and therefore we need that same info also
+
+333
+00:17:22.740 --> 00:17:25.230
+for the optimistic deletion.
+
+334
+00:17:25.230 --> 00:17:28.740
+And so then in this situation, since we are deleting,
+
+335
+00:17:28.740 --> 00:17:32.940
+we returned the new state by filtering the current bookings.
+
+336
+00:17:32.940 --> 00:17:36.240
+So we did this kind of logic here many times more at the
+
+337
+00:17:36.240 --> 00:17:38.700
+beginning of the course when we were not dealing
+
+338
+00:17:38.700 --> 00:17:40.350
+with async state yet.
+
+339
+00:17:40.350 --> 00:17:43.080
+But for example, if you were optimistically adding,
+
+340
+00:17:43.080 --> 00:17:46.110
+which of course can also work,
+
+341
+00:17:46.110 --> 00:17:47.550
+we would do something like this.
+
+342
+00:17:47.550 --> 00:17:51.660
+So we would take the current bookings, spread them out,
+
+343
+00:17:51.660 --> 00:17:54.273
+and then here add some new booking object.
+
+344
+00:17:55.440 --> 00:17:56.580
+So something like this.
+
+345
+00:17:56.580 --> 00:17:59.370
+So in that case, so if we were adding a new booking
+
+346
+00:17:59.370 --> 00:18:02.460
+to an existing list also in an optimistic way,
+
+347
+00:18:02.460 --> 00:18:06.000
+then we would return this kind of state here.
+
+348
+00:18:06.000 --> 00:18:08.160
+But since we are deleting,
+
+349
+00:18:08.160 --> 00:18:12.840
+then a filter is the way to go, like this.
+
+350
+00:18:12.840 --> 00:18:15.420
+So these are the two inputs to this function.
+
+351
+00:18:15.420 --> 00:18:20.040
+And the two outputs are basically the optimistic bookings.
+
+352
+00:18:20.040 --> 00:18:22.560
+So that's what we then use down here.
+
+353
+00:18:22.560 --> 00:18:25.200
+Very important, no longer the regular bookings,
+
+354
+00:18:25.200 --> 00:18:26.940
+but the optimistic bookings.
+
+355
+00:18:26.940 --> 00:18:30.300
+And so these are exactly the ones which in the beginning are
+
+356
+00:18:30.300 --> 00:18:32.550
+equal to this one that we pass in.
+
+357
+00:18:32.550 --> 00:18:34.830
+And while there is an async action,
+
+358
+00:18:34.830 --> 00:18:38.490
+they will be the new ones that we return here.
+
+359
+00:18:38.490 --> 00:18:42.660
+And finally, we of course also get this optimistic delete,
+
+360
+00:18:42.660 --> 00:18:44.880
+which is similar to the dispatch function
+
+361
+00:18:44.880 --> 00:18:46.410
+in the use reducer.
+
+362
+00:18:46.410 --> 00:18:48.900
+So in the use reducer this year would be
+
+363
+00:18:48.900 --> 00:18:51.900
+the reducer function, which takes in the current state
+
+364
+00:18:51.900 --> 00:18:53.520
+and computes the next state
+
+365
+00:18:53.520 --> 00:18:55.830
+and the dispatch function would be the one
+
+366
+00:18:55.830 --> 00:18:58.620
+that triggers that action.
+
+367
+00:18:58.620 --> 00:19:00.480
+And so in this case, this is the function
+
+368
+00:19:00.480 --> 00:19:03.780
+that triggers the optimistic operation.
+
+369
+00:19:03.780 --> 00:19:07.590
+And so down here, we then simply create a new function
+
+370
+00:19:07.590 --> 00:19:12.540
+because that is what makes most sense in our example
+
+371
+00:19:12.540 --> 00:19:14.550
+where we basically combine these two.
+
+372
+00:19:14.550 --> 00:19:16.710
+So first the optimistic operation
+
+373
+00:19:16.710 --> 00:19:18.360
+and then the actual operation.
+
+374
+00:19:18.360 --> 00:19:19.890
+And so this whole function is
+
+375
+00:19:19.890 --> 00:19:23.370
+what we then pass here into the reservation card,
+
+376
+00:19:23.370 --> 00:19:26.010
+which then makes its way into this button.
+
+377
+00:19:26.010 --> 00:19:27.810
+So then here as we click that,
+
+378
+00:19:27.810 --> 00:19:30.900
+then this is the actual function that is triggered.
+
+379
+00:19:30.900 --> 00:19:33.900
+Again, then optimistically deleting first
+
+380
+00:19:33.900 --> 00:19:37.410
+and then also deleting on the actual server.
+
+381
+00:19:37.410 --> 00:19:41.640
+And also, of course, this should be no news by now,
+
+382
+00:19:41.640 --> 00:19:43.140
+since we are using a hook,
+
+383
+00:19:43.140 --> 00:19:46.650
+we had to in the beginning make this a client component.
+
+384
+00:19:46.650 --> 00:19:49.320
+And so we exported this list
+
+385
+00:19:49.320 --> 00:19:52.270
+that we had created here earlier on the server component
+
+386
+00:19:53.385 --> 00:19:55.710
+right here into this client component.
+
+387
+00:19:55.710 --> 00:19:58.800
+And then we simply pass only the data,
+
+388
+00:19:58.800 --> 00:20:02.370
+so only the bookings from the server to the client.
+
+389
+00:20:02.370 --> 00:20:03.810
+All right?
+
+390
+00:20:03.810 --> 00:20:08.310
+So I hope this made sense how we use the useOptimistic hook.
+
+391
+00:20:08.310 --> 00:20:12.720
+It is a pretty new hook, so it was a bit confusing for me
+
+392
+00:20:12.720 --> 00:20:14.520
+to learn in the beginning as well,
+
+393
+00:20:14.520 --> 00:20:18.030
+but I tried to explain it as well as possible.
+
+394
+00:20:18.030 --> 00:20:20.430
+And hopefully it made sense to you now
+
+395
+00:20:20.430 --> 00:20:23.763
+and you can start using it on your own in the future.
+
+396
+00:20:24.690 --> 00:20:27.270
+Now, there's just one more final thing,
+
+397
+00:20:27.270 --> 00:20:31.230
+which is actually unrelated that I want to do here.
+
+398
+00:20:31.230 --> 00:20:35.760
+So notice how, let's go here, for example, to the homepage.
+
+399
+00:20:35.760 --> 00:20:39.570
+If we now reload, then notice how when we go to one
+
+400
+00:20:39.570 --> 00:20:42.630
+of these pages, we don't get any loading indicator.
+
+401
+00:20:42.630 --> 00:20:44.430
+It just takes some time.
+
+402
+00:20:44.430 --> 00:20:45.870
+And the same thing here,
+
+403
+00:20:45.870 --> 00:20:48.720
+but we don't get any loading file over here
+
+404
+00:20:48.720 --> 00:20:51.360
+or actually a loading spinner.
+
+405
+00:20:51.360 --> 00:20:55.020
+Now, in the documentation it says that the loading.js
+
+406
+00:20:55.020 --> 00:20:59.030
+that we had here would also be applied to a child routes,
+
+407
+00:20:59.030 --> 00:21:02.280
+but apparently that is not the case.
+
+408
+00:21:02.280 --> 00:21:06.030
+And so all that I want to do now is to copy this file
+
+409
+00:21:06.030 --> 00:21:09.550
+and paste it here also into the account route
+
+410
+00:21:11.070 --> 00:21:14.673
+so that it is along this new layout and this new page.
+
+411
+00:21:15.810 --> 00:21:20.040
+And so let's see.
+
+412
+00:21:20.040 --> 00:21:21.360
+Let's reload.
+
+413
+00:21:21.360 --> 00:21:25.110
+And immediately we see a spinner there and here as well.
+
+414
+00:21:25.110 --> 00:21:29.510
+So now this is being streamed in and here the same.
+
+415
+00:21:29.510 --> 00:21:31.140
+And so this also makes
+
+416
+00:21:31.140 --> 00:21:33.033
+for a much better experience.
+
+417
+00:21:34.020 --> 00:21:34.853
+Now, right?
+
+418
+00:21:34.853 --> 00:21:38.190
+And this is what I had for this video,
+
+419
+00:21:38.190 --> 00:21:41.880
+and actually we're done with all this guest area.
+
+420
+00:21:41.880 --> 00:21:45.960
+So all this account part, all of this, all of this,
+
+421
+00:21:45.960 --> 00:21:48.840
+even though I'm not from China, so since we're here,
+
+422
+00:21:48.840 --> 00:21:50.580
+let's make this Portugal.
+
+423
+00:21:50.580 --> 00:21:52.413
+This one here doesn't really matter.
+
+424
+00:21:54.150 --> 00:21:56.550
+And yeah, with this we're done.
+
+425
+00:21:56.550 --> 00:21:59.160
+All that we have left to do is to come back
+
+426
+00:21:59.160 --> 00:22:03.510
+to our cabins page, which also takes some time.
+
+427
+00:22:03.510 --> 00:22:05.130
+Let's go here.
+
+428
+00:22:05.130 --> 00:22:07.770
+And so the only thing that we are not able
+
+429
+00:22:07.770 --> 00:22:08.756
+to do yet is
+
+430
+00:22:08.756 --> 00:22:13.470
+to actually reserve a new cabin in the first place, right?
+
+431
+00:22:13.470 --> 00:22:15.660
+And so that's the big thing that we still have left
+
+432
+00:22:15.660 --> 00:22:17.100
+to do in this section.
+
+433
+00:22:17.100 --> 00:22:19.653
+And so let's go do that next.
+

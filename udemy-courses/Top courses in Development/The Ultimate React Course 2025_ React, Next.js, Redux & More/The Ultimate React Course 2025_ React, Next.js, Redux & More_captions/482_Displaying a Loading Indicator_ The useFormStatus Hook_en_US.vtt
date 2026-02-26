@@ -1,0 +1,594 @@
+WEBVTT
+
+1
+00:00:01.380 --> 00:00:03.720
+<v ->Now to finish this part,</v>
+
+2
+00:00:03.720 --> 00:00:05.880
+let's now add a loading indicator
+
+3
+00:00:05.880 --> 00:00:10.113
+to let the user know that the form is currently submitting.
+
+4
+00:00:11.430 --> 00:00:13.983
+So right now, when we click this button here,
+
+5
+00:00:15.090 --> 00:00:17.430
+the data is updated in the background,
+
+6
+00:00:17.430 --> 00:00:19.140
+but we don't know about that.
+
+7
+00:00:19.140 --> 00:00:21.420
+So we don't know that something is happening
+
+8
+00:00:21.420 --> 00:00:24.090
+or when it is done happening.
+
+9
+00:00:24.090 --> 00:00:27.300
+And so what we want to do, which is a typical thing,
+
+10
+00:00:27.300 --> 00:00:29.790
+is to just change the text here
+
+11
+00:00:29.790 --> 00:00:31.923
+and maybe also gray out the button.
+
+12
+00:00:33.000 --> 00:00:35.250
+So, how can we do that?
+
+13
+00:00:35.250 --> 00:00:39.610
+I mean, how can we let this form here now?
+
+14
+00:00:39.610 --> 00:00:42.360
+Or actually this button that's in the form,
+
+15
+00:00:42.360 --> 00:00:46.230
+how can we let this button know that this action
+
+16
+00:00:46.230 --> 00:00:49.140
+that we passed here is doing some work,
+
+17
+00:00:49.140 --> 00:00:52.650
+so that it's performing an asynchronous action?
+
+18
+00:00:52.650 --> 00:00:56.460
+Well, it's not as straightforward as it might seem.
+
+19
+00:00:56.460 --> 00:00:58.860
+And so therefore, in order to do this,
+
+20
+00:00:58.860 --> 00:01:01.740
+React gave us a new hook.
+
+21
+00:01:01.740 --> 00:01:05.370
+And actually, this new hook is part of ReactDOM
+
+22
+00:01:05.370 --> 00:01:06.900
+and not just React.
+
+23
+00:01:06.900 --> 00:01:09.033
+And this new hook is called useFormStatus.
+
+24
+00:01:11.040 --> 00:01:12.930
+Now, what's very important
+
+25
+00:01:12.930 --> 00:01:16.170
+and also a bit strange about this hook,
+
+26
+00:01:16.170 --> 00:01:19.740
+is that it must be used in a component
+
+27
+00:01:19.740 --> 00:01:22.560
+that's rendered inside a form.
+
+28
+00:01:22.560 --> 00:01:27.003
+So not inside a component that simply contains a form.
+
+29
+00:01:27.870 --> 00:01:32.370
+So again, this component here contains a form, right?
+
+30
+00:01:32.370 --> 00:01:36.090
+And so here, we can not use that new hook,
+
+31
+00:01:36.090 --> 00:01:37.740
+so that useFormStatus.
+
+32
+00:01:40.617 --> 00:01:42.480
+And this one is actually so new
+
+33
+00:01:42.480 --> 00:01:45.900
+that it cannot even be auto imported here.
+
+34
+00:01:45.900 --> 00:01:49.530
+So if you check this out here in the React documentation,
+
+35
+00:01:49.530 --> 00:01:51.990
+you will see that it's still experimental.
+
+36
+00:01:51.990 --> 00:01:54.450
+But let's hope, and I'm pretty sure,
+
+37
+00:01:54.450 --> 00:01:58.860
+that it will actually become of React at some point,
+
+38
+00:01:58.860 --> 00:02:01.290
+probably React version 19.
+
+39
+00:02:01.290 --> 00:02:05.160
+And so again, this is a brand new React hook
+
+40
+00:02:05.160 --> 00:02:06.630
+that you're learning about here,
+
+41
+00:02:06.630 --> 00:02:09.900
+which will make it soon into the official React.
+
+42
+00:02:09.900 --> 00:02:14.190
+But Next.js has already adopted this hook here
+
+43
+00:02:14.190 --> 00:02:16.200
+and so, we can just use it.
+
+44
+00:02:16.200 --> 00:02:17.400
+Again, keep in mind
+
+45
+00:02:17.400 --> 00:02:20.190
+that we cannot just use it here in a component
+
+46
+00:02:20.190 --> 00:02:21.840
+that contains the form.
+
+47
+00:02:21.840 --> 00:02:24.390
+So in this situation, if the hook was here,
+
+48
+00:02:24.390 --> 00:02:27.930
+it wouldn't know about the status of this form.
+
+49
+00:02:27.930 --> 00:02:30.570
+So, whether it is currently submitting
+
+50
+00:02:30.570 --> 00:02:33.780
+or doing some asynchronous work or not.
+
+51
+00:02:33.780 --> 00:02:38.190
+Instead, what we need to do is to place this component here
+
+52
+00:02:38.190 --> 00:02:42.273
+inside a component that is rendered inside the form.
+
+53
+00:02:43.260 --> 00:02:45.300
+Now, since the element where we want
+
+54
+00:02:45.300 --> 00:02:49.560
+to display the form status is this button here,
+
+55
+00:02:49.560 --> 00:02:52.240
+let's then create a new button for
+
+56
+00:02:53.490 --> 00:02:56.280
+calling basically, this hook.
+
+57
+00:02:56.280 --> 00:02:57.363
+So, let's grab it.
+
+58
+00:02:59.190 --> 00:03:03.603
+And then down here, let's create that new component.
+
+59
+00:03:05.790 --> 00:03:08.883
+So a function, a button.
+
+60
+00:03:11.370 --> 00:03:13.833
+Then let's call this here.
+
+61
+00:03:15.510 --> 00:03:17.860
+And for now, let's just call the result here X,
+
+62
+00:03:19.260 --> 00:03:22.470
+and let's instead go import this here at the top,
+
+63
+00:03:22.470 --> 00:03:25.380
+so that we no longer get that error.
+
+64
+00:03:25.380 --> 00:03:30.123
+So again, this is not a React hook, but a ReactDOM hook.
+
+65
+00:03:31.170 --> 00:03:33.333
+So it's still made by the React team,
+
+66
+00:03:35.490 --> 00:03:37.563
+but it works for the DOM.
+
+67
+00:03:40.500 --> 00:03:45.423
+So let's see if reloading fixes that error and yeah.
+
+68
+00:03:46.710 --> 00:03:49.000
+All right, so let's then grab
+
+69
+00:03:50.220 --> 00:03:52.740
+this code here of the button.
+
+70
+00:03:52.740 --> 00:03:56.283
+So let's only get this code right here,
+
+71
+00:03:57.210 --> 00:04:00.660
+and then simply return that here.
+
+72
+00:04:00.660 --> 00:04:02.820
+And so for now, if we call this here,
+
+73
+00:04:02.820 --> 00:04:04.443
+nothing's gonna change visually.
+
+74
+00:04:09.144 --> 00:04:11.790
+All right, we simply exported that code here
+
+75
+00:04:11.790 --> 00:04:13.470
+into its own component,
+
+76
+00:04:13.470 --> 00:04:17.280
+but now this component is indeed rendered by the form.
+
+77
+00:04:17.280 --> 00:04:19.470
+And so, it is in this component
+
+78
+00:04:19.470 --> 00:04:22.440
+that we can now use the useFormStatus hook.
+
+79
+00:04:22.440 --> 00:04:25.980
+So this hook here will now basically know about the status
+
+80
+00:04:25.980 --> 00:04:29.850
+of the form, and it will return as multiple values
+
+81
+00:04:29.850 --> 00:04:32.550
+in an object that we can then destructure.
+
+82
+00:04:32.550 --> 00:04:35.534
+So, we can get the pending status.
+
+83
+00:04:35.534 --> 00:04:39.060
+So, telling us whether the form is currently pending
+
+84
+00:04:39.060 --> 00:04:41.310
+or not, where pending means
+
+85
+00:04:41.310 --> 00:04:44.550
+that some asynchronous work is being done.
+
+86
+00:04:44.550 --> 00:04:46.860
+Then we can also get access to the form data,
+
+87
+00:04:46.860 --> 00:04:50.010
+the method, and the action itself.
+
+88
+00:04:50.010 --> 00:04:51.900
+However, these last three,
+
+89
+00:04:51.900 --> 00:04:54.510
+I don't really see why they are helpful.
+
+90
+00:04:54.510 --> 00:04:57.543
+So I think only really this pending status here
+
+91
+00:04:57.543 --> 00:05:00.660
+is important and so let's just use that
+
+92
+00:05:00.660 --> 00:05:03.813
+to conditionally render this text right here.
+
+93
+00:05:05.220 --> 00:05:10.220
+So let's say, if pending and so that will simply be true
+
+94
+00:05:10.650 --> 00:05:12.870
+whenever the server action that's associated
+
+95
+00:05:12.870 --> 00:05:15.720
+to the form is currently working,
+
+96
+00:05:15.720 --> 00:05:18.480
+so when it's doing it's asynchronous work,
+
+97
+00:05:18.480 --> 00:05:19.800
+then pending is true.
+
+98
+00:05:19.800 --> 00:05:24.800
+And so then, let's say here updating like this.
+
+99
+00:05:28.530 --> 00:05:32.700
+And if not, then we say update profile.
+
+100
+00:05:32.700 --> 00:05:35.313
+And besides that, we can also,
+
+101
+00:05:36.360 --> 00:05:38.340
+as we already did so many times,
+
+102
+00:05:38.340 --> 00:05:40.500
+use the disabled prop here
+
+103
+00:05:40.500 --> 00:05:42.690
+and simply set it to pending.
+
+104
+00:05:42.690 --> 00:05:45.630
+And so then we have a few Tailwind styles
+
+105
+00:05:45.630 --> 00:05:48.420
+which will apply in that case.
+
+106
+00:05:48.420 --> 00:05:51.540
+So the background color and the text color will change
+
+107
+00:05:51.540 --> 00:05:54.030
+whenever the button is disabled.
+
+108
+00:05:54.030 --> 00:05:57.666
+And so, this should be working at this point.
+
+109
+00:05:57.666 --> 00:06:00.483
+Let's change this to something else, China.
+
+110
+00:06:02.340 --> 00:06:03.393
+Nice.
+
+111
+00:06:04.470 --> 00:06:07.110
+And as soon as the button is back again,
+
+112
+00:06:07.110 --> 00:06:09.118
+then the flag changes.
+
+113
+00:06:09.118 --> 00:06:12.030
+And if we move around the page
+
+114
+00:06:12.030 --> 00:06:13.410
+and then come back here,
+
+115
+00:06:13.410 --> 00:06:15.990
+we will see that the data has indeed
+
+116
+00:06:15.990 --> 00:06:19.110
+also been revalidated in the cache.
+
+117
+00:06:19.110 --> 00:06:20.580
+Nice.
+
+118
+00:06:20.580 --> 00:06:25.080
+So, this is how we basically get the information
+
+119
+00:06:25.080 --> 00:06:29.160
+about whether a form is currently submitting or not.
+
+120
+00:06:29.160 --> 00:06:33.090
+So if the server action is doing its work or not.
+
+121
+00:06:33.090 --> 00:06:36.896
+So again, we need to create a new component basically,
+
+122
+00:06:36.896 --> 00:06:40.560
+which needs to be rendered inside the form.
+
+123
+00:06:40.560 --> 00:06:43.260
+It cannot be in a component that has the form,
+
+124
+00:06:43.260 --> 00:06:44.490
+but it needs to be like this.
+
+125
+00:06:44.490 --> 00:06:47.610
+So in a component that is rendered inside the form.
+
+126
+00:06:47.610 --> 00:06:50.280
+Now, I haven't dived deep enough into this
+
+127
+00:06:50.280 --> 00:06:52.530
+to understand why it is this way,
+
+128
+00:06:52.530 --> 00:06:55.560
+but well, this is how it is.
+
+129
+00:06:55.560 --> 00:06:57.000
+Now, one thing that's important
+
+130
+00:06:57.000 --> 00:07:00.000
+is that since this is a React hook
+
+131
+00:07:00.000 --> 00:07:03.240
+or actually a ReactDOM hook, but that's not the point.
+
+132
+00:07:03.240 --> 00:07:06.690
+So since this is a hook, this button here
+
+133
+00:07:06.690 --> 00:07:09.180
+needs to be a client component.
+
+134
+00:07:09.180 --> 00:07:10.950
+Now, in this case, we already have
+
+135
+00:07:10.950 --> 00:07:14.190
+the use client directive here at the top anyway.
+
+136
+00:07:14.190 --> 00:07:18.330
+And so, all the components here will be client components,
+
+137
+00:07:18.330 --> 00:07:20.100
+but if this was a server component,
+
+138
+00:07:20.100 --> 00:07:23.850
+this update profile form, so if we didn't have this,
+
+139
+00:07:23.850 --> 00:07:27.990
+then we would have to export this button here
+
+140
+00:07:27.990 --> 00:07:29.550
+into its own file
+
+141
+00:07:29.550 --> 00:07:31.950
+and then place the use client directive
+
+142
+00:07:31.950 --> 00:07:34.860
+at the top of that file, all right?
+
+143
+00:07:34.860 --> 00:07:37.203
+So just wanted to make sure that
+
+144
+00:07:37.203 --> 00:07:39.180
+that was also crystal clear,
+
+145
+00:07:39.180 --> 00:07:42.873
+so that this needed to be always a client component.
+
+146
+00:07:43.770 --> 00:07:48.750
+All right? So make sure to review how and why this works.
+
+147
+00:07:48.750 --> 00:07:50.730
+So I hope it all made sense
+
+148
+00:07:50.730 --> 00:07:52.233
+and then let's move on.
+

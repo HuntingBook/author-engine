@@ -1,0 +1,510 @@
+WEBVTT
+
+1
+00:00:01.230 --> 00:00:04.110
+<v Jonas>Let's now add a few nested routes</v>
+
+2
+00:00:04.110 --> 00:00:07.680
+and nested pages in order to now build
+
+3
+00:00:07.680 --> 00:00:10.593
+the account section of our site.
+
+4
+00:00:11.970 --> 00:00:15.120
+So, remember how in the planning lecture we said
+
+5
+00:00:15.120 --> 00:00:19.230
+that we were going to build here this guest area,
+
+6
+00:00:19.230 --> 00:00:23.070
+which has this account URL part here,
+
+7
+00:00:23.070 --> 00:00:25.770
+which in Next.js is called a segment.
+
+8
+00:00:25.770 --> 00:00:30.540
+And so then we were going to add one sub route, basically.
+
+9
+00:00:30.540 --> 00:00:33.665
+So, an additional segment for the reservations,
+
+10
+00:00:33.665 --> 00:00:38.665
+so like this and then one for the profile.
+
+11
+00:00:38.700 --> 00:00:41.340
+So remember, that we basically built
+
+12
+00:00:41.340 --> 00:00:46.340
+the URL structure like this based on our folder system,
+
+13
+00:00:46.410 --> 00:00:48.750
+so right here in this file tree.
+
+14
+00:00:48.750 --> 00:00:51.060
+So basically, this first part here of the URL
+
+15
+00:00:51.060 --> 00:00:53.310
+is this global app folder.
+
+16
+00:00:53.310 --> 00:00:56.220
+Then in there, we have /account,
+
+17
+00:00:56.220 --> 00:00:57.900
+which is this folder right here.
+
+18
+00:00:57.900 --> 00:01:00.450
+And so, if we now want to add another slash,
+
+19
+00:01:00.450 --> 00:01:03.330
+so this other route segment, reservations,
+
+20
+00:01:03.330 --> 00:01:06.033
+all we have to do is to create a nested folder
+
+21
+00:01:06.033 --> 00:01:09.810
+in order to create that nested part of the URL.
+
+22
+00:01:09.810 --> 00:01:11.790
+So, a nested route.
+
+23
+00:01:11.790 --> 00:01:13.650
+So, let's do that.
+
+24
+00:01:13.650 --> 00:01:17.053
+Create a new folder in here called reservations
+
+25
+00:01:19.080 --> 00:01:22.083
+and one called profile.
+
+26
+00:01:23.845 --> 00:01:26.940
+Okay, and now just like all other folders,
+
+27
+00:01:26.940 --> 00:01:29.610
+these also need to get a page.js
+
+28
+00:01:29.610 --> 00:01:31.980
+so that they actually become routable
+
+29
+00:01:31.980 --> 00:01:34.170
+so that we can move there.
+
+30
+00:01:34.170 --> 00:01:35.790
+So now the folder already exists,
+
+31
+00:01:35.790 --> 00:01:37.620
+but if we go to this URL,
+
+32
+00:01:37.620 --> 00:01:40.473
+then you'll see that we get page not found.
+
+33
+00:01:41.340 --> 00:01:42.600
+Now, right.
+
+34
+00:01:42.600 --> 00:01:45.570
+So let's actually get these two pages here again
+
+35
+00:01:45.570 --> 00:01:47.043
+from our starter files.
+
+36
+00:01:47.910 --> 00:01:49.653
+So right here from the pages.
+
+37
+00:01:51.930 --> 00:01:55.080
+So here we have the profile page.
+
+38
+00:01:55.080 --> 00:01:59.223
+So we then have to just change the name of the file.
+
+39
+00:02:02.400 --> 00:02:07.400
+So just, it always needs to be the convention of page.js
+
+40
+00:02:07.920 --> 00:02:10.260
+and then the same for the reservations.
+
+41
+00:02:10.260 --> 00:02:11.853
+So here, we have reservations.
+
+42
+00:02:13.080 --> 00:02:14.283
+Yeah, this is the one.
+
+43
+00:02:15.420 --> 00:02:18.210
+So let's place that in here.
+
+44
+00:02:18.210 --> 00:02:20.400
+So this might seem like we're doing a lot
+
+45
+00:02:20.400 --> 00:02:22.860
+of just copy pasting here,
+
+46
+00:02:22.860 --> 00:02:26.130
+but really, what these starter files contain
+
+47
+00:02:26.130 --> 00:02:30.150
+is only some markup with some styling.
+
+48
+00:02:30.150 --> 00:02:32.340
+So if you analyze this here, well,
+
+49
+00:02:32.340 --> 00:02:34.800
+of course there's also some JavaScript involved here,
+
+50
+00:02:34.800 --> 00:02:38.640
+but we're not doing really the important Next.js parts.
+
+51
+00:02:38.640 --> 00:02:42.300
+So we're not fetching any data or anything like that.
+
+52
+00:02:42.300 --> 00:02:44.610
+So this is just really the aesthetic part,
+
+53
+00:02:44.610 --> 00:02:47.430
+and there's no need to write that by hand.
+
+54
+00:02:47.430 --> 00:02:49.953
+That would just take too much time.
+
+55
+00:02:51.090 --> 00:02:53.100
+All right, so I really want to focus
+
+56
+00:02:53.100 --> 00:02:57.480
+just on the Next.js part as much as I can.
+
+57
+00:02:57.480 --> 00:02:59.460
+But anyway, here we now get this error
+
+58
+00:02:59.460 --> 00:03:01.773
+that your reservation card doesn't exist.
+
+59
+00:03:02.790 --> 00:03:04.850
+And so let's import
+
+60
+00:03:04.850 --> 00:03:08.669
+or let's place that component as well.
+
+61
+00:03:08.669 --> 00:03:10.650
+So, we don't have enough space.
+
+62
+00:03:10.650 --> 00:03:12.720
+Yeah, this is the one.
+
+63
+00:03:12.720 --> 00:03:15.970
+So, add that right here
+
+64
+00:03:20.700 --> 00:03:24.030
+and now, just fixing the import.
+
+65
+00:03:24.030 --> 00:03:29.030
+So /app, oh, okay, what's that?
+
+66
+00:03:30.120 --> 00:03:33.180
+So, /app/_components,
+
+67
+00:03:35.640 --> 00:03:37.623
+and that should fix it.
+
+68
+00:03:38.790 --> 00:03:40.830
+Now, we get another error.
+
+69
+00:03:40.830 --> 00:03:43.863
+So this reservation card here,
+
+70
+00:03:46.560 --> 00:03:49.500
+this needs the date-fns package,
+
+71
+00:03:49.500 --> 00:03:50.970
+so we need to install that.
+
+72
+00:03:50.970 --> 00:03:54.330
+And then also, it needs to delete reservation component.
+
+73
+00:03:54.330 --> 00:03:56.370
+So now it's getting that from the starter files.
+
+74
+00:03:56.370 --> 00:04:01.370
+And so, let's actually also place that here.
+
+75
+00:04:01.380 --> 00:04:04.203
+Maybe we could just place all of them there,
+
+76
+00:04:05.389 --> 00:04:08.040
+but well, let's just leave it like this.
+
+77
+00:04:08.040 --> 00:04:13.040
+So all we have to do now is to install npm install date-fns,
+
+78
+00:04:15.120 --> 00:04:19.140
+which I believe we also used in the first part
+
+79
+00:04:19.140 --> 00:04:21.390
+of this project.
+
+80
+00:04:21.390 --> 00:04:23.670
+Now, all right, and with this installed,
+
+81
+00:04:23.670 --> 00:04:25.473
+we now can see our page.
+
+82
+00:04:26.370 --> 00:04:28.930
+Nice, so let's close that
+
+83
+00:04:29.820 --> 00:04:32.400
+and let's just grab this h2 here
+
+84
+00:04:32.400 --> 00:04:37.233
+and place that also in this page.js right here.
+
+85
+00:04:41.400 --> 00:04:46.400
+So here, let's say welcome Jonas,
+
+86
+00:04:47.850 --> 00:04:49.380
+and this later can then be replaced
+
+87
+00:04:49.380 --> 00:04:51.930
+by the actual username.
+
+88
+00:04:51.930 --> 00:04:53.790
+So this page.js here, remember,
+
+89
+00:04:53.790 --> 00:04:57.780
+is just this one, right?
+
+90
+00:04:57.780 --> 00:05:00.210
+And so, this is simply slash account.
+
+91
+00:05:00.210 --> 00:05:02.130
+So this could be some kind of dashboard
+
+92
+00:05:02.130 --> 00:05:04.260
+or some other information.
+
+93
+00:05:04.260 --> 00:05:09.120
+And then, if we go to /reservation, again,
+
+94
+00:05:09.120 --> 00:05:12.693
+that is then the nested route that we just set up.
+
+95
+00:05:14.340 --> 00:05:16.470
+Of course, we need to spell it right.
+
+96
+00:05:16.470 --> 00:05:20.040
+So that's reservations like this.
+
+97
+00:05:20.040 --> 00:05:23.010
+So then it says that we have no reservations yet,
+
+98
+00:05:23.010 --> 00:05:28.010
+which is exactly the result of this right here,
+
+99
+00:05:28.966 --> 00:05:31.050
+which happens when we have no bookings.
+
+100
+00:05:31.050 --> 00:05:33.330
+So again, we just start with this dummy data
+
+101
+00:05:33.330 --> 00:05:35.040
+of an empty array.
+
+102
+00:05:35.040 --> 00:05:36.753
+And then if we go to profile,
+
+103
+00:05:37.770 --> 00:05:40.140
+we will get a form,
+
+104
+00:05:40.140 --> 00:05:42.213
+or at least at some point we should.
+
+105
+00:05:43.260 --> 00:05:46.860
+So again, we need to place some other component in there,
+
+106
+00:05:46.860 --> 00:05:49.710
+which is this select country,
+
+107
+00:05:49.710 --> 00:05:52.560
+and more about all these later, of course.
+
+108
+00:05:52.560 --> 00:05:53.730
+So we're going to come back
+
+109
+00:05:53.730 --> 00:05:56.643
+to many of these components a bit later.
+
+110
+00:05:59.190 --> 00:06:02.375
+All right, so this is taking some time,
+
+111
+00:06:02.375 --> 00:06:05.583
+but again, more about that later.
+
+112
+00:06:06.600 --> 00:06:09.660
+All right, so we have our two nested routes
+
+113
+00:06:09.660 --> 00:06:12.180
+and nested pages nicely set up.
+
+114
+00:06:12.180 --> 00:06:14.250
+So it's pretty, pretty easy again,
+
+115
+00:06:14.250 --> 00:06:17.197
+using this file system based routing.
+
+116
+00:06:17.197 --> 00:06:20.100
+Now, if we just go here to the guest area,
+
+117
+00:06:20.100 --> 00:06:23.970
+we have no easy way of accessing these two pages,
+
+118
+00:06:23.970 --> 00:06:27.060
+so we probably should have some secondary
+
+119
+00:06:27.060 --> 00:06:31.620
+like nested navigation in this account area as well.
+
+120
+00:06:31.620 --> 00:06:33.330
+So basically, for example,
+
+121
+00:06:33.330 --> 00:06:35.640
+having a navigation here on the left side,
+
+122
+00:06:35.640 --> 00:06:39.510
+which can take us to this home part here of the guest area,
+
+123
+00:06:39.510 --> 00:06:41.520
+which is just this /account.
+
+124
+00:06:41.520 --> 00:06:45.660
+And then also one link for the reservations
+
+125
+00:06:45.660 --> 00:06:47.520
+and one for the profile.
+
+126
+00:06:47.520 --> 00:06:49.620
+Okay? And so let's set up
+
+127
+00:06:49.620 --> 00:06:52.503
+that nested layout in the next lecture.
+

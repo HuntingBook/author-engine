@@ -1,0 +1,200 @@
+<v Jonas>So now that we know what Suspense is in React,</v>
+let's use it in order to stream a single piece of the UI
+and in particular the list of cabins
+that we have been working with.
+Now, as we learned previously,
+we can use a loading.js file
+in order to implement streaming
+and show a loading indicator for an entire route segment.
+And so that's exactly what we did two lectures ago.
+So we implemented this loading indicator right here,
+but that indicator blocks basically the entire page.
+So the entire UI.
+So I say blocking
+because this part right here doesn't depend
+on the data at all.
+So this text, this heading,
+and this paragraph, they could be loaded in immediately,
+and only this part right here,
+so that cabin list, which depends on the data,
+would need to be streamed in.
+Again, not the entire page
+because this part right here doesn't depend
+on the data at all.
+And so instead,
+we should actually have a more granular strategy
+of streaming data.
+So again, streaming the cabin data
+only for this list itself.
+And so in Next.js, we can use a Suspense boundary
+in order to achieve that.
+All we have to do
+is to move all the data fetching into its own component
+and then wrap that component into a Suspense boundary,
+just in the way that we learned in the previous video.
+All right, so let's do that.
+So what we're gonna do is to wrap
+all of this here into its own component.
+So let's create that here and call it the cabin list.
+So CabinList.js.
+And here let's actually use that snippet
+that I showed you earlier, which is RFC,
+which simply creates a new React component.
+And so let's close this one here.
+And so all I'm gonna do is to grab
+this code right here,
+place that in here,
+and then we need to of course
+grab this CabinCard,
+but also we will want the data fetching itself.
+So let's get these two.
+Actually we can remove the Counter from here as well.
+So just doing some refactoring.
+And now finally, as I mentioned,
+let's remove this from here.
+So we can use a sync await not only on a page of course,
+but really in any other server component as well.
+And so this is of course also a server component
+'cause it doesn't use the use client directive at the top.
+And so we can just do this.
+All we have to do is to also make this an async function.
+And so this should now work perfectly fine.
+All we have to do is to place that in here.
+So the CabinList.
+All right.
+And yeah, of course this part here also needs
+to be in the other component.
+So we have no way of knowing the length here.
+So let's go there.
+And actually here,
+let's just say if null
+cabins.length return null,
+so that would be a bit cleaner.
+And so now we did all the refactoring that we needed.
+So again, since these two here do not depend
+on the data at all,
+we just moved the data fetching into its own component,
+which is in Next.js always a good thing to do.
+So we should get used to always have the data fetching
+as close as possible to the place
+that actually needs that data, because by doing so,
+we can then implement a more granular
+data fetching strategy.
+So which is what we're about to do.
+So for now, actually
+all that we did was refactoring the code,
+but everything here will work the same.
+So for now, we will still
+see this loading screen right here
+'cause we didn't use Suspense yet, right?
+So that's what I just said.
+So for now, we still have like the blocking UI
+where everything is streamed in at once,
+but now we're done with this one.
+And so let's use that Suspense that we want to use.
+So what is the whole goal of this lecture.
+So that is Suspense into import that
+from React, and then we wrap that CabinList
+inside the Suspense.
+So just making sure it has been correctly
+imported from React.
+And now this Suspense takes in a prop for that fallback.
+And here we need to specify a piece of JSX.
+So let's use the Spinner here.
+And we cannot just pass in the Spinner,
+so we cannot do this,
+but it really needs to be a React element.
+So basically we need to call the Spinner here.
+And now as I saved this,
+what is going to happen there?
+So you saw that the Spinner was only right here.
+And just to see this a bit better, I actually have
+some piece of code here that will slow down
+the data fetching.
+It's actually here.
+Let's grab that
+just so we see that Spinner for a bit longer.
+Do that here, for example. So let's do two seconds.
+And so if we reload now,
+then we will see this Spinner for two seconds.
+And so again, only right here
+where the list will then be rendered later
+while this piece of the UI can be shown immediately.
+All right, let's just turn this off again.
+And so this loading.js file
+that we have here right now has basically been overwritten
+and replaced by this Suspense boundary right here.
+Now all right.
+So I believe this creates a much better UI
+or actually a better UX.
+So better user experience for our users.
+I mean, in this case, it doesn't make a lot of a difference
+also because this data here is pretty fast to come in.
+But this is all to show you these different possibilities
+that we have, all right?
+So let's recap what we did here.
+So we basically have two options when it comes to streaming
+and showing loading indicators.
+We have a more global one,
+which will stream in and replace the entire page,
+which is what we do
+with a loading.js file like this one.
+So that was our initial approach,
+but that again can create a blocking UI.
+And in some cases that's more than enough.
+For example, if we didn't have this text here
+and all we had was this list that fetches some data,
+then in that case we wouldn't have to do anything like this
+because there wouldn't be any other UI to be blocked.
+And so then just the loading.js file would be enough.
+So that's the first option.
+But the second option is
+to be a bit more granular in our streaming approach
+and having only a certain component which fetches data
+to be streamed in
+and therefore to be replaced initially
+by a loading indicator.
+And that's exactly what we did here.
+And in order to achieve that,
+we needed to first move the data loading
+into its own component
+because there is of course no way
+of wrapping this entire page into a Suspense.
+So initially we had the data fetching here,
+but it is not enough
+or it doesn't work at all
+to then like wrap the entire JSX into a Suspense.
+So having the Suspense like here for example.
+No, the Suspense needs to be outside the component
+that does the asynchronous work.
+And so that's why we moved
+that asynchronous work into this component of CabinList
+and then placed the Suspense outside of that.
+So we wrapped the asynchronous component
+that will suspend at some point into the Suspense.
+And so again, it is this component here,
+who now does the data fetching,
+and then as soon as it's ready,
+it will render out these CabinCards.
+Now you don't always have to go for this approach.
+So as I mentioned, if all you have on a page
+is data loading, then you don't have to do this.
+But in general, if you want a better UX for your users,
+then it is a good idea to keep the data fetching
+as close to the components,
+or even inside the component itself
+that actually needs the data.
+So this is always the best practice in Next.js
+that you should follow in your own applications.
+Alright, and we will practice this more as we go
+through the rest of the course.
+I just noticed or remembered that here we can get rid
+of the async now
+because this is indeed no longer an asynchronous component.
+Okay?
+So please make sure to understand
+what we just did here.
+Maybe try to experiment around a little bit with this code.
+And then once you're done doing that,
+we will actually start implementing these cabin detail pages
+that appear once we click on one of these links.

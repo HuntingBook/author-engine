@@ -1,0 +1,204 @@
+<v Jonas>To round off this section, let me now show you</v>
+how we can essentially build an API endpoint
+right from Next.js using a feature called Route Handlers.
+Now, first of all,
+creating our own API endpoints
+in Next.js is not as important anymore
+as it was previously in the Pages Router,
+because now, in order to mutate data,
+we have server actions.
+And so previously, in the Pages Router, the main way
+of mutating data was to create API endpoints.
+But again, that's no longer really necessary in Next.js now,
+because with the React Server Components architecture,
+we also have server actions now,
+but more about that a bit later in the course.
+But anyway, we still want
+to learn how we can create our own API endpoints,
+and for that, we use a feature called Route Handlers.
+So we can create a route handler
+by creating yet another convention file called route.js
+in this case, and this route.js file can be in any folder
+that doesn't have a page.js yet.
+And that's important because when a request is sent
+to the URL that corresponds to the route handler,
+no HTML is returned,
+but instead, the route handler is gonna be executed
+and then usually returns some JSON data.
+And so if there was also a page.js file in the same folder,
+that would then create a conflict,
+because of course, we cannot send HTML
+and JSON data at the same time.
+Now, all right.
+But anyway, let's then now create a new folder here
+for a new route, because we need
+to create a route just like we did for all our pages.
+And so let's call that route,
+of course, we actually need a new folder,
+and so let's just call this api for now,
+and then in here, we create not page.js,
+but route.js.
+Now, okay.
+Now from this route.js, we can export one
+or more functions where each of them can correspond
+to one of the HTTP verbs.
+So we can have the most basic one,
+an async function called GET,
+and so this one is for a GET request, just like this.
+And as you can imagine, if we wanted to make a POST request
+to this URL, then we could also export a POST function.
+And we can also do PUT, PATCH, DELETE, HEAD and OPTIONS.
+So all of those are HTTP verbs,
+and so we can create one route handler for each
+of those verbs.
+Now in this case,
+all we're interested in here is a GET route,
+so making a GET request to this API endpoint.
+Now, in order to send back a response
+or even to check out the request itself,
+these route handlers use web standards such as Request
+and Response.
+For example, doing Response.json.
+And again,
+this response right here is actually not a Next.js feature,
+but really, a web standard that has been implemented
+in browsers as well.
+So you can, for example, Google MDN Response API,
+and so yeah, then here you can read
+about this documentation.
+And so not on Next.js,
+but really on MDN, which is kind of a website
+where we can read all kinds of documentation
+about JavaScript, web standards,
+and stuff like that.
+Now, we can actually also use some extended Next.js versions
+of Response, but you can check that out
+in the documentation if you want.
+So in a simplest form,
+we can just use this Response web API, .json,
+and then here we can send back some response.
+Let's just place some object here, test set to "test,"
+and so if we now navigate to this URL, so to this route
+that we just created, which is just /api,
+we should get back that data.
+And we didn't because we actually need to return this.
+So let's try that again,
+and indeed, there is our result.
+So the JSON that we created here was now sent to this route.
+So no HTML, but really, JSON data.
+So again, that's the reason
+why we could not have a page.js also in this folder.
+Okay, now to create something useful here, as an example,
+we're gonna build an API endpoint for affiliates
+where these affiliates can get data about a cabin based
+on an ID passed as a parameter.
+So for example, that can be, let's say, api/cabins/89,
+so basically something similar like we already have,
+but without the api part here.
+So what we want is to build a route
+that is api/cabins, and then here, some variable ID.
+So it could also be 90, and so on.
+So again, similar to what we already have here.
+So let's do that.
+So api, create a new folder for a new route segment,
+and then here, the dynamic segment in there.
+So we need another folder,
+and so let's call this one, just like before, cabinId.
+And so now, that route needs to go in there.
+All right, so let's load this here now,
+and beautiful, we get our data,
+but of course, it doesn't contain this ID here yet.
+But we can get that very easily here.
+So the first argument
+that this function actually receives is the request itself,
+and then we get an object which contains the params.
+So let's log both of them to the console,
+so request and params.
+Let's close this one here.
+Let's open this again.
+And indeed, there we have some stuff about our request,
+like all the headers,
+and yeah, really all kinds of stuff here,
+and then finally, we also get the cabinId.
+And so that's, once again, exactly the name
+that we gave this folder.
+So that's a bit hidden here,
+so we cannot really see that, but we see it here.
+So that's why this is called, again, cabinId,
+because that's the name of the folder
+in the square brackets.
+So the request, we're not really interested in here,
+but we still need to accept it here
+because that's the first argument of the function.
+But anyway, let's now grab that cabinId from the params.
+And now, what we need to do is to fetch all the data
+about this specific cabin,
+and we also want to get all the booked dates
+for this cabin in the future.
+And so this is the data that we want to provide
+to our imaginary affiliates.
+And doing it like this,
+so creating our own API endpoint, is really nice
+because this way we don't have to expose
+or Supabase API endpoint to these affiliates.
+Plus,
+we can also very easily aggregate different data sources
+from parts of the Supabase API
+that are not even publicly accessible.
+And while doing this, we can also keep our API keys hidden.
+So basically, creating a nice and easy to use abstraction
+for someone who might want
+to consume our data in a custom way,
+so a way that we can customize right here.
+So let's fetch that data actually in a try catch,
+because here we need some error handling,
+because the error boundaries that we set up
+for the Next.js app are of course not going to work here.
+So let's start with getCabin,
+where we pass in the cabinId,
+and remember that we need two data points here.
+And so let's actually fetch those inside a Promise.all.
+So we need to create an array,
+then Promise.all,
+and then we await that and store the result that we get
+and immediately destructure it into cabin
+and bookedDates.
+So that's one of them,
+and the other one is getBookedDatesByCabin,
+and again, this needs the cabinId.
+All right, of course, we need a catch here as well,
+and so in the case of success, we want to return an object
+which contains both the cabin and the bookedDates,
+and if there is some error,
+then let's return some other response.
+Response.json,
+and let's just specify a message here,
+and let's just say, "Cabin not found."
+All right, let's see if this is already working.
+So we are at cabin 90 here,
+so should take some time.
+And indeed, here is all the data about the cabin
+and also the booked dates.
+So it's an empty array right now,
+because we didn't book anything yet,
+but later on, this will actually work.
+And if we do something that does not exist,
+then indeed, we get "Cabin not found,"
+because, well, one of these two here will throw an error,
+and so this try block will fail,
+and this one here will get sent instead.
+And all right, and so that's it.
+This is how we create our own custom endpoints,
+right in Next.js, which again, is not that common
+and not that useful anymore,
+because now we have server actions.
+But in case you ever need it, then here is how that works.
+Just keep in mind that we here,
+don't give this our own custom names,
+so these functions really need to be called the name
+of the HTTP verb that we are making the request with.
+So that's GET or POST, PUT, PATCH, DELETE, and so on.
+All right, and so that finishes the section.
+Next one is the very, very exciting section
+where we finally implement authentication.
+So don't wait, and let's move on there right away.

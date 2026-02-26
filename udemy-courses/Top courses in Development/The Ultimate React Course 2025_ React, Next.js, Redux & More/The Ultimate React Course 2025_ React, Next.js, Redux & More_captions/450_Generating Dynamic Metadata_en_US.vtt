@@ -1,0 +1,270 @@
+WEBVTT
+
+1
+00:00:01.530 --> 00:00:02.940
+<v Jonas>Let's fix a problem</v>
+
+2
+00:00:02.940 --> 00:00:05.700
+that we currently have with the Titles
+
+3
+00:00:05.700 --> 00:00:08.100
+of our Individual Cabin Pages
+
+4
+00:00:08.100 --> 00:00:11.133
+by generating metadata dynamically.
+
+5
+00:00:12.570 --> 00:00:16.620
+So notice how, once again, we have the Title here now,
+
+6
+00:00:16.620 --> 00:00:20.550
+set to Welcome, which remember is the default.
+
+7
+00:00:20.550 --> 00:00:22.920
+So if we go back here, then we have Cabins.
+
+8
+00:00:22.920 --> 00:00:25.410
+But in any of these pages, we then go back
+
+9
+00:00:25.410 --> 00:00:27.900
+to the default of Welcome.
+
+10
+00:00:27.900 --> 00:00:29.280
+So we should fix that.
+
+11
+00:00:29.280 --> 00:00:33.270
+And a first valid attempt would be, once again,
+
+12
+00:00:33.270 --> 00:00:36.183
+to export the metadata,
+
+13
+00:00:37.170 --> 00:00:39.690
+just like before,
+
+14
+00:00:39.690 --> 00:00:41.370
+setting a Title.
+
+15
+00:00:41.370 --> 00:00:45.330
+And let's say, "Cabin" just like this.
+
+16
+00:00:45.330 --> 00:00:47.610
+But this is still not ideal.
+
+17
+00:00:47.610 --> 00:00:50.100
+So ideally we would also want
+
+18
+00:00:50.100 --> 00:00:52.890
+the name of the Cabin like 004,
+
+19
+00:00:52.890 --> 00:00:54.720
+up here in the Title.
+
+20
+00:00:54.720 --> 00:00:58.110
+But how do we get that data here?
+
+21
+00:00:58.110 --> 00:01:00.960
+Well, that's where that part
+
+22
+00:01:00.960 --> 00:01:03.210
+that I said in the beginning comes into play.
+
+23
+00:01:03.210 --> 00:01:06.960
+So generating metadata dynamically.
+
+24
+00:01:06.960 --> 00:01:11.790
+So instead of exporting this variable called metadata,
+
+25
+00:01:11.790 --> 00:01:16.440
+we can also export a function called, generateMetadata.
+
+26
+00:01:16.440 --> 00:01:19.353
+So one more convention right there.
+
+27
+00:01:20.730 --> 00:01:24.120
+So let me show you how that works.
+
+28
+00:01:24.120 --> 00:01:26.250
+So this is gonna be an async function.
+
+29
+00:01:26.250 --> 00:01:29.970
+Because here we are going to fetch basically,
+
+30
+00:01:29.970 --> 00:01:32.850
+the name of the page so that we can then place it there
+
+31
+00:01:32.850 --> 00:01:34.500
+in the Title.
+
+32
+00:01:34.500 --> 00:01:38.070
+So again, export async function,
+
+33
+00:01:38.070 --> 00:01:42.963
+and it needs to be called, generateMetadata.
+
+34
+00:01:44.940 --> 00:01:49.173
+Now this function also gets access to the current params.
+
+35
+00:01:50.310 --> 00:01:51.960
+So just like the page.
+
+36
+00:01:51.960 --> 00:01:56.960
+And so then in here we can grab the name of this cabin.
+
+37
+00:01:57.960 --> 00:02:00.300
+So let's just do exactly what we did here.
+
+38
+00:02:00.300 --> 00:02:03.450
+So fetching this same data,
+
+39
+00:02:03.450 --> 00:02:07.443
+and then let's immediately destructure and get the name.
+
+40
+00:02:08.310 --> 00:02:09.540
+So we have the name now.
+
+41
+00:02:09.540 --> 00:02:13.830
+And so all we have to do is to now return here
+
+42
+00:02:13.830 --> 00:02:17.250
+an object with a similar shape of what we had before
+
+43
+00:02:17.250 --> 00:02:19.680
+up here in the metadata.
+
+44
+00:02:19.680 --> 00:02:24.120
+So we just return an object again with Title,
+
+45
+00:02:24.120 --> 00:02:25.370
+and then here we can just
+
+46
+00:02:27.300 --> 00:02:28.260
+do it like this.
+
+47
+00:02:28.260 --> 00:02:31.743
+So Cabin and then with the name.
+
+48
+00:02:32.580 --> 00:02:36.240
+So we give it a Save and beautiful.
+
+49
+00:02:36.240 --> 00:02:39.300
+So there's our Cabin 004.
+
+50
+00:02:39.300 --> 00:02:43.830
+Now next JS will wait for this data fetching here
+
+51
+00:02:43.830 --> 00:02:47.460
+inside the generateMetadata function to complete
+
+52
+00:02:47.460 --> 00:02:50.640
+before streaming the UI to the client.
+
+53
+00:02:50.640 --> 00:02:53.640
+And so with this, we can always guarantee
+
+54
+00:02:53.640 --> 00:02:56.910
+that the first part of the response
+
+55
+00:02:56.910 --> 00:03:01.710
+that is streamed includes correct head text.
+
+56
+00:03:01.710 --> 00:03:06.710
+Okay, and so if we go back to another one,
+
+57
+00:03:07.290 --> 00:03:08.640
+then it takes a little bit here.
+
+58
+00:03:08.640 --> 00:03:11.580
+So it shows that like ugly Title
+
+59
+00:03:11.580 --> 00:03:13.410
+that we also saw previously.
+
+60
+00:03:13.410 --> 00:03:15.240
+But as I mentioned earlier,
+
+61
+00:03:15.240 --> 00:03:17.670
+there is really no way around that.
+
+62
+00:03:17.670 --> 00:03:21.300
+I really hope the next JS fixes this at some point,
+
+63
+00:03:21.300 --> 00:03:23.880
+because it can look pretty ugly.
+
+64
+00:03:23.880 --> 00:03:27.663
+But again, we now get exactly that name up there.
+
+65
+00:03:28.500 --> 00:03:31.230
+Nice, and that's actually all I had
+
+66
+00:03:31.230 --> 00:03:33.180
+to tell you here in this lecture.
+
+67
+00:03:33.180 --> 00:03:36.873
+Next up, we're gonna move on to some simple error handling.
+

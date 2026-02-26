@@ -1,0 +1,862 @@
+WEBVTT
+
+1
+00:00:01.080 --> 00:00:03.900
+<v Jonas>Welcome back to our project,</v>
+
+2
+00:00:03.900 --> 00:00:04.733
+and let's start
+
+3
+00:00:04.733 --> 00:00:08.700
+by giving our file structure some organization.
+
+4
+00:00:08.700 --> 00:00:12.753
+So basically implementing a simple project organization,
+
+5
+00:00:14.190 --> 00:00:17.280
+and let's start by organizing our components.
+
+6
+00:00:17.280 --> 00:00:19.800
+And there are actually a few different ways
+
+7
+00:00:19.800 --> 00:00:22.200
+in which we can organize components.
+
+8
+00:00:22.200 --> 00:00:25.650
+And so let's now briefly discuss each of them.
+
+9
+00:00:25.650 --> 00:00:26.940
+And the first option would be
+
+10
+00:00:26.940 --> 00:00:30.000
+to simply co-locate components.
+
+11
+00:00:30.000 --> 00:00:33.720
+So let's say that the Counter component here
+
+12
+00:00:33.720 --> 00:00:36.780
+is really only needed inside of this page.
+
+13
+00:00:36.780 --> 00:00:39.390
+And so it would be safe to just place
+
+14
+00:00:39.390 --> 00:00:43.710
+that component along here with the page file,
+
+15
+00:00:43.710 --> 00:00:47.040
+so this page component right in the cabins folder.
+
+16
+00:00:47.040 --> 00:00:51.180
+So we could do this, take the counter, drag it here.
+
+17
+00:00:51.180 --> 00:00:55.020
+Let's automatically update the import as well.
+
+18
+00:00:55.020 --> 00:00:57.810
+And then everything works just as fine.
+
+19
+00:00:57.810 --> 00:01:01.140
+And since only page.js is routable,
+
+20
+00:01:01.140 --> 00:01:03.720
+it is completely safe to do so.
+
+21
+00:01:03.720 --> 00:01:07.920
+So you cannot access counter.js like here from the URL.
+
+22
+00:01:07.920 --> 00:01:09.690
+The only thing that is S rendered here
+
+23
+00:01:09.690 --> 00:01:13.260
+is whatever is in page.js.
+
+24
+00:01:13.260 --> 00:01:16.470
+Now, in my opinion, there are multiple problems with this.
+
+25
+00:01:16.470 --> 00:01:18.720
+The first one is that,
+
+26
+00:01:18.720 --> 00:01:22.470
+well, this component here should now really only be used
+
+27
+00:01:22.470 --> 00:01:26.730
+inside of this cabins page right here.
+
+28
+00:01:26.730 --> 00:01:29.257
+If we needed it in any other page
+
+29
+00:01:29.257 --> 00:01:31.020
+or in any other route,
+
+30
+00:01:31.020 --> 00:01:34.590
+then we would still need a components folder,
+
+31
+00:01:34.590 --> 00:01:35.910
+like a common folder
+
+32
+00:01:35.910 --> 00:01:39.510
+for all the components and then place that counter there.
+
+33
+00:01:39.510 --> 00:01:42.180
+And since we're always gonna have some components
+
+34
+00:01:42.180 --> 00:01:44.100
+that are needed in multiple pages,
+
+35
+00:01:44.100 --> 00:01:47.730
+we're always gonna need this components folder anyway.
+
+36
+00:01:47.730 --> 00:01:49.320
+And so I don't think it makes sense
+
+37
+00:01:49.320 --> 00:01:50.820
+to have a components folder
+
+38
+00:01:50.820 --> 00:01:52.680
+where some of the components live
+
+39
+00:01:52.680 --> 00:01:55.020
+and then have some other components
+
+40
+00:01:55.020 --> 00:01:57.450
+that just live along the pages.
+
+41
+00:01:57.450 --> 00:01:59.940
+So like this counter.js.
+
+42
+00:01:59.940 --> 00:02:03.570
+Also, if we need multiple components in a page,
+
+43
+00:02:03.570 --> 00:02:06.870
+then this folder here could very quickly become very crowded
+
+44
+00:02:06.870 --> 00:02:10.260
+and it can look really messy, really fast.
+
+45
+00:02:10.260 --> 00:02:13.170
+And so I really don't like to co-locate components
+
+46
+00:02:13.170 --> 00:02:14.700
+along with their pages
+
+47
+00:02:14.700 --> 00:02:18.570
+unless we're building like a really, really small app.
+
+48
+00:02:18.570 --> 00:02:21.030
+So let's actually put that back here.
+
+49
+00:02:21.030 --> 00:02:23.310
+And so I believe that the best option
+
+50
+00:02:23.310 --> 00:02:26.640
+is to have always a dedicated components folder,
+
+51
+00:02:26.640 --> 00:02:30.480
+which holds all the reusable logic UI.
+
+52
+00:02:30.480 --> 00:02:34.230
+Now, here we need to go, we need to save this.
+
+53
+00:02:34.230 --> 00:02:38.430
+All right, but now there's just one problem with this.
+
+54
+00:02:38.430 --> 00:02:40.680
+So remember how I mentioned earlier
+
+55
+00:02:40.680 --> 00:02:42.780
+that this components folder here
+
+56
+00:02:42.780 --> 00:02:45.330
+will actually also create a new route,
+
+57
+00:02:45.330 --> 00:02:48.690
+just like all of these other folders here.
+
+58
+00:02:48.690 --> 00:02:51.870
+So there's no convention in Next.js that says
+
+59
+00:02:51.870 --> 00:02:53.880
+that we can have a components folder.
+
+60
+00:02:53.880 --> 00:02:56.400
+So this is just an arbitrary name that we gave
+
+61
+00:02:56.400 --> 00:02:59.610
+to this folder, but nothing stops Next.js
+
+62
+00:02:59.610 --> 00:03:02.670
+from just creating a route for this as well.
+
+63
+00:03:02.670 --> 00:03:04.260
+Now, this isn't a big problem,
+
+64
+00:03:04.260 --> 00:03:07.470
+but let's say we have like a secret component in here,
+
+65
+00:03:07.470 --> 00:03:10.230
+which is for some reason called page.
+
+66
+00:03:10.230 --> 00:03:11.970
+Let's just grab this one here.
+
+67
+00:03:11.970 --> 00:03:16.380
+I will copy it now and paste that there.
+
+68
+00:03:16.380 --> 00:03:20.253
+So let's say here, this is called like SECRET.
+
+69
+00:03:22.440 --> 00:03:23.640
+Like this.
+
+70
+00:03:23.640 --> 00:03:27.480
+And so now if you were to go here to components,
+
+71
+00:03:27.480 --> 00:03:29.880
+then that would actually render here.
+
+72
+00:03:29.880 --> 00:03:34.743
+So our secret would kind of leak out here in this case.
+
+73
+00:03:35.880 --> 00:03:38.460
+Now, luckily for us, there is a way of fixing that
+
+74
+00:03:38.460 --> 00:03:42.390
+because we can actually use a Next.js convention.
+
+75
+00:03:42.390 --> 00:03:45.540
+So yet another one which is to start a folder name
+
+76
+00:03:45.540 --> 00:03:47.490
+with an underscore.
+
+77
+00:03:47.490 --> 00:03:49.860
+So this will then basically make it private
+
+78
+00:03:49.860 --> 00:03:53.580
+and opt this folder out of the router.
+
+79
+00:03:53.580 --> 00:03:57.250
+So this means that no route will then be created
+
+80
+00:03:58.290 --> 00:04:00.663
+for this folder right here.
+
+81
+00:04:01.800 --> 00:04:02.973
+So let's see.
+
+82
+00:04:05.040 --> 00:04:08.880
+Yeah, so it updated correctly here, this import.
+
+83
+00:04:08.880 --> 00:04:09.720
+And so yeah.
+
+84
+00:04:09.720 --> 00:04:13.560
+Now, if we are at /components,
+
+85
+00:04:13.560 --> 00:04:16.470
+then we see that this page could not be found.
+
+86
+00:04:16.470 --> 00:04:20.220
+This error message is even wrapped in our global layout
+
+87
+00:04:20.220 --> 00:04:21.873
+as well, which is pretty nice.
+
+88
+00:04:23.130 --> 00:04:26.190
+Now if we go to _components, the same thing will happen.
+
+89
+00:04:26.190 --> 00:04:27.330
+So just to demonstrate
+
+90
+00:04:27.330 --> 00:04:31.800
+that this didn't indeed create a new route, right?
+
+91
+00:04:31.800 --> 00:04:32.883
+So that doesn't work.
+
+92
+00:04:34.050 --> 00:04:37.170
+All right, and so this is what I usually like to do,
+
+93
+00:04:37.170 --> 00:04:38.760
+having a components folder,
+
+94
+00:04:38.760 --> 00:04:41.370
+which holds all the reusable UI logic,
+
+95
+00:04:41.370 --> 00:04:43.920
+but opting it out of the router.
+
+96
+00:04:43.920 --> 00:04:47.280
+So then we can delete this file here
+
+97
+00:04:47.280 --> 00:04:50.610
+because that was just for demonstration.
+
+98
+00:04:50.610 --> 00:04:53.490
+Now, we could even take this one step further
+
+99
+00:04:53.490 --> 00:04:57.990
+and create a source folder right in the root directory.
+
+100
+00:04:57.990 --> 00:05:01.200
+And so that source folder could then hold the app folder
+
+101
+00:05:01.200 --> 00:05:03.600
+and the components folder could then live
+
+102
+00:05:03.600 --> 00:05:05.940
+inside the source folder as well.
+
+103
+00:05:05.940 --> 00:05:08.940
+So basically taking the components completely out
+
+104
+00:05:08.940 --> 00:05:10.950
+of the app folder,
+
+105
+00:05:10.950 --> 00:05:14.370
+but then that would require an additional level of folders.
+
+106
+00:05:14.370 --> 00:05:16.710
+And I also don't really like that.
+
+107
+00:05:16.710 --> 00:05:19.260
+So unless we're building like a huge application,
+
+108
+00:05:19.260 --> 00:05:22.410
+I think this way of organizing our components
+
+109
+00:05:22.410 --> 00:05:23.763
+is pretty nice.
+
+110
+00:05:24.630 --> 00:05:27.030
+Now, okay, now the public folder here,
+
+111
+00:05:27.030 --> 00:05:28.680
+we already talked about.
+
+112
+00:05:28.680 --> 00:05:32.790
+So it contains the files, like images, for example,
+
+113
+00:05:32.790 --> 00:05:36.360
+that should be loaded directly onto our website,
+
+114
+00:05:36.360 --> 00:05:39.420
+just like this, a logo right here.
+
+115
+00:05:39.420 --> 00:05:40.620
+So all the files in here
+
+116
+00:05:40.620 --> 00:05:43.773
+will just be accessible from everywhere.
+
+117
+00:05:45.570 --> 00:05:46.770
+Yeah, and then let's keep going
+
+118
+00:05:46.770 --> 00:05:49.560
+because we need some other folders.
+
+119
+00:05:49.560 --> 00:05:53.400
+So let's open up our starter and see what we have here.
+
+120
+00:05:53.400 --> 00:05:55.050
+So we have pages and components.
+
+121
+00:05:55.050 --> 00:05:56.550
+Those are not so relevant,
+
+122
+00:05:56.550 --> 00:05:59.220
+but we have all this other stuff here.
+
+123
+00:05:59.220 --> 00:06:03.150
+So we have for example, this CSS file
+
+124
+00:06:03.150 --> 00:06:06.450
+and we have this data service.
+
+125
+00:06:06.450 --> 00:06:09.140
+So this is basically all the functions that we're going
+
+126
+00:06:09.140 --> 00:06:13.170
+to use later to connect to our Supabase API.
+
+127
+00:06:13.170 --> 00:06:15.330
+And so let's organize this here as well
+
+128
+00:06:15.330 --> 00:06:17.463
+into their own folders.
+
+129
+00:06:18.660 --> 00:06:21.810
+So first of all, I like to have one folder.
+
+130
+00:06:21.810 --> 00:06:26.370
+So actually a folder, not a file called styles.
+
+131
+00:06:26.370 --> 00:06:28.260
+And again, we're gonna use the convention
+
+132
+00:06:28.260 --> 00:06:29.970
+of making this private.
+
+133
+00:06:29.970 --> 00:06:32.880
+So opting out of the router,
+
+134
+00:06:32.880 --> 00:06:34.680
+which also gives this a nice effect
+
+135
+00:06:34.680 --> 00:06:38.580
+that all of these private folders will stay at the top
+
+136
+00:06:38.580 --> 00:06:41.070
+because they all start with the underscore.
+
+137
+00:06:41.070 --> 00:06:43.923
+So I'll just place those globals in there.
+
+138
+00:06:44.850 --> 00:06:45.780
+Here we go.
+
+139
+00:06:45.780 --> 00:06:49.920
+And then for that data service, let's create another folder,
+
+140
+00:06:49.920 --> 00:06:53.580
+which we're gonna call lib, which stands for library.
+
+141
+00:06:53.580 --> 00:06:56.100
+And again, this is not a Next.js convention,
+
+142
+00:06:56.100 --> 00:07:01.100
+it's just a a pretty commonly used name for some files
+
+143
+00:07:01.860 --> 00:07:04.590
+that we need in the application,
+
+144
+00:07:04.590 --> 00:07:07.413
+but which doesn't belong to any of the components.
+
+145
+00:07:08.670 --> 00:07:13.670
+Now, all right, then these we'll take a look at later.
+
+146
+00:07:14.580 --> 00:07:18.240
+And so let's finish by just placing the images here
+
+147
+00:07:18.240 --> 00:07:20.790
+that we're going to need later.
+
+148
+00:07:20.790 --> 00:07:22.290
+Okay, and the components,
+
+149
+00:07:22.290 --> 00:07:26.070
+we will drag them into our components folder
+
+150
+00:07:26.070 --> 00:07:27.810
+as we need them throughout the app.
+
+151
+00:07:27.810 --> 00:07:29.700
+And the same thing with the pages
+
+152
+00:07:29.700 --> 00:07:33.240
+and with these two, okay?
+
+153
+00:07:33.240 --> 00:07:35.523
+Now, the icon here, actually we don't need,
+
+154
+00:07:38.070 --> 00:07:43.070
+because here I want to load the logo.png, not icon.png.
+
+155
+00:07:45.000 --> 00:07:48.063
+So yeah, that's right here.
+
+156
+00:07:49.650 --> 00:07:51.720
+So logo.
+
+157
+00:07:51.720 --> 00:07:53.400
+Let's see.
+
+158
+00:07:53.400 --> 00:07:54.630
+And actually here I'm noticing
+
+159
+00:07:54.630 --> 00:07:56.460
+that we have some other problem.
+
+160
+00:07:56.460 --> 00:08:01.143
+So here it should be the link component, not the a.
+
+161
+00:08:02.190 --> 00:08:07.190
+So let's fix that and also import that again from Next.js.
+
+162
+00:08:09.030 --> 00:08:14.030
+So from next/link,
+
+163
+00:08:14.490 --> 00:08:16.113
+well, more like this.
+
+164
+00:08:18.360 --> 00:08:21.360
+And so then when we click here, we get again
+
+165
+00:08:21.360 --> 00:08:24.360
+that nice single page application here.
+
+166
+00:08:24.360 --> 00:08:25.260
+Okay?
+
+167
+00:08:25.260 --> 00:08:26.093
+And so with this,
+
+168
+00:08:26.093 --> 00:08:29.700
+we created a very simple project structure,
+
+169
+00:08:29.700 --> 00:08:32.010
+which works well enough for a small
+
+170
+00:08:32.010 --> 00:08:35.070
+or medium-sized project like this one.
+
+171
+00:08:35.070 --> 00:08:38.550
+But there are also even more ways of doing it in addition
+
+172
+00:08:38.550 --> 00:08:41.010
+to the ones I discussed here.
+
+173
+00:08:41.010 --> 00:08:42.810
+But if you want to know more about them,
+
+174
+00:08:42.810 --> 00:08:46.950
+you can read all about them in the Next.js documentation.
+
+175
+00:08:46.950 --> 00:08:49.440
+They have a whole page about this.
+
+176
+00:08:49.440 --> 00:08:52.140
+Now, finally, another important thing that I wanted
+
+177
+00:08:52.140 --> 00:08:53.100
+to mention here
+
+178
+00:08:53.100 --> 00:08:57.840
+is that Next.js automatically supports import aliases.
+
+179
+00:08:57.840 --> 00:09:00.510
+So that's actually configured here,
+
+180
+00:09:00.510 --> 00:09:02.040
+but that doesn't really matter.
+
+181
+00:09:02.040 --> 00:09:05.790
+What matters is that instead of like having
+
+182
+00:09:05.790 --> 00:09:07.620
+to import components this way,
+
+183
+00:09:07.620 --> 00:09:09.450
+which can become pretty messy
+
+184
+00:09:09.450 --> 00:09:12.990
+if we're like deep inside our folder structure
+
+185
+00:09:12.990 --> 00:09:15.093
+and may end up with something like this.
+
+186
+00:09:16.311 --> 00:09:18.510
+And so this is really terrible, right?
+
+187
+00:09:18.510 --> 00:09:21.723
+And so instead, again, we can use an alias,
+
+188
+00:09:22.980 --> 00:09:26.820
+and I believe we did that in another project earlier.
+
+189
+00:09:26.820 --> 00:09:28.290
+And so we can do this.
+
+190
+00:09:28.290 --> 00:09:33.290
+So @/app and then like this.
+
+191
+00:09:34.470 --> 00:09:37.440
+So basically, this @ will represent our root folder,
+
+192
+00:09:37.440 --> 00:09:41.430
+and then we can, wherever we are in the data structure,
+
+193
+00:09:41.430 --> 00:09:46.410
+just read our modules from there.
+
+194
+00:09:46.410 --> 00:09:48.870
+So let's actually use this here everywhere,
+
+195
+00:09:48.870 --> 00:09:50.733
+because this is a lot nicer.
+
+196
+00:09:52.590 --> 00:09:56.670
+Not sure if we actually had this anywhere else,
+
+197
+00:09:56.670 --> 00:10:01.670
+I'm guessing not maybe here, but yeah, actually no.
+
+198
+00:10:04.050 --> 00:10:06.030
+Yeah, so only here.
+
+199
+00:10:06.030 --> 00:10:09.633
+So let's replace those as well.
+
+200
+00:10:11.610 --> 00:10:12.780
+And nice.
+
+201
+00:10:12.780 --> 00:10:14.310
+And since we're already here,
+
+202
+00:10:14.310 --> 00:10:18.840
+let's also clear up this cabins page.
+
+203
+00:10:18.840 --> 00:10:22.260
+So of course, we no longer will need this.
+
+204
+00:10:22.260 --> 00:10:24.240
+Let's also remove the async
+
+205
+00:10:24.240 --> 00:10:26.613
+and then all of this stuff right here.
+
+206
+00:10:28.410 --> 00:10:33.410
+So with this, we are now ready to having our pages
+
+207
+00:10:33.600 --> 00:10:36.840
+with the content they should actually have.
+
+208
+00:10:36.840 --> 00:10:40.890
+So at this point, the loading.js file doesn't make any sense
+
+209
+00:10:40.890 --> 00:10:42.870
+because we're not loading any data,
+
+210
+00:10:42.870 --> 00:10:45.150
+but of course, we will later on.
+
+211
+00:10:45.150 --> 00:10:46.833
+And so let's just keep it here.
+
+212
+00:10:47.850 --> 00:10:51.540
+Now, right, and so with this, I think we're all set up
+
+213
+00:10:51.540 --> 00:10:53.940
+to really start building the project,
+
+214
+00:10:53.940 --> 00:10:56.640
+starting in the next lecture where we're gonna start
+
+215
+00:10:56.640 --> 00:10:58.923
+by setting up Tailwind CSS.
+

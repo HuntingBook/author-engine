@@ -1,0 +1,1078 @@
+WEBVTT
+
+1
+00:00:01.230 --> 00:00:03.810
+<v Jonas>All right, so the last step</v>
+
+2
+00:00:03.810 --> 00:00:06.030
+in our authentication process
+
+3
+00:00:06.030 --> 00:00:08.700
+is to connect a logged in user
+
+4
+00:00:08.700 --> 00:00:13.263
+with a certain guest profile in our Supabase database.
+
+5
+00:00:14.670 --> 00:00:17.850
+So, right now, users can successfully
+
+6
+00:00:17.850 --> 00:00:21.240
+log in and out off our application.
+
+7
+00:00:21.240 --> 00:00:24.900
+But nowhere we are actually storing some information
+
+8
+00:00:24.900 --> 00:00:29.130
+about each of these possible users, right?
+
+9
+00:00:29.130 --> 00:00:33.180
+So, for example, here for the reservations,
+
+10
+00:00:33.180 --> 00:00:35.670
+if the user were to make a reservation,
+
+11
+00:00:35.670 --> 00:00:39.000
+how would we store in our database
+
+12
+00:00:39.000 --> 00:00:41.880
+who actually made that reservation?
+
+13
+00:00:41.880 --> 00:00:44.100
+Or here in a guest profile,
+
+14
+00:00:44.100 --> 00:00:47.430
+like, how can the user customize this data,
+
+15
+00:00:47.430 --> 00:00:50.640
+like this National ID number or their country,
+
+16
+00:00:50.640 --> 00:00:54.270
+if we're not currently storing that data anywhere?
+
+17
+00:00:54.270 --> 00:00:58.410
+Well, that's where, in our Supabase database,
+
+18
+00:00:58.410 --> 00:01:01.980
+this guests table comes into play again.
+
+19
+00:01:01.980 --> 00:01:04.860
+So this was one of the four tables
+
+20
+00:01:04.860 --> 00:01:09.090
+that we created in our Supabase database way back.
+
+21
+00:01:09.090 --> 00:01:11.100
+And so, here, each guests
+
+22
+00:01:11.100 --> 00:01:14.400
+is uniquely identified with an email,
+
+23
+00:01:14.400 --> 00:01:18.480
+and then they also have a full name and national ID,
+
+24
+00:01:18.480 --> 00:01:21.540
+and this nationality and flag.
+
+25
+00:01:21.540 --> 00:01:23.460
+So this is the kind of stuff
+
+26
+00:01:23.460 --> 00:01:27.690
+that we're later gonna allow the user to customize here.
+
+27
+00:01:27.690 --> 00:01:31.800
+And again, this data will have to be stored here
+
+28
+00:01:31.800 --> 00:01:34.140
+in this guest table.
+
+29
+00:01:34.140 --> 00:01:37.590
+But again, now we need a way to actually connect
+
+30
+00:01:37.590 --> 00:01:40.140
+that guest that has just logged in
+
+31
+00:01:40.140 --> 00:01:43.080
+with that profile right here.
+
+32
+00:01:43.080 --> 00:01:47.343
+So at one of these rows here in this table, right?
+
+33
+00:01:48.420 --> 00:01:51.090
+So, basically, what we need to do here
+
+34
+00:01:51.090 --> 00:01:53.940
+is that whenever a user signs in,
+
+35
+00:01:53.940 --> 00:01:57.120
+we need to check if there is already a guest here
+
+36
+00:01:57.120 --> 00:01:59.730
+with that ID in the table.
+
+37
+00:01:59.730 --> 00:02:03.300
+And if so, we just store the information,
+
+38
+00:02:03.300 --> 00:02:06.660
+like, for example, the guest ID on the session,
+
+39
+00:02:06.660 --> 00:02:08.040
+and then from there on,
+
+40
+00:02:08.040 --> 00:02:12.180
+our application knows the guest that has been logged in.
+
+41
+00:02:12.180 --> 00:02:15.000
+Now, if there isn't any guest in the table yet,
+
+42
+00:02:15.000 --> 00:02:17.850
+well, then we just create a new one.
+
+43
+00:02:17.850 --> 00:02:21.120
+So, pretty straightforward, right?
+
+44
+00:02:21.120 --> 00:02:23.190
+But how can we do that?
+
+45
+00:02:23.190 --> 00:02:27.060
+Well, we can specify yet another callback here.
+
+46
+00:02:27.060 --> 00:02:30.180
+And this one, one that is called, SignIn.
+
+47
+00:02:30.180 --> 00:02:33.310
+So let's just do that, SignIn.
+
+48
+00:02:37.920 --> 00:02:40.710
+Now, this callback here actually runs
+
+49
+00:02:40.710 --> 00:02:44.160
+before the actual signup process happens.
+
+50
+00:02:44.160 --> 00:02:46.560
+And so that means that we can perform
+
+51
+00:02:46.560 --> 00:02:48.450
+all kinds of operations here
+
+52
+00:02:48.450 --> 00:02:52.170
+that are associated with the signing in process.
+
+53
+00:02:52.170 --> 00:02:55.620
+So, it's a bit like middleware, if you think about it.
+
+54
+00:02:55.620 --> 00:02:59.760
+It happens after the user has put in their credentials,
+
+55
+00:02:59.760 --> 00:03:02.010
+but before they're actually
+
+56
+00:03:02.010 --> 00:03:05.580
+like really, really locked into the application.
+
+57
+00:03:05.580 --> 00:03:07.710
+So in our case, what we're gonna do here
+
+58
+00:03:07.710 --> 00:03:09.570
+is to create a new guest
+
+59
+00:03:09.570 --> 00:03:12.180
+when the user signs in for the first time.
+
+60
+00:03:12.180 --> 00:03:16.323
+So when there isn't a guest with that email here yet,
+
+61
+00:03:18.120 --> 00:03:22.083
+and while if there is one, then we don't do anything here.
+
+62
+00:03:23.040 --> 00:03:25.200
+So, actually, for that,
+
+63
+00:03:25.200 --> 00:03:28.770
+we already have some functions again in our data service.
+
+64
+00:03:28.770 --> 00:03:33.770
+So first, we can get a user or a guest actually.
+
+65
+00:03:34.200 --> 00:03:35.403
+So where is that?
+
+66
+00:03:37.560 --> 00:03:38.760
+Yeah, so right here.
+
+67
+00:03:38.760 --> 00:03:42.180
+So we pass in an email address and then we get a guest.
+
+68
+00:03:42.180 --> 00:03:43.710
+And if there is no guest,
+
+69
+00:03:43.710 --> 00:03:46.530
+then this will simply return null.
+
+70
+00:03:46.530 --> 00:03:49.110
+And we're also not doing any error handling here
+
+71
+00:03:49.110 --> 00:03:52.173
+because we're gonna do that in the sign in callback.
+
+72
+00:03:53.340 --> 00:03:55.560
+So again, if there is no guest yet,
+
+73
+00:03:55.560 --> 00:03:58.110
+then Supabase, what it does by default,
+
+74
+00:03:58.110 --> 00:03:59.733
+is to just return null.
+
+75
+00:04:01.650 --> 00:04:06.273
+So let's do a try catch block here,
+
+76
+00:04:08.911 --> 00:04:12.060
+and we're gonna see in a moment why that is needed.
+
+77
+00:04:12.060 --> 00:04:17.060
+And so, let's call that function that we just saw,
+
+78
+00:04:17.130 --> 00:04:18.597
+which is, getGuest,
+
+79
+00:04:20.269 --> 00:04:22.950
+and then we need it to pass in the email.
+
+80
+00:04:22.950 --> 00:04:25.590
+Well, how do we know this email?
+
+81
+00:04:25.590 --> 00:04:26.940
+Well, luckily for us,
+
+82
+00:04:26.940 --> 00:04:31.650
+this signIn function here, gets passed in some information.
+
+83
+00:04:31.650 --> 00:04:36.650
+And so, that is the user, the account, and the profile.
+
+84
+00:04:38.250 --> 00:04:40.380
+And I'm just passing in them here
+
+85
+00:04:40.380 --> 00:04:41.820
+so that you know about them.
+
+86
+00:04:41.820 --> 00:04:44.433
+'Cause here, we actually only need the user.
+
+87
+00:04:45.450 --> 00:04:49.200
+So, here we can read the user.email,
+
+88
+00:04:49.200 --> 00:04:53.130
+and then we can store this here into some variable,
+
+89
+00:04:53.130 --> 00:04:55.013
+let's say, existingGuest,
+
+90
+00:04:57.840 --> 00:05:02.733
+and then we also need to make this an async method.
+
+91
+00:05:04.080 --> 00:05:05.070
+All right.
+
+92
+00:05:05.070 --> 00:05:08.070
+So, if we have a guest, then we are done here.
+
+93
+00:05:08.070 --> 00:05:09.360
+Or actually, not yet,
+
+94
+00:05:09.360 --> 00:05:12.480
+because in order to move on in the sign in process,
+
+95
+00:05:12.480 --> 00:05:15.753
+here, we need to return true if everything went well.
+
+96
+00:05:16.890 --> 00:05:20.070
+So it's a little bit like we need to return true or false
+
+97
+00:05:20.070 --> 00:05:22.443
+here in the authorized callback.
+
+98
+00:05:23.550 --> 00:05:25.470
+So if everything went well here,
+
+99
+00:05:25.470 --> 00:05:26.880
+then we need to return true,
+
+100
+00:05:26.880 --> 00:05:30.690
+and if not, we return false.
+
+101
+00:05:30.690 --> 00:05:33.300
+And so, if some error happens here
+
+102
+00:05:33.300 --> 00:05:35.220
+in this getGuest function,
+
+103
+00:05:35.220 --> 00:05:37.230
+then we will move to the catch block
+
+104
+00:05:37.230 --> 00:05:38.730
+and then we return false.
+
+105
+00:05:38.730 --> 00:05:42.123
+And so then the user is not going to become logged in.
+
+106
+00:05:43.320 --> 00:05:44.370
+Now, okay?
+
+107
+00:05:44.370 --> 00:05:47.430
+So this in itself, is not really that useful,
+
+108
+00:05:47.430 --> 00:05:49.080
+because all this is doing
+
+109
+00:05:49.080 --> 00:05:52.830
+is to get the guest data about the user
+
+110
+00:05:52.830 --> 00:05:55.110
+that is currently trying to log in.
+
+111
+00:05:55.110 --> 00:05:57.960
+And so, again, that's not really useful.
+
+112
+00:05:57.960 --> 00:06:00.450
+This is only useful in order to know
+
+113
+00:06:00.450 --> 00:06:02.703
+if there is already user or not.
+
+114
+00:06:03.990 --> 00:06:07.860
+And so, let's say, if there is no existing guest,
+
+115
+00:06:07.860 --> 00:06:11.250
+so if existing guest is null, basically,
+
+116
+00:06:11.250 --> 00:06:13.920
+then we want to create a new guest.
+
+117
+00:06:13.920 --> 00:06:16.683
+And again, for that we have a function down here.
+
+118
+00:06:18.900 --> 00:06:21.930
+Yeah, create newGuest where we pass in an object,
+
+119
+00:06:21.930 --> 00:06:25.950
+and so that will then get inserted into our database.
+
+120
+00:06:25.950 --> 00:06:29.250
+So, here, we're gonna have to match exactly
+
+121
+00:06:29.250 --> 00:06:31.020
+the field names that we have here.
+
+122
+00:06:31.020 --> 00:06:32.580
+So that's email...
+
+123
+00:06:32.580 --> 00:06:34.860
+Well, the national ID we're not gonna have,
+
+124
+00:06:34.860 --> 00:06:36.030
+and the nationality,
+
+125
+00:06:36.030 --> 00:06:39.120
+but we'll have the full name as well.
+
+126
+00:06:39.120 --> 00:06:41.553
+And so that's what we're gonna pass in here.
+
+127
+00:06:44.400 --> 00:06:46.770
+So, here, what we want to do
+
+128
+00:06:46.770 --> 00:06:51.770
+is then that createGuest like this.
+
+129
+00:06:52.890 --> 00:06:57.890
+And here, it is very, very important to await this function,
+
+130
+00:06:58.170 --> 00:07:01.620
+because otherwise, this function will just move on
+
+131
+00:07:01.620 --> 00:07:03.060
+to true here immediately,
+
+132
+00:07:03.060 --> 00:07:06.270
+and then to the next callback that we're gonna define later.
+
+133
+00:07:06.270 --> 00:07:07.860
+And so that then won't work
+
+134
+00:07:07.860 --> 00:07:11.100
+because the guest will not be created yet.
+
+135
+00:07:11.100 --> 00:07:13.980
+But more about that later again.
+
+136
+00:07:13.980 --> 00:07:16.080
+So, again, here we now need
+
+137
+00:07:16.080 --> 00:07:18.540
+to pass in the email into full name,
+
+138
+00:07:18.540 --> 00:07:22.050
+and so we can get that again from user.email,
+
+139
+00:07:22.050 --> 00:07:27.050
+and the full name is actually just user.name.
+
+140
+00:07:29.910 --> 00:07:32.700
+Now, all right, and this should be it.
+
+141
+00:07:32.700 --> 00:07:34.263
+And so we can now test this.
+
+142
+00:07:36.000 --> 00:07:38.610
+So make sure that there is no guest yet here
+
+143
+00:07:38.610 --> 00:07:40.650
+with your email address.
+
+144
+00:07:40.650 --> 00:07:42.990
+And in my case, there isn't.
+
+145
+00:07:42.990 --> 00:07:47.253
+And so, let's now sign out, first of all.
+
+146
+00:07:48.840 --> 00:07:50.703
+Let's reload just to make sure.
+
+147
+00:07:52.440 --> 00:07:53.310
+So the easiest way
+
+148
+00:07:53.310 --> 00:07:56.250
+is to just count the number of guests that you have.
+
+149
+00:07:56.250 --> 00:07:59.223
+So that's 155 in my case.
+
+150
+00:08:00.270 --> 00:08:03.393
+And now, once we log in,
+
+151
+00:08:04.650 --> 00:08:06.813
+let's first see if we don't get any error.
+
+152
+00:08:09.000 --> 00:08:11.430
+But apparently, that worked just fine.
+
+153
+00:08:11.430 --> 00:08:13.020
+And now let's see.
+
+154
+00:08:13.020 --> 00:08:16.410
+And indeed, now I got 156.
+
+155
+00:08:16.410 --> 00:08:19.953
+So that must be the one that was just created.
+
+156
+00:08:21.600 --> 00:08:24.420
+So let's go all the way to the back here.
+
+157
+00:08:24.420 --> 00:08:28.140
+And so, this last one right here is the one,
+
+158
+00:08:28.140 --> 00:08:31.143
+and it has the ID of 544.
+
+159
+00:08:32.520 --> 00:08:34.650
+And this one is actually important
+
+160
+00:08:34.650 --> 00:08:39.600
+because it is this ID that we use to create these bookings.
+
+161
+00:08:39.600 --> 00:08:40.680
+Remember?
+
+162
+00:08:40.680 --> 00:08:45.680
+So each booking has the user ID or the guest.
+
+163
+00:08:46.230 --> 00:08:48.270
+Yeah, so it has the guest ID
+
+164
+00:08:48.270 --> 00:08:52.260
+as we can see somewhere here, if we make this bigger,
+
+165
+00:08:52.260 --> 00:08:55.260
+it has the cabin ID and the guest ID.
+
+166
+00:08:55.260 --> 00:08:57.480
+And so this is how we're gonna find
+
+167
+00:08:57.480 --> 00:09:00.933
+all the bookings that belong to a certain guest.
+
+168
+00:09:02.820 --> 00:09:07.080
+So, we created a new guest for a logged in user
+
+169
+00:09:07.080 --> 00:09:08.940
+once they log in for the first time,
+
+170
+00:09:08.940 --> 00:09:12.960
+and if they log in again, then no new guest will be created
+
+171
+00:09:12.960 --> 00:09:15.810
+because then the guest already exists.
+
+172
+00:09:15.810 --> 00:09:18.420
+However, that new ID,
+
+173
+00:09:18.420 --> 00:09:22.080
+so that new guest row in the table that has been created,
+
+174
+00:09:22.080 --> 00:09:26.550
+still is not anywhere in our application, right?
+
+175
+00:09:26.550 --> 00:09:30.000
+So if we go, for example, into this reservations page,
+
+176
+00:09:30.000 --> 00:09:34.050
+and if there, we then got the session...
+
+177
+00:09:34.050 --> 00:09:38.163
+So let's see.
+
+178
+00:09:39.690 --> 00:09:42.870
+So if we got the session similar to what we did here,
+
+179
+00:09:42.870 --> 00:09:44.190
+then the results...
+
+180
+00:09:44.190 --> 00:09:47.790
+So the session will still not have that guest ID
+
+181
+00:09:47.790 --> 00:09:49.500
+even though we're gonna need it.
+
+182
+00:09:49.500 --> 00:09:53.160
+Again, we will need it to get all the reservations
+
+183
+00:09:53.160 --> 00:09:55.140
+that are associated to the guest.
+
+184
+00:09:55.140 --> 00:09:57.993
+We need it to update their profile here,
+
+185
+00:09:58.890 --> 00:10:01.410
+like here, so that we get their name, address,
+
+186
+00:10:01.410 --> 00:10:03.513
+country, ID number, and so on.
+
+187
+00:10:04.590 --> 00:10:07.680
+We're probably also gonna need it in the reservation form.
+
+188
+00:10:07.680 --> 00:10:09.270
+And so, all over the place,
+
+189
+00:10:09.270 --> 00:10:12.930
+we're going to need the guest ID so that we can again,
+
+190
+00:10:12.930 --> 00:10:14.370
+create new reservations,
+
+191
+00:10:14.370 --> 00:10:16.110
+see our current reservations,
+
+192
+00:10:16.110 --> 00:10:18.540
+and update our profile.
+
+193
+00:10:18.540 --> 00:10:20.820
+Now, we could go fetch that ID
+
+194
+00:10:20.820 --> 00:10:23.220
+in all those different places manually,
+
+195
+00:10:23.220 --> 00:10:26.490
+but we can also do it just in one central place
+
+196
+00:10:26.490 --> 00:10:31.323
+by specifying and by writing here yet another callback.
+
+197
+00:10:32.250 --> 00:10:33.333
+So let's do that.
+
+198
+00:10:34.230 --> 00:10:37.530
+And after that, we'll be done.
+
+199
+00:10:37.530 --> 00:10:42.530
+So, that callback is gonna be called the session callback,
+
+200
+00:10:42.810 --> 00:10:46.650
+and it runs after the sign in callback,
+
+201
+00:10:46.650 --> 00:10:50.190
+and also each time that the session is checked out.
+
+202
+00:10:50.190 --> 00:10:53.370
+So, for example, when we call that off function.
+
+203
+00:10:53.370 --> 00:10:56.670
+And so, here, we actually get access to the session,
+
+204
+00:10:56.670 --> 00:10:58.680
+and so this is the perfect place
+
+205
+00:10:58.680 --> 00:11:01.980
+to add the guest ID to that session.
+
+206
+00:11:01.980 --> 00:11:03.600
+And this will then make more sense
+
+207
+00:11:03.600 --> 00:11:05.823
+once I show you the result of this.
+
+208
+00:11:07.290 --> 00:11:12.180
+So, again, here we get access to that session object,
+
+209
+00:11:12.180 --> 00:11:16.383
+which is gonna be exactly the same as this one right here.
+
+210
+00:11:18.184 --> 00:11:22.003
+And then we also get access to the user itself,
+
+211
+00:11:23.160 --> 00:11:25.020
+which I'm not sure why that is
+
+212
+00:11:25.020 --> 00:11:27.480
+because we can just get it from the session.
+
+213
+00:11:27.480 --> 00:11:30.553
+But again, I'm just placing it there so that you see it.
+
+214
+00:11:31.917 --> 00:11:36.900
+And so, let's use again that getGuest function
+
+215
+00:11:36.900 --> 00:11:39.150
+that we already used earlier.
+
+216
+00:11:39.150 --> 00:11:44.150
+And so, remember, we get it by the user's email.
+
+217
+00:11:45.660 --> 00:11:48.750
+So, session.user.email,
+
+218
+00:11:48.750 --> 00:11:51.240
+so this will get the guest.
+
+219
+00:11:51.240 --> 00:11:54.033
+Of course we need to await, this still,
+
+220
+00:11:55.200 --> 00:11:58.170
+and then we can just mutate the session object.
+
+221
+00:11:58.170 --> 00:11:59.343
+So we can do, session,
+
+222
+00:12:00.540 --> 00:12:05.540
+and then onto the user, we can add the guest ID like this,
+
+223
+00:12:07.710 --> 00:12:12.600
+which is gonna be the guest that we just got, dot ID.
+
+224
+00:12:12.600 --> 00:12:17.600
+And then we need to return a session here,
+
+225
+00:12:17.670 --> 00:12:20.790
+otherwise, the whole thing will be broken.
+
+226
+00:12:20.790 --> 00:12:23.910
+Then we get no more session once we call off.
+
+227
+00:12:23.910 --> 00:12:26.160
+So this one here is important.
+
+228
+00:12:26.160 --> 00:12:29.523
+And so, now we should get the guest ID
+
+229
+00:12:29.523 --> 00:12:32.340
+that we're gonna need all over the place in our app,
+
+230
+00:12:32.340 --> 00:12:34.890
+just from this place right here.
+
+231
+00:12:34.890 --> 00:12:35.973
+So let me just log.
+
+232
+00:12:37.230 --> 00:12:38.313
+Not like this.
+
+233
+00:12:40.470 --> 00:12:43.470
+So let's log the session to the console
+
+234
+00:12:43.470 --> 00:12:44.973
+here in the account page.
+
+235
+00:12:46.980 --> 00:12:49.593
+So, right here.
+
+236
+00:12:52.510 --> 00:12:54.307
+And so let's see what we get.
+
+237
+00:12:55.800 --> 00:12:59.820
+And indeed, beautiful, there is that 544,
+
+238
+00:12:59.820 --> 00:13:01.380
+which is our guest ID.
+
+239
+00:13:01.380 --> 00:13:04.980
+So now we can use that for performing all the operations
+
+240
+00:13:04.980 --> 00:13:06.363
+that I just mentioned.
+
+241
+00:13:08.910 --> 00:13:09.743
+All right.
+
+242
+00:13:11.490 --> 00:13:16.490
+So, this is our sign up and authentication flow.
+
+243
+00:13:17.160 --> 00:13:18.210
+Again, very important
+
+244
+00:13:18.210 --> 00:13:21.000
+that you don't forget this "await" right here,
+
+245
+00:13:21.000 --> 00:13:24.780
+because otherwise, Auth.js will immediately move on
+
+246
+00:13:24.780 --> 00:13:26.700
+to the session callback here.
+
+247
+00:13:26.700 --> 00:13:30.750
+And so then, this get guest here will try to get a user
+
+248
+00:13:30.750 --> 00:13:33.330
+that hasn't been created here yet.
+
+249
+00:13:33.330 --> 00:13:37.410
+So we need to wait for the guest to actually be created.
+
+250
+00:13:37.410 --> 00:13:39.780
+And also, unfortunately,
+
+251
+00:13:39.780 --> 00:13:44.280
+we cannot do this right here in design and callback,
+
+252
+00:13:44.280 --> 00:13:47.880
+because at this point the session hasn't been created yet.
+
+253
+00:13:47.880 --> 00:13:50.520
+So it needs to be this two-step process,
+
+254
+00:13:50.520 --> 00:13:52.110
+which is a bit confusing,
+
+255
+00:13:52.110 --> 00:13:55.800
+so I wish that this was all even simpler but...
+
+256
+00:13:55.800 --> 00:13:57.480
+Well, now you know how it works,
+
+257
+00:13:57.480 --> 00:14:00.453
+and you can just then always follow it like this.
+
+258
+00:14:01.560 --> 00:14:02.700
+All right.
+
+259
+00:14:02.700 --> 00:14:06.180
+So, now we're finally ready
+
+260
+00:14:06.180 --> 00:14:08.400
+to learn more about server actions,
+
+261
+00:14:08.400 --> 00:14:12.120
+which we're gonna need to do new reservations
+
+262
+00:14:12.120 --> 00:14:14.010
+to update the guest profile.
+
+263
+00:14:14.010 --> 00:14:16.080
+And so we have everything in place now,
+
+264
+00:14:16.080 --> 00:14:19.020
+like we have the guest ID inner application
+
+265
+00:14:19.020 --> 00:14:21.300
+and the users can log in and out.
+
+266
+00:14:21.300 --> 00:14:24.060
+And so, now, we're finally at the point
+
+267
+00:14:24.060 --> 00:14:26.760
+where we can implement all these missing features
+
+268
+00:14:26.760 --> 00:14:30.300
+using server actions in the next section.
+
+269
+00:14:30.300 --> 00:14:33.123
+So take a break and then I meet you back there.
+

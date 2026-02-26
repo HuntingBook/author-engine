@@ -1,0 +1,181 @@
+<v Instructor>Next up,</v>
+let's learn about the Next.js built in way
+of adding important metadata to our website.
+And we actually already started doing this
+by exporting this metadata variable here from this layout,
+which again is another Next.js convention.
+So if we export this metadata constant here as an object
+with the title property,
+then this title will become the title tech in the HTML head.
+So remember how I mentioned earlier
+that we should not add manually some text to the HTML head?
+So for example, the title or meta text.
+So all this stuff, shouldn't that be defined
+in the metadata object like this?
+Now we can define metadata in a layout,
+which makes sense here
+because since this is the global layout,
+then this title will become the title in all of the pages.
+So notice how is always The Wild Oasis
+in all of these pages.
+Now, as we click here, there is some flicker here.
+So while the page is loading,
+actually the title becomes something else.
+So it's just local host 3000, I think.
+Well, now that's gone because now things have been cached.
+But if we reload,
+then notice how that happens here to the title.
+And that's actually I think a bug in Next.js
+'cause I couldn't find anything about this
+and there's really no way of solving this.
+But hopefully this will get fixed at some point.
+But anyway, as I was saying,
+it makes sense to export this from a layout,
+but we can also export metadata from each individual page.
+And so that will then override
+the metadata from the root layout.
+So let's experiment with that.
+So let's come to our Cabins page
+and then export the exact same thing.
+So export, then define the metadata object right here.
+So here the title should be Cabins.
+And so if we go to the Cabins page, then there we go.
+So now it says Cabin0.
+So let's just copy paste that.
+Here, we no longer need all of this.
+Actually, we can uncomment this stuff.
+So the reason we did have to comment this,
+is that here we are reading colors primary from
+detail and configuration.
+And then, let's just check this out.
+Well, for some reason that's not working.
+Let's maybe reload here. Yeah, that's better.
+So then here we get about cabins
+and in home, we still get Wild Oasis
+because we don't have anything here,
+so in the basically homepage,
+so basically the root page, but that's totally fine.
+All right.
+But coming back to our layout now,
+let's actually improve upon this
+because there is a more real world solution.
+So let's say that we still wanted to keep
+The Wild Oasis here in the tiles.
+So when we're here, we want it to say your about,
+and then for example, a slash or a colon
+or something like that, The Wild Oasis.
+And that's a pretty common pattern
+that you will see in many websites, right?
+So I'm sure you've seen that all over the place.
+And luckily for us, Next.js actually supports that here
+with some more advanced configuration.
+So let's comment this one out.
+So this is like a version one.
+We can also, again, become a bit crazier.
+So instead of just defining a string,
+we can define this object here.
+And then in here, we can define a template.
+So here we can say percent and then S.
+And then here we can write whatever we want.
+And all that's gonna happen
+is that this S here will get replaced
+with whatever the title we export from individual places
+or actually pages.
+So The Wild Oasis.
+And then we should also define a default here.
+So let's actually use this one here.
+Let's say Welcome and then here like this.
+And immediately you see that now it says
+About The Wild Oasis.
+And Cabins, The wild Oasis,
+and well not here, we need to reload again.
+And then, here in the route page.
+So here we're not exporting anything.
+So here it should go to the default, which is this one.
+So Welcome and then slash The Wild Oasis.
+And here we can add that slash as well.
+So we can add really whatever we want.
+And so then that also gets added here.
+Nice.
+So this is really more of an advanced way
+of creating the title here, which is really nice
+and really real world, I would say.
+So that's about the title.
+Let's also add another very important thing for SEO,
+so for search engine optimization,
+which is a page description.
+So that's usually a meta tag in the head,
+but again, we should not do that
+and instead use this Next.js API.
+So let's say, luxurious cabin hotel
+located in the heart of the Italian Dolomites
+surrounded by beautiful mountains and dark forests.
+It's a bit hard to type with the microphone
+in front of your face, but that's why we have a typo here
+and I guess also here.
+All right.
+And so this again,
+will now become the meta tag of this page.
+So we check out the HTML now.
+Then let's see, where is that?
+Well, it should be somewhere here.
+Let's try it on another page.
+But it's not here.
+So, okay.
+So description more like this.
+So let's see what happens now.
+Well, it's still not here for some reason.
+Let's check here, our elements.
+And yeah, so here it is the meta description
+that we just wrote.
+And the same thing happens as with the title.
+So if we don't export another description
+from the other pages,
+then this one here will become the description
+of all the pages by default.
+But if we want to override it,
+we can also just export another description
+from one of the pages.
+Okay. So these are two very important parts.
+Let's get rid of this.
+And finally, let's also specify a favicon,
+so that small icon that appears here in the tab.
+And once again, that is usually
+some element here in the HTML head,
+but in Next.js it's really, really easy.
+All we have to do is to place a favicon.ico
+or just an image file called Icon
+right here in the app folder.
+So really, in the top folder right here.
+And so, let's grab this logo.PNG that we have.
+So I'm copying that. I can do it like this as well.
+Copy and paste here.
+All right.
+And it needs to be called not logo,
+but really Icon.
+So you see yet another Next.js convention.
+So again, needs to be called Icon,
+and then it can be any kind of image file.
+It doesn't have to be in PNG,
+but that makes sense in this case
+because we have some transparent background here.
+Okay.
+So that doesn't always work.
+Ah, but it's already right here.
+Okay. Great.
+So look how easy that was.
+Usually we have to do all kinds of stuff
+in order to have a correct favicon set up,
+but let me see where it is here.
+Yeah, here we go.
+And it's probably even correctly sized and everything.
+And so yeah, very easy.
+No need to write any code at all.
+So making our lives just a bit easier once again.
+What also will make our life easier
+is the way in which we can use fonts in a Next.js app,
+which is yet another thing
+that many, many websites will need.
+Usually we have custom on our websites,
+and so Next.js makes it easy to do that.
+So let's see how, right in the next lecture.

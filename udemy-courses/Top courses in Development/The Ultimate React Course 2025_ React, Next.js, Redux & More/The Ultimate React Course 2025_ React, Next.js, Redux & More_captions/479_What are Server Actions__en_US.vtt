@@ -1,0 +1,898 @@
+WEBVTT
+
+1
+00:00:00.385 --> 00:00:02.790
+<v Jonas>In order to allow users</v>
+
+2
+00:00:02.790 --> 00:00:07.200
+to perform some actual actions in Next.js apps,
+
+3
+00:00:07.200 --> 00:00:09.840
+the React Server Components Architecture
+
+4
+00:00:09.840 --> 00:00:13.320
+gives us something called Server Actions.
+
+5
+00:00:13.320 --> 00:00:16.770
+So let's now quickly learn what Server Actions are,
+
+6
+00:00:16.770 --> 00:00:20.613
+how they work, and how we use them in practice.
+
+7
+00:00:21.840 --> 00:00:24.840
+So from the very start, one of our goals
+
+8
+00:00:24.840 --> 00:00:28.740
+in using Next.js has been to easily build
+
+9
+00:00:28.740 --> 00:00:33.000
+Interactive Full-Stack Applications with React.
+
+10
+00:00:33.000 --> 00:00:34.980
+And to help developers do that,
+
+11
+00:00:34.980 --> 00:00:36.450
+the React team gave us
+
+12
+00:00:36.450 --> 00:00:39.480
+the React Server Components Architecture.
+
+13
+00:00:39.480 --> 00:00:41.940
+So the one that we've been studying throughout
+
+14
+00:00:41.940 --> 00:00:44.163
+this whole part of the course.
+
+15
+00:00:45.030 --> 00:00:46.740
+So up until this point,
+
+16
+00:00:46.740 --> 00:00:50.130
+we've been doing all Data Fetching in our application
+
+17
+00:00:50.130 --> 00:00:52.350
+using Server Components.
+
+18
+00:00:52.350 --> 00:00:54.870
+That's exactly what they were made for,
+
+19
+00:00:54.870 --> 00:00:58.230
+and they are of course the most fundamental part
+
+20
+00:00:58.230 --> 00:01:01.050
+of the RSC Architecture.
+
+21
+00:01:01.050 --> 00:01:03.960
+However, Fetching Data is not all
+
+22
+00:01:03.960 --> 00:01:06.300
+that we want our application to do.
+
+23
+00:01:06.300 --> 00:01:09.900
+We also want applications to be interactive,
+
+24
+00:01:09.900 --> 00:01:13.680
+so we want them to be able to handle user input.
+
+25
+00:01:13.680 --> 00:01:17.610
+So to do something as a result of users interacting
+
+26
+00:01:17.610 --> 00:01:19.230
+with the app.
+
+27
+00:01:19.230 --> 00:01:23.010
+So far, all our application does is to Fetch Data
+
+28
+00:01:23.010 --> 00:01:25.890
+from a database and render that data
+
+29
+00:01:25.890 --> 00:01:27.960
+using different strategies.
+
+30
+00:01:27.960 --> 00:01:32.280
+But now we actually want a way for users to interact
+
+31
+00:01:32.280 --> 00:01:36.420
+with that data, so to create new data or to update
+
+32
+00:01:36.420 --> 00:01:38.700
+or change existing data.
+
+33
+00:01:38.700 --> 00:01:43.410
+And so those kind of operations is what we call Mutations.
+
+34
+00:01:43.410 --> 00:01:47.310
+In the React Server Components Architecture for Mutations,
+
+35
+00:01:47.310 --> 00:01:50.340
+we have Server Actions.
+
+36
+00:01:50.340 --> 00:01:53.490
+So within that RSC Architecture,
+
+37
+00:01:53.490 --> 00:01:56.820
+Server Actions really are the missing piece
+
+38
+00:01:56.820 --> 00:02:01.770
+that unlocks building Interactive Full-stack Applications.
+
+39
+00:02:01.770 --> 00:02:06.030
+Again, because just Fetching Data is not enough,
+
+40
+00:02:06.030 --> 00:02:10.080
+the user needs a way to create new data, update data,
+
+41
+00:02:10.080 --> 00:02:11.430
+and delete data.
+
+42
+00:02:11.430 --> 00:02:15.780
+And therefore, Server Actions are the second missing part
+
+43
+00:02:15.780 --> 00:02:18.900
+of the React Server Components paradigm.
+
+44
+00:02:18.900 --> 00:02:22.440
+So Server Actions complement Server Components
+
+45
+00:02:22.440 --> 00:02:25.770
+in order to enable us to build Full-Stack apps
+
+46
+00:02:25.770 --> 00:02:28.680
+all within React, tightly integrated
+
+47
+00:02:28.680 --> 00:02:31.833
+with some new React Hooks and Features.
+
+48
+00:02:32.760 --> 00:02:36.510
+Now, the idea behind Server Actions is really simple.
+
+49
+00:02:36.510 --> 00:02:38.430
+They're just asynchronous functions
+
+50
+00:02:38.430 --> 00:02:41.370
+that run exclusively on the server.
+
+51
+00:02:41.370 --> 00:02:44.490
+They are very easily created just by adding
+
+52
+00:02:44.490 --> 00:02:46.800
+the new Use Server Directive,
+
+53
+00:02:46.800 --> 00:02:50.940
+either to the top of a function in a Server Component
+
+54
+00:02:50.940 --> 00:02:53.580
+or to the top of a standalone file
+
+55
+00:02:53.580 --> 00:02:57.870
+from which we can then export multiple Server Actions.
+
+56
+00:02:57.870 --> 00:03:01.140
+So these are the two options for defining
+
+57
+00:03:01.140 --> 00:03:03.360
+or creating Server Actions.
+
+58
+00:03:03.360 --> 00:03:06.540
+And so let's discuss them a bit further.
+
+59
+00:03:06.540 --> 00:03:09.840
+First, Server Actions can be defined right
+
+60
+00:03:09.840 --> 00:03:11.640
+inside a Server Component,
+
+61
+00:03:11.640 --> 00:03:14.220
+where they can then be used directly
+
+62
+00:03:14.220 --> 00:03:18.180
+or passed as a prop to a Client Component.
+
+63
+00:03:18.180 --> 00:03:22.710
+And remember how usually we cannot pass functions as props
+
+64
+00:03:22.710 --> 00:03:24.360
+to Client Components.
+
+65
+00:03:24.360 --> 00:03:28.380
+But Server Actions are actually an exception to that rule.
+
+66
+00:03:28.380 --> 00:03:32.700
+So Server Actions can flow from the server to the client
+
+67
+00:03:32.700 --> 00:03:34.260
+and be used there.
+
+68
+00:03:34.260 --> 00:03:37.440
+But again, they can also just be invoked
+
+69
+00:03:37.440 --> 00:03:41.250
+right in the Server Component in which they are created.
+
+70
+00:03:41.250 --> 00:03:45.030
+The second place in which Server Actions can be created,
+
+71
+00:03:45.030 --> 00:03:48.120
+is in a dedicated Server Action Module,
+
+72
+00:03:48.120 --> 00:03:52.020
+which needs to start with the Use Server Directive.
+
+73
+00:03:52.020 --> 00:03:55.560
+Then all functions that we export from that file
+
+74
+00:03:55.560 --> 00:03:57.780
+simply become Server Actions,
+
+75
+00:03:57.780 --> 00:04:00.570
+which can then be imported into any Server
+
+76
+00:04:00.570 --> 00:04:03.000
+or even Client Component.
+
+77
+00:04:03.000 --> 00:04:05.910
+And this is actually the recommended way
+
+78
+00:04:05.910 --> 00:04:08.340
+which we'll be using most of the time,
+
+79
+00:04:08.340 --> 00:04:11.400
+because this way all the Mutations are stored
+
+80
+00:04:11.400 --> 00:04:13.320
+in one central place.
+
+81
+00:04:13.320 --> 00:04:15.690
+It can also be multiple files,
+
+82
+00:04:15.690 --> 00:04:18.030
+but it's common to have just one,
+
+83
+00:04:18.030 --> 00:04:21.213
+unless you have like a huge application.
+
+84
+00:04:22.170 --> 00:04:24.930
+Now, right, so with Use Server,
+
+85
+00:04:24.930 --> 00:04:28.380
+we now have yet another new directive,
+
+86
+00:04:28.380 --> 00:04:30.630
+and so let's understand it a bit better
+
+87
+00:04:30.630 --> 00:04:33.963
+and compare it to the Use Client Directive.
+
+88
+00:04:34.830 --> 00:04:37.740
+So first of all, it's important to understand
+
+89
+00:04:37.740 --> 00:04:41.760
+that Use Server is really only for Server Actions,
+
+90
+00:04:41.760 --> 00:04:44.490
+not for Server Components.
+
+91
+00:04:44.490 --> 00:04:48.450
+So remember, Server Components are the default component
+
+92
+00:04:48.450 --> 00:04:51.000
+and don't require any directive.
+
+93
+00:04:51.000 --> 00:04:55.290
+So don't make that beginner mistake of using Use Server
+
+94
+00:04:55.290 --> 00:04:57.660
+for a Server Component.
+
+95
+00:04:57.660 --> 00:05:02.280
+But anyway, to recap what the Use Client Directive is for,
+
+96
+00:05:02.280 --> 00:05:04.650
+let's say that we're on the server now,
+
+97
+00:05:04.650 --> 00:05:06.450
+in a Server Component.
+
+98
+00:05:06.450 --> 00:05:09.810
+The Use Client Directive is then like a bridge
+
+99
+00:05:09.810 --> 00:05:14.810
+that allows our code to cross from the server to the client.
+
+100
+00:05:14.820 --> 00:05:18.120
+This is similar to including a script URL
+
+101
+00:05:18.120 --> 00:05:21.060
+with the script tag in an HTML file
+
+102
+00:05:21.060 --> 00:05:23.430
+that is sent to the browser.
+
+103
+00:05:23.430 --> 00:05:24.960
+Now, on the other hand,
+
+104
+00:05:24.960 --> 00:05:28.980
+the Use Server Directive is simply the other way around.
+
+105
+00:05:28.980 --> 00:05:32.760
+So it bridges the gap from client to server,
+
+106
+00:05:32.760 --> 00:05:36.660
+basically allowing the client to talk to the server.
+
+107
+00:05:36.660 --> 00:05:40.200
+So in a sense, it's like an API endpoint,
+
+108
+00:05:40.200 --> 00:05:44.310
+which allows frontend applications to do exactly that,
+
+109
+00:05:44.310 --> 00:05:47.880
+so to talk from the client to the server.
+
+110
+00:05:47.880 --> 00:05:49.920
+And so it's in those cases,
+
+111
+00:05:49.920 --> 00:05:53.100
+where essentially we need an API endpoint
+
+112
+00:05:53.100 --> 00:05:56.640
+that the Use Server Directive is needed.
+
+113
+00:05:56.640 --> 00:05:59.280
+Again, not in Server Components,
+
+114
+00:05:59.280 --> 00:06:01.890
+because these don't bridge anything,
+
+115
+00:06:01.890 --> 00:06:05.040
+they are already on the server anyway.
+
+116
+00:06:05.040 --> 00:06:08.610
+So these directives being like a bridge over the gaps
+
+117
+00:06:08.610 --> 00:06:12.480
+between server and client in these both directions,
+
+118
+00:06:12.480 --> 00:06:15.870
+is I think, a great way of understanding
+
+119
+00:06:15.870 --> 00:06:19.293
+what these two directives are and why they are needed.
+
+120
+00:06:20.280 --> 00:06:25.020
+Now speaking of API endpoints, that's actually exactly
+
+121
+00:06:25.020 --> 00:06:27.450
+what Server Actions are.
+
+122
+00:06:27.450 --> 00:06:31.140
+So behind the scenes, the way Server Actions work,
+
+123
+00:06:31.140 --> 00:06:35.640
+is that Next.js will automatically create an API endpoint
+
+124
+00:06:35.640 --> 00:06:38.910
+for each Server Action that we create.
+
+125
+00:06:38.910 --> 00:06:43.350
+So each Server Action basically gets its own URL,
+
+126
+00:06:43.350 --> 00:06:45.630
+which is sent to the client.
+
+127
+00:06:45.630 --> 00:06:47.160
+So it's important to note
+
+128
+00:06:47.160 --> 00:06:50.760
+that the function itself never reaches the client,
+
+129
+00:06:50.760 --> 00:06:52.500
+only the URL.
+
+130
+00:06:52.500 --> 00:06:55.950
+This means that the code itself will always stay
+
+131
+00:06:55.950 --> 00:06:59.430
+on the server and therefore, in Server Actions,
+
+132
+00:06:59.430 --> 00:07:02.640
+it's safe to directly connect to databases,
+
+133
+00:07:02.640 --> 00:07:06.090
+use secret API keys and so on.
+
+134
+00:07:06.090 --> 00:07:07.950
+Again, because it's impossible
+
+135
+00:07:07.950 --> 00:07:10.593
+that the code is leaked to the browser.
+
+136
+00:07:11.670 --> 00:07:15.030
+Now whenever a Server Action is invoked,
+
+137
+00:07:15.030 --> 00:07:18.960
+so when it's called as a result of a user interaction,
+
+138
+00:07:18.960 --> 00:07:22.230
+behind the scenes, a POST request will be made
+
+139
+00:07:22.230 --> 00:07:24.510
+to the endpoint and all inputs
+
+140
+00:07:24.510 --> 00:07:28.140
+that are sent along the request will be serialized.
+
+141
+00:07:28.140 --> 00:07:32.970
+But as developers, we never see or use an API endpoint
+
+142
+00:07:32.970 --> 00:07:34.260
+or a URL.
+
+143
+00:07:34.260 --> 00:07:38.130
+It's all abstracted away in the Server Action.
+
+144
+00:07:38.130 --> 00:07:42.150
+So all we see and use is the function itself,
+
+145
+00:07:42.150 --> 00:07:46.080
+which looks just like any other regular function.
+
+146
+00:07:46.080 --> 00:07:50.160
+So we don't need to deal with the API that Next.js creates
+
+147
+00:07:50.160 --> 00:07:51.570
+behind the scenes.
+
+148
+00:07:51.570 --> 00:07:53.820
+And it feels really quite magical
+
+149
+00:07:53.820 --> 00:07:55.623
+when we do this in practice.
+
+150
+00:07:56.640 --> 00:08:01.260
+All right, so in summary, now that we know how they work,
+
+151
+00:08:01.260 --> 00:08:03.630
+we can just think of Server Actions
+
+152
+00:08:03.630 --> 00:08:07.200
+as automatically created API endpoints.
+
+153
+00:08:07.200 --> 00:08:09.990
+So the big benefit of Server Actions
+
+154
+00:08:09.990 --> 00:08:13.770
+is that we no longer need to create a separate API
+
+155
+00:08:13.770 --> 00:08:17.970
+or Next.js route handlers in order to mutate data.
+
+156
+00:08:17.970 --> 00:08:21.240
+Instead, we just use this amazing new feature
+
+157
+00:08:21.240 --> 00:08:24.180
+that's part of the RSC Architecture,
+
+158
+00:08:24.180 --> 00:08:27.090
+so developed by the React team.
+
+159
+00:08:27.090 --> 00:08:29.730
+Now, the way in which Server Actions work
+
+160
+00:08:29.730 --> 00:08:33.630
+implies that Server Actions actually do require
+
+161
+00:08:33.630 --> 00:08:35.130
+a running web server.
+
+162
+00:08:35.130 --> 00:08:37.290
+So unlike Server Components,
+
+163
+00:08:37.290 --> 00:08:40.620
+which could in theory run on build time.
+
+164
+00:08:40.620 --> 00:08:43.860
+But Server Actions do not work on build time
+
+165
+00:08:43.860 --> 00:08:46.200
+because without a live web server,
+
+166
+00:08:46.200 --> 00:08:49.560
+there would be no API endpoints to be called
+
+167
+00:08:49.560 --> 00:08:51.990
+and to be executed as a response
+
+168
+00:08:51.990 --> 00:08:55.590
+to users interacting with the application.
+
+169
+00:08:55.590 --> 00:08:59.310
+Okay, now, Server Actions are typically used
+
+170
+00:08:59.310 --> 00:09:01.470
+to handle form submissions,
+
+171
+00:09:01.470 --> 00:09:04.080
+meaning that we can use the Server Action
+
+172
+00:09:04.080 --> 00:09:07.980
+as an action attribute of a regular form element
+
+173
+00:09:07.980 --> 00:09:11.070
+no matter if that form is placed in a Server
+
+174
+00:09:11.070 --> 00:09:13.020
+or a Client Component.
+
+175
+00:09:13.020 --> 00:09:16.440
+And this interaction between forms and Server Actions
+
+176
+00:09:16.440 --> 00:09:20.610
+is one of the special things about Server Actions.
+
+177
+00:09:20.610 --> 00:09:24.510
+They just make forms work without any additional code
+
+178
+00:09:24.510 --> 00:09:26.130
+on the frontend.
+
+179
+00:09:26.130 --> 00:09:29.280
+And again, it doesn't even matter if that form
+
+180
+00:09:29.280 --> 00:09:32.310
+is a Server Component or a Client Component.
+
+181
+00:09:32.310 --> 00:09:35.280
+It will just work like magic.
+
+182
+00:09:35.280 --> 00:09:39.390
+So forms will simply automatically take all the form data
+
+183
+00:09:39.390 --> 00:09:43.230
+and send it to the Server Action in a serialized form
+
+184
+00:09:43.230 --> 00:09:46.980
+using the provided API endpoint behind the scenes.
+
+185
+00:09:46.980 --> 00:09:50.640
+And the Server Action can then respond if we want,
+
+186
+00:09:50.640 --> 00:09:54.210
+and we can handle that response as we'll see later.
+
+187
+00:09:54.210 --> 00:09:58.140
+Now, besides forms, Server Actions can also be called
+
+188
+00:09:58.140 --> 00:10:01.230
+just like regular functions in event handlers
+
+189
+00:10:01.230 --> 00:10:03.210
+and useEffects.
+
+190
+00:10:03.210 --> 00:10:05.970
+This of course, only works on the client,
+
+191
+00:10:05.970 --> 00:10:10.110
+as only Client Components are interactive.
+
+192
+00:10:10.110 --> 00:10:14.310
+Now, in terms of what we actually do in Server Actions,
+
+193
+00:10:14.310 --> 00:10:17.190
+as we already learned, their goal is mostly
+
+194
+00:10:17.190 --> 00:10:19.740
+to perform data mutations.
+
+195
+00:10:19.740 --> 00:10:22.980
+So creating, updating and deleting data,
+
+196
+00:10:22.980 --> 00:10:26.760
+just like when we built our own API.
+
+197
+00:10:26.760 --> 00:10:29.880
+Now, when the underlying data of our page changes,
+
+198
+00:10:29.880 --> 00:10:34.170
+the UI must update as a result, right?
+
+199
+00:10:34.170 --> 00:10:36.840
+However, since that data is not stored
+
+200
+00:10:36.840 --> 00:10:40.620
+as state on the client, we do not update the UI
+
+201
+00:10:40.620 --> 00:10:42.300
+by updating state.
+
+202
+00:10:42.300 --> 00:10:46.410
+Instead, what we need to do is to manually revalidate
+
+203
+00:10:46.410 --> 00:10:50.820
+the data cache whenever we perform a data mutation.
+
+204
+00:10:50.820 --> 00:10:53.790
+So Server Actions are tightly integrated
+
+205
+00:10:53.790 --> 00:10:57.750
+into the Next.js caching and revalidation system.
+
+206
+00:10:57.750 --> 00:11:01.410
+And so we can easily revalidate the cache on demand
+
+207
+00:11:01.410 --> 00:11:04.680
+with revalidatePath and revalidateTag,
+
+208
+00:11:04.680 --> 00:11:08.370
+just as we talked about in the Caching Lecture.
+
+209
+00:11:08.370 --> 00:11:11.490
+So this is extremely important stuff,
+
+210
+00:11:11.490 --> 00:11:13.410
+but I won't go into detail here,
+
+211
+00:11:13.410 --> 00:11:15.900
+because we already talked about this earlier,
+
+212
+00:11:15.900 --> 00:11:19.650
+and it's also easier to understand with code.
+
+213
+00:11:19.650 --> 00:11:24.210
+But anyway, in Server Actions, we can also work with cookies
+
+214
+00:11:24.210 --> 00:11:27.660
+and really run any other code that we want here,
+
+215
+00:11:27.660 --> 00:11:30.330
+as long as it's relevant to the action
+
+216
+00:11:30.330 --> 00:11:31.920
+that we're performing.
+
+217
+00:11:31.920 --> 00:11:35.640
+But no matter what we do, we always need to keep in mind
+
+218
+00:11:35.640 --> 00:11:40.140
+that this code is effectively running on our backend,
+
+219
+00:11:40.140 --> 00:11:42.060
+and therefore, we need to make sure
+
+220
+00:11:42.060 --> 00:11:45.150
+that the user is authorized to perform the action,
+
+221
+00:11:45.150 --> 00:11:48.690
+and we need to assume that inputs are unsafe.
+
+222
+00:11:48.690 --> 00:11:52.860
+So just like we do in regular backend development.
+
+223
+00:11:52.860 --> 00:11:55.080
+Now, okay, but enough talking,
+
+224
+00:11:55.080 --> 00:11:58.053
+let's experiment with this in practice.
+

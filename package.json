@@ -1,0 +1,20 @@
+{
+  "name": "ml-book",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "packages/shared-schema"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev",
+    "build:web": "npm --workspace apps/web run build",
+    "lint:web": "npm --workspace apps/web run lint",
+    "docker:up": "docker compose -f infra/docker/docker-compose.yml up -d orchestrator-api web --build",
+    "docker:up1": "docker compose -f infra/docker/docker-compose.yml up -d orchestrator-api worker --build --no-deps --scale worker=2",
+    "docker:up2": "docker compose -f infra/docker/docker-compose.yml up -d orchestrator-api worker --build --scale worker=2",
+    "docker:up3": "docker compose -f infra/docker/docker-compose.yml down -v && docker compose -f infra/docker/docker-compose.yml up -d orchestrator-api web --build",
+    "docker:down": "docker compose -f infra/docker/docker-compose.yml down -v",
+    "docker:logs": "docker compose -f infra/docker/docker-compose.yml logs -f"
+  }
+}

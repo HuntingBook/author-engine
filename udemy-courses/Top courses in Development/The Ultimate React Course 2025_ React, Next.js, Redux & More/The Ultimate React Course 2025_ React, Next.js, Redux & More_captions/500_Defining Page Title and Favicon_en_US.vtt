@@ -1,0 +1,410 @@
+WEBVTT
+
+1
+00:00:01.320 --> 00:00:04.470
+<v Instructor>Now let's make our website a little bit nicer</v>
+
+2
+00:00:04.470 --> 00:00:08.043
+by adding a title and also a favicon.
+
+3
+00:00:09.660 --> 00:00:13.170
+So notice right now how by default the page title
+
+4
+00:00:13.170 --> 00:00:17.310
+is just a URL, which looks of course really, really bad.
+
+5
+00:00:17.310 --> 00:00:20.820
+And so let's add back that title.
+
+6
+00:00:20.820 --> 00:00:23.640
+Now you might think that we add the title
+
+7
+00:00:23.640 --> 00:00:28.140
+in that custom document.js that we deleted here earlier
+
+8
+00:00:28.140 --> 00:00:32.460
+because that's what set up that HTML skeleton.
+
+9
+00:00:32.460 --> 00:00:33.600
+Remember that?
+
+10
+00:00:33.600 --> 00:00:37.050
+However, that's not where we should actually do that.
+
+11
+00:00:37.050 --> 00:00:41.670
+But instead, if we want to set a global title for our page
+
+12
+00:00:41.670 --> 00:00:45.660
+and also a favicon, we should do so again right here
+
+13
+00:00:45.660 --> 00:00:47.433
+in this custom _app.
+
+14
+00:00:48.300 --> 00:00:51.810
+Now, the way in which we do this is actually pretty weird,
+
+15
+00:00:51.810 --> 00:00:53.580
+so let me show it to you.
+
+16
+00:00:53.580 --> 00:00:58.580
+So what we do here is to use the Next.js head component
+
+17
+00:00:58.890 --> 00:01:03.060
+and we need to return it here alongside this div.
+
+18
+00:01:03.060 --> 00:01:05.253
+So we need to create a fragment here.
+
+19
+00:01:07.320 --> 00:01:09.513
+Let's grab that, place it at the end.
+
+20
+00:01:11.910 --> 00:01:13.680
+So like this, nothing changes,
+
+21
+00:01:13.680 --> 00:01:17.730
+but also besides this, we're now also going to use
+
+22
+00:01:17.730 --> 00:01:19.770
+the head component.
+
+23
+00:01:19.770 --> 00:01:23.730
+So that's next/head that you need to import.
+
+24
+00:01:23.730 --> 00:01:27.030
+And now here we can write any of the HTML elements
+
+25
+00:01:27.030 --> 00:01:29.910
+that we would typically write in the head.
+
+26
+00:01:29.910 --> 00:01:33.780
+So we can just specify our title like this,
+
+27
+00:01:33.780 --> 00:01:36.660
+so just as if we were writing HTML.
+
+28
+00:01:36.660 --> 00:01:41.250
+So this kind of stuff like specifying a title and a favicon
+
+29
+00:01:41.250 --> 00:01:44.880
+is a lot more manual here in the pages router
+
+30
+00:01:44.880 --> 00:01:47.490
+than in the app router where all we had to do
+
+31
+00:01:47.490 --> 00:01:51.540
+was to export some metadata object and we were done.
+
+32
+00:01:51.540 --> 00:01:54.390
+But here, well, this is how it works.
+
+33
+00:01:54.390 --> 00:01:58.800
+So let's just say The Wild Oasis, give it a save,
+
+34
+00:01:58.800 --> 00:02:01.380
+and there it is, nice.
+
+35
+00:02:01.380 --> 00:02:04.260
+And of course it will appear on all the pages,
+
+36
+00:02:04.260 --> 00:02:07.710
+but there's also a way to overwrite this.
+
+37
+00:02:07.710 --> 00:02:09.870
+But let's do that in a minute.
+
+38
+00:02:09.870 --> 00:02:12.720
+For now, let's also specify the favicon,
+
+39
+00:02:12.720 --> 00:02:14.643
+which we need to do with the link tag.
+
+40
+00:02:15.660 --> 00:02:20.660
+And then rel set to icon, and then the href.
+
+41
+00:02:22.890 --> 00:02:24.150
+Then we can close this.
+
+42
+00:02:24.150 --> 00:02:26.670
+And then here we can simply specify any file
+
+43
+00:02:26.670 --> 00:02:28.233
+from our public folder.
+
+44
+00:02:29.100 --> 00:02:31.473
+So that's gonna be our logo.png,
+
+45
+00:02:34.187 --> 00:02:36.570
+and nice, there it is.
+
+46
+00:02:36.570 --> 00:02:40.500
+And again, by having this color, you can now identify
+
+47
+00:02:40.500 --> 00:02:42.480
+that this is the one from the pages folder
+
+48
+00:02:42.480 --> 00:02:46.263
+and the original one is the app folder or app route.
+
+49
+00:02:48.150 --> 00:02:52.740
+Now, right, so these are the global favicons and titles,
+
+50
+00:02:52.740 --> 00:02:55.410
+but now let's say that we wanted a custom title
+
+51
+00:02:55.410 --> 00:02:57.600
+in one of these pages.
+
+52
+00:02:57.600 --> 00:02:59.493
+Let's say here, like this Cabins.
+
+53
+00:03:00.390 --> 00:03:03.120
+So the way we do this is to just specify
+
+54
+00:03:03.120 --> 00:03:05.673
+the head again in that page.
+
+55
+00:03:06.900 --> 00:03:10.380
+So let's copy this title here because it's gonna be similar.
+
+56
+00:03:10.380 --> 00:03:12.423
+And then let's come here to Cabins.
+
+57
+00:03:13.650 --> 00:03:15.640
+And well, here we didn't actually write
+
+58
+00:03:17.190 --> 00:03:18.720
+the rest of the content yet,
+
+59
+00:03:18.720 --> 00:03:21.180
+so let's do it in the About page.
+
+60
+00:03:21.180 --> 00:03:24.360
+So here we already have our entire markup.
+
+61
+00:03:24.360 --> 00:03:29.360
+And so let's again wrap this here in a fragment.
+
+62
+00:03:31.050 --> 00:03:33.570
+So we always need to return that head
+
+63
+00:03:33.570 --> 00:03:36.813
+at the same level as the rest of the content.
+
+64
+00:03:39.330 --> 00:03:44.330
+And then again, that head component now, right?
+
+65
+00:03:47.520 --> 00:03:50.790
+And now here, let's write About,
+
+66
+00:03:50.790 --> 00:03:52.140
+and I think this was the pattern
+
+67
+00:03:52.140 --> 00:03:55.500
+that we used in the other app previously.
+
+68
+00:03:55.500 --> 00:03:57.270
+So the name of the route then slash
+
+69
+00:03:57.270 --> 00:03:59.490
+and then The Wild Oasis again.
+
+70
+00:03:59.490 --> 00:04:02.250
+The difference is that before we had the easier way
+
+71
+00:04:02.250 --> 00:04:03.870
+of creating this pattern,
+
+72
+00:04:03.870 --> 00:04:07.413
+but here we have to write The Wild Oasis manually again.
+
+73
+00:04:08.370 --> 00:04:11.550
+And so if we come here now, then we get About,
+
+74
+00:04:11.550 --> 00:04:12.930
+I think we have two slashes,
+
+75
+00:04:12.930 --> 00:04:15.243
+but that's also not a big difference.
+
+76
+00:04:16.290 --> 00:04:18.990
+Now, right, so if you want, you can now do the same
+
+77
+00:04:18.990 --> 00:04:21.993
+for the other three pages, for Contact Us,
+
+78
+00:04:22.950 --> 00:04:27.270
+Cabins and this one, but I'm just gonna leave it like this.
+
+79
+00:04:27.270 --> 00:04:32.270
+Or actually let's go to the Cabins page like this
+
+80
+00:04:35.070 --> 00:04:36.963
+and then do it here as well.
+
+81
+00:04:39.360 --> 00:04:42.963
+So just copying this, create our fragment again.
+
+82
+00:04:49.783 --> 00:04:52.313
+So this is really a bit annoying as you can see.
+
+83
+00:04:56.580 --> 00:05:01.410
+So this metadata API that we have in the app router
+
+84
+00:05:01.410 --> 00:05:04.140
+is just one of the many, many advantages
+
+85
+00:05:04.140 --> 00:05:06.600
+that that router has.
+
+86
+00:05:06.600 --> 00:05:08.040
+So now what I wanted to do
+
+87
+00:05:08.040 --> 00:05:13.040
+is to place this here also in the title.
+
+88
+00:05:14.970 --> 00:05:19.290
+So basically getting a custom title for each of these pages,
+
+89
+00:05:19.290 --> 00:05:21.480
+while later we're actually gonna want,
+
+90
+00:05:21.480 --> 00:05:23.610
+not the cabin ID, but the cabin name,
+
+91
+00:05:23.610 --> 00:05:25.800
+but for now let's make it like this.
+
+92
+00:05:25.800 --> 00:05:27.960
+So basically having a dynamic title,
+
+93
+00:05:27.960 --> 00:05:31.683
+which is also now gonna depend here of course on the URL.
+
+94
+00:05:32.940 --> 00:05:35.550
+Now here, not sure what's happening there.
+
+95
+00:05:35.550 --> 00:05:40.550
+Well, apparently VS Code thinks that this is a comment,
+
+96
+00:05:40.650 --> 00:05:43.050
+but it's not, so no problem there.
+
+97
+00:05:43.050 --> 00:05:47.460
+And yeah, so again, you can now do this for the other pages,
+
+98
+00:05:47.460 --> 00:05:49.140
+but I will just stop here
+
+99
+00:05:49.140 --> 00:05:52.530
+and simply move right on to the next lecture.
+
+100
+00:05:52.530 --> 00:05:55.110
+And so now it's gonna get really serious
+
+101
+00:05:55.110 --> 00:05:57.300
+because we're gonna start fetching data
+
+102
+00:05:57.300 --> 00:06:00.123
+and placing that data into our page.
+

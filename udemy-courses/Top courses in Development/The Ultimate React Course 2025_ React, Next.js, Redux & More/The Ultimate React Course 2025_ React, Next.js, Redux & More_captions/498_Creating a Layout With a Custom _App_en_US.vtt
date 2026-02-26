@@ -1,0 +1,494 @@
+WEBVTT
+
+1
+00:00:01.440 --> 00:00:04.383
+<v Jonas>Let's now bring back the exact same layout</v>
+
+2
+00:00:04.383 --> 00:00:08.399
+that we had previously in our app this time in the pages
+
+3
+00:00:08.399 --> 00:00:12.393
+router by creating something called a custom app.
+
+4
+00:00:13.314 --> 00:00:15.450
+So in the pages router,
+
+5
+00:00:15.450 --> 00:00:18.480
+we do not have all these convention files
+
+6
+00:00:18.480 --> 00:00:20.988
+that we had earlier in the app router.
+
+7
+00:00:20.988 --> 00:00:25.710
+So there's no page.js, layout.js, error.js,
+
+8
+00:00:25.710 --> 00:00:30.000
+loading.js, and all those files that we had.
+
+9
+00:00:30.000 --> 00:00:33.637
+So here we have to basically do all of that manually.
+
+10
+00:00:33.637 --> 00:00:35.400
+Now for doing that,
+
+11
+00:00:35.400 --> 00:00:39.240
+next.js gives us these two files right here.
+
+12
+00:00:39.240 --> 00:00:42.213
+So that's _document and _app.
+
+13
+00:00:43.050 --> 00:00:45.263
+Now these two, they're actually not necessary
+
+14
+00:00:45.263 --> 00:00:47.970
+because if we don't specify them,
+
+15
+00:00:47.970 --> 00:00:51.540
+next.js will simply also have them internally
+
+16
+00:00:51.540 --> 00:00:53.400
+and then just use those.
+
+17
+00:00:53.400 --> 00:00:56.670
+So basically, whatever we write into these two files
+
+18
+00:00:56.670 --> 00:00:59.441
+will simply override the _document
+
+19
+00:00:59.441 --> 00:01:04.203
+and _app that next.js is gonna use otherwise internally.
+
+20
+00:01:05.054 --> 00:01:08.536
+So let's take a quick look at these two.
+
+21
+00:01:08.536 --> 00:01:10.870
+We close everything else here.
+
+22
+00:01:10.870 --> 00:01:14.310
+So this document with the underscore,
+
+23
+00:01:14.310 --> 00:01:17.868
+which makes it a custom document is where we can now change
+
+24
+00:01:17.868 --> 00:01:21.600
+basically the way in which the structure
+
+25
+00:01:21.600 --> 00:01:23.790
+of our HTML should look like.
+
+26
+00:01:23.790 --> 00:01:27.210
+So basically the overall skeleton that we always create
+
+27
+00:01:27.210 --> 00:01:29.629
+with the HTML head and then body.
+
+28
+00:01:29.629 --> 00:01:32.279
+Now here, we would have to use actually
+
+29
+00:01:32.279 --> 00:01:37.279
+these custom components that next.js provides to us,
+
+30
+00:01:37.318 --> 00:01:40.243
+and not just the normal HTML like this.
+
+31
+00:01:40.243 --> 00:01:43.860
+However, we usually never touch this file.
+
+32
+00:01:43.860 --> 00:01:45.544
+And so again, we can just delete it
+
+33
+00:01:45.544 --> 00:01:50.425
+and next.js will then basically just use it internally.
+
+34
+00:01:50.425 --> 00:01:54.676
+Now, _app.js is the file that we actually need
+
+35
+00:01:54.676 --> 00:01:59.676
+to write if you want to implement your own global layout.
+
+36
+00:02:00.000 --> 00:02:04.067
+So we can basically think of this _app.js,
+
+37
+00:02:04.067 --> 00:02:07.320
+which next.js calls a custom app.
+
+38
+00:02:07.320 --> 00:02:09.780
+So we can think of this custom app,
+
+39
+00:02:09.780 --> 00:02:13.020
+like the root layout in the app folder.
+
+40
+00:02:13.020 --> 00:02:16.020
+So this is the right place to load fonts,
+
+41
+00:02:16.020 --> 00:02:18.060
+create a global layout.
+
+42
+00:02:18.060 --> 00:02:21.801
+And so basically it is like an application initializer.
+
+43
+00:02:21.801 --> 00:02:23.044
+So it is here
+
+44
+00:02:23.044 --> 00:02:27.270
+where also the global CSS is already being loaded.
+
+45
+00:02:27.270 --> 00:02:30.240
+And so that's the reason why we have already
+
+46
+00:02:30.240 --> 00:02:32.910
+some Tailwind styles here applied.
+
+47
+00:02:32.910 --> 00:02:34.124
+So if we didn't have this file,
+
+48
+00:02:34.124 --> 00:02:36.603
+let's just delete this for a minute.
+
+49
+00:02:38.220 --> 00:02:39.504
+So without this, we would just have
+
+50
+00:02:39.504 --> 00:02:42.476
+the normal browser styles, right?
+
+51
+00:02:42.476 --> 00:02:47.476
+But if we put it back, well, then we get the global styles
+
+52
+00:02:48.030 --> 00:02:51.240
+and we get also this global layout here.
+
+53
+00:02:51.240 --> 00:02:52.860
+Now this looks pretty strange.
+
+54
+00:02:52.860 --> 00:02:56.430
+So basically this custom app receives the component,
+
+55
+00:02:56.430 --> 00:02:59.430
+which is simply the current page that is being rendered,
+
+56
+00:02:59.430 --> 00:03:01.860
+and then the page props, which are the props
+
+57
+00:03:01.860 --> 00:03:04.740
+that are being passed into each component.
+
+58
+00:03:04.740 --> 00:03:08.273
+So we will always need to place this one here,
+
+59
+00:03:08.273 --> 00:03:10.790
+wherever our page content should be.
+
+60
+00:03:10.790 --> 00:03:12.330
+So comparing this again
+
+61
+00:03:12.330 --> 00:03:14.400
+to the root layout in the app folder,
+
+62
+00:03:14.400 --> 00:03:16.650
+this would be simply the children.
+
+63
+00:03:16.650 --> 00:03:17.523
+Remember that.
+
+64
+00:03:19.110 --> 00:03:21.238
+Now let's go here to our starter files
+
+65
+00:03:21.238 --> 00:03:25.940
+and in others, or actually it's in the pages folder.
+
+66
+00:03:25.940 --> 00:03:29.010
+So here we already have some kind of root layout,
+
+67
+00:03:29.010 --> 00:03:31.487
+which I simply took from the root layout
+
+68
+00:03:31.487 --> 00:03:34.065
+that we built in the previous app.
+
+69
+00:03:34.065 --> 00:03:35.728
+So with the app router.
+
+70
+00:03:35.728 --> 00:03:38.921
+So let's just grab all of this.
+
+71
+00:03:38.921 --> 00:03:43.359
+Well, not all, well, maybe just this part right here.
+
+72
+00:03:43.359 --> 00:03:45.030
+So let's grab this.
+
+73
+00:03:45.030 --> 00:03:48.886
+The styles have already been imported here.
+
+74
+00:03:48.886 --> 00:03:53.886
+And so let's start by importing this right here.
+
+75
+00:03:54.026 --> 00:03:55.725
+So we are importing, again, the navigation
+
+76
+00:03:55.725 --> 00:03:57.570
+and the header, which are going
+
+77
+00:03:57.570 --> 00:03:59.880
+to look exactly the same way as before.
+
+78
+00:03:59.880 --> 00:04:01.629
+So they are here in the components folder,
+
+79
+00:04:01.629 --> 00:04:04.665
+and we're also importing the same font.
+
+80
+00:04:04.665 --> 00:04:09.019
+So these font optimization package here
+
+81
+00:04:09.019 --> 00:04:11.836
+and also the image optimization component,
+
+82
+00:04:11.836 --> 00:04:15.600
+they work exactly the same way as in the app folder.
+
+83
+00:04:15.600 --> 00:04:18.660
+So they always work the same across next.js,
+
+84
+00:04:18.660 --> 00:04:20.373
+wherever we use them.
+
+85
+00:04:21.936 --> 00:04:26.936
+All right, and now let's just grab this HTML here again.
+
+86
+00:04:27.226 --> 00:04:32.226
+Place that, well, let's comment this out.
+
+87
+00:04:37.273 --> 00:04:40.023
+And then let's just return,
+
+88
+00:04:40.023 --> 00:04:44.312
+and this what we have and let's see what happens then.
+
+89
+00:04:44.312 --> 00:04:46.377
+Let's make this smaller.
+
+90
+00:04:46.377 --> 00:04:49.895
+And so now we're not rendering the content anywhere.
+
+91
+00:04:49.895 --> 00:04:53.040
+So navigation will already be working.
+
+92
+00:04:53.040 --> 00:04:54.150
+So let's click here.
+
+93
+00:04:54.150 --> 00:04:58.350
+And indeed it goes to /cabins/about.
+
+94
+00:04:58.350 --> 00:05:00.060
+And here we have a contact page
+
+95
+00:05:00.060 --> 00:05:01.590
+that we're gonna implement later.
+
+96
+00:05:01.590 --> 00:05:04.710
+And then here it goes to the root page.
+
+97
+00:05:04.710 --> 00:05:08.070
+But again, we don't have any of the content here.
+
+98
+00:05:08.070 --> 00:05:11.820
+And so that's where previously in the app router,
+
+99
+00:05:11.820 --> 00:05:13.410
+we would use the children here.
+
+100
+00:05:13.410 --> 00:05:17.943
+But here we have to use this strange component.
+
+101
+00:05:19.080 --> 00:05:22.326
+So just placing this one here,
+
+102
+00:05:22.326 --> 00:05:25.413
+and then there is our content again.
+
+103
+00:05:27.630 --> 00:05:29.340
+Let's just check.
+
+104
+00:05:29.340 --> 00:05:31.710
+And indeed, beautiful.
+
+105
+00:05:31.710 --> 00:05:34.240
+So now we have again, our custom layout
+
+106
+00:05:34.240 --> 00:05:37.286
+that's gonna work across the entire application.
+
+107
+00:05:37.286 --> 00:05:41.880
+Now, if we wanted a nested layout like we had earlier in
+
+108
+00:05:41.880 --> 00:05:46.675
+the guest area, so remember we created like a sidebar here
+
+109
+00:05:46.675 --> 00:05:49.290
+on the left side in the guest area.
+
+110
+00:05:49.290 --> 00:05:53.415
+And for that we simply created a new nested layout.js.
+
+111
+00:05:53.415 --> 00:05:56.640
+However, here we cannot do that.
+
+112
+00:05:56.640 --> 00:05:59.790
+So there's no native way in the pages router
+
+113
+00:05:59.790 --> 00:06:01.543
+to create a nested layout.
+
+114
+00:06:01.543 --> 00:06:04.215
+So if we want a nested layout, we just need
+
+115
+00:06:04.215 --> 00:06:07.271
+to use classic React composition patterns like we learned
+
+116
+00:06:07.271 --> 00:06:09.813
+earlier in the course.
+
+117
+00:06:10.650 --> 00:06:14.150
+Now, right, so that's it here.
+
+118
+00:06:14.150 --> 00:06:17.134
+And so yeah, let's move on.
+
+119
+00:06:17.134 --> 00:06:20.557
+Just notice here how I changed the color
+
+120
+00:06:20.557 --> 00:06:23.610
+of the logo a little bit, just so we can differentiate
+
+121
+00:06:23.610 --> 00:06:26.457
+between the two applications that we're building.
+
+122
+00:06:26.457 --> 00:06:31.076
+But now let's actually fill out the content of this page,
+
+123
+00:06:31.076 --> 00:06:34.833
+this page, and also the one that we don't even have yet.
+

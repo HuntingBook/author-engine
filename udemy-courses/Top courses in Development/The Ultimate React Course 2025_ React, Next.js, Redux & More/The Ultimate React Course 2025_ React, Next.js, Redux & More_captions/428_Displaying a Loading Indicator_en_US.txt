@@ -1,0 +1,125 @@
+<v Jonas>There's just one more cool thing</v>
+that I want to show you
+before we wrap up this introductory section,
+which is how we can easily display a loading indicator
+whenever one of the pages loads some data.
+So here we are back in our cabins page, which is the one
+that right now is fetching this user's data.
+And so remember how whenever we go to this page,
+it actually takes some time to load or to render.
+So notice that I clicked here,
+and then there was a slight delay of like a second,
+and then this content here was rendered.
+But that's, of course,
+not an ideal experience for our users,
+especially if it took even longer to load this data,
+so if we had more than just these 10 data points here.
+And so while this data is loading,
+we should probably add some loading indicator here.
+So like a loading spinner or something like that.
+And that is actually very easy to do in Next.js
+because there's yet another convention.
+so another file that we can create,
+which is called loading.js.
+So right here in the app folder again.
+So here in the root level,
+close to this page in this global layout,
+we will create a global loading file, so loading.js.
+And I said that this is a global loader
+because this one will actually apply
+to any page that is in our application.
+So even if it's some route that is deeply nested,
+like cabins/test/23.
+So even if that page would be loading some data,
+this loading indicator that we're going
+to build here will then be displayed.
+All right, so as always, this needs to be some component.
+So export default function, and here,
+let's just call it Loading() even though the name
+of this component does not matter, again.
+And then here, let's actually go to our starter files,
+because here we already have a Loader.
+Well, actually that Loader is not going to work yet
+because we don't have our styles applied.
+So let's do that later.
+So let's just return like a paragraph here
+which says something like this, so LOADING DATA.
+Okay, and that's actually all we have to do.
+So if we now reload the page, let's see what happens.
+So you saw that like for this one second here
+it said LOADING DATA.
+So only for the page content itself,
+everything that's in the layout.
+So this navigation here,
+and also the photo was shown instantly.
+So basically the way this works
+is that with the loading file,
+we can display an instant loading state
+that will be immediately rendered on the server
+while the content of a route loads.
+And so then as soon as that content has been loaded,
+it will automatically get swapped in once it has arrived.
+So let's take a look at that again.
+And so notice again how the part here
+that is part of the layout will be rendered immediately,
+and then that loading data part
+will be shown for a second there.
+And then this part here comes in as well.
+Now, behind the scenes,
+this loading.js file actually activates streaming.
+So basically this data right here will be streamed
+from the server to the client automatically
+and not sent in one go.
+So remember how earlier
+in that small experiment that we did,
+we used the renderToString function
+from the react-dom package
+in order to render our React code,
+so our React components to an HTML string.
+However, that is not how Next.js does it.
+Instead, they use a similar function
+that is also part of react-dom,
+but which supports streaming,
+and that one is called renderToReadableStream.
+And so, again, behind the scenes,
+that is what Next.js uses in order to power this.
+Now, this feature actually needs JavaScript
+to be enabled in the browser.
+And so that means that streaming will not work
+when the user has JavaScript disabled.
+So if you want that your website works without JavaScript,
+then you cannot have any loading.js files
+in your application, all right?
+Now, finally, I just want to mention
+that we can also activate streaming
+for individual components using suspends.
+So this year now works for the entire page,
+even if one page had like 20 components in there
+and only one of them would be fetching data.
+So then the whole page basically would be replaced
+by the loading state initially.
+So if we don't want that in what a more granular approach,
+then we would have to use suspends for that.
+But, again, more about that later
+because that's actually something
+that we'll need later in our project, okay?
+But if all we need is just a simple loading indicator
+that just works easily out of the box
+for our entire application,
+all we have to do is to create
+this one simple file following this Next.js convention,
+throw some loader in here, and that's it.
+So very, very easy once again.
+And as I said initially, this will actually work
+for all the sub routes as well,
+no matter how deep the page that is loading data
+or even a component that is loading data is
+in the URL structure.
+All right, and with this, we finished the practice part
+of this introductory section.
+Now to finish, all we're gonna do is
+to just look behind the scenes
+of how React server components actually work
+and how they are actually rendered.
+So those are gonna be two very, very interesting lectures
+that are coming up next.

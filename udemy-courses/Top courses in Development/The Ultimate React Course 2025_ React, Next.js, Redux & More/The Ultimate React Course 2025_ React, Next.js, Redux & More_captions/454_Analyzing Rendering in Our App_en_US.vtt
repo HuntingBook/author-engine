@@ -1,0 +1,370 @@
+WEBVTT
+
+1
+00:00:01.260 --> 00:00:03.000
+<v Jonas>Let's now check out the difference</v>
+
+2
+00:00:03.000 --> 00:00:06.780
+between static and dynamic rendering in practice
+
+3
+00:00:06.780 --> 00:00:09.210
+by analyzing how the different routes
+
+4
+00:00:09.210 --> 00:00:13.443
+in or out are actually rendered by Next.js.
+
+5
+00:00:14.940 --> 00:00:17.334
+So, remember from the previous lecture
+
+6
+00:00:17.334 --> 00:00:21.210
+that it's basically Next.js who decides
+
+7
+00:00:21.210 --> 00:00:24.360
+how each of our routes are rendered.
+
+8
+00:00:24.360 --> 00:00:25.950
+So whether each of the routes
+
+9
+00:00:25.950 --> 00:00:30.570
+is going to be a dynamic route or a static route.
+
+10
+00:00:30.570 --> 00:00:34.410
+Now to see how each route is actually rendered,
+
+11
+00:00:34.410 --> 00:00:39.330
+we need to build the site, basically using the built command
+
+12
+00:00:39.330 --> 00:00:42.000
+that Next.js provides to us.
+
+13
+00:00:42.000 --> 00:00:45.540
+So we can check that out here in packag.json
+
+14
+00:00:45.540 --> 00:00:48.120
+and so this is the one we've been using so far,
+
+15
+00:00:48.120 --> 00:00:50.673
+but there's also the build command.
+
+16
+00:00:52.050 --> 00:00:55.800
+So let's finish or quit what we have here
+
+17
+00:00:55.800 --> 00:00:58.383
+and then instead run NPM,
+
+18
+00:00:59.220 --> 00:01:00.630
+run,
+
+19
+00:01:00.630 --> 00:01:01.830
+build.
+
+20
+00:01:01.830 --> 00:01:05.040
+Now before you actually run this, maybe you want
+
+21
+00:01:05.040 --> 00:01:09.780
+to take a minute and try to analyze this by yourself
+
+22
+00:01:09.780 --> 00:01:12.360
+and trying to figure out how each route
+
+23
+00:01:12.360 --> 00:01:16.410
+is gonna be rendered without checking these results.
+
+24
+00:01:16.410 --> 00:01:18.010
+So that would be a good exercise
+
+25
+00:01:18.010 --> 00:01:21.630
+of reviewing the previous lecture,
+
+26
+00:01:21.630 --> 00:01:23.673
+but I'm just gonna run the command here.
+
+27
+00:01:24.600 --> 00:01:27.303
+This is probably gonna take a little bit of time.
+
+28
+00:01:28.620 --> 00:01:31.803
+We should also get some warnings here,
+
+29
+00:01:33.120 --> 00:01:34.863
+but actually no. Let's see.
+
+30
+00:01:37.170 --> 00:01:39.390
+Let's make this bigger, actually.
+
+31
+00:01:39.390 --> 00:01:41.410
+Let's give ourselves some more space
+
+32
+00:01:42.450 --> 00:01:44.760
+and so here is where we run that command.
+
+33
+00:01:44.760 --> 00:01:47.640
+So we get all the ESLint warnings here,
+
+34
+00:01:47.640 --> 00:01:50.160
+so some images that we should convert
+
+35
+00:01:50.160 --> 00:01:54.870
+to the image component and then here we have a list
+
+36
+00:01:54.870 --> 00:01:57.900
+of all of the routes in our page
+
+37
+00:01:57.900 --> 00:01:59.520
+and then down here we can see that the ones
+
+38
+00:01:59.520 --> 00:02:03.750
+with the small circle here are statically rendered.
+
+39
+00:02:03.750 --> 00:02:06.480
+So remember that static is the same, basically,
+
+40
+00:02:06.480 --> 00:02:09.870
+as pre-rendered as static content
+
+41
+00:02:09.870 --> 00:02:13.042
+and then these ones with the Lambda here,
+
+42
+00:02:13.042 --> 00:02:15.180
+they are dynamic routes,
+
+43
+00:02:15.180 --> 00:02:17.943
+so they are server side-rendered on demand.
+
+44
+00:02:18.810 --> 00:02:21.420
+So, right now, all of the routes here
+
+45
+00:02:21.420 --> 00:02:24.990
+except this one here are static.
+
+46
+00:02:24.990 --> 00:02:28.500
+Now, why is this one here a dynamic route?
+
+47
+00:02:28.500 --> 00:02:30.213
+Can you guess why that is?
+
+48
+00:02:31.050 --> 00:02:35.430
+Well, the answer is that it has this dynamic segment,
+
+49
+00:02:35.430 --> 00:02:37.980
+so this cabin ID cannot be known
+
+50
+00:02:37.980 --> 00:02:40.560
+by Next.js at build time.
+
+51
+00:02:40.560 --> 00:02:44.040
+So Next.js doesn't know which possible IDs
+
+52
+00:02:44.040 --> 00:02:47.460
+the user could visit on our page.
+
+53
+00:02:47.460 --> 00:02:50.520
+So right here.
+
+54
+00:02:50.520 --> 00:02:54.120
+Well, now we can actually not reach the site anymore
+
+55
+00:02:54.120 --> 00:02:56.520
+because we quit the process there,
+
+56
+00:02:56.520 --> 00:02:58.080
+but you get the point.
+
+57
+00:02:58.080 --> 00:03:03.080
+Like Next.js has no way of pre-rendering this page,
+
+58
+00:03:03.180 --> 00:03:06.390
+so it doesn't know that maybe this here could be
+
+59
+00:03:06.390 --> 00:03:11.340
+a possible ID, so therefore it will not run this URL here
+
+60
+00:03:11.340 --> 00:03:16.110
+and pre-render the HTML aesthetic content, right?
+
+61
+00:03:16.110 --> 00:03:18.750
+I mean, there is a way in which we can tell it
+
+62
+00:03:18.750 --> 00:03:21.600
+which IDs might actually exist
+
+63
+00:03:21.600 --> 00:03:23.820
+and we're gonna do that in the next lecture,
+
+64
+00:03:23.820 --> 00:03:27.300
+but for now, there is no way in which, again,
+
+65
+00:03:27.300 --> 00:03:30.750
+Next.js can know all the possible IDs
+
+66
+00:03:30.750 --> 00:03:34.710
+that it could then replace here in the URL
+
+67
+00:03:34.710 --> 00:03:35.823
+and then pre-render.
+
+68
+00:03:37.020 --> 00:03:37.853
+All right?
+
+69
+00:03:37.853 --> 00:03:40.923
+And so that's why Next.js selects,
+
+70
+00:03:42.060 --> 00:03:45.360
+again, this route with the dynamic segment
+
+71
+00:03:45.360 --> 00:03:49.260
+as being a dynamic route, okay?
+
+72
+00:03:49.260 --> 00:03:51.420
+And we have no other one
+
+73
+00:03:51.420 --> 00:03:53.640
+because we're not using cookies yet
+
+74
+00:03:53.640 --> 00:03:55.560
+or we're not using any headers
+
+75
+00:03:55.560 --> 00:03:58.830
+or any search paras until now.
+
+76
+00:03:58.830 --> 00:04:01.740
+So we're gonna use some of these things later
+
+77
+00:04:01.740 --> 00:04:03.960
+and so by then we can actually run this again
+
+78
+00:04:03.960 --> 00:04:08.220
+to check out how our routes look like then,
+
+79
+00:04:08.220 --> 00:04:12.210
+so to see how they're gonna be rendered in those scenarios,
+
+80
+00:04:12.210 --> 00:04:14.700
+but for now, it's just very simple,
+
+81
+00:04:14.700 --> 00:04:16.200
+but I just wanted to show you
+
+82
+00:04:16.200 --> 00:04:19.350
+that this is how we can exactly analyze that,
+
+83
+00:04:19.350 --> 00:04:23.130
+but in practice, you don't need to worry too much about this
+
+84
+00:04:23.130 --> 00:04:26.940
+because when you deploy the app to Vercel, for example,
+
+85
+00:04:26.940 --> 00:04:29.274
+all of this stuff will just happen automatically
+
+86
+00:04:29.274 --> 00:04:30.783
+and behind the scenes.
+
+87
+00:04:31.800 --> 00:04:33.030
+Now, all right?
+
+88
+00:04:33.030 --> 00:04:35.280
+Now, as I just hinted at earlier,
+
+89
+00:04:35.280 --> 00:04:36.420
+there is actually a way
+
+90
+00:04:36.420 --> 00:04:40.350
+of telling Next.js about all the possible IDs here
+
+91
+00:04:40.350 --> 00:04:42.750
+and so let's move on to the next video
+
+92
+00:04:42.750 --> 00:04:45.153
+and see exactly how we can do that.
+

@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:01.380 --> 00:00:03.690
+<v Jonas>Let's now set up a dynamic route</v>
+
+2
+00:00:03.690 --> 00:00:05.760
+for the single cabin page,
+
+3
+00:00:05.760 --> 00:00:08.370
+just like we had earlier in our app,
+
+4
+00:00:08.370 --> 00:00:09.963
+in the app router.
+
+5
+00:00:11.580 --> 00:00:16.580
+So, remember what we had back then was cabin,
+
+6
+00:00:16.650 --> 00:00:20.400
+and then here's some cabin ID like 90.
+
+7
+00:00:20.400 --> 00:00:22.410
+So of course now that doesn't exist,
+
+8
+00:00:22.410 --> 00:00:26.223
+and so let's implement a URL path like this.
+
+9
+00:00:27.090 --> 00:00:29.610
+So, first we have this cabin part here.
+
+10
+00:00:29.610 --> 00:00:32.370
+So how do you think we're gonna do that?
+
+11
+00:00:32.370 --> 00:00:35.400
+Well, as we just learned in the last lecture,
+
+12
+00:00:35.400 --> 00:00:38.670
+for that, we create a new folder.
+
+13
+00:00:38.670 --> 00:00:39.900
+And then for this one here,
+
+14
+00:00:39.900 --> 00:00:41.613
+we just create a new file.
+
+15
+00:00:43.980 --> 00:00:47.100
+So, that part of the route is dynamic.
+
+16
+00:00:47.100 --> 00:00:49.470
+And so, we use actually the same convention
+
+17
+00:00:49.470 --> 00:00:51.150
+as before in the app router
+
+18
+00:00:51.150 --> 00:00:54.540
+with these square brackets here.
+
+19
+00:00:54.540 --> 00:00:58.200
+However, we again do it in the file name
+
+20
+00:00:58.200 --> 00:01:00.120
+and not in the folder name.
+
+21
+00:01:00.120 --> 00:01:02.650
+And so let's once again call it cabinId.
+
+22
+00:01:06.300 --> 00:01:09.570
+So let's create a new component here.
+
+23
+00:01:09.570 --> 00:01:12.210
+And this name doesn't make any sense.
+
+24
+00:01:12.210 --> 00:01:14.343
+Let's just call it Cabin like this.
+
+25
+00:01:15.690 --> 00:01:18.540
+And then here Cabin, and then the number,
+
+26
+00:01:18.540 --> 00:01:19.983
+which we'll get in a second.
+
+27
+00:01:21.060 --> 00:01:22.560
+And there we go.
+
+28
+00:01:22.560 --> 00:01:23.880
+And it's gonna work here
+
+29
+00:01:23.880 --> 00:01:26.193
+whatever ID we pass in.
+
+30
+00:01:27.300 --> 00:01:28.440
+Now, actually I believe
+
+31
+00:01:28.440 --> 00:01:33.440
+that here we had slash cabins so that it matches.
+
+32
+00:01:34.650 --> 00:01:36.540
+Then this one here.
+
+33
+00:01:36.540 --> 00:01:38.080
+So basically that we can have
+
+34
+00:01:41.910 --> 00:01:44.160
+like this, so we have /cabins,
+
+35
+00:01:44.160 --> 00:01:46.803
+and then we can simply add on the ID there,
+
+36
+00:01:47.820 --> 00:01:48.783
+just like this.
+
+37
+00:01:49.650 --> 00:01:53.640
+So how do we now get actually this ID,
+
+38
+00:01:53.640 --> 00:01:56.730
+so this cabin ID, into this component?
+
+39
+00:01:56.730 --> 00:01:59.310
+Well, this works quite in a different way
+
+40
+00:01:59.310 --> 00:02:00.870
+than in the app router.
+
+41
+00:02:00.870 --> 00:02:05.403
+So here actually we need to use already a React hook.
+
+42
+00:02:07.140 --> 00:02:09.210
+So we're going to get the router
+
+43
+00:02:09.210 --> 00:02:12.870
+from the custom useRouter hook
+
+44
+00:02:12.870 --> 00:02:15.570
+that Next.js provides to us.
+
+45
+00:02:15.570 --> 00:02:19.200
+And here it's very important to use Next slash Router.
+
+46
+00:02:19.200 --> 00:02:23.220
+So Next slash Navigation is for the app Router,
+
+47
+00:02:23.220 --> 00:02:26.130
+and this one is for the current pages Router.
+
+48
+00:02:26.130 --> 00:02:28.380
+So the one that we're working with right now.
+
+49
+00:02:30.180 --> 00:02:31.710
+So just like this.
+
+50
+00:02:31.710 --> 00:02:35.163
+And then from there we can read this cabin ID.
+
+51
+00:02:36.300 --> 00:02:40.773
+So that's then at router.query.cabinId,
+
+52
+00:02:43.156 --> 00:02:45.889
+and so once again, this cabin ID here is exactly
+
+53
+00:02:45.889 --> 00:02:48.270
+the same name that we specified here
+
+54
+00:02:48.270 --> 00:02:50.520
+inside the square brackets.
+
+55
+00:02:50.520 --> 00:02:54.120
+So as we give it a safe, then we get this 88 here.
+
+56
+00:02:54.120 --> 00:02:57.183
+If we change this, then of course we get something else.
+
+57
+00:02:58.350 --> 00:02:59.490
+Now, all right.
+
+58
+00:02:59.490 --> 00:03:02.220
+Now, of course this folder here wouldn't have been necessary
+
+59
+00:03:02.220 --> 00:03:03.750
+for the dynamic route.
+
+60
+00:03:03.750 --> 00:03:07.530
+So all that makes this dynamic is these square brackets.
+
+61
+00:03:07.530 --> 00:03:09.690
+But usually this would always be part
+
+62
+00:03:09.690 --> 00:03:12.180
+of a URL structure like this.
+
+63
+00:03:12.180 --> 00:03:16.080
+So that first has like basically the name of the resource
+
+64
+00:03:16.080 --> 00:03:19.200
+that we're accessing and then slash the ID.
+
+65
+00:03:19.200 --> 00:03:22.950
+So this is pretty standard like this.
+
+66
+00:03:22.950 --> 00:03:26.100
+Okay, and that's all for this lecture.
+
+67
+00:03:26.100 --> 00:03:27.780
+Let's move on to the next one,
+
+68
+00:03:27.780 --> 00:03:30.633
+and finally implement our layout again.
+

@@ -1,0 +1,1558 @@
+WEBVTT
+
+1
+00:00:01.170 --> 00:00:05.250
+<v Jonas>All right, so after that long last lecture,</v>
+
+2
+00:00:05.250 --> 00:00:06.600
+let's now have some fun
+
+3
+00:00:06.600 --> 00:00:11.600
+and try out some of the Next.js caching APIs in practice,
+
+4
+00:00:11.760 --> 00:00:14.220
+focusing on the implementation
+
+5
+00:00:14.220 --> 00:00:18.180
+and the need for incremental static regeneration
+
+6
+00:00:18.180 --> 00:00:20.523
+or ISR for short.
+
+7
+00:00:22.020 --> 00:00:25.650
+However, before we do that, we need to fix this error
+
+8
+00:00:25.650 --> 00:00:30.330
+that maybe you also got by running npm run dev again.
+
+9
+00:00:30.330 --> 00:00:32.070
+So after we did
+
+10
+00:00:32.070 --> 00:00:36.330
+that static site generation in the previous code lecture.
+
+11
+00:00:36.330 --> 00:00:40.350
+So it says here that image optimization is not compatible
+
+12
+00:00:40.350 --> 00:00:42.840
+with this export option here.
+
+13
+00:00:42.840 --> 00:00:44.880
+And so let's just turn this off
+
+14
+00:00:44.880 --> 00:00:49.143
+and if we then reload, this should be back to working.
+
+15
+00:00:50.850 --> 00:00:55.740
+All right, and with this, well, let's go back here.
+
+16
+00:00:55.740 --> 00:00:57.630
+Yeah, let's close this.
+
+17
+00:00:57.630 --> 00:00:59.340
+And so here on the Cabins page
+
+18
+00:00:59.340 --> 00:01:03.510
+is where we're gonna experiment with some caching.
+
+19
+00:01:03.510 --> 00:01:06.330
+Now, remember, how I mentioned in the previous lecture
+
+20
+00:01:06.330 --> 00:01:11.100
+that caching does not work as expected in development mode.
+
+21
+00:01:11.100 --> 00:01:14.070
+So caching is basically completely turned off.
+
+22
+00:01:14.070 --> 00:01:15.060
+And so therefore, we need
+
+23
+00:01:15.060 --> 00:01:18.330
+to simulate a production environment.
+
+24
+00:01:18.330 --> 00:01:20.640
+Luckily for us, that is very easy
+
+25
+00:01:20.640 --> 00:01:25.640
+to do using the build script and then this start script.
+
+26
+00:01:26.580 --> 00:01:30.060
+So basically, by combining these two, so this build here,
+
+27
+00:01:30.060 --> 00:01:32.190
+what it does as we already know,
+
+28
+00:01:32.190 --> 00:01:34.320
+is to just build our application.
+
+29
+00:01:34.320 --> 00:01:35.970
+And then this start command here
+
+30
+00:01:35.970 --> 00:01:38.580
+will start up a production server.
+
+31
+00:01:38.580 --> 00:01:40.050
+So basically allowing us
+
+32
+00:01:40.050 --> 00:01:42.813
+to simulate a production environment.
+
+33
+00:01:43.770 --> 00:01:46.950
+So we can run this basically like this.
+
+34
+00:01:46.950 --> 00:01:51.930
+So by combining npm Run build
+
+35
+00:01:51.930 --> 00:01:56.130
+and npm run start.
+
+36
+00:01:56.130 --> 00:01:58.380
+So this would be one way of doing it,
+
+37
+00:01:58.380 --> 00:02:01.950
+but we can also just write our own script here
+
+38
+00:02:01.950 --> 00:02:05.460
+so we don't have to write all of that all the time.
+
+39
+00:02:05.460 --> 00:02:07.380
+So I like to just call this your prod,
+
+40
+00:02:07.380 --> 00:02:09.000
+which stands for production.
+
+41
+00:02:09.000 --> 00:02:13.830
+And then here we can just write next built
+
+42
+00:02:13.830 --> 00:02:16.890
+instead of writing npm run build
+
+43
+00:02:16.890 --> 00:02:20.400
+because that will simply run this command here anyway.
+
+44
+00:02:20.400 --> 00:02:22.950
+And so we can just directly write that there.
+
+45
+00:02:22.950 --> 00:02:26.940
+And then again, the &amp;&amp; next start.
+
+46
+00:02:26.940 --> 00:02:30.390
+And so this will then again, first build the application,
+
+47
+00:02:30.390 --> 00:02:34.170
+and then in the second step, take that build application
+
+48
+00:02:34.170 --> 00:02:37.833
+and run it in a Next.js production server.
+
+49
+00:02:41.010 --> 00:02:45.420
+All right, so let's do npm run prod.
+
+50
+00:02:48.630 --> 00:02:51.420
+And so this, of course, will take a little bit more time.
+
+51
+00:02:51.420 --> 00:02:54.420
+And another downside of this is that, of course,
+
+52
+00:02:54.420 --> 00:02:58.020
+it will not listen for changes in our code.
+
+53
+00:02:58.020 --> 00:03:00.870
+So whenever we do something in our code
+
+54
+00:03:00.870 --> 00:03:04.200
+and want to see it live basically on a production server,
+
+55
+00:03:04.200 --> 00:03:07.833
+we need to quit this process and run it all over again.
+
+56
+00:03:09.180 --> 00:03:12.363
+All right, but now let's see and indeed, it works.
+
+57
+00:03:13.207 --> 00:03:15.660
+Now, to start, we already know
+
+58
+00:03:15.660 --> 00:03:20.400
+that this page here is rendered as a static route.
+
+59
+00:03:20.400 --> 00:03:23.373
+So we can also check that here again.
+
+60
+00:03:25.530 --> 00:03:27.780
+Maybe also remember that from earlier.
+
+61
+00:03:27.780 --> 00:03:31.890
+So again here, this circle there means exactly that.
+
+62
+00:03:31.890 --> 00:03:35.040
+So prerendered as static content.
+
+63
+00:03:35.040 --> 00:03:37.560
+Now, what I want you to do is to go back
+
+64
+00:03:37.560 --> 00:03:41.850
+to your original data source in Supabase
+
+65
+00:03:41.850 --> 00:03:44.040
+and try to change some data there.
+
+66
+00:03:44.040 --> 00:03:47.820
+So for example, here in cabin number one, let's try
+
+67
+00:03:47.820 --> 00:03:51.813
+to change the value here to let's say just 350.
+
+68
+00:03:53.040 --> 00:03:55.380
+So that data is now different,
+
+69
+00:03:55.380 --> 00:03:57.960
+but if we reload the page here,
+
+70
+00:03:57.960 --> 00:04:01.920
+then we still get 250, right?
+
+71
+00:04:01.920 --> 00:04:05.520
+And we can in fact reload this here as many times
+
+72
+00:04:05.520 --> 00:04:09.423
+as we want, but that value is not going to change.
+
+73
+00:04:09.423 --> 00:04:11.450
+So why is that?
+
+74
+00:04:11.450 --> 00:04:14.640
+Is it maybe because of the browser cache?
+
+75
+00:04:14.640 --> 00:04:15.900
+Well, not really.
+
+76
+00:04:15.900 --> 00:04:18.780
+It is actually because of the data cache
+
+77
+00:04:18.780 --> 00:04:22.110
+and therefore, of the full route cache.
+
+78
+00:04:22.110 --> 00:04:26.040
+So again, this page has been statically generated.
+
+79
+00:04:26.040 --> 00:04:30.090
+And so this means that this route here has now been cached
+
+80
+00:04:30.090 --> 00:04:31.410
+with this data.
+
+81
+00:04:31.410 --> 00:04:34.860
+So with the data that was in place when the page
+
+82
+00:04:34.860 --> 00:04:37.170
+was statically generated.
+
+83
+00:04:37.170 --> 00:04:39.660
+So basically at that point in time,
+
+84
+00:04:39.660 --> 00:04:43.230
+all the data from our website was set in stone
+
+85
+00:04:43.230 --> 00:04:45.720
+and will now be used for all the users
+
+86
+00:04:45.720 --> 00:04:50.720
+who will visit our page until we revalidate that data.
+
+87
+00:04:51.090 --> 00:04:53.430
+Now, that is great for something
+
+88
+00:04:53.430 --> 00:04:57.480
+where the content is really static, for example, like a blog
+
+89
+00:04:57.480 --> 00:05:00.930
+or something like that, like a marketing page or so.
+
+90
+00:05:00.930 --> 00:05:03.060
+However, here we have kind
+
+91
+00:05:03.060 --> 00:05:07.110
+of a data-intensive application or website.
+
+92
+00:05:07.110 --> 00:05:10.650
+And so that's actually not ideal, right?
+
+93
+00:05:10.650 --> 00:05:14.490
+And so let's actually first try to opt out
+
+94
+00:05:14.490 --> 00:05:18.420
+of the data cache, which will automatically also opt out
+
+95
+00:05:18.420 --> 00:05:20.103
+of the full route cache.
+
+96
+00:05:21.720 --> 00:05:22.680
+So what this means
+
+97
+00:05:22.680 --> 00:05:26.670
+is that we will make this route here dynamic again.
+
+98
+00:05:26.670 --> 00:05:29.070
+So we're gonna force it to become dynamic
+
+99
+00:05:29.070 --> 00:05:32.520
+and remember how there were two possibilities of doing that,
+
+100
+00:05:32.520 --> 00:05:35.250
+but we're gonna go with the one that makes more sense,
+
+101
+00:05:35.250 --> 00:05:40.170
+which is to set the revalidate of this route to zero,
+
+102
+00:05:40.170 --> 00:05:42.360
+so to zero seconds, which means
+
+103
+00:05:42.360 --> 00:05:44.730
+that the data will always be revalidated,
+
+104
+00:05:44.730 --> 00:05:48.960
+which effectively makes this page here dynamic.
+
+105
+00:05:48.960 --> 00:05:52.090
+So we do that by exporting the const
+
+106
+00:05:53.160 --> 00:05:56.250
+revalidate = 0.
+
+107
+00:05:56.250 --> 00:05:59.403
+All right, let's put that here first actually.
+
+108
+00:06:00.270 --> 00:06:04.470
+And just one important thing is that this value here,
+
+109
+00:06:04.470 --> 00:06:07.170
+whatever it is, cannot be computed.
+
+110
+00:06:07.170 --> 00:06:09.060
+So it needs to be really a value.
+
+111
+00:06:09.060 --> 00:06:12.777
+You cannot first have some variable like this,
+
+112
+00:06:15.150 --> 00:06:19.170
+for example, and then do here five times 12.
+
+113
+00:06:19.170 --> 00:06:21.120
+So that's not accepted.
+
+114
+00:06:21.120 --> 00:06:25.863
+It really needs to be some value here.
+
+115
+00:06:26.880 --> 00:06:28.530
+All right.
+
+116
+00:06:28.530 --> 00:06:30.570
+Now, as I mentioned, we now need
+
+117
+00:06:30.570 --> 00:06:31.860
+to quit this process
+
+118
+00:06:31.860 --> 00:06:34.770
+and run it each time we want to see the changes,
+
+119
+00:06:34.770 --> 00:06:37.980
+but in practice, of course, when we're building our apps,
+
+120
+00:06:37.980 --> 00:06:40.230
+we're not always gonna do this.
+
+121
+00:06:40.230 --> 00:06:43.620
+So this is really just to understand how caching works
+
+122
+00:06:43.620 --> 00:06:48.000
+and the difference between these different APIs.
+
+123
+00:06:48.000 --> 00:06:50.490
+But anyway, now we see that our page,
+
+124
+00:06:50.490 --> 00:06:55.440
+so this /cabins route is indeed rendered dynamically.
+
+125
+00:06:55.440 --> 00:06:59.523
+And so now we should get that 350.
+
+126
+00:07:01.380 --> 00:07:05.100
+All right, now let's see what happens if we change this
+
+127
+00:07:05.100 --> 00:07:06.633
+to something else.
+
+128
+00:07:08.160 --> 00:07:10.200
+So let's go back and indeed,
+
+129
+00:07:10.200 --> 00:07:13.470
+there we have our value of 400.
+
+130
+00:07:13.470 --> 00:07:15.030
+We change this again,
+
+131
+00:07:15.030 --> 00:07:18.063
+then you can probably guess what's gonna happen.
+
+132
+00:07:19.440 --> 00:07:21.810
+And indeed, now it is 200.
+
+133
+00:07:21.810 --> 00:07:23.940
+And that makes sense because again,
+
+134
+00:07:23.940 --> 00:07:27.930
+this page is now regenerated for each request,
+
+135
+00:07:27.930 --> 00:07:31.050
+and therefore, it's always getting the fresh data out
+
+136
+00:07:31.050 --> 00:07:32.310
+of the database.
+
+137
+00:07:32.310 --> 00:07:34.170
+And we can perfectly imagine
+
+138
+00:07:34.170 --> 00:07:38.190
+why that is not always ideal in all circumstances.
+
+139
+00:07:38.190 --> 00:07:40.050
+And so again,
+
+140
+00:07:40.050 --> 00:07:42.870
+that's the reason why static rendering
+
+141
+00:07:42.870 --> 00:07:45.660
+is actually the default in Next.js,
+
+142
+00:07:45.660 --> 00:07:47.730
+because then we don't always have to go
+
+143
+00:07:47.730 --> 00:07:50.250
+to the database when the data doesn't need
+
+144
+00:07:50.250 --> 00:07:51.810
+to be queried so often.
+
+145
+00:07:51.810 --> 00:07:55.260
+So if the data almost never changes, then there is no need
+
+146
+00:07:55.260 --> 00:07:57.510
+for a dynamic page.
+
+147
+00:07:57.510 --> 00:08:01.290
+Now, in many situations, what we actually need is kind
+
+148
+00:08:01.290 --> 00:08:05.040
+of a middle ground between these two strategies.
+
+149
+00:08:05.040 --> 00:08:07.410
+So between completely static rendering
+
+150
+00:08:07.410 --> 00:08:09.660
+and dynamic rendering.
+
+151
+00:08:09.660 --> 00:08:11.730
+So the prices of these cabins,
+
+152
+00:08:11.730 --> 00:08:15.240
+they will probably change from time to time.
+
+153
+00:08:15.240 --> 00:08:17.490
+And so a purely dynamic approach
+
+154
+00:08:17.490 --> 00:08:19.680
+where this data is never gonna change
+
+155
+00:08:19.680 --> 00:08:22.950
+is not the right approach in this scenario.
+
+156
+00:08:22.950 --> 00:08:24.870
+On the other hand, the price
+
+157
+00:08:24.870 --> 00:08:27.510
+will probably not change every minute
+
+158
+00:08:27.510 --> 00:08:31.230
+or every hour or even every day or every week.
+
+159
+00:08:31.230 --> 00:08:34.080
+And so it also doesn't make a lot of sense
+
+160
+00:08:34.080 --> 00:08:38.640
+to regenerate this page for every single request,
+
+161
+00:08:38.640 --> 00:08:42.510
+which means making a network trip to the Supabase API
+
+162
+00:08:42.510 --> 00:08:46.140
+for every single user and every single request.
+
+163
+00:08:46.140 --> 00:08:49.530
+So again, what we need is some kind of middle ground.
+
+164
+00:08:49.530 --> 00:08:52.980
+And so that's where incremental static regeneration
+
+165
+00:08:52.980 --> 00:08:55.230
+comes into play.
+
+166
+00:08:55.230 --> 00:08:57.900
+So incremental static regeneration
+
+167
+00:08:57.900 --> 00:09:00.210
+will regenerate a static page
+
+168
+00:09:00.210 --> 00:09:03.960
+and fetch fresh data for it from time to time.
+
+169
+00:09:03.960 --> 00:09:05.520
+And we can simply define
+
+170
+00:09:05.520 --> 00:09:10.290
+that time using this revalidate value right here.
+
+171
+00:09:10.290 --> 00:09:13.140
+So incremental static regeneration
+
+172
+00:09:13.140 --> 00:09:17.340
+sounds like a pretty complex and scary topic,
+
+173
+00:09:17.340 --> 00:09:18.660
+but all we have to do
+
+174
+00:09:18.660 --> 00:09:22.650
+is to export the revalidate const here,
+
+175
+00:09:22.650 --> 00:09:24.090
+set to some number,
+
+176
+00:09:24.090 --> 00:09:27.720
+and then Next.js will automatically refetch the data
+
+177
+00:09:27.720 --> 00:09:30.780
+after the number of seconds that we specify here
+
+178
+00:09:30.780 --> 00:09:33.540
+and swap that data out.
+
+179
+00:09:33.540 --> 00:09:37.350
+And so cache it in the data cache again
+
+180
+00:09:37.350 --> 00:09:40.530
+and regenerate the static pages as well.
+
+181
+00:09:40.530 --> 00:09:42.510
+So again, it's kind of a middle ground
+
+182
+00:09:42.510 --> 00:09:46.110
+between fully static and dynamic.
+
+183
+00:09:46.110 --> 00:09:49.230
+Now, the value that we specify here will depend
+
+184
+00:09:49.230 --> 00:09:52.200
+on how often this data changes.
+
+185
+00:09:52.200 --> 00:09:55.920
+So let's assume that maybe these prices here
+
+186
+00:09:55.920 --> 00:09:58.140
+or even some other data in any
+
+187
+00:09:58.140 --> 00:10:00.660
+of these cabins changes every day.
+
+188
+00:10:00.660 --> 00:10:02.280
+So like once per day.
+
+189
+00:10:02.280 --> 00:10:04.260
+Probably it's not gonna be that much,
+
+190
+00:10:04.260 --> 00:10:06.420
+but let's just assume once per day.
+
+191
+00:10:06.420 --> 00:10:08.340
+And so I think a sensitive approach
+
+192
+00:10:08.340 --> 00:10:11.730
+to refetching the data would be once per hour.
+
+193
+00:10:11.730 --> 00:10:14.815
+We could also do once per minute so that we get really sure
+
+194
+00:10:14.815 --> 00:10:18.180
+that all the users always get the fresh data,
+
+195
+00:10:18.180 --> 00:10:20.190
+but maybe that's not worth it.
+
+196
+00:10:20.190 --> 00:10:21.718
+So maybe once per hour,
+
+197
+00:10:21.718 --> 00:10:24.690
+at least here in this overview page is enough.
+
+198
+00:10:24.690 --> 00:10:26.640
+Maybe on the individual pages
+
+199
+00:10:26.640 --> 00:10:29.610
+we could refetch the data more often
+
+200
+00:10:29.610 --> 00:10:32.790
+so that when the user wants to really book the cabin,
+
+201
+00:10:32.790 --> 00:10:36.540
+then they really always get the freshest data.
+
+202
+00:10:36.540 --> 00:10:39.540
+But here we're just worrying about the overview.
+
+203
+00:10:39.540 --> 00:10:41.850
+And so let's just do once per hour.
+
+204
+00:10:41.850 --> 00:10:46.850
+So that's 60 times 60, which is 3,600 seconds.
+
+205
+00:10:47.790 --> 00:10:51.480
+So again, it needs to be always in seconds.
+
+206
+00:10:51.480 --> 00:10:54.570
+So this is the value that would make sense for us.
+
+207
+00:10:54.570 --> 00:10:56.610
+But since here, we want to experiment,
+
+208
+00:10:56.610 --> 00:11:00.513
+let's do like every 15 seconds.
+
+209
+00:11:02.430 --> 00:11:05.250
+So let's go with that here.
+
+210
+00:11:05.250 --> 00:11:07.563
+Let's quit and rerun again.
+
+211
+00:11:09.570 --> 00:11:11.523
+Okay, let's wait for it.
+
+212
+00:11:16.710 --> 00:11:20.460
+Okay, so 250.
+
+213
+00:11:20.460 --> 00:11:21.843
+Now let's change it here.
+
+214
+00:11:23.100 --> 00:11:24.450
+Well, actually why is that?
+
+215
+00:11:27.225 --> 00:11:28.058
+This is not cabin.
+
+216
+00:11:28.058 --> 00:11:32.810
+Ah, I mean here, let's make this a bit bigger.
+
+217
+00:11:33.780 --> 00:11:36.723
+I mean, cabin one is 200.
+
+218
+00:11:41.130 --> 00:11:42.990
+All right, so here we get to 200.
+
+219
+00:11:42.990 --> 00:11:45.720
+I guess that was the change that we made earlier.
+
+220
+00:11:45.720 --> 00:11:47.850
+So let's just reload here once again.
+
+221
+00:11:47.850 --> 00:11:51.480
+Then let's change it here to 500, let's say.
+
+222
+00:11:51.480 --> 00:11:55.230
+And as we reload now, we won't get that change immediately.
+
+223
+00:11:55.230 --> 00:11:57.120
+So we're still at 200,
+
+224
+00:11:57.120 --> 00:12:01.410
+but at some point, the 15 seconds will have passed.
+
+225
+00:12:01.410 --> 00:12:04.773
+And then indeed, we get the $500
+
+226
+00:12:04.773 --> 00:12:07.950
+that we specified in Supabase earlier.
+
+227
+00:12:07.950 --> 00:12:11.070
+And if you want to see the effect a bit better,
+
+228
+00:12:11.070 --> 00:12:15.630
+you can maybe try with like with one minute or so.
+
+229
+00:12:15.630 --> 00:12:17.430
+Then you can really be sure.
+
+230
+00:12:17.430 --> 00:12:19.380
+So let's just reload here once again.
+
+231
+00:12:19.380 --> 00:12:23.913
+I will now change this to 200 again.
+
+232
+00:12:25.470 --> 00:12:28.590
+And once again, we don't get that value immediately.
+
+233
+00:12:28.590 --> 00:12:32.640
+So for some time, the page is still static.
+
+234
+00:12:32.640 --> 00:12:36.480
+And so that's exactly the middle ground that we want.
+
+235
+00:12:36.480 --> 00:12:39.570
+And this is of course especially important for pages
+
+236
+00:12:39.570 --> 00:12:41.640
+that get a lot of traffic.
+
+237
+00:12:41.640 --> 00:12:43.680
+So all the traffic in the meantime,
+
+238
+00:12:43.680 --> 00:12:46.860
+so during that time where the data is still cached,
+
+239
+00:12:46.860 --> 00:12:49.950
+doesn't have to come from the database
+
+240
+00:12:49.950 --> 00:12:54.150
+and is instead basically read from the data cache
+
+241
+00:12:54.150 --> 00:12:56.190
+and full route cache.
+
+242
+00:12:56.190 --> 00:12:58.803
+Anyway, if we do this now again,
+
+243
+00:13:00.000 --> 00:13:03.960
+so the 15 seconds have passed, and so now we still get 500.
+
+244
+00:13:03.960 --> 00:13:08.280
+And so that's because the first user who basically comes
+
+245
+00:13:08.280 --> 00:13:11.880
+to the page after that time has passed is the one
+
+246
+00:13:11.880 --> 00:13:14.640
+who will regenerate it for the next one.
+
+247
+00:13:14.640 --> 00:13:17.040
+And so if you do that now again,
+
+248
+00:13:17.040 --> 00:13:20.400
+then that value will have been read in.
+
+249
+00:13:20.400 --> 00:13:23.760
+So again, it is actually the next visitor
+
+250
+00:13:23.760 --> 00:13:25.740
+who checks out the page
+
+251
+00:13:25.740 --> 00:13:27.270
+after the time has passed
+
+252
+00:13:27.270 --> 00:13:30.210
+who will regenerate the page in the background,
+
+253
+00:13:30.210 --> 00:13:32.490
+but it's only then the subsequent user
+
+254
+00:13:32.490 --> 00:13:35.100
+who will get that new result.
+
+255
+00:13:35.100 --> 00:13:36.840
+All right, but that's no big deal
+
+256
+00:13:36.840 --> 00:13:40.800
+because usually many users are visiting our page
+
+257
+00:13:40.800 --> 00:13:42.570
+at the same time.
+
+258
+00:13:42.570 --> 00:13:46.080
+Let me just demonstrate that again, let's do 250.
+
+259
+00:13:46.080 --> 00:13:49.743
+Then let's wait some more time here.
+
+260
+00:13:50.610 --> 00:13:55.350
+And if we then reload this here, like really fast two times,
+
+261
+00:13:55.350 --> 00:13:59.640
+then it is the second user basically that we simulate
+
+262
+00:13:59.640 --> 00:14:01.860
+that will get the new fresh data.
+
+263
+00:14:01.860 --> 00:14:06.480
+So do it now once and immediately again. And there it is.
+
+264
+00:14:06.480 --> 00:14:07.353
+Beautiful.
+
+265
+00:14:08.760 --> 00:14:10.770
+So this is really a great tool
+
+266
+00:14:10.770 --> 00:14:14.790
+that you should use if your data is like this.
+
+267
+00:14:14.790 --> 00:14:19.790
+So data that changes from time to time but not constantly.
+
+268
+00:14:20.010 --> 00:14:22.770
+And so then according to the frequency of change,
+
+269
+00:14:22.770 --> 00:14:27.770
+you should then set this revalidate const right here.
+
+270
+00:14:28.080 --> 00:14:29.130
+Now, right?
+
+271
+00:14:29.130 --> 00:14:33.630
+But now let's just keep going with testing some revalidation
+
+272
+00:14:33.630 --> 00:14:35.700
+and now at the component level.
+
+273
+00:14:35.700 --> 00:14:37.650
+So all of this here is at the route level,
+
+274
+00:14:37.650 --> 00:14:42.570
+but we can also use revalidation at the component level
+
+275
+00:14:42.570 --> 00:14:44.763
+or at the individual fetch level.
+
+276
+00:14:46.560 --> 00:14:50.310
+So let's opt or comment out this here.
+
+277
+00:14:50.310 --> 00:14:51.790
+Let's go to the CabinList
+
+278
+00:14:53.220 --> 00:14:56.430
+because this is the one that is actually fetching the data.
+
+279
+00:14:56.430 --> 00:14:58.470
+Now, if we wanted to revalidate
+
+280
+00:14:58.470 --> 00:15:01.170
+this fetch request right here,
+
+281
+00:15:01.170 --> 00:15:03.240
+this would actually not work right now
+
+282
+00:15:03.240 --> 00:15:08.240
+because we are using the Supabase library here
+
+283
+00:15:08.670 --> 00:15:11.810
+in the background and not really the Fetch API.
+
+284
+00:15:11.810 --> 00:15:13.680
+So that wouldn't be really easy to do
+
+285
+00:15:13.680 --> 00:15:15.360
+'cause as we learned in the previous lecture,
+
+286
+00:15:15.360 --> 00:15:16.260
+for doing that,
+
+287
+00:15:16.260 --> 00:15:19.590
+we need to pass in the revalidate time right
+
+288
+00:15:19.590 --> 00:15:21.090
+into the fetch function.
+
+289
+00:15:21.090 --> 00:15:22.500
+So we cannot do that.
+
+290
+00:15:22.500 --> 00:15:26.160
+But what we can do is to opt out
+
+291
+00:15:26.160 --> 00:15:28.110
+of caching for this component.
+
+292
+00:15:28.110 --> 00:15:32.523
+And for doing that, we use the Next.js noStore function.
+
+293
+00:15:34.170 --> 00:15:36.060
+Let's import that here.
+
+294
+00:15:36.060 --> 00:15:39.903
+And right now that function is actually called unstable,
+
+295
+00:15:39.903 --> 00:15:44.903
+unstable_noStore, like this,
+
+296
+00:15:45.210 --> 00:15:47.520
+but let's change it to just noStore.
+
+297
+00:15:47.520 --> 00:15:49.350
+And at some point in the future,
+
+298
+00:15:49.350 --> 00:15:52.173
+this will then probably be the official name.
+
+299
+00:15:53.340 --> 00:15:57.750
+From next/cache.
+
+300
+00:15:57.750 --> 00:16:00.690
+And then let's call it here at the very beginning
+
+301
+00:16:00.690 --> 00:16:01.983
+of the function.
+
+302
+00:16:03.030 --> 00:16:06.000
+Now, all right, okay,
+
+303
+00:16:06.000 --> 00:16:09.030
+so here now these two are not active
+
+304
+00:16:09.030 --> 00:16:11.580
+and so if this here wouldn't exist,
+
+305
+00:16:11.580 --> 00:16:14.970
+then now our page would be back to static rendering.
+
+306
+00:16:14.970 --> 00:16:17.920
+But now let's check out what actually happens here
+
+307
+00:16:19.680 --> 00:16:23.310
+because now we have a component here
+
+308
+00:16:23.310 --> 00:16:28.310
+on this page which has a non-cached data request basically.
+
+309
+00:16:29.220 --> 00:16:33.060
+And so as we learned also in one of the lectures,
+
+310
+00:16:33.060 --> 00:16:36.663
+that then makes the entire page rendered dynamically again.
+
+311
+00:16:37.590 --> 00:16:40.380
+And so we can check that out here.
+
+312
+00:16:40.380 --> 00:16:45.380
+Let's change the price again, let's say 400 this time.
+
+313
+00:16:45.480 --> 00:16:48.510
+And so immediately, we will then get
+
+314
+00:16:48.510 --> 00:16:50.103
+that new price right here.
+
+315
+00:16:51.000 --> 00:16:55.590
+So in practice right now, opting out one of the components
+
+316
+00:16:55.590 --> 00:16:59.640
+of the page out of the data cache.
+
+317
+00:16:59.640 --> 00:17:03.930
+So basically telling that it should not cache any data
+
+318
+00:17:03.930 --> 00:17:07.500
+will opt out the entire route out of the data cache
+
+319
+00:17:07.500 --> 00:17:10.680
+because it will dynamically generate
+
+320
+00:17:10.680 --> 00:17:12.810
+this entire route itself.
+
+321
+00:17:12.810 --> 00:17:16.110
+So why should we ever do this here instead
+
+322
+00:17:16.110 --> 00:17:19.710
+of just always revalidating the entire route?
+
+323
+00:17:19.710 --> 00:17:21.930
+Well, right now, as I just mentioned,
+
+324
+00:17:21.930 --> 00:17:23.280
+this makes no difference.
+
+325
+00:17:23.280 --> 00:17:25.980
+But if we think about partial prerendering,
+
+326
+00:17:25.980 --> 00:17:28.890
+it actually makes a lot of sense.
+
+327
+00:17:28.890 --> 00:17:32.940
+So in that scenario, so within partial prerendering,
+
+328
+00:17:32.940 --> 00:17:36.660
+this entire shell of the page would still be static.
+
+329
+00:17:36.660 --> 00:17:39.180
+So like all of this and this,
+
+330
+00:17:39.180 --> 00:17:41.670
+but then here, this CabinList,
+
+331
+00:17:41.670 --> 00:17:44.100
+since it's already wrapped in a suspense,
+
+332
+00:17:44.100 --> 00:17:46.620
+would then become the dynamic whole,
+
+333
+00:17:46.620 --> 00:17:49.800
+which would be rendered in the background,
+
+334
+00:17:49.800 --> 00:17:52.950
+and then be streamed in as soon as it's ready
+
+335
+00:17:52.950 --> 00:17:56.730
+while this fallback would be rendered in the beginning.
+
+336
+00:17:56.730 --> 00:17:58.380
+All right, so remember
+
+337
+00:17:58.380 --> 00:18:01.590
+that that's how partial prerendering works.
+
+338
+00:18:01.590 --> 00:18:05.040
+So again, in that case, in the future,
+
+339
+00:18:05.040 --> 00:18:08.190
+which we are already preparing for here in a way,
+
+340
+00:18:08.190 --> 00:18:11.850
+only this part here would then become dynamic,
+
+341
+00:18:11.850 --> 00:18:15.930
+again because by doing this, just this component opts out
+
+342
+00:18:15.930 --> 00:18:17.310
+of the data cache.
+
+343
+00:18:17.310 --> 00:18:20.793
+So it's an uncached data fetching.
+
+344
+00:18:21.930 --> 00:18:24.390
+And so yeah, then the rest
+
+345
+00:18:24.390 --> 00:18:26.250
+of the page would still be static,
+
+346
+00:18:26.250 --> 00:18:28.050
+which we call the static shell.
+
+347
+00:18:28.050 --> 00:18:31.203
+And then only this here would be the dynamic whole.
+
+348
+00:18:32.040 --> 00:18:34.650
+So basically, it's a bit thinking ahead,
+
+349
+00:18:34.650 --> 00:18:38.373
+thinking about the future with partial prerendering.
+
+350
+00:18:39.270 --> 00:18:41.850
+Alright, so we're mixing a lot of topics here,
+
+351
+00:18:41.850 --> 00:18:43.230
+but well, as I said,
+
+352
+00:18:43.230 --> 00:18:46.860
+this is a pretty confusing topic indeed.
+
+353
+00:18:46.860 --> 00:18:49.500
+Let's just comment out this one here again,
+
+354
+00:18:49.500 --> 00:18:52.320
+and let's put this one here on
+
+355
+00:18:52.320 --> 00:18:55.650
+because at this point, we're basically ready
+
+356
+00:18:55.650 --> 00:18:58.440
+with all this revalidation stuff.
+
+357
+00:18:58.440 --> 00:19:00.540
+Now, notice how we only talked
+
+358
+00:19:00.540 --> 00:19:02.970
+about time-based revalidation,
+
+359
+00:19:02.970 --> 00:19:05.070
+but there is also on demand.
+
+360
+00:19:05.070 --> 00:19:08.010
+So manual revalidation, remember?
+
+361
+00:19:08.010 --> 00:19:11.700
+So that's with revalidate path and revalidate tag,
+
+362
+00:19:11.700 --> 00:19:14.940
+but these only make sense in server actions,
+
+363
+00:19:14.940 --> 00:19:16.710
+which we're gonna learn about later.
+
+364
+00:19:16.710 --> 00:19:18.900
+And so that's when we're gonna talk
+
+365
+00:19:18.900 --> 00:19:22.500
+and use those ones in practice.
+
+366
+00:19:22.500 --> 00:19:25.500
+Now, all right, and let's finish off here
+
+367
+00:19:25.500 --> 00:19:29.610
+because this is already confusing enough, I guess.
+
+368
+00:19:29.610 --> 00:19:32.640
+So the way that caching works together
+
+369
+00:19:32.640 --> 00:19:36.240
+with the way caching affects whether a route is rendered
+
+370
+00:19:36.240 --> 00:19:39.480
+in a static or in a dynamic way
+
+371
+00:19:39.480 --> 00:19:44.480
+is really by far the most confusing thing about Next.js.
+
+372
+00:19:44.730 --> 00:19:47.970
+But at the same time, it's also super important
+
+373
+00:19:47.970 --> 00:19:51.300
+to understand how all of this works together
+
+374
+00:19:51.300 --> 00:19:54.420
+and how it interacts with one another.
+
+375
+00:19:54.420 --> 00:19:56.967
+So these two topics of caching
+
+376
+00:19:56.967 --> 00:19:59.940
+and of dynamic versus static rendering
+
+377
+00:19:59.940 --> 00:20:03.330
+are really, really tied together in Next.js
+
+378
+00:20:03.330 --> 00:20:07.410
+and so you need to understand how it all works.
+
+379
+00:20:07.410 --> 00:20:09.900
+Now, I guess the only thing that you can do
+
+380
+00:20:09.900 --> 00:20:13.800
+is to experiment around with this as much as you can
+
+381
+00:20:13.800 --> 00:20:17.910
+and build as many apps as you can if you have the time
+
+382
+00:20:17.910 --> 00:20:19.560
+because if you do that,
+
+383
+00:20:19.560 --> 00:20:22.800
+you're gonna come across so many different scenarios
+
+384
+00:20:22.800 --> 00:20:24.240
+that are gonna teach you
+
+385
+00:20:24.240 --> 00:20:26.910
+how caching affects your application
+
+386
+00:20:26.910 --> 00:20:29.490
+and therefore, how this all works.
+
+387
+00:20:29.490 --> 00:20:31.770
+And as you do that, of course,
+
+388
+00:20:31.770 --> 00:20:34.200
+you can keep checking out the previous lecture
+
+389
+00:20:34.200 --> 00:20:36.633
+and maybe also rewatch this one.
+

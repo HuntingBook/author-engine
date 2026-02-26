@@ -1,0 +1,814 @@
+WEBVTT
+
+1
+00:00:01.110 --> 00:00:02.580
+<v Jonas>So now that we know</v>
+
+2
+00:00:02.580 --> 00:00:05.820
+exactly what server-side rendering is,
+
+3
+00:00:05.820 --> 00:00:09.930
+and even implemented a very simple demo of it,
+
+4
+00:00:09.930 --> 00:00:13.110
+let's start learning about a React framework
+
+5
+00:00:13.110 --> 00:00:15.750
+that will allow us to use the power
+
+6
+00:00:15.750 --> 00:00:19.230
+of server-side rendering in our own apps,
+
+7
+00:00:19.230 --> 00:00:21.960
+so without having to do it manually.
+
+8
+00:00:21.960 --> 00:00:26.580
+And of course, that framework is called Next.js.
+
+9
+00:00:26.580 --> 00:00:29.670
+And as always, let's begin by understanding
+
+10
+00:00:29.670 --> 00:00:33.393
+what Next.js actually is in this lecture.
+
+11
+00:00:34.950 --> 00:00:39.950
+So according to Vercel, the company that's behind Next.js,
+
+12
+00:00:40.440 --> 00:00:45.240
+Next.js is, "The React framework for the web."
+
+13
+00:00:45.240 --> 00:00:47.580
+Now, that's a pretty bold statement,
+
+14
+00:00:47.580 --> 00:00:50.283
+and so let's unpack it just a little bit.
+
+15
+00:00:51.180 --> 00:00:54.150
+First of all, we can say that Next.js
+
+16
+00:00:54.150 --> 00:00:59.100
+is a meta-framework built on top of React.
+
+17
+00:00:59.100 --> 00:01:03.870
+So meta, because if we consider React itself a framework,
+
+18
+00:01:03.870 --> 00:01:08.870
+then Next.js is a framework on top of another framework.
+
+19
+00:01:09.090 --> 00:01:11.940
+And this is actually becoming quite common
+
+20
+00:01:11.940 --> 00:01:14.190
+in web development these days,
+
+21
+00:01:14.190 --> 00:01:18.480
+with Next being the meta-framework for view SvelteKit,
+
+22
+00:01:18.480 --> 00:01:21.753
+the meta framework for Svelte, and so on.
+
+23
+00:01:22.740 --> 00:01:27.740
+Now, the fact that Next.js is built on top of React
+
+24
+00:01:28.320 --> 00:01:31.770
+means that, of course, we get to use all the things
+
+25
+00:01:31.770 --> 00:01:35.550
+from React that we already know and love.
+
+26
+00:01:35.550 --> 00:01:39.420
+So things like components, props, React hooks,
+
+27
+00:01:39.420 --> 00:01:44.420
+and so on are still important in the world of Next.js.
+
+28
+00:01:45.090 --> 00:01:49.020
+Now, what Next.js adds on top of all that
+
+29
+00:01:49.020 --> 00:01:52.800
+is a set of conventions and best practices
+
+30
+00:01:52.800 --> 00:01:57.000
+about common things that we usually always need to implement
+
+31
+00:01:57.000 --> 00:01:59.370
+in any real-world application.
+
+32
+00:01:59.370 --> 00:02:02.520
+So things like routing, data fetching,
+
+33
+00:02:02.520 --> 00:02:07.260
+and a bunch of other stuff that we'll see in the next slide.
+
+34
+00:02:07.260 --> 00:02:11.490
+Because of this, we say that the framework is opinionated,
+
+35
+00:02:11.490 --> 00:02:15.120
+because these conventions are based on what the engineers
+
+36
+00:02:15.120 --> 00:02:19.410
+and Vercel, who built the framework, came up with.
+
+37
+00:02:19.410 --> 00:02:21.600
+So we can, for example,
+
+38
+00:02:21.600 --> 00:02:25.200
+not implement routing in any way we want.
+
+39
+00:02:25.200 --> 00:02:30.150
+We have to learn and follow the way things work in Next.js.
+
+40
+00:02:30.150 --> 00:02:32.670
+But that's actually a great thing,
+
+41
+00:02:32.670 --> 00:02:35.460
+because this way we can avoid writing
+
+42
+00:02:35.460 --> 00:02:37.830
+so much boilerplate code
+
+43
+00:02:37.830 --> 00:02:42.060
+and just start building our app features right away.
+
+44
+00:02:42.060 --> 00:02:44.580
+Plus, having a fixed set of rules
+
+45
+00:02:44.580 --> 00:02:48.420
+makes building apps as a team a lot easier,
+
+46
+00:02:48.420 --> 00:02:51.240
+because if everyone knows Next.js
+
+47
+00:02:51.240 --> 00:02:53.730
+and follows the same standards,
+
+48
+00:02:53.730 --> 00:02:58.230
+then applications will get built faster with fewer bugs
+
+49
+00:02:58.230 --> 00:03:02.130
+and with a much better developer experience.
+
+50
+00:03:02.130 --> 00:03:05.910
+So in the end, as a result of all this,
+
+51
+00:03:05.910 --> 00:03:08.100
+Next.js allows us to build
+
+52
+00:03:08.100 --> 00:03:13.100
+complex full-stack web applications and websites with React,
+
+53
+00:03:13.470 --> 00:03:15.480
+complete with data fetching
+
+54
+00:03:15.480 --> 00:03:18.060
+and data mutations on the server,
+
+55
+00:03:18.060 --> 00:03:20.460
+as we'll see in the next slide.
+
+56
+00:03:20.460 --> 00:03:23.880
+But before that, I want to finish by mentioning
+
+57
+00:03:23.880 --> 00:03:28.800
+that Next.js implements all the cutting-edge React features
+
+58
+00:03:28.800 --> 00:03:33.270
+like React Server Components, Server Actions, Suspense,
+
+59
+00:03:33.270 --> 00:03:37.740
+and many more that are nearly impossible for us to use
+
+60
+00:03:37.740 --> 00:03:41.910
+without them being integrated into a framework.
+
+61
+00:03:41.910 --> 00:03:44.370
+All these pieces are actually part
+
+62
+00:03:44.370 --> 00:03:48.390
+of the React team's full-stack architecture vision,
+
+63
+00:03:48.390 --> 00:03:51.270
+which again, needs to be implemented
+
+64
+00:03:51.270 --> 00:03:54.150
+by some framework like Next.js,
+
+65
+00:03:54.150 --> 00:03:58.650
+but it can also be some other framework like Remix.
+
+66
+00:03:58.650 --> 00:04:03.000
+Now, in fact, Next.js was the first framework
+
+67
+00:04:03.000 --> 00:04:05.730
+to implement React Server Components,
+
+68
+00:04:05.730 --> 00:04:09.780
+and really making this awesome new feature available
+
+69
+00:04:09.780 --> 00:04:12.510
+to all React developers.
+
+70
+00:04:12.510 --> 00:04:16.590
+Okay, but now that we know what Next.js is,
+
+71
+00:04:16.590 --> 00:04:20.700
+let's dive a bit deeper and take a look at the main things
+
+72
+00:04:20.700 --> 00:04:24.120
+that Next.js actually brings to the table,
+
+73
+00:04:24.120 --> 00:04:29.120
+which is what I call the four Next.js key ingredients.
+
+74
+00:04:29.490 --> 00:04:34.260
+So those are, first of course, server-side rendering,
+
+75
+00:04:34.260 --> 00:04:36.450
+as we've talked about before.
+
+76
+00:04:36.450 --> 00:04:41.100
+And Next.js supports both dynamic and static rendering,
+
+77
+00:04:41.100 --> 00:04:44.463
+which we can basically select for each route.
+
+78
+00:04:45.300 --> 00:04:48.390
+Now, to navigate through the application,
+
+79
+00:04:48.390 --> 00:04:52.410
+Next.js comes with a router out of the box,
+
+80
+00:04:52.410 --> 00:04:55.200
+or actually, even two routers,
+
+81
+00:04:55.200 --> 00:04:58.050
+as we'll see in the next slide.
+
+82
+00:04:58.050 --> 00:05:00.480
+And what's special about this router
+
+83
+00:05:00.480 --> 00:05:02.340
+is that routes are defined
+
+84
+00:05:02.340 --> 00:05:06.690
+entirely based on file system-based conventions.
+
+85
+00:05:06.690 --> 00:05:11.640
+For example, we can create a basic route in our Next.js app
+
+86
+00:05:11.640 --> 00:05:15.360
+simply by creating a new folder with the route name,
+
+87
+00:05:15.360 --> 00:05:16.800
+and that's it.
+
+88
+00:05:16.800 --> 00:05:19.320
+No need to write any code.
+
+89
+00:05:19.320 --> 00:05:22.140
+And this was really a game changer
+
+90
+00:05:22.140 --> 00:05:25.740
+when Next.js was first introduced.
+
+91
+00:05:25.740 --> 00:05:27.930
+There are also special file conventions
+
+92
+00:05:27.930 --> 00:05:32.930
+for pages, layouts, errors, loading screens, and so on.
+
+93
+00:05:34.260 --> 00:05:37.710
+And now, probably the most important part
+
+94
+00:05:37.710 --> 00:05:41.850
+is that Next.js gives us the ability to fetch
+
+95
+00:05:41.850 --> 00:05:45.390
+and mutate data right from the server
+
+96
+00:05:45.390 --> 00:05:48.390
+by using those React Server Components
+
+97
+00:05:48.390 --> 00:05:52.590
+and Server Actions that we talked about a bit earlier.
+
+98
+00:05:52.590 --> 00:05:56.550
+And this is a fundamental shift from building React apps
+
+99
+00:05:56.550 --> 00:05:59.550
+the way that we have done up until now,
+
+100
+00:05:59.550 --> 00:06:03.480
+which was entirely on the client, right?
+
+101
+00:06:03.480 --> 00:06:07.470
+So there was no access to any server whatsoever
+
+102
+00:06:07.470 --> 00:06:10.200
+in all the apps that we built before.
+
+103
+00:06:10.200 --> 00:06:13.170
+But again, by implementing React
+
+104
+00:06:13.170 --> 00:06:15.960
+Server Components and Server Actions,
+
+105
+00:06:15.960 --> 00:06:20.430
+data fetching and mutations are now possible to execute
+
+106
+00:06:20.430 --> 00:06:24.330
+within a React app running on a server.
+
+107
+00:06:24.330 --> 00:06:28.230
+This means there will be a few new React things to learn,
+
+108
+00:06:28.230 --> 00:06:31.920
+but I think it's totally gonna be worth it.
+
+109
+00:06:31.920 --> 00:06:35.820
+But anyway, finally, Next.js provides us
+
+110
+00:06:35.820 --> 00:06:39.630
+with a host of optimization techniques for our apps,
+
+111
+00:06:39.630 --> 00:06:41.970
+and especially for websites
+
+112
+00:06:41.970 --> 00:06:45.120
+where they are particularly important.
+
+113
+00:06:45.120 --> 00:06:48.570
+So this is stuff like automatic route preloading,
+
+114
+00:06:48.570 --> 00:06:51.180
+image and font optimization,
+
+115
+00:06:51.180 --> 00:06:54.630
+both of which bring huge performance gains
+
+116
+00:06:54.630 --> 00:06:59.430
+and also tools for improving search engine optimization.
+
+117
+00:06:59.430 --> 00:07:02.160
+Now, remember how I mentioned earlier
+
+118
+00:07:02.160 --> 00:07:06.270
+that there are actually two routers in Next.js?
+
+119
+00:07:06.270 --> 00:07:10.710
+Those are the App Router and the Pages Router.
+
+120
+00:07:10.710 --> 00:07:12.090
+And these two routers
+
+121
+00:07:12.090 --> 00:07:15.450
+are basically two completely different ways
+
+122
+00:07:15.450 --> 00:07:18.480
+of building Next.js applications.
+
+123
+00:07:18.480 --> 00:07:22.860
+They're almost like two completely separate frameworks.
+
+124
+00:07:22.860 --> 00:07:27.030
+So the modern way of writing Next.js apps
+
+125
+00:07:27.030 --> 00:07:29.130
+is by using the App Router,
+
+126
+00:07:29.130 --> 00:07:33.170
+which became stable in 2023 in v13.4,
+
+127
+00:07:34.710 --> 00:07:39.390
+and is now the recommended way of starting new projects.
+
+128
+00:07:39.390 --> 00:07:41.550
+That's because this is the router
+
+129
+00:07:41.550 --> 00:07:43.830
+that implements the React team's
+
+130
+00:07:43.830 --> 00:07:46.230
+full-stack architecture vision
+
+131
+00:07:46.230 --> 00:07:50.160
+that we have talked about a few times so far.
+
+132
+00:07:50.160 --> 00:07:53.880
+So again, that's the cutting-edge React features
+
+133
+00:07:53.880 --> 00:07:57.180
+like Server Components, and Actions,
+
+134
+00:07:57.180 --> 00:08:00.900
+Suspense, Streaming, and so on.
+
+135
+00:08:00.900 --> 00:08:05.040
+So all these are only available in the modern App Router,
+
+136
+00:08:05.040 --> 00:08:07.710
+but not in the Pages Router.
+
+137
+00:08:07.710 --> 00:08:11.130
+So that Pages Router is the legacy router
+
+138
+00:08:11.130 --> 00:08:15.510
+that we've been using since v1 of Next.js.
+
+139
+00:08:15.510 --> 00:08:19.110
+So all the way back in 2016.
+
+140
+00:08:19.110 --> 00:08:22.200
+Now, even though it's the legacy router
+
+141
+00:08:22.200 --> 00:08:25.350
+and is no longer recommended for new projects,
+
+142
+00:08:25.350 --> 00:08:29.280
+it will still be actively maintained in the future
+
+143
+00:08:29.280 --> 00:08:31.860
+and might even get some updates.
+
+144
+00:08:31.860 --> 00:08:35.910
+But despite that, in this part five of the course,
+
+145
+00:08:35.910 --> 00:08:39.420
+we're gonna learn the App Router from the very beginning.
+
+146
+00:08:39.420 --> 00:08:42.300
+And then, at the end of part five,
+
+147
+00:08:42.300 --> 00:08:45.690
+there's also a section where you're quickly gonna learn
+
+148
+00:08:45.690 --> 00:08:50.190
+just the very fundamentals of the Pages Router if you want,
+
+149
+00:08:50.190 --> 00:08:54.690
+in case you ever need to work on an older Next.js project.
+
+150
+00:08:54.690 --> 00:08:59.250
+But anyway, while this Pages Router is a bit more simple
+
+151
+00:08:59.250 --> 00:09:03.240
+and easier to learn, it comes with its drawbacks,
+
+152
+00:09:03.240 --> 00:09:04.530
+which is the whole reason
+
+153
+00:09:04.530 --> 00:09:07.410
+why the App Router was implemented.
+
+154
+00:09:07.410 --> 00:09:10.710
+For example, things that should be easy,
+
+155
+00:09:10.710 --> 00:09:13.500
+like building application-wide layouts
+
+156
+00:09:13.500 --> 00:09:18.090
+are pretty confusing in the Pages Router for some reason.
+
+157
+00:09:18.090 --> 00:09:20.100
+Also to fetch data,
+
+158
+00:09:20.100 --> 00:09:23.700
+we need to use some Next.js-specific APIs,
+
+159
+00:09:23.700 --> 00:09:28.080
+such as getStaticProps and getServerSideProps,
+
+160
+00:09:28.080 --> 00:09:30.210
+which are not native React functions,
+
+161
+00:09:30.210 --> 00:09:32.850
+and only work at the page level,
+
+162
+00:09:32.850 --> 00:09:36.333
+not at an individual component level.
+
+163
+00:09:37.170 --> 00:09:39.570
+In the App Router, on the other hand,
+
+164
+00:09:39.570 --> 00:09:43.230
+we can just use the fetch function that we already know
+
+165
+00:09:43.230 --> 00:09:48.120
+in order to fetch data in any server component that we want,
+
+166
+00:09:48.120 --> 00:09:52.080
+which is pretty awesome, as you'll see soon.
+
+167
+00:09:52.080 --> 00:09:55.680
+It's also extremely easy to implement layouts,
+
+168
+00:09:55.680 --> 00:09:59.520
+error boundaries, loading states, and so on.
+
+169
+00:09:59.520 --> 00:10:02.730
+And on top of that, the App Router allows
+
+170
+00:10:02.730 --> 00:10:05.610
+for some pretty advanced routing patterns,
+
+171
+00:10:05.610 --> 00:10:09.450
+like parallel routing and intercepting routes.
+
+172
+00:10:09.450 --> 00:10:12.540
+Plus, building apps in this new paradigm
+
+173
+00:10:12.540 --> 00:10:14.730
+gives us, in my opinion,
+
+174
+00:10:14.730 --> 00:10:18.270
+a significantly better developer experience,
+
+175
+00:10:18.270 --> 00:10:20.820
+and even user experience,
+
+176
+00:10:20.820 --> 00:10:24.120
+especially because we have Server Components now,
+
+177
+00:10:24.120 --> 00:10:28.080
+which makes building Next.js apps really fun.
+
+178
+00:10:28.080 --> 00:10:31.050
+And I know that's a controversial thing to say,
+
+179
+00:10:31.050 --> 00:10:34.020
+but this is just my opinion.
+
+180
+00:10:34.020 --> 00:10:37.740
+However, not everything is great.
+
+181
+00:10:37.740 --> 00:10:41.130
+So the most annoying thing about the App Router
+
+182
+00:10:41.130 --> 00:10:45.420
+is without a doubt, the super aggressive caching,
+
+183
+00:10:45.420 --> 00:10:49.830
+which is not only really confusing and hard to understand,
+
+184
+00:10:49.830 --> 00:10:52.140
+but even worse, many times,
+
+185
+00:10:52.140 --> 00:10:56.010
+does things that we actually don't want.
+
+186
+00:10:56.010 --> 00:11:00.330
+Now, this will probably maybe change in the future,
+
+187
+00:11:00.330 --> 00:11:03.480
+but for now, working with and around
+
+188
+00:11:03.480 --> 00:11:08.400
+Next.js's caching mechanisms is a huge pain point.
+
+189
+00:11:08.400 --> 00:11:12.990
+Also, I think that the learning curve for the new App Router
+
+190
+00:11:12.990 --> 00:11:17.340
+is significantly steeper than in the Pages Router.
+
+191
+00:11:17.340 --> 00:11:20.820
+But, well, at least you're mostly
+
+192
+00:11:20.820 --> 00:11:24.480
+actually gonna be learning new React features.
+
+193
+00:11:24.480 --> 00:11:27.810
+And you're also learning a more capable framework
+
+194
+00:11:27.810 --> 00:11:31.530
+than what we have with the Pages Router.
+
+195
+00:11:31.530 --> 00:11:34.110
+Now, okay, so there you have it.
+
+196
+00:11:34.110 --> 00:11:37.050
+Now, this is not an exhaustive list
+
+197
+00:11:37.050 --> 00:11:38.910
+of everything that's different
+
+198
+00:11:38.910 --> 00:11:43.110
+between these two ways of writing Next.js apps,
+
+199
+00:11:43.110 --> 00:11:46.650
+but I think it's mostly what you need to know.
+
+200
+00:11:46.650 --> 00:11:49.410
+Everything else will be covered
+
+201
+00:11:49.410 --> 00:11:52.320
+as we go through the rest of the course.
+
+202
+00:11:52.320 --> 00:11:54.960
+And speaking of the rest of the course,
+
+203
+00:11:54.960 --> 00:11:59.960
+let's now finally set up our very first Next.js project.
+

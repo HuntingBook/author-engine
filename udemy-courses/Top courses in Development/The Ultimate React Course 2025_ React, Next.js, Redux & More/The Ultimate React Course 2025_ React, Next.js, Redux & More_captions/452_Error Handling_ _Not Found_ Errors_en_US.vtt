@@ -1,0 +1,394 @@
+WEBVTT
+
+1
+00:00:01.380 --> 00:00:03.270
+<v Jonas>All right, welcome back.</v>
+
+2
+00:00:03.270 --> 00:00:07.710
+And now let's talk about how we can handle not found errors
+
+3
+00:00:07.710 --> 00:00:11.070
+and even actually manually creating them.
+
+4
+00:00:11.070 --> 00:00:12.363
+So let's go.
+
+5
+00:00:13.860 --> 00:00:16.500
+So in the previous video, I briefly mentioned
+
+6
+00:00:16.500 --> 00:00:18.750
+that this error right here
+
+7
+00:00:18.750 --> 00:00:21.150
+should be more of a no found error,
+
+8
+00:00:21.150 --> 00:00:23.880
+but actually let's not start with this one,
+
+9
+00:00:23.880 --> 00:00:26.940
+but with the more common not found error,
+
+10
+00:00:26.940 --> 00:00:30.000
+which is if the user tries to go to some route,
+
+11
+00:00:30.000 --> 00:00:32.730
+which we never even defined like this,
+
+12
+00:00:32.730 --> 00:00:37.090
+so then Next.js will automatically give us this 404 error
+
+13
+00:00:37.950 --> 00:00:40.080
+saying that the page could not be found.
+
+14
+00:00:40.080 --> 00:00:44.460
+And once again, we do maybe not want this default error
+
+15
+00:00:44.460 --> 00:00:47.820
+that's coming from Next.js, but our own one.
+
+16
+00:00:47.820 --> 00:00:51.240
+So it looks more according to our own style.
+
+17
+00:00:51.240 --> 00:00:54.090
+And so yet another convention for that
+
+18
+00:00:54.090 --> 00:00:59.090
+is the not, well, that's not working,
+
+19
+00:01:01.170 --> 00:01:05.883
+so not-found.js.
+
+20
+00:01:08.220 --> 00:01:12.180
+All right, so here, as always, we need to export something.
+
+21
+00:01:12.180 --> 00:01:15.870
+And I already have the code right here.
+
+22
+00:01:15.870 --> 00:01:17.073
+Let's just grab that.
+
+23
+00:01:18.390 --> 00:01:19.473
+Place that here.
+
+24
+00:01:20.880 --> 00:01:22.260
+Here it should be a link.
+
+25
+00:01:22.260 --> 00:01:27.260
+And then we just import that as always from next/link.
+
+26
+00:01:32.010 --> 00:01:36.390
+And now, like magic, our own error will appear here.
+
+27
+00:01:36.390 --> 00:01:40.320
+So this page could not be found, beautiful.
+
+28
+00:01:40.320 --> 00:01:42.750
+So that's already way better than before.
+
+29
+00:01:42.750 --> 00:01:45.363
+Then we just click there and can go back.
+
+30
+00:01:46.980 --> 00:01:49.560
+Okay, but now back to that other error
+
+31
+00:01:49.560 --> 00:01:51.690
+that we had previously.
+
+32
+00:01:51.690 --> 00:01:55.440
+And first of all, let's of course get rid of that error
+
+33
+00:01:55.440 --> 00:01:58.533
+that we have here we added manually.
+
+34
+00:02:02.550 --> 00:02:05.310
+Nice, but now let's go back to this
+
+35
+00:02:05.310 --> 00:02:09.420
+where we go to some cabin here,
+
+36
+00:02:09.420 --> 00:02:12.420
+so basically to an ID that doesn't exist.
+
+37
+00:02:12.420 --> 00:02:14.610
+And so this is where I said that this here
+
+38
+00:02:14.610 --> 00:02:17.460
+is also more of a no found error,
+
+39
+00:02:17.460 --> 00:02:19.140
+because really what's happening here
+
+40
+00:02:19.140 --> 00:02:22.920
+is that this cabin with this ID doesn't exist.
+
+41
+00:02:22.920 --> 00:02:25.500
+So then basically we also want to display
+
+42
+00:02:25.500 --> 00:02:29.070
+that this page could not be found.
+
+43
+00:02:29.070 --> 00:02:32.940
+So basically something similar to this one right here.
+
+44
+00:02:32.940 --> 00:02:35.520
+So how could we do that?
+
+45
+00:02:35.520 --> 00:02:37.320
+Well, in Next.js,
+
+46
+00:02:37.320 --> 00:02:41.670
+the not found page can actually be shown in two ways.
+
+47
+00:02:41.670 --> 00:02:46.440
+First, an automatic way, simply if the URL doesn't exist,
+
+48
+00:02:46.440 --> 00:02:48.720
+so what I showed you a bit earlier.
+
+49
+00:02:48.720 --> 00:02:53.010
+And second, we can also manually basically trigger this page
+
+50
+00:02:53.010 --> 00:02:55.950
+by calling the notFound function.
+
+51
+00:02:55.950 --> 00:02:59.133
+And so that's what we're going to do here in this case.
+
+52
+00:03:01.110 --> 00:03:04.173
+So let's go to where we fetch the data.
+
+53
+00:03:05.640 --> 00:03:08.040
+So right here getCabin.
+
+54
+00:03:08.040 --> 00:03:11.700
+And so here, let's actually say that if there is an error,
+
+55
+00:03:11.700 --> 00:03:14.400
+we don't want to do this,
+
+56
+00:03:14.400 --> 00:03:16.500
+or maybe we can also log it to the console.
+
+57
+00:03:16.500 --> 00:03:19.230
+But really what we want is to call manually
+
+58
+00:03:19.230 --> 00:03:21.663
+that notFound function,
+
+59
+00:03:25.320 --> 00:03:27.870
+actually with a lower case here.
+
+60
+00:03:27.870 --> 00:03:30.750
+And then we need to import that from Next.js.
+
+61
+00:03:30.750 --> 00:03:33.330
+So this is yet another API
+
+62
+00:03:33.330 --> 00:03:36.570
+that is provided to us by Next.js.
+
+63
+00:03:36.570 --> 00:03:40.140
+So, again, the notFound function we just call it here.
+
+64
+00:03:40.140 --> 00:03:42.390
+And first we need to import that.
+
+65
+00:03:42.390 --> 00:03:47.390
+import notFound from next and this time /navigation.
+
+66
+00:03:53.100 --> 00:03:55.323
+Okay, give that a save.
+
+67
+00:03:56.730 --> 00:03:58.680
+Let's reload here.
+
+68
+00:03:58.680 --> 00:04:01.920
+And now we get an error that this is not a function.
+
+69
+00:04:01.920 --> 00:04:06.093
+So I guess this is a named export then.
+
+70
+00:04:08.670 --> 00:04:12.480
+Let's retry that, and beautiful.
+
+71
+00:04:12.480 --> 00:04:14.010
+So now we get what we wanted.
+
+72
+00:04:14.010 --> 00:04:15.540
+This page cannot be found.
+
+73
+00:04:15.540 --> 00:04:19.920
+So I think that is a lot better error message here
+
+74
+00:04:19.920 --> 00:04:21.540
+in this situation.
+
+75
+00:04:21.540 --> 00:04:23.490
+Now, to take this one step further,
+
+76
+00:04:23.490 --> 00:04:27.030
+we can create a more personalized error message here
+
+77
+00:04:27.030 --> 00:04:29.490
+only for the cabins.
+
+78
+00:04:29.490 --> 00:04:32.250
+So how do you think we're gonna do that?
+
+79
+00:04:32.250 --> 00:04:34.620
+Well, as you might have guessed,
+
+80
+00:04:34.620 --> 00:04:37.380
+we're just going to create another NotFound,
+
+81
+00:04:37.380 --> 00:04:41.790
+but right here inside this cabinId folder.
+
+82
+00:04:41.790 --> 00:04:43.920
+So basically a not found error
+
+83
+00:04:43.920 --> 00:04:46.563
+that only works on this route.
+
+84
+00:04:48.420 --> 00:04:50.310
+So just like we can do with all the other ones,
+
+85
+00:04:50.310 --> 00:04:54.720
+so with the loading, with the layout and so on.
+
+86
+00:04:54.720 --> 00:04:56.343
+So just pasting that here.
+
+87
+00:04:57.480 --> 00:05:02.480
+And so here, let's say, "This cabin can not be found,"
+
+88
+00:05:04.740 --> 00:05:09.740
+and then here back to all cabins
+
+89
+00:05:09.900 --> 00:05:12.963
+and changing the href here to /cabins.
+
+90
+00:05:14.940 --> 00:05:17.973
+And so that looks even better.
+
+91
+00:05:19.230 --> 00:05:20.640
+All right, and with this,
+
+92
+00:05:20.640 --> 00:05:25.020
+we actually finish kind of the first part of the section,
+
+93
+00:05:25.020 --> 00:05:28.680
+which was about data fetching and data streaming.
+
+94
+00:05:28.680 --> 00:05:30.330
+And so next up we're gonna enter
+
+95
+00:05:30.330 --> 00:05:32.670
+the topic of data rendering,
+
+96
+00:05:32.670 --> 00:05:36.390
+which is another pretty important thing in Next.js
+
+97
+00:05:36.390 --> 00:05:38.520
+and in web development in general.
+
+98
+00:05:38.520 --> 00:05:42.363
+And so I can't wait to see you there in the next video soon.
+

@@ -1,0 +1,195 @@
+<v Jonas>Alright, so now that we know what middleware is,</v>
+let's use a middleware function
+provided by NextAuth in order to protect
+our guest area routes from unauthorized users.
+So from users that are not logged in,
+in our example.
+Now, as always, in Next.js, there is a convention file
+for creating something new.
+So in this case, for middleware, that is middleware.js.
+Now what's special about this one
+is that it's not in the app folder,
+but really in the root folder.
+So, well, not like that.
+So let's just come out here
+or really out here, at the new file
+middleware.js.
+So again, it needs to be here on the same level
+as all of these other files.
+Now, before we use the middleware
+provided by NextAuth, let's quickly create our own,
+just to experiment around a little bit.
+So we need to export a function, which again needs
+to be called middleware.
+So that is the convention,
+and this gets access to the incoming request.
+So let's try to log
+that request for now and nothing else.
+So, let's reload here.
+And so then that code should have run,
+and indeed, there it is.
+So here we get the cookies,
+we get some geolocation stuff, we get the HRF, the origin,
+and really all kinds of stuff about the incoming request.
+Now, one thing that we can do here is to redirect the user.
+And so for that, we can return
+and not as a comment, so we can return next response.
+So we need to manually import that, I guess.
+So import next response,
+which is basically a wrapper around
+that native web response that I mentioned earlier.
+So this would be an export like this
+from next server.
+And again, we're just experimenting around here.
+So here on this we can call the redirect method.
+And then we need to construct a new URL
+using the URL web API.
+Then here, let's say we want to go to /about always,
+and then here we also need to provide the current URL.
+Alright?
+And so here we are now indeed returning a response,
+and in this case, redirecting the user.
+So no matter where the user is now,
+they will always go to about,
+but then we get this too many redirects errors.
+And the reason for that is that the middleware,
+by default, runs for every single route.
+Remember that?
+And so we were at / account,
+and so then we were redirected to / about,
+but then on / about we are redirected again
+to / about.
+And so then that creates like an infinite loop
+where we're always redirected to / about.
+And so in order to make this stop,
+we need to basically only run this middleware
+here for certain routes.
+And so this is a good time to also introduce the concept
+of matcher, which we also talked about
+in the previous lecture.
+So for that, we can export a config object.
+And so here, we can create that matcher, like this.
+And here we can then specify an array
+of all the routes in which this middleware
+should actually run.
+So let's say only at /account.
+So let's go back here.
+And so if we click here,
+then the middleware is not being applied
+because well, we're not being redirected to /account
+or actually to /about.
+So the same with cabins,
+but now if we go to the guest area,
+then see how we got back to the about page.
+And so, again,
+going to the guest area now leads us always back here.
+And we can add some more.
+So for example, we can also say that we want
+to get redirected from cabin
+or cabins actually.
+So if we're here, then everything works.
+But if we go to cabins, then that redirects us
+to about, now, okay?
+So that's just one of the many examples
+that we can do with middleware.
+Remember how we can also just send some back
+as a response, but let's not waste any more time.
+And instead, working on authorization,
+so that an unauthorized user in this case,
+one that is not logged in, is not allowed to go here
+to this guest area.
+So let's just comment out this part here.
+I'll not delete it so that you can
+keep it here as a reference.
+And so now let's use that middleware
+that comes from NextAuth,
+or from Auth.js to be more precise.
+Now actually, we are going
+to use this auth function here once again.
+So this auth function has many different functionalities.
+So it serves to get to current session
+as we already did previously,
+but it also serves right as a middleware.
+And so let's import auth here once again.
+So from app/
+and then app and then lib
+and then auth, now, right?
+And then immediately we export cons
+middleware, which we set equal to auth.
+So basically we just import
+and then export this auth here,
+but change the name to middleware.
+So there would be other ways of doing this,
+but this way it's really explicit.
+So right now this works for account and cabins,
+but remember how we only want to protect the account page.
+Alright?
+So this is actually already all we have
+to do here in the middleware.
+So again, this auth serves as a middleware function as well,
+but it's actually not all we have to do.
+So we also need to add something here to the configuration,
+which is a, so-called callback.
+So besides the providers,
+we need to specify some callbacks here.
+So this is gonna be an object
+and one that we need to specify now is the authorized one.
+And so this authorized needs to return either true or false.
+If we return true, then the current user is authorized to go
+through onto that route that is being protected.
+But if we return false, well then, then not of course.
+So basically NextAuth is going to call this function here
+whenever one user tries to access this page
+or this route that has been protected here.
+And so in this case,
+we're only matching the /account route.
+And so of course this middleware here, so this middleware
+that does the authorization only runs for /account.
+So that's how we know that we're only protecting that route.
+So again, once the user hits this route,
+then the authorized callback will be called
+and it will be called by passing in some data
+where the first one is called off,
+but which is actually the current session.
+And then we also get access
+to the request, object, now, right?
+And here again, we return true if there is a user
+and false if not,
+and one nice trick to just convert auth.user
+to true false is to use this trick right here.
+So this is a trick to convert any value to a bullion.
+But of course, we could also just say basically,
+if auth.user exists, then return true
+and otherwise return false.
+Now here you could do some more advanced authorization stuff
+based on the request that you get as well,
+but usually we just keep it very simple.
+So if there is a user, then they will be authorized.
+And if not, well they're not.
+So let's test this.
+This is all that we need in order to set this up.
+So let's just reload, then let's go to guest area
+and, nice.
+We are automatically redirected to a sign in page
+and that makes sense.
+So we are indeed not authorized to access
+that protected page
+and are instead redirected to a page where we can sign in.
+So let's do that.
+And beautiful.
+Now we're in. Nice.
+So immediately we see that user right here.
+And so now this part here will return through
+and then we are allowed to pass through.
+Great.
+Now let's sign out again.
+So API or sign out.
+And so this was just to show you
+that we will now in the next two lectures
+create our own sign out button so that we no longer have
+to see that page and also our own sign in page.
+Because while this here looks a bit nice already,
+we want this to be kind of embedded in our own site,
+but we don't want just to get this whole blue thing
+and lose all of our own styling, right?
+And so let's actually go do that in the next lecture.

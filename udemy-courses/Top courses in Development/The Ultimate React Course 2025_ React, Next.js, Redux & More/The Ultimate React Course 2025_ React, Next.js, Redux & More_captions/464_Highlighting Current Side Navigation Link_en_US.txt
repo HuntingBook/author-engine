@@ -1,0 +1,139 @@
+<v Jonas>Let's now use a Next.js provided hook in order</v>
+to highlight the current link in the site navigation.
+But first of all, I actually ended up switching
+to another window here
+so that we can now see the component tree right here.
+And so if you analyze the tree,
+and maybe you already did in the previous lecture,
+you'll see that you have a bunch of components here,
+which are all provided by Next.js.
+So you have all these ErrorBoundaries,
+you have these NotFoundBoundaries.
+So all these are set up from our error.js files
+and our loading.js files and all of those.
+So they will create all of these boundaries here
+and we have a bunch of other components.
+But what's interesting here is that indeed,
+we cannot see any of the component names
+that we created here as server components.
+So nowhere here it has like a page component
+or maybe if we go here, right here.
+So here we actually have like a CabinList component,
+but if we scroll down here, even all the way down,
+we cannot see anywhere a component
+that is called CabinsList.
+And so again, that's because that has already been rendered
+on the server.
+And this component tree right here is only the client part
+that is indeed rendered on the client.
+Now, just coming back here, we can notice
+that indeed, we have the TextExpander component
+that we just created in the previous lecture.
+And so this, of course, is now rendered on the client.
+And so it shows here exactly the name of the component
+that we gave it.
+And what's also interesting here is that notice right here
+that this component has been rendered by hydrateRoot,
+meaning that this component was first rendered on the server
+and then it has been hydrated here on the client
+just as we have learned many times before in the course.
+So in any other app that we built before,
+it would only say rendered by React, something here
+but not hydrateRoot.
+So this is only for a server-side rendered application
+that is then hydrated on the client.
+Now another thing since we're already here that I wanted
+to quickly show you is that here,
+notice how we have a suspense boundary.
+Maybe up here another one.
+Well, no.
+And so this suspense is well, now we can see it,
+but anyway, we still have that suspense there.
+And here we can manually set that to true.
+And so then we will see that loading spinner again.
+So we can actually manipulate also,
+or we can play around with the suspense boundary here.
+Then here you have a bunch of like internal stuff
+and as soon as we type false,
+then our content is back again.
+All right, so that was just a small piece
+about the developer tools here.
+But moving back now, the goal of this lecture
+is to highlight the currently active link.
+So right now, we're basically here in this home,
+so we want this one to be highlighted.
+Then when we're here, we want this one to be highlighted
+and here the same.
+So let's move to that component file.
+And the way in which we can do that is using a React hook
+or actually a custom hook that Next.js provides to us.
+So there's no way
+of doing this using server-side rendering.
+Again, instead, Next.js provides us with a hook
+that will give us the current URL.
+And so then we can compare that with the URL of each
+of these links and then mark them
+as active correspondingly.
+All right.
+So let's call this the pathname,
+and we're going to use the hook called usePathname.
+And so since this is indeed a hook,
+let's see what happens when we save this.
+And there we go.
+usePathname only works in client components,
+and that makes sense.
+So it is, in the end, a React hook,
+even if it's a custom one.
+And so that means that this needs to be a client component,
+so use client and then we should be back.
+So everything works the same.
+And now let's just log this pathname to the console
+so that we see what we're actually working with here.
+And so indeed, we get a /account/reservations,
+so exactly this and here just /account.
+And so those basically are exactly the same
+as these paths right here.
+So what we can do
+is to just have some conditional styling basically.
+So if the current pathname is equal to the one
+that is in the link, then it should be highlighted.
+So here we have that class name.
+So this Tailwind string right here.
+And this is already a template literal.
+And so here we can just now do
+that conditional styling,
+like we have done many times before.
+So we can just say pathname,
+if that is equal to the current link.href,
+because remember, we are actually building this navigation
+by looping over this array right here.
+So here we just have to write all of this stuff once.
+So if the pathname is equal
+to the current links.href,
+which again is this right here, well,
+then let's give it some additional style.
+And if not, then no additional style.
+And in this case, this style is bg-primary-900,
+which is just slightly lighter, and beautiful.
+So that stays there.
+And the same here.
+And with this, our work is actually already done.
+So in this case, it might have seemed
+that we could add this functionality already on the server,
+but for some reason, we need to actually use a React hook,
+even though this doesn't seem like a very dynamic feature.
+So what this means is that sometimes we just need
+to switch to a client component only in order to be able
+to use a React hook.
+And so then just to come back to this part right here,
+this site navigation should show up somewhere
+here in our component tree.
+Well, not here because this contains all of this stuff,
+but yeah, here it is.
+Nice. So that works.
+We no longer need this one.
+And now it's time to move on to another client component
+that we're gonna need in the next lecture,
+which is gonna be one of the most important ones
+of this section
+and maybe even off this entire Next.js development.

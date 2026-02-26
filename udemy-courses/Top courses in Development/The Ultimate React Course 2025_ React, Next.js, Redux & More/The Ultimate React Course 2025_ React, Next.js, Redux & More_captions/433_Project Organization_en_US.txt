@@ -1,0 +1,215 @@
+<v Jonas>Welcome back to our project,</v>
+and let's start
+by giving our file structure some organization.
+So basically implementing a simple project organization,
+and let's start by organizing our components.
+And there are actually a few different ways
+in which we can organize components.
+And so let's now briefly discuss each of them.
+And the first option would be
+to simply co-locate components.
+So let's say that the Counter component here
+is really only needed inside of this page.
+And so it would be safe to just place
+that component along here with the page file,
+so this page component right in the cabins folder.
+So we could do this, take the counter, drag it here.
+Let's automatically update the import as well.
+And then everything works just as fine.
+And since only page.js is routable,
+it is completely safe to do so.
+So you cannot access counter.js like here from the URL.
+The only thing that is S rendered here
+is whatever is in page.js.
+Now, in my opinion, there are multiple problems with this.
+The first one is that,
+well, this component here should now really only be used
+inside of this cabins page right here.
+If we needed it in any other page
+or in any other route,
+then we would still need a components folder,
+like a common folder
+for all the components and then place that counter there.
+And since we're always gonna have some components
+that are needed in multiple pages,
+we're always gonna need this components folder anyway.
+And so I don't think it makes sense
+to have a components folder
+where some of the components live
+and then have some other components
+that just live along the pages.
+So like this counter.js.
+Also, if we need multiple components in a page,
+then this folder here could very quickly become very crowded
+and it can look really messy, really fast.
+And so I really don't like to co-locate components
+along with their pages
+unless we're building like a really, really small app.
+So let's actually put that back here.
+And so I believe that the best option
+is to have always a dedicated components folder,
+which holds all the reusable logic UI.
+Now, here we need to go, we need to save this.
+All right, but now there's just one problem with this.
+So remember how I mentioned earlier
+that this components folder here
+will actually also create a new route,
+just like all of these other folders here.
+So there's no convention in Next.js that says
+that we can have a components folder.
+So this is just an arbitrary name that we gave
+to this folder, but nothing stops Next.js
+from just creating a route for this as well.
+Now, this isn't a big problem,
+but let's say we have like a secret component in here,
+which is for some reason called page.
+Let's just grab this one here.
+I will copy it now and paste that there.
+So let's say here, this is called like SECRET.
+Like this.
+And so now if you were to go here to components,
+then that would actually render here.
+So our secret would kind of leak out here in this case.
+Now, luckily for us, there is a way of fixing that
+because we can actually use a Next.js convention.
+So yet another one which is to start a folder name
+with an underscore.
+So this will then basically make it private
+and opt this folder out of the router.
+So this means that no route will then be created
+for this folder right here.
+So let's see.
+Yeah, so it updated correctly here, this import.
+And so yeah.
+Now, if we are at /components,
+then we see that this page could not be found.
+This error message is even wrapped in our global layout
+as well, which is pretty nice.
+Now if we go to _components, the same thing will happen.
+So just to demonstrate
+that this didn't indeed create a new route, right?
+So that doesn't work.
+All right, and so this is what I usually like to do,
+having a components folder,
+which holds all the reusable UI logic,
+but opting it out of the router.
+So then we can delete this file here
+because that was just for demonstration.
+Now, we could even take this one step further
+and create a source folder right in the root directory.
+And so that source folder could then hold the app folder
+and the components folder could then live
+inside the source folder as well.
+So basically taking the components completely out
+of the app folder,
+but then that would require an additional level of folders.
+And I also don't really like that.
+So unless we're building like a huge application,
+I think this way of organizing our components
+is pretty nice.
+Now, okay, now the public folder here,
+we already talked about.
+So it contains the files, like images, for example,
+that should be loaded directly onto our website,
+just like this, a logo right here.
+So all the files in here
+will just be accessible from everywhere.
+Yeah, and then let's keep going
+because we need some other folders.
+So let's open up our starter and see what we have here.
+So we have pages and components.
+Those are not so relevant,
+but we have all this other stuff here.
+So we have for example, this CSS file
+and we have this data service.
+So this is basically all the functions that we're going
+to use later to connect to our Supabase API.
+And so let's organize this here as well
+into their own folders.
+So first of all, I like to have one folder.
+So actually a folder, not a file called styles.
+And again, we're gonna use the convention
+of making this private.
+So opting out of the router,
+which also gives this a nice effect
+that all of these private folders will stay at the top
+because they all start with the underscore.
+So I'll just place those globals in there.
+Here we go.
+And then for that data service, let's create another folder,
+which we're gonna call lib, which stands for library.
+And again, this is not a Next.js convention,
+it's just a a pretty commonly used name for some files
+that we need in the application,
+but which doesn't belong to any of the components.
+Now, all right, then these we'll take a look at later.
+And so let's finish by just placing the images here
+that we're going to need later.
+Okay, and the components,
+we will drag them into our components folder
+as we need them throughout the app.
+And the same thing with the pages
+and with these two, okay?
+Now, the icon here, actually we don't need,
+because here I want to load the logo.png, not icon.png.
+So yeah, that's right here.
+So logo.
+Let's see.
+And actually here I'm noticing
+that we have some other problem.
+So here it should be the link component, not the a.
+So let's fix that and also import that again from Next.js.
+So from next/link,
+well, more like this.
+And so then when we click here, we get again
+that nice single page application here.
+Okay?
+And so with this,
+we created a very simple project structure,
+which works well enough for a small
+or medium-sized project like this one.
+But there are also even more ways of doing it in addition
+to the ones I discussed here.
+But if you want to know more about them,
+you can read all about them in the Next.js documentation.
+They have a whole page about this.
+Now, finally, another important thing that I wanted
+to mention here
+is that Next.js automatically supports import aliases.
+So that's actually configured here,
+but that doesn't really matter.
+What matters is that instead of like having
+to import components this way,
+which can become pretty messy
+if we're like deep inside our folder structure
+and may end up with something like this.
+And so this is really terrible, right?
+And so instead, again, we can use an alias,
+and I believe we did that in another project earlier.
+And so we can do this.
+So @/app and then like this.
+So basically, this @ will represent our root folder,
+and then we can, wherever we are in the data structure,
+just read our modules from there.
+So let's actually use this here everywhere,
+because this is a lot nicer.
+Not sure if we actually had this anywhere else,
+I'm guessing not maybe here, but yeah, actually no.
+Yeah, so only here.
+So let's replace those as well.
+And nice.
+And since we're already here,
+let's also clear up this cabins page.
+So of course, we no longer will need this.
+Let's also remove the async
+and then all of this stuff right here.
+So with this, we are now ready to having our pages
+with the content they should actually have.
+So at this point, the loading.js file doesn't make any sense
+because we're not loading any data,
+but of course, we will later on.
+And so let's just keep it here.
+Now, right, and so with this, I think we're all set up
+to really start building the project,
+starting in the next lecture where we're gonna start
+by setting up Tailwind CSS.

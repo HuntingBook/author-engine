@@ -1,0 +1,204 @@
+<v Tutor>So with our new ability</v>
+of fetching data from our database now,
+let's begin by building the cabin list.
+So that overview
+of all the existing cabins should live here
+in this page at slash cabins.
+So that's this one right here.
+And notice how right now all we have is the cabins variable
+with this MT array.
+But of course now it's time to change that
+and actually fetch the real cabins here.
+And for that, we already have a function in
+the data services.
+So these functions that I have pre-written.
+And so it's this getCabin's file right here.
+So this will get the ID name, max capacity and so on.
+And we'll order them by their name
+and then return them right here.
+And so let's fetch some data right here
+in the server components.
+So remember how here we can now use async await
+to fetch data.
+So let's make this an async function,
+and then all we have to do here is to await
+the getCabins function,
+and that should be it.
+So if I save this now, then S React renders this component.
+It will basically wait right here.
+So execution is stopped like in any regular
+async await function.
+So it stopped right here, and then only
+after this data has arrived,
+then this part here will get rendered.
+So this will become an array, which will then
+get rendered out here using one cabin cart component
+for each of the cabins.
+It's also logged this here maybe to the console cabins.
+And let's maybe also log to the console like starting just
+so we see what I just mentioned.
+All right, and there we go.
+Now the styling is a bit off here because of these images,
+but we'll see about that later.
+What matters is that here in the output.
+So this component starts rendering,
+and so then this starting here is locked to the console.
+Then this data is fetched.
+And so execution here pauses basically,
+and then the cabins data is locked
+to the console right here.
+Beautiful.
+So again, this might look pretty crazy
+for you if you're not yet used to React server components,
+but this is really great.
+So we don't need any use effect here.
+We don't need state to store that data into.
+And we don't even need any separate data fetching libraries.
+All we do is await
+the data fetching function right here in an async function.
+And all of this happens, of course, right on the server.
+And then the already rendered HTML is what will be sent
+to the browser.
+Now remember how I said in probably the first section
+where we talked about React server components,
+that one of the great thing about this pattern
+is that we are really close
+to the data source right here on the server,
+and many times don't even need the API layer.
+Now in this case, since we're using an external service,
+which relies on an API,
+we actually do still have an API layer here.
+It's just hidden from us
+because these supabase functions here,
+they abstract the API away from us,
+but we're still grabbing the data right here
+behind the scenes from the supabase API.
+But if we were using some other solution, for example,
+like (indistinct) key value data storage,
+there we could actually read the data directly
+right here in the components
+without using any API layer, right?
+So just wanted to bring all these points
+that we talked about together here.
+But anyway, this is now working beautifully.
+And once again, if we check out the source here,
+we can see once again
+that this actually really happened on the server.
+So all of this stuff here is exactly what we are rendering
+on the server during the initial server side rendering.
+So right on that initial load.
+Okay?
+But now let's check out the cabin card component
+to fix those images.
+Yeah, because here as we get this warning,
+we should use again Next.js's image component
+and also import that here at the top
+from next image.
+But that alone will of course not fix the styling.
+Quite the contrary, we actually get a new error here.
+And so again, that's because we're missing the required
+with property, which is mandatory
+when we are loading the image from a string,
+which is now actually the case.
+So that's one of the cases that I mentioned to you in one
+of the image lectures that we had in the previous section.
+So when we want to load an image directly from a URL,
+we either have to specify the height or width,
+or we need to use the fill property.
+And so then we get into that territory where we have to use
+that additional trick to make the image responsive.
+So that's what we did in one
+of the lectures in the previous section.
+And so let's just quickly do that here again.
+So here we need to specify fill,
+but then the images will probably fill the entire viewport.
+But before we can go fix that,
+we actually have another important arrow,
+which is a very important one.
+So this brings us to an important point, which is that
+whenever we want to optimize an image using
+the Next.js image component,
+and that image is hosted somewhere else,
+so in this case here on supabase, we need to actually add
+that path here to our Next.js config
+and to check out how we can do that,
+let's actually open up this right here.
+All right, so let's copy that code here.
+That's a bit easier than writing all of this by hand.
+And so this is where we now need this Next.js config.
+So right here is where we paste that,
+but now of course we don't want this,
+but instead what it tells us to use here.
+So this host name,
+so basically that's this first part of the image right here.
+So let's copy that, paste that here.
+Then the port, we don't need to specify.
+And then for the path name,
+we need then this other part right here.
+So all the way here
+without the file name itself.
+And then in the end, we will actually leave these two stars.
+So this pattern right here,
+which basically tells Next.js
+that any images in here work.
+So if we reload this now, then this should
+fix the error and it should then work.
+Now there's still some error in the console,
+so now there's some problem in the layout for some reason.
+Well, that's very strange.
+Let's reload again and we get the same error again.
+Well, let's see.
+Ah, okay, yeah, here, we actually do not need that part.
+So the HTTP is already there in the protocol.
+So now we should get it right.
+So let's wait for that again.
+So this is always a little bit tricky, but here we go.
+So now all the images are here,
+but as I mentioned earlier, this fill here now makes it
+so that it does fill the entire view port
+because we don't have any parent element
+that has the position attribute set to something, right?
+And so now we will use that trick
+that I mentioned earlier, and also in the previous section
+where we used this one here as the parent,
+and give this one here a size.
+So in this case, we allow this to grow,
+this flex item to grow
+because the parent is a flex container.
+So this is a flex item.
+And then here we just have this one here,
+fit dead parent.
+So with object fit set to cover.
+So again, that's object dash cover with Tailwind.
+So let's wait.
+But we still are missing that relative
+that I mentioned earlier.
+So we need to set position to relative, right?
+And so that, yeah, that fixes it. Beautiful.
+And so with this, the images are optimized.
+Again, they're nicely styled
+and they should be responsive as well.
+So you see as these diffs here get smaller,
+the image will just try to fit there,
+but without being distorted.
+So we'll just again, cover that diff.
+And if we make it bigger,
+then it starts looking even better.
+Okay.
+And yeah, that's almost it.
+Now the only thing we need to do is to fix that link,
+which is again, an aid and anchor,
+but we want it to be a link.
+So let's import that as well.
+Link from link.
+So if we click there, it'll then take us
+to the detail cabin page, which will change the URL there.
+So let's actually check that out.
+So what it does is to dynamically build the href with cabins
+and then slash the ID of the cabin.
+But we're gonna be worrying about that a bit later.
+So of course, now this tells us
+that the page could not be found because this URL here.
+So this route does not exist in our file system.
+We don't have any route or any page for that.
+But again, we're going to be implementing that later.

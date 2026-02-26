@@ -1,0 +1,389 @@
+<v Jonas>All right, so after that long last lecture,</v>
+let's now have some fun
+and try out some of the Next.js caching APIs in practice,
+focusing on the implementation
+and the need for incremental static regeneration
+or ISR for short.
+However, before we do that, we need to fix this error
+that maybe you also got by running npm run dev again.
+So after we did
+that static site generation in the previous code lecture.
+So it says here that image optimization is not compatible
+with this export option here.
+And so let's just turn this off
+and if we then reload, this should be back to working.
+All right, and with this, well, let's go back here.
+Yeah, let's close this.
+And so here on the Cabins page
+is where we're gonna experiment with some caching.
+Now, remember, how I mentioned in the previous lecture
+that caching does not work as expected in development mode.
+So caching is basically completely turned off.
+And so therefore, we need
+to simulate a production environment.
+Luckily for us, that is very easy
+to do using the build script and then this start script.
+So basically, by combining these two, so this build here,
+what it does as we already know,
+is to just build our application.
+And then this start command here
+will start up a production server.
+So basically allowing us
+to simulate a production environment.
+So we can run this basically like this.
+So by combining npm Run build
+and npm run start.
+So this would be one way of doing it,
+but we can also just write our own script here
+so we don't have to write all of that all the time.
+So I like to just call this your prod,
+which stands for production.
+And then here we can just write next built
+instead of writing npm run build
+because that will simply run this command here anyway.
+And so we can just directly write that there.
+And then again, the &amp;&amp; next start.
+And so this will then again, first build the application,
+and then in the second step, take that build application
+and run it in a Next.js production server.
+All right, so let's do npm run prod.
+And so this, of course, will take a little bit more time.
+And another downside of this is that, of course,
+it will not listen for changes in our code.
+So whenever we do something in our code
+and want to see it live basically on a production server,
+we need to quit this process and run it all over again.
+All right, but now let's see and indeed, it works.
+Now, to start, we already know
+that this page here is rendered as a static route.
+So we can also check that here again.
+Maybe also remember that from earlier.
+So again here, this circle there means exactly that.
+So prerendered as static content.
+Now, what I want you to do is to go back
+to your original data source in Supabase
+and try to change some data there.
+So for example, here in cabin number one, let's try
+to change the value here to let's say just 350.
+So that data is now different,
+but if we reload the page here,
+then we still get 250, right?
+And we can in fact reload this here as many times
+as we want, but that value is not going to change.
+So why is that?
+Is it maybe because of the browser cache?
+Well, not really.
+It is actually because of the data cache
+and therefore, of the full route cache.
+So again, this page has been statically generated.
+And so this means that this route here has now been cached
+with this data.
+So with the data that was in place when the page
+was statically generated.
+So basically at that point in time,
+all the data from our website was set in stone
+and will now be used for all the users
+who will visit our page until we revalidate that data.
+Now, that is great for something
+where the content is really static, for example, like a blog
+or something like that, like a marketing page or so.
+However, here we have kind
+of a data-intensive application or website.
+And so that's actually not ideal, right?
+And so let's actually first try to opt out
+of the data cache, which will automatically also opt out
+of the full route cache.
+So what this means
+is that we will make this route here dynamic again.
+So we're gonna force it to become dynamic
+and remember how there were two possibilities of doing that,
+but we're gonna go with the one that makes more sense,
+which is to set the revalidate of this route to zero,
+so to zero seconds, which means
+that the data will always be revalidated,
+which effectively makes this page here dynamic.
+So we do that by exporting the const
+revalidate = 0.
+All right, let's put that here first actually.
+And just one important thing is that this value here,
+whatever it is, cannot be computed.
+So it needs to be really a value.
+You cannot first have some variable like this,
+for example, and then do here five times 12.
+So that's not accepted.
+It really needs to be some value here.
+All right.
+Now, as I mentioned, we now need
+to quit this process
+and run it each time we want to see the changes,
+but in practice, of course, when we're building our apps,
+we're not always gonna do this.
+So this is really just to understand how caching works
+and the difference between these different APIs.
+But anyway, now we see that our page,
+so this /cabins route is indeed rendered dynamically.
+And so now we should get that 350.
+All right, now let's see what happens if we change this
+to something else.
+So let's go back and indeed,
+there we have our value of 400.
+We change this again,
+then you can probably guess what's gonna happen.
+And indeed, now it is 200.
+And that makes sense because again,
+this page is now regenerated for each request,
+and therefore, it's always getting the fresh data out
+of the database.
+And we can perfectly imagine
+why that is not always ideal in all circumstances.
+And so again,
+that's the reason why static rendering
+is actually the default in Next.js,
+because then we don't always have to go
+to the database when the data doesn't need
+to be queried so often.
+So if the data almost never changes, then there is no need
+for a dynamic page.
+Now, in many situations, what we actually need is kind
+of a middle ground between these two strategies.
+So between completely static rendering
+and dynamic rendering.
+So the prices of these cabins,
+they will probably change from time to time.
+And so a purely dynamic approach
+where this data is never gonna change
+is not the right approach in this scenario.
+On the other hand, the price
+will probably not change every minute
+or every hour or even every day or every week.
+And so it also doesn't make a lot of sense
+to regenerate this page for every single request,
+which means making a network trip to the Supabase API
+for every single user and every single request.
+So again, what we need is some kind of middle ground.
+And so that's where incremental static regeneration
+comes into play.
+So incremental static regeneration
+will regenerate a static page
+and fetch fresh data for it from time to time.
+And we can simply define
+that time using this revalidate value right here.
+So incremental static regeneration
+sounds like a pretty complex and scary topic,
+but all we have to do
+is to export the revalidate const here,
+set to some number,
+and then Next.js will automatically refetch the data
+after the number of seconds that we specify here
+and swap that data out.
+And so cache it in the data cache again
+and regenerate the static pages as well.
+So again, it's kind of a middle ground
+between fully static and dynamic.
+Now, the value that we specify here will depend
+on how often this data changes.
+So let's assume that maybe these prices here
+or even some other data in any
+of these cabins changes every day.
+So like once per day.
+Probably it's not gonna be that much,
+but let's just assume once per day.
+And so I think a sensitive approach
+to refetching the data would be once per hour.
+We could also do once per minute so that we get really sure
+that all the users always get the fresh data,
+but maybe that's not worth it.
+So maybe once per hour,
+at least here in this overview page is enough.
+Maybe on the individual pages
+we could refetch the data more often
+so that when the user wants to really book the cabin,
+then they really always get the freshest data.
+But here we're just worrying about the overview.
+And so let's just do once per hour.
+So that's 60 times 60, which is 3,600 seconds.
+So again, it needs to be always in seconds.
+So this is the value that would make sense for us.
+But since here, we want to experiment,
+let's do like every 15 seconds.
+So let's go with that here.
+Let's quit and rerun again.
+Okay, let's wait for it.
+Okay, so 250.
+Now let's change it here.
+Well, actually why is that?
+This is not cabin.
+Ah, I mean here, let's make this a bit bigger.
+I mean, cabin one is 200.
+All right, so here we get to 200.
+I guess that was the change that we made earlier.
+So let's just reload here once again.
+Then let's change it here to 500, let's say.
+And as we reload now, we won't get that change immediately.
+So we're still at 200,
+but at some point, the 15 seconds will have passed.
+And then indeed, we get the $500
+that we specified in Supabase earlier.
+And if you want to see the effect a bit better,
+you can maybe try with like with one minute or so.
+Then you can really be sure.
+So let's just reload here once again.
+I will now change this to 200 again.
+And once again, we don't get that value immediately.
+So for some time, the page is still static.
+And so that's exactly the middle ground that we want.
+And this is of course especially important for pages
+that get a lot of traffic.
+So all the traffic in the meantime,
+so during that time where the data is still cached,
+doesn't have to come from the database
+and is instead basically read from the data cache
+and full route cache.
+Anyway, if we do this now again,
+so the 15 seconds have passed, and so now we still get 500.
+And so that's because the first user who basically comes
+to the page after that time has passed is the one
+who will regenerate it for the next one.
+And so if you do that now again,
+then that value will have been read in.
+So again, it is actually the next visitor
+who checks out the page
+after the time has passed
+who will regenerate the page in the background,
+but it's only then the subsequent user
+who will get that new result.
+All right, but that's no big deal
+because usually many users are visiting our page
+at the same time.
+Let me just demonstrate that again, let's do 250.
+Then let's wait some more time here.
+And if we then reload this here, like really fast two times,
+then it is the second user basically that we simulate
+that will get the new fresh data.
+So do it now once and immediately again. And there it is.
+Beautiful.
+So this is really a great tool
+that you should use if your data is like this.
+So data that changes from time to time but not constantly.
+And so then according to the frequency of change,
+you should then set this revalidate const right here.
+Now, right?
+But now let's just keep going with testing some revalidation
+and now at the component level.
+So all of this here is at the route level,
+but we can also use revalidation at the component level
+or at the individual fetch level.
+So let's opt or comment out this here.
+Let's go to the CabinList
+because this is the one that is actually fetching the data.
+Now, if we wanted to revalidate
+this fetch request right here,
+this would actually not work right now
+because we are using the Supabase library here
+in the background and not really the Fetch API.
+So that wouldn't be really easy to do
+'cause as we learned in the previous lecture,
+for doing that,
+we need to pass in the revalidate time right
+into the fetch function.
+So we cannot do that.
+But what we can do is to opt out
+of caching for this component.
+And for doing that, we use the Next.js noStore function.
+Let's import that here.
+And right now that function is actually called unstable,
+unstable_noStore, like this,
+but let's change it to just noStore.
+And at some point in the future,
+this will then probably be the official name.
+From next/cache.
+And then let's call it here at the very beginning
+of the function.
+Now, all right, okay,
+so here now these two are not active
+and so if this here wouldn't exist,
+then now our page would be back to static rendering.
+But now let's check out what actually happens here
+because now we have a component here
+on this page which has a non-cached data request basically.
+And so as we learned also in one of the lectures,
+that then makes the entire page rendered dynamically again.
+And so we can check that out here.
+Let's change the price again, let's say 400 this time.
+And so immediately, we will then get
+that new price right here.
+So in practice right now, opting out one of the components
+of the page out of the data cache.
+So basically telling that it should not cache any data
+will opt out the entire route out of the data cache
+because it will dynamically generate
+this entire route itself.
+So why should we ever do this here instead
+of just always revalidating the entire route?
+Well, right now, as I just mentioned,
+this makes no difference.
+But if we think about partial prerendering,
+it actually makes a lot of sense.
+So in that scenario, so within partial prerendering,
+this entire shell of the page would still be static.
+So like all of this and this,
+but then here, this CabinList,
+since it's already wrapped in a suspense,
+would then become the dynamic whole,
+which would be rendered in the background,
+and then be streamed in as soon as it's ready
+while this fallback would be rendered in the beginning.
+All right, so remember
+that that's how partial prerendering works.
+So again, in that case, in the future,
+which we are already preparing for here in a way,
+only this part here would then become dynamic,
+again because by doing this, just this component opts out
+of the data cache.
+So it's an uncached data fetching.
+And so yeah, then the rest
+of the page would still be static,
+which we call the static shell.
+And then only this here would be the dynamic whole.
+So basically, it's a bit thinking ahead,
+thinking about the future with partial prerendering.
+Alright, so we're mixing a lot of topics here,
+but well, as I said,
+this is a pretty confusing topic indeed.
+Let's just comment out this one here again,
+and let's put this one here on
+because at this point, we're basically ready
+with all this revalidation stuff.
+Now, notice how we only talked
+about time-based revalidation,
+but there is also on demand.
+So manual revalidation, remember?
+So that's with revalidate path and revalidate tag,
+but these only make sense in server actions,
+which we're gonna learn about later.
+And so that's when we're gonna talk
+and use those ones in practice.
+Now, all right, and let's finish off here
+because this is already confusing enough, I guess.
+So the way that caching works together
+with the way caching affects whether a route is rendered
+in a static or in a dynamic way
+is really by far the most confusing thing about Next.js.
+But at the same time, it's also super important
+to understand how all of this works together
+and how it interacts with one another.
+So these two topics of caching
+and of dynamic versus static rendering
+are really, really tied together in Next.js
+and so you need to understand how it all works.
+Now, I guess the only thing that you can do
+is to experiment around with this as much as you can
+and build as many apps as you can if you have the time
+because if you do that,
+you're gonna come across so many different scenarios
+that are gonna teach you
+how caching affects your application
+and therefore, how this all works.
+And as you do that, of course,
+you can keep checking out the previous lecture
+and maybe also rewatch this one.

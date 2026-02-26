@@ -1,0 +1,486 @@
+WEBVTT
+
+1
+00:00:01.290 --> 00:00:02.940
+<v Jonas>Welcome back.</v>
+
+2
+00:00:02.940 --> 00:00:05.814
+So now that we know about server components,
+
+3
+00:00:05.814 --> 00:00:09.660
+let's use one of their main capabilities,
+
+4
+00:00:09.660 --> 00:00:14.613
+which is to fetch data directly from a React component.
+
+5
+00:00:16.110 --> 00:00:19.410
+So as I had mentioned already multiple times,
+
+6
+00:00:19.410 --> 00:00:21.480
+each of these pages here
+
+7
+00:00:21.480 --> 00:00:26.310
+in the Next.js application is actually a server component.
+
+8
+00:00:26.310 --> 00:00:27.360
+And that's not only
+
+9
+00:00:27.360 --> 00:00:31.350
+because that's the default in the new RSC model,
+
+10
+00:00:31.350 --> 00:00:34.740
+but also because pages actually always need
+
+11
+00:00:34.740 --> 00:00:36.923
+to be server components.
+
+12
+00:00:36.923 --> 00:00:40.560
+Now, okay, but also as I just mentioned,
+
+13
+00:00:40.560 --> 00:00:44.880
+by default, for example, this navigation component here
+
+14
+00:00:44.880 --> 00:00:47.220
+is also a server component.
+
+15
+00:00:47.220 --> 00:00:50.613
+So it will be rendered purely on the server.
+
+16
+00:00:51.471 --> 00:00:52.710
+Okay?
+
+17
+00:00:52.710 --> 00:00:57.090
+But let's actually now go here to the cabins page
+
+18
+00:00:57.090 --> 00:01:00.990
+and fetch some data right here in this component,
+
+19
+00:01:00.990 --> 00:01:03.120
+which will look very crazy
+
+20
+00:01:03.120 --> 00:01:06.300
+because we were never able to do that before,
+
+21
+00:01:06.300 --> 00:01:08.270
+but now we can.
+
+22
+00:01:08.270 --> 00:01:12.467
+So, here, since we're just testing some stuff,
+
+23
+00:01:12.467 --> 00:01:16.043
+let's use a fake or a dummy API,
+
+24
+00:01:16.043 --> 00:01:20.823
+which is a very popular JSON placeholder.
+
+25
+00:01:22.950 --> 00:01:25.173
+So maybe you've used this in the past.
+
+26
+00:01:26.040 --> 00:01:27.690
+So let's just scroll down here.
+
+27
+00:01:27.690 --> 00:01:31.920
+And then what we want is this users resource,
+
+28
+00:01:31.920 --> 00:01:35.760
+but any one of these would work, just using this one.
+
+29
+00:01:35.760 --> 00:01:38.400
+So we can just grab the URL here,
+
+30
+00:01:38.400 --> 00:01:40.800
+and then we can use the fetch function
+
+31
+00:01:40.800 --> 00:01:43.756
+directly in the component.
+
+32
+00:01:43.756 --> 00:01:48.756
+So we can just do fetch like this.
+
+33
+00:01:49.530 --> 00:01:53.070
+And then of course, we need to await that
+
+34
+00:01:53.070 --> 00:01:55.263
+and store the results in a variable.
+
+35
+00:01:58.440 --> 00:02:02.310
+So usually we call that res for response.
+
+36
+00:02:02.310 --> 00:02:05.340
+And then we need to make this an async function,
+
+37
+00:02:05.340 --> 00:02:08.310
+which again looks pretty crazy for us
+
+38
+00:02:08.310 --> 00:02:11.580
+because we never had a React function
+
+39
+00:02:11.580 --> 00:02:14.583
+as an async function before, right?
+
+40
+00:02:15.720 --> 00:02:18.210
+So, this is now already working.
+
+41
+00:02:18.210 --> 00:02:21.270
+So this will already fetch the data.
+
+42
+00:02:21.270 --> 00:02:22.380
+And then as always,
+
+43
+00:02:22.380 --> 00:02:25.907
+we also need to get that data out of there.
+
+44
+00:02:25.907 --> 00:02:30.840
+So we need to again, do await and then res.JSON.
+
+45
+00:02:30.840 --> 00:02:32.940
+So that's the pretty standard stuff
+
+46
+00:02:32.940 --> 00:02:34.770
+that we always need to do.
+
+47
+00:02:34.770 --> 00:02:36.690
+And then also, as always,
+
+48
+00:02:36.690 --> 00:02:39.123
+let's log that right to the console.
+
+49
+00:02:41.790 --> 00:02:45.753
+However, where do you think this is going to appear?
+
+50
+00:02:47.460 --> 00:02:51.060
+So we're in the cabins page. Let's try to reload this.
+
+51
+00:02:51.060 --> 00:02:55.140
+But our data here is nowhere to be found
+
+52
+00:02:55.140 --> 00:02:56.460
+in the console.
+
+53
+00:02:56.460 --> 00:02:58.710
+At least not in this version of Next.js.
+
+54
+00:02:58.710 --> 00:03:00.450
+Maybe will change in the future,
+
+55
+00:03:00.450 --> 00:03:03.300
+but right now, this data that we're logging here
+
+56
+00:03:03.300 --> 00:03:06.660
+is not appearing anywhere in the browser's console.
+
+57
+00:03:06.660 --> 00:03:10.815
+Instead, where it actually is appearing is right here.
+
+58
+00:03:10.815 --> 00:03:15.720
+So here in this terminal is where we have that data.
+
+59
+00:03:15.720 --> 00:03:18.028
+And so that's already the first sign
+
+60
+00:03:18.028 --> 00:03:22.290
+that actually we are logging this from the server.
+
+61
+00:03:22.290 --> 00:03:25.200
+So that's because in Next.js, all the logs
+
+62
+00:03:25.200 --> 00:03:28.727
+that we do will appear always right down here
+
+63
+00:03:28.727 --> 00:03:30.090
+in this terminal,
+
+64
+00:03:30.090 --> 00:03:33.270
+at least all the logs coming from the server.
+
+65
+00:03:33.270 --> 00:03:37.170
+If this was on the client, then and only then,
+
+66
+00:03:37.170 --> 00:03:39.333
+the log would appear here in the console.
+
+67
+00:03:40.320 --> 00:03:43.650
+All right, so it looks like we have some data here.
+
+68
+00:03:43.650 --> 00:03:47.610
+And so just for fun, let's also render that data here.
+
+69
+00:03:47.610 --> 00:03:49.468
+So just quickly looping over there
+
+70
+00:03:49.468 --> 00:03:52.260
+as we already know how to do.
+
+71
+00:03:52.260 --> 00:03:55.290
+So this is pretty simple, standard stuff,
+
+72
+00:03:55.290 --> 00:04:00.290
+can just grab our data and then map over it.
+
+73
+00:04:00.390 --> 00:04:02.820
+So user, and then for each user,
+
+74
+00:04:02.820 --> 00:04:06.450
+let's just render an LI here,
+
+75
+00:04:06.450 --> 00:04:09.480
+which should get some key.
+
+76
+00:04:09.480 --> 00:04:14.480
+So let's use the common user.ID,
+
+77
+00:04:14.850 --> 00:04:17.292
+and then here inside the LI,
+
+78
+00:04:17.292 --> 00:04:22.292
+the user.name, give it a save.
+
+79
+00:04:22.394 --> 00:04:26.730
+And there are our names. Beautiful.
+
+80
+00:04:26.730 --> 00:04:30.930
+And if we right click here to view the page source,
+
+81
+00:04:30.930 --> 00:04:32.760
+then indeed, we will see
+
+82
+00:04:32.760 --> 00:04:35.970
+that these names are actually already in the HTML
+
+83
+00:04:35.970 --> 00:04:38.820
+that is downloaded from the server.
+
+84
+00:04:38.820 --> 00:04:41.520
+And also, if we reload this here
+
+85
+00:04:41.520 --> 00:04:45.264
+in the over to the network tab active,
+
+86
+00:04:45.264 --> 00:04:50.130
+we will see that this data is not being downloaded.
+
+87
+00:04:50.130 --> 00:04:53.520
+So it's not being fetched from the client.
+
+88
+00:04:53.520 --> 00:04:56.820
+So the data fetching really happens on the server.
+
+89
+00:04:56.820 --> 00:05:00.480
+Then everything is assembled into this HTML page
+
+90
+00:05:00.480 --> 00:05:04.110
+that we see here and sent off to the browser.
+
+91
+00:05:04.110 --> 00:05:07.920
+And so that is the power of server components.
+
+92
+00:05:07.920 --> 00:05:09.990
+So doing this kind of thing now.
+
+93
+00:05:09.990 --> 00:05:12.960
+So fetching data and then rendering it
+
+94
+00:05:12.960 --> 00:05:17.400
+as HTML all while still using React components
+
+95
+00:05:17.400 --> 00:05:19.653
+that we already know and love.
+
+96
+00:05:21.000 --> 00:05:22.950
+Now, if we navigate around here,
+
+97
+00:05:22.950 --> 00:05:24.838
+then we see that as we click here,
+
+98
+00:05:24.838 --> 00:05:29.190
+the data is indeed cached here in the browser.
+
+99
+00:05:29.190 --> 00:05:32.310
+So this data is then not being fetched again.
+
+100
+00:05:32.310 --> 00:05:35.955
+And again, we're gonna talk about more
+
+101
+00:05:35.955 --> 00:05:38.430
+about that later.
+
+102
+00:05:38.430 --> 00:05:39.810
+Now, if we reload the page here
+
+103
+00:05:39.810 --> 00:05:42.120
+and then click on cabins,
+
+104
+00:05:42.120 --> 00:05:45.180
+it'll take some time for the rendering.
+
+105
+00:05:45.180 --> 00:05:48.270
+But that's simply because this data still needs
+
+106
+00:05:48.270 --> 00:05:50.040
+to be fetched on the server,
+
+107
+00:05:50.040 --> 00:05:52.170
+which of course takes some time.
+
+108
+00:05:52.170 --> 00:05:55.080
+And only after that data has been fetched,
+
+109
+00:05:55.080 --> 00:05:58.780
+so after that time, then the HTML can be generated
+
+110
+00:05:58.780 --> 00:06:01.020
+and sent to the browser.
+
+111
+00:06:01.020 --> 00:06:02.699
+So again, that's why it takes some time
+
+112
+00:06:02.699 --> 00:06:06.603
+when we go to the cabins page for the first time.
+
+113
+00:06:07.483 --> 00:06:09.990
+So that's took like a second,
+
+114
+00:06:09.990 --> 00:06:12.240
+but then if we go back there afterwards,
+
+115
+00:06:12.240 --> 00:06:17.240
+the data has been cached in the browser's Next.js cache.
+
+116
+00:06:17.455 --> 00:06:18.780
+Okay?
+
+117
+00:06:18.780 --> 00:06:21.136
+And that's actually all I had to show you here
+
+118
+00:06:21.136 --> 00:06:25.530
+as a very first demo of data fetching
+
+119
+00:06:25.530 --> 00:06:27.960
+with React server components.
+
+120
+00:06:27.960 --> 00:06:30.690
+Next up, let's add some interactivity
+
+121
+00:06:30.690 --> 00:06:33.693
+by also including a client component.
+

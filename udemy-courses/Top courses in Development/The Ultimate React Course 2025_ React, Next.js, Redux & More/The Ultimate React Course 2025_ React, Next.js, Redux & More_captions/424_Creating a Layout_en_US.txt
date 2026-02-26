@@ -1,0 +1,235 @@
+<v Jonas>Welcome back to the next lecture.</v>
+And this is gonna be a fun one
+because now we're gonna add a global layout
+to our application.
+So each and every Next.js app or website,
+which is really the same thing actually,
+needs to have one global layout,
+which we call the root layout.
+That's why earlier when we tried to delete
+this layout.js file,
+Next.js would create a new one for us automatically.
+So let's not delete this here again,
+but instead we will just open it up
+and delete all the code from here.
+So let's start from scratch
+by creating and exporting a new component here,
+just like with pages,
+and here again, the name can be whatever we want,
+but the convention here in the root layout
+is to call it just that.
+So the root layout.
+Now, this layout here
+will actually wrap the entire application.
+So it will apply to every single route in the app,
+and therefore it needs to contain the HTML and the body tag.
+So let's do that.
+And so really the global HTML structure
+will come from this root layout.
+So whatever we write here in the HTML, for example here,
+the lang attribute,
+setting it to English.
+So this will really make it
+into the server side rendered HTML.
+Now here we actually don't need the head element
+because we have some other ways of influencing the stuff
+that usually goes into the head.
+So we're gonna do that later.
+And so here, all we need really is the HTML
+and then the body element.
+So those are absolutely mandatory.
+All right, so here in this global layout,
+remember that we wanted to have our navigation.
+And so let's just add that there, give it a save.
+And there is the navigation.
+So let's navigate around.
+And as we see here from the URL,
+it actually works nicely,
+at least the navigation part
+because as I'm sure you are noticing,
+the content of each page is nowhere to be seen here.
+So why is that?
+Well, to understand this,
+we need to first understand
+that whatever is rendered here on the page,
+so really each page will be whatever is returned
+from this root layout.
+And so right now we are only really returning this body
+and then in there the navigation.
+And so that's everything that appears on all the pages,
+again, because that's really all we are exporting
+or returning from this root layout component.
+So how do we actually get the content
+of each page into our layout?
+Well, that's where the very important concept
+of the children prop comes into play.
+So the children prop is a very important React concept,
+which means that, as I probably mentioned earlier,
+it's very important that you know React well
+before you start using Next.js,
+because otherwise you're not really gonna understand
+many of these things.
+But anyway, this root layout
+or really any other layouts
+that we might create in our application,
+accept the children prop,
+and this children prop, during rendering,
+will be populated with the child page
+or even a child layout if it exists.
+So basically in this situation,
+since we only have this layout,
+whenever the layout is rendered,
+the children prop will always be the current page.
+So here that would be the content of the account page.
+So this one right here.
+So let's add maybe a main element here.
+And then children.
+And if you remember the React Router library,
+there we actually had a similar concept
+with the outlet component,
+but that's not really important here.
+I just thought to remind you
+that this is kind of the similar thing
+in case you still remember how that worked in React Router.
+But anyway, now you see
+that actually we get your account here.
+And so that's again, because here,
+during rendering of this page,
+this children prop was now simply replaced
+with the corresponding page.
+So in this case, the account page,
+if we go here to home,
+then we get the content
+that is returned here from this component.
+So this will then become,
+again, the children prop of the layout.
+And so all this stuff happens automatically inside Next.js.
+So all we have to do is to create these files
+with these special names, just like layout.js,
+which is yet another Next.js convention.
+And so then we just use the children prop
+and yeah, then we have our result.
+Here, we just need to get rid of the navigation.
+So that's why we have a duplicate here.
+And I think we also had it, yeah, here in the Cabins page.
+All right. And now we can navigate around beautifully here.
+And actually this part here,
+so, or whatever is part of the layout
+will not be rerendered as we navigate
+through the application.
+Let's maybe add something else here,
+maybe just some footer,
+like a fake footer.
+So we're going to get rid of this, probably later.
+Now, let's say, Copyright
+by
+The Wild Oasis.
+And so again, this now appears on every single page.
+So we're sharing this UI now across the entire application.
+So both this part here, and then the navigation as well.
+Basically everything that's not here in the children prop.
+Now at this point here, don't worry about styling at all.
+We will use Tailwind CSS starting in the next section.
+Here, we are really just experimenting around
+with these fundamental Next.js concepts.
+Now, another fundamental concept
+is that we can export some page metadata from this layout.
+So by page metadata,
+we mean something like the page's title.
+So that's why I said earlier that we can influence
+some of the stuff
+that would typically go into the head element,
+like the title in some other ways.
+So one convention that we can export
+here from the layout is the metadata variable.
+So we can do export,
+then a named export called metadata.
+So here we need to specify an object
+and give it the title property.
+let's say, The Wild Oasis.
+And we can actually go very crazy with this title,
+but more about that, again, later.
+So doing just that was enough to change the title here.
+And if we inspect the page source here,
+then somewhere inside this mess,
+which we'll understand later,
+we actually get the title.
+So this title tag
+that we did not manually specify right here in the markup,
+but by exporting this metadata constant.
+So you see that Next.js is really all about conventions.
+So we have conventions for the names of the files,
+like page.js, layout.js,
+and some others that we'll see later.
+We have conventions about different variables
+that we can export from pages or from layouts.
+And there are many, many more as we'll see.
+And it is also a convention
+that we specify new routes simply by creating new folders.
+So really, mostly as you're learning Next.js,
+you're learning about these conventions
+that the Next.js developers came up with.
+Now, all right,
+but anyway, just one more thing that I wanted to do here
+is to add a logo.
+So that's also part of the layout.
+So some UI that will be shared across all the pages.
+And to do that, let's actually finally get the starter files
+for this application.
+So we haven't done that before,
+but I don't feel like doing this logo manually.
+And so let's now get the starter files.
+So we just come here,
+as always, to the files that you downloaded from GitHub.
+Then in starter, let's actually grab everything.
+So this entire starter folder.
+And so this is our project right here,
+and let's paste that right here into this root folder.
+And so here we have components, others, and pages.
+So let's grab the logo component,
+place that here into our own components folder.
+And then let's also from others, get this icon.
+So that's gonna be the logo. So let's grab that.
+And here we're gonna place that into the public folder
+and delete these two ones that we have here.
+Okay, so
+that's it, I think.
+And indeed, now here we have the logo.
+So actually this one already has
+some Tailwind classes here applied,
+and they will already work out of the box
+because we told Next.js as we set it up
+to also set up Tailwind.
+All right,
+now what we're missing here
+is actually the source attribute.
+So this one, I didn't put it here
+because I wanted to show you how it works.
+So we need the source.
+And then here we can use anything we want
+from this public folder.
+So this is just like in Vite
+and in Create-React-App, where we also have a folder,
+which I believe is also called public there,
+and so from there, we can just use whatever we want.
+So it's very easy.
+All we have to do is to say, icon.png,
+and let's see what error we get here.
+Oh, okay, we should use the built-in image component,
+which is something that we're gonna do later.
+But anyway, now here, let's include that logo.
+Let's maybe create a header element
+and then import that logo.
+And beautiful.
+And again, let's not worry about styling for now.
+So we can now close all of these.
+We no longer need them.
+And now the last thing that I wanted to say
+is that this layout, just like all the pages,
+are actually something that we call server components.
+So there are components that run
+or are rendered right on the server.
+And that's something entirely new for us.
+It's a completely new paradigm in React.
+And so let's actually finally learn
+what React server components are in the next lecture.

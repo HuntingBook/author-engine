@@ -1,0 +1,216 @@
+<v Jonas>Let's now discover the power</v>
+of nested layouts in Next.js
+by adding a side navigation to all
+our routes in the account area.
+So as I explained by the end of the last lecture,
+what we want is basically a layout that stays on the page
+for all the three routes that have the account in it.
+So for /account, we want like a side navigation here,
+and we also want that navigation
+for account/reservations and account/profile.
+All right, so how could we do that?
+Well, let's think about it.
+When we wanted a layout that applied
+to every single route on the page,
+we added layout.js right here at the top level,
+so right in the app folder.
+And so basically this layout.js is at the same level
+as all or top level routes.
+So cabins, account and about.
+And so therefore that a layout then applies
+to all of these routes.
+So basically this layout.js
+that is right in the top folder is
+therefore called the route layout,
+because it really does apply to our entire site.
+Now, if we want to add a nested layout to just one part
+of the site, so basically just below one URL,
+so basically just for one URL segment,
+which in this case is the account, all we have to do is
+to create another layout.js right inside that folder.
+So right here in account.
+So let's do that,
+layout.js.
+And so this layout will then be applied
+to this page right here that is inside account,
+and just like always also all the nested pages inside.
+So basically for these three pages, so /account,
+and here, account/reservations and account/profile.
+Now, here of course, we need to export something.
+So let's do that, export default function,
+and let's just call it a Layout.
+So let's just return
+a div here.
+And so again, we want a two column layout
+with a navigation on the left side.
+And so let's set up a grid here.
+So we use grid and then we use grid codes.
+And here we want to use our own sizes of the columns.
+We can do that with this syntax, 1fr,
+and again, occupying the full height of the viewport.
+And then let's a big gap as well.
+All right.
+And then in here we want a Navigation,
+for now, let's just temporarily add that here,
+and then we're gonna want the content as well.
+All right.
+And so immediately we see that our layout is working.
+And if we go to some other page like this one,
+then of course that layout is nowhere to be seen, again,
+because it is just inside the account folder.
+So it only works on /account.
+Now, the thing is that we don't have any content here again,
+so if we go now, for example, to profile,
+then we won't see anything there.
+Only this exact same layout.
+So do you remember how we actually get in the content
+of the page itself now into the layout?
+Well, that's right, we use React children prop.
+And so here instead of that content,
+we use
+that children prop.
+So if we save this now, then here we go.
+Beautiful.
+And if you just go here, then we have that,
+"Welcome, Jonas."
+And
+yeah, just gonna add some additional style here,
+adding some padding to the top.
+And with this, our layout is almost done.
+All we have to do now is to add the actual navigation here.
+And actually we already have that
+once again in our starter components.
+So that's the side navigation.
+And that navigation also contains the SignInButton.
+So let's grab these two and place them right here.
+Imports, no, let's say no in this case.
+And let's close this one as well.
+And so let's check out our navigation,
+or actually the side navigation.
+So this one is pretty interesting,
+because here I didn't manually create a list
+of links like we have here.
+But instead I created this array of objects
+where each object is going to become one navigation item.
+And so this is a pretty common technique
+for dynamically generating a navigation.
+So here, then we have the icon as well,
+which is coming from this heroicons package
+that we installed at the beginning.
+So here basically we get the name,
+then the href, and again the icon.
+And so then all that happens here in this nav,
+in this UL is that it loops over that array,
+and will then add all of these anchor elements,
+which just like before, we also need to convert
+to an actual link.
+And then down here we have the SignOutButton,
+but more about that later when we talk about authentication.
+So now here, first we need to import that link
+from
+next/link.
+Let's see if we have to change anything in the SignInButton.
+Now here, everything is fine,
+and yeah, this is good to go so this navigation
+will work right away.
+And therefore, all we have to do here is to
+just import that,
+just like that.
+Here I like to use the alias everywhere like this.
+And here we forgot to close that.
+All right, looks like there's some
+styling issue going on here.
+Ah, but of course the problem is
+that we don't want Navigation,
+but SideNavigation.
+All right.
+So what's the problem now?
+Oh, (laughs) we actually,
+I actually placed a SignInButton there,
+and not the SignOutButton.
+So let's see that, this one doesn't need anything.
+And so here we go.
+There is our navigation.
+Well, actually I thought this was going
+to occupy the entire height here, which it should.
+So let's just see what's going on there.
+So here, everything looks great.
+So occupying the full height.
+So let's go actually to our main layout again.
+And so here, I'm noticing that I actually did
+something different in the original.
+So in the original we made,
+we can make this here a grid container,
+because this will then automatically make it so
+that this div right here will always occupy the entire
+remaining vertical space.
+So if we save this now like this, then you see immediately
+that now this element, this container right here,
+so the whole thing,
+this div right here,
+this now occupies the entire height no matter what
+that height is.
+Right.
+But now then the entire thing here shrunk,
+and so let's just add here a width of full.
+So 100% width and there we go.
+So that looks a lot nicer like this.
+Now, one thing that I was also noticing
+before is that when we go to this page right here,
+and this one, then we still get the default title
+here with the Welcome.
+So basically this one right here.
+And so that's because we didn't export any metadata
+from these two pages yet.
+So let's do that quickly here.
+So export const metadata,
+and then the title,
+here, let's say Update profile.
+Let's just copy and paste that.
+Yeah, there that changes.
+And the same thing for the, well, that's not what we wanted.
+And then here,
+the
+Reservations.
+Well, need to reload.
+And there we go.
+So this is how we create a nested layout.
+Let's just check that out again.
+And it's actually this one.
+And yeah, it's pretty easy to create as many nested layouts
+as we want using the layout.js convention by Next.js.
+The most important thing that we need to keep in mind is
+that we receive the children basically
+that's on the same level here in our file structure.
+And so in that case, that's this page.js,
+and also all nested page.jss.
+So all this content will become the children of this layout.
+And so then we can place that wherever we want in
+our JSX markup here.
+And if you ever run into any trouble when you build your own
+nested layouts in the future in your own applications,
+then I found that it's a good idea to just experiment around
+with the location of the layout.js file in your file tree.
+So sometimes it can be a bit tricky to figure out,
+especially if you are really deep like three,
+four levels deep
+in your L structures,
+and also here in your folder structure.
+So then again, can become a bit tricky to figure out
+where exactly the nested layout should be.
+But so just some experimentation will help you then.
+All right, and so this is actually the end of this section
+where we set up our website so
+that we can now actually start some
+more real Next.js development.
+So here in this section we just build out the website,
+like all the routes, all the pages,
+and learned how we create basically the layouts
+of different pages as well.
+But now it's time to really start working with data,
+which is what building web applications,
+and websites is really all about in the end.
+So I promise in the next section there's gonna be a lot more
+coding involved than we had in this section.
+All right, so take a break,
+and then I see you there as soon as possible, hopefully.

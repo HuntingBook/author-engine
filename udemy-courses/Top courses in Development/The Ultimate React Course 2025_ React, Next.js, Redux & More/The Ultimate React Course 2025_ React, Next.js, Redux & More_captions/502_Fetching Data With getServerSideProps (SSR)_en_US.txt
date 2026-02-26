@@ -1,0 +1,198 @@
+<v Lecturer>So in this lecture,</v>
+let's now understand the difference
+between getStaticProps
+that we learned about in the previous lecture
+and getServerSideProps.
+So in order to use getServerSideProps,
+we're going to implement these single cabin pages.
+So these ones right here.
+Now these ones actually use dynamic routes
+with this part here, right?
+And therefore they will actually automatically get
+dynamically rendered.
+And so in these pages we cannot even use getStaticProps
+again because this one here
+will statically generate the page.
+So only once at build time
+where these cabin IDs are not known yet, right?
+And so whenever the URL is dynamic,
+it needs to be rendered dynamically.
+So just like we also already learned previously.
+So let's open this one here up.
+And so let's go ahead
+and here we use getServerSide perhaps.
+And we need to export this
+and it should be an async function.
+So here what we're going to do is
+to just FET the cabin data.
+So wait get cabin.
+And now here we need de cabin ID.
+So how are we going to get that cabin ID?
+Well what's special about getServerSideProps is
+that it gets access to the query params.
+So here we can just do params
+and then whatever we have here in this dynamic URL segment
+will be placed in that params.
+So again, with that same name that we gave the file,
+so here we can just use params.cabinId.
+All right, and then just like
+before we actually return this here as props.
+So the idea is exactly the same one.
+We fetch the data on the server this time on request time.
+So basically for each time that there is a new request
+and then that data gets fetched and we return it as props.
+And the page component then will receive those props
+and then we can use it to render whatever content we want.
+So that's cabin in this case.
+And then here,
+let's accept those props
+and then let's actually use them to again render
+that part of the cabin.
+So the information there.
+And so that is again in the pages here,
+well actually it's not.
+So instead we just have this cabin view component here.
+So we're going to use this one.
+And this also just receives a single cabin.
+So here we use that cabin view
+and as a prop we pass in that cabin.
+And now this let's just wrap it into a div
+and add some styles here very quickly.
+So making it a bit less white.
+So the max width should be 6xl.
+Then let's also center it in the view port,
+so with margin mx-auto
+and give it a little bit of margin to the top.
+And let's see what we get.
+And yeah, now we should probably reload this year
+so that getServerSideProps can even run.
+And beautiful.
+There is our cabin page again.
+Now let's just add that name here to the title.
+So actually we no longer even need this part here
+because now we're actually not going to use this.
+I will just keep it here so that you have it as a reference.
+But now we want cabin then cabin.name.
+Yeah, that's better now.
+Okay, so we once again fetched the data on the server,
+but this time for each incoming request.
+And so that's what getServerSideProps here does.
+So this will be dynamically generated,
+which we also call server side rendered.
+Okay, so I just want to emphasize again that point that we
+as developers are now manually selecting in which way
+or routes should be rendered.
+So if they should be rendered dynamically or statically.
+Now in this situation right here, we have a dynamic route.
+And so the data will always have to be fetched
+with getServerSideProps
+because these cabin IDs here cannot be known at runtime.
+However, we could actually make them known
+to Next.js just like we did in the pages Router.
+But here it would be called the getStaticPathsfunction.
+So this one is similar to generate static params
+that we used in the app Router
+and which allowed us to statically generate a route
+that had dynamic segments here.
+So remember that, maybe not, it's been a long time ago
+and we learned so many different stuff.
+But basically the equivalent
+to generate static params here is getStaticPaths.
+And so if we did this,
+so if we basically told Next.js
+about all the possible cabin IDs,
+then this page could be back
+to being statically generated.
+And so then in that case, if we used this one here,
+we could then use also getStaticProps.
+But I'm not gonna do that right here.
+This is just if you want to check it out,
+maybe the documentation
+or you can also try it out on your own.
+So lemme just write it here.
+This is how we could do SSG.
+So combining getStaticPaths
+with getStaticProps now, right?
+So let's recap here.
+So if we want a static route, we fetch data on the server
+with getStaticProps like this.
+And so this way the data will be fetched in the server
+only once at bill time.
+And so this is very useful if the data that we want
+to render changes very rarely.
+On the other hand, if the data changes very frequently
+or is bound to a certain user,
+we probably want a dynamic route.
+And so in that case we fetch the data
+with getServerSideProps.
+So if we wanted, we could have used this one here as well.
+But since we just assume
+that the data here doesn't change very often we simply use
+getStaticProps and only fetch it once at build time.
+And so then every single user in all future requests
+will get the exact same data.
+Now remember also from earlier
+that there is something called
+incremental static regeneration, which is basically a mix
+between being completely static and completely dynamic.
+So the way incremental static regeneration
+or ISR works is that we specify some way
+of revalidating the page after a certain amount has passed.
+And so after that time,
+the data will be fetched again in the background
+and will then be served on the next request.
+So that's the way ISR works,
+and we implemented it in the app Router,
+remember by exporting here a constant called
+revalidate like this,
+which you would then set to a number of seconds.
+Here, however, that's not how it works.
+Instead, we can also return
+this revalidate here from getStaticProps.
+So besides returning just the props,
+we can also return here the revalidate property
+and then set it again to a certain number of seconds.
+So for example, 3,600 would be once per hour
+or we could set it even higher like setting it once per day.
+But the point is that we can also implement ISR.
+So incremental static regeneration in the pages Router
+just by also returning this value right here.
+So let me just tell you once again that if you want
+to understand the pages Router,
+you need to understand this way
+in which data fetching is closely tied
+to the rendering strategy.
+So the way in which each route is rendered
+does not depend on the cache, like in the app Router,
+but really on which function we decide to use here
+to fetch the data.
+And of course there would always be the option
+of also fetching data on the client
+just like we did earlier in vanilla React.
+So you could simply do that
+by using like a use effect right here,
+for example, in this component.
+Or you could use a library like React Query
+or SWR as well.
+But the point is that data fetching of course doesn't have
+to happen exclusively on the server.
+So we can mix and match server site fetching
+with client site fetching as we like.
+But since the whole point
+of having a framework like Next.js is server site rendering
+in the first place,
+it makes sense to fetch as much data
+as possible on the server in order
+to improve those initial loading times.
+Now, right?
+So make sure to review this here,
+maybe read the next JS documentation
+about these two functions and maybe also experiment around
+with using getStaticPaths
+and getStaticProps here instead.
+And then after you're done with that,
+let's move on to the final part of the section
+where we're gonna talk about how we can also mutate data.
+So see you there after you're done really understanding
+these two functions
+and how they relate to the way Next.js renders each page.

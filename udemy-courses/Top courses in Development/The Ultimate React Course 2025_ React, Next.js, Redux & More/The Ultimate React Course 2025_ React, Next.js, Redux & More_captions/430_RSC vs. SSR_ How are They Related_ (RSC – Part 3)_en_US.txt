@@ -1,0 +1,227 @@
+<v Jonas>So, to finish our deep understanding</v>
+of React server components,
+let's now bring the concept of server-side rendering
+in Next.js back into the picture,
+because it's actually somewhat related to the idea
+of React server components.
+So, server-side rendering and React server components
+are not the same thing,
+but they do interact with each other.
+And in this lecture, we're gonna find out how.
+And let's once again start
+with a quick refresh of the basics,
+this time of the basics of server-side rendering
+or SSR for short.
+And here, we're actually talking about SSR at runtime.
+So, where HTML is generated for each incoming request,
+which is also called dynamic SSR.
+But anyway, when we want to render HTML from a React App
+on the server, we start as always from a component tree.
+This tree will then be rendered to the virtual DOM,
+which we'll skip here
+and from there,
+to HTML ready to be shipped to the client.
+So, to the user's browser.
+So, in essence, we can say that SSR means,
+just take this React component tree,
+render it as HTML and send that HTML to the browser.
+Now, besides that HTML, the React bundle,
+which contains React itself plus the component tree,
+will also need to be sent to the browser
+so that the HTML can then be hydrated.
+And remember how hydration simply means adding back
+the interactivity to the HTML so that in the end,
+we have not just a plain static websites
+but actually an interactive React App.
+It's an app like any other React Application
+with the only difference that the DOM has been generated
+on the server and not the client.
+And so we can summarize this step
+as also send the React code
+to make the HTML interactive again.
+So, that's the bare bones fundamentals
+of server-side rendering,
+so that now we can ask the question, what about RSC?
+So how does server-side rendering work
+when we're using React server components?
+Well, first of all,
+let's establish that RSC
+is not the same thing as server-side rendering.
+In fact, they are completely different
+and separate technologies.
+So, the goal of React server components
+is not to replace SSR, but to complement it.
+So, to work together with it.
+So, since both technologies have the words server in them,
+it makes sense that they can and should be combined.
+And in practice, as we already know,
+this needs to be done by a framework like Next.js,
+which is the one we're learning right now.
+So, when a framework combines server-side rendering
+with React server components,
+SSR works in the exact same way
+as described in the previous slide
+as if we were using traditional React,
+without server components at all.
+This means that both server components and client components
+are initially rendered on the server
+when we're using server-side rendering
+with React server components.
+But wait, that sounds very strange, right?
+Why would client components also be rendered on the server?
+Isn't the server only for server components?
+Well, those are all excellent questions.
+And so now it's time to clear the biggest confusion
+that people have with React server components.
+So, to start,
+let's bring back our diagram of how rendering works in RSC
+and immediately we can notice that both the server part
+and the client part
+are being executed right here on the server.
+But that's no problem at all,
+because these are not necessarily the web server
+and web browser client in the traditional sense.
+And so here lies the big confusion
+that many React developers have.
+They think that the server and server-side rendering
+and the server in React server component
+are the exact same thing.
+However, they are not, they can be the same thing,
+but they don't have to be.
+That's why I marked them here with the React icon.
+So, the React server and React client
+are simply two different environments,
+two different parts of the RSD protocol.
+So, of this entire architecture,
+the React server doesn't even need to be
+an actual web server.
+In the RSD model,
+a server is just a computer different from the browser.
+So, a computer that the developer has access to
+and can run code on.
+This means that in theory,
+React server components don't actually require
+a running web server.
+Instead, server and client components,
+could just be rendered once at build time in a process
+that we call static site generation.
+The developer could even read files
+from their own file system during this process,
+because they are on their own computer
+or in other words on the React server.
+But again, that's just in theory,
+because usually RSC is indeed coupled with SSR
+as we're describing in this slide.
+I just want to quickly make the point
+that a traditional web server is not required.
+Now, in a similar spirit,
+the React client also doesn't need
+to be a traditional web browser.
+The React client is simply the part of the protocol
+that basically consumes the rendered React App.
+And in the case of server-side rendering
+that consuming means to render the app not as DOM elements,
+but as HTML.
+And so let's replace that here in our diagram.
+Okay, so just to quickly summarize this point,
+SSR works just like before without server components.
+SSR is still just take the entire componentry,
+render it as HTML and then send it to the browser.
+The difference is that now both client and server components
+are rendered on the web server that Next.js provides
+in the two different environments
+on the React server components protocol,
+the React server and the React client.
+Both of these environments run on the server
+on the initial render,
+and therefore the output is not DOM notes, but HTML,
+which is then sent to the browser as always
+And if we think about this,
+it makes sense that client components are also rendered
+on the server on the first render.
+Because before React server components even existed,
+all components were basically client components
+and they would all render on the server,
+during server-side rendering, right?
+And so it makes sense that the same continues to happen now
+with RSC in place.
+So, server-side rendering will still simply render,
+all components on the server on the initial render.
+Now, okay and with all that knowledge,
+we can abstract this idea of React server
+and React client away now
+and just end up with a diagram that's very similar
+to what we had initially.
+It's simply the entire component tree being rendered to HTML
+and shipped off to the browser.
+Now, after the HTML has been sent,
+the React bundle also needs to be sent,
+just like we saw before.
+This will contain the React library itself,
+plus the components code,
+so that components can later be rendered
+or hydrated on the client.
+Now, in practice,
+since there is streaming and code splitting involved,
+these will be many different chunks
+which will be requested by the client
+as they become necessary over time.
+Finally, as we learned in the previous lecture,
+rendering the server components produces the RSC payload,
+which contains not only the rendered server components,
+but also props that have been passed
+from server to client components.
+Plus for each client component, the URL,
+that corresponds to one of the chunks
+that we just talked about.
+And of course,
+that entire payload is also sent to the client,
+so that React has access to the entire componentry,
+including server components and not just the HTML.
+And this is once again,
+exactly what we discussed in the previous video,
+where you also learned that this is important
+in order to preserve state in a browser
+as server components get rendered later.
+The RSC payload is also necessary together
+with the React bundle or chunks to hydrate the HTML.
+So, to make the HTML interactive again.
+Now since only client components are interactive,
+of course, only client components get hydrated, okay?
+And then from there on,
+we have a normal React App in our browser,
+but one that follows the RSE architecture
+and behaves as we studied in earlier lectures.
+So, server-side rendering
+is only relevant for the initial render.
+And so after that, RSC works just as we learned before.
+So, after the initial render,
+the React server is actually the same as the web server
+where Next.js is running
+and the React client is the same as the user's browser.
+So, then whenever a server component gets rendered,
+a new RSC payload is generated and sent to the client,
+so to the actual user's browser,
+ready to be merged into the already existing React tree.
+And so this way,
+the existing UI state can always be preserved.
+All right, now, if you got your head spinning with all this,
+don't worry.
+The good news
+is that you don't need to know any of this
+in order to use server components in Next.js.
+The only thing that you really do need to know
+from this video is that both client
+and server components are executed on the server,
+on the initial server-side render.
+But from there on, as the app is interactive in the browser,
+server components only run on the actual web server
+and client components only run on the actual client,
+so the actual web browser.
+Okay, so feel free to take a break now,
+after these two pretty complicated lectures
+to make sure to digest everything.
+And then once you're done,
+we're now ready to really start working
+on the Wild Oasis website.
+So, I hope to see you soon in the next section.

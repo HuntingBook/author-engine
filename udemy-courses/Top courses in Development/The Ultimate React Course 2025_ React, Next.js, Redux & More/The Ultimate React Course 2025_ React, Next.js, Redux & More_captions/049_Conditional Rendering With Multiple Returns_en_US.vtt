@@ -1,0 +1,362 @@
+WEBVTT
+
+1
+00:00:01.050 --> 00:00:01.883
+<v Jonas>The third way</v>
+
+2
+00:00:01.883 --> 00:00:05.070
+in which we can conditionally render some JSX
+
+3
+00:00:05.070 --> 00:00:08.973
+or some component is by using multiple returns.
+
+4
+00:00:10.560 --> 00:00:13.290
+So, up until this point, all our components
+
+5
+00:00:13.290 --> 00:00:18.030
+only ever had exactly one return keyword, right?
+
+6
+00:00:18.030 --> 00:00:19.800
+But there is nothing stopping us
+
+7
+00:00:19.800 --> 00:00:24.720
+from adding another return keyword based on some condition.
+
+8
+00:00:24.720 --> 00:00:26.250
+So, of course each component
+
+9
+00:00:26.250 --> 00:00:29.790
+still can only return one block of JSX,
+
+10
+00:00:29.790 --> 00:00:32.793
+but that return can depend on a condition.
+
+11
+00:00:33.870 --> 00:00:37.053
+So, in other words, we can do for example this.
+
+12
+00:00:38.310 --> 00:00:42.270
+So, right here, we are outside of JSX,
+
+13
+00:00:42.270 --> 00:00:44.550
+so we are simply inside the component,
+
+14
+00:00:44.550 --> 00:00:47.340
+and so here we can write any JavaScript we want.
+
+15
+00:00:47.340 --> 00:00:50.140
+So, we can now easily use the if keywords
+
+16
+00:00:51.090 --> 00:00:56.090
+so we can say if is not open, then return,
+
+17
+00:00:56.730 --> 00:00:58.683
+for example, this message right here.
+
+18
+00:00:59.850 --> 00:01:04.850
+So, this JSX, so paste that here and that's actually it.
+
+19
+00:01:07.380 --> 00:01:10.170
+So, if the restaurant is not open
+
+20
+00:01:10.170 --> 00:01:12.210
+then this will be returned.
+
+21
+00:01:12.210 --> 00:01:15.780
+But if it is opened, then all of this here is not executed,
+
+22
+00:01:15.780 --> 00:01:20.070
+and then our normal return will simply be executed.
+
+23
+00:01:20.070 --> 00:01:22.440
+What's important here is that these two returns
+
+24
+00:01:22.440 --> 00:01:24.570
+cannot happen at the same time,
+
+25
+00:01:24.570 --> 00:01:26.793
+but that's right now in short here,
+
+26
+00:01:27.870 --> 00:01:30.903
+so let's again put it to 20.
+
+27
+00:01:32.970 --> 00:01:37.970
+And so now we get this, so exactly this message right here.
+
+28
+00:01:38.700 --> 00:01:40.710
+So, it's not coming from here,
+
+29
+00:01:40.710 --> 00:01:44.310
+so we could replace this, but I will leave it here,
+
+30
+00:01:44.310 --> 00:01:46.173
+and I will explain in a second why.
+
+31
+00:01:47.280 --> 00:01:50.850
+But anyway, now this is actually coming from here,
+
+32
+00:01:50.850 --> 00:01:53.820
+and we could of course do anything here,
+
+33
+00:01:53.820 --> 00:01:57.840
+just to make sure it is really coming from there.
+
+34
+00:01:57.840 --> 00:02:01.230
+And yeah, now the problem in this case
+
+35
+00:02:01.230 --> 00:02:03.960
+is that we are now no longer rendering
+
+36
+00:02:03.960 --> 00:02:07.650
+the footer element around this p,
+
+37
+00:02:07.650 --> 00:02:10.020
+so if we wanted to do the exact same thing,
+
+38
+00:02:10.020 --> 00:02:13.470
+we would also have to copy the footer here, right?
+
+39
+00:02:13.470 --> 00:02:15.630
+Otherwise the footer would only be rendered
+
+40
+00:02:15.630 --> 00:02:17.940
+in case the restaurant is open.
+
+41
+00:02:17.940 --> 00:02:21.420
+But if not, then no footer would exist.
+
+42
+00:02:21.420 --> 00:02:22.950
+So, this is actually, in this case,
+
+43
+00:02:22.950 --> 00:02:25.653
+not what we want all right?
+
+44
+00:02:26.550 --> 00:02:30.120
+So, usually this early return, like we did here,
+
+45
+00:02:30.120 --> 00:02:31.950
+is more useful when we want
+
+46
+00:02:31.950 --> 00:02:35.010
+to render entire components conditionally
+
+47
+00:02:35.010 --> 00:02:37.743
+but not just some pieces of JSX.
+
+48
+00:02:39.570 --> 00:02:42.840
+So let's try something else here maybe,
+
+49
+00:02:42.840 --> 00:02:46.443
+and what I'm looking for is actually this pizza component.
+
+50
+00:02:47.760 --> 00:02:52.173
+So, remember how the pizza has a property of soldOut.
+
+51
+00:02:53.040 --> 00:02:55.053
+So we can see that here in the props.
+
+52
+00:02:55.950 --> 00:03:00.780
+So, each pizza receives this pizza object now as a prop
+
+53
+00:03:00.780 --> 00:03:02.140
+and then we have soldOut.
+
+54
+00:03:03.088 --> 00:03:06.343
+So what we can do here as an early return is to say
+
+55
+00:03:07.710 --> 00:03:12.710
+if props.pizza object.soldOut, then return nothing.
+
+56
+00:03:18.330 --> 00:03:21.240
+And so with this then the pizza that is sold out
+
+57
+00:03:21.240 --> 00:03:24.930
+will not appear on the user interface,
+
+58
+00:03:24.930 --> 00:03:27.573
+and indeed there was one pizza.
+
+59
+00:03:29.520 --> 00:03:32.430
+So, that's this one here, Pizza Salamino,
+
+60
+00:03:32.430 --> 00:03:34.680
+and that's no longer here now,
+
+61
+00:03:34.680 --> 00:03:38.280
+and so that's because here we have this early return.
+
+62
+00:03:38.280 --> 00:03:41.280
+So that's sometimes a pretty common technique
+
+63
+00:03:41.280 --> 00:03:44.520
+that we can use, which is to simply return null,
+
+64
+00:03:44.520 --> 00:03:48.960
+so nothing in case there is a certain condition that's true,
+
+65
+00:03:48.960 --> 00:03:51.510
+and so in this case, this can be quite useful.
+
+66
+00:03:51.510 --> 00:03:54.330
+So for now, let's leave this here, even though later,
+
+67
+00:03:54.330 --> 00:03:57.870
+we will do something even nicer with this property.
+
+68
+00:03:57.870 --> 00:03:59.160
+So, as a conclusion
+
+69
+00:03:59.160 --> 00:04:02.250
+of these three lectures on conditional rendering
+
+70
+00:04:02.250 --> 00:04:06.332
+my recommendation is to use the return operator whenever
+
+71
+00:04:06.332 --> 00:04:11.070
+you need to return some piece of JSX based on a condition.
+
+72
+00:04:11.070 --> 00:04:14.250
+So, just for example, like this here.
+
+73
+00:04:14.250 --> 00:04:16.590
+So, this we are going to use all the time
+
+74
+00:04:16.590 --> 00:04:20.670
+but also sometimes you just want to do something like this,
+
+75
+00:04:20.670 --> 00:04:23.670
+so you want to return something entirely different
+
+76
+00:04:23.670 --> 00:04:25.560
+no matter if that's nothing
+
+77
+00:04:25.560 --> 00:04:28.380
+or if that's just some other component.
+
+78
+00:04:28.380 --> 00:04:30.870
+So for example, we could also say here
+
+79
+00:04:30.870 --> 00:04:32.720
+something that doesn't make any sense
+
+80
+00:04:33.900 --> 00:04:35.523
+but let's just try this.
+
+81
+00:04:37.050 --> 00:04:39.000
+So, we could do this.
+
+82
+00:04:39.000 --> 00:04:40.890
+So in case it's sold out,
+
+83
+00:04:40.890 --> 00:04:43.800
+we returned the header in this place.
+
+84
+00:04:43.800 --> 00:04:46.320
+So, again here that makes no sense at all
+
+85
+00:04:46.320 --> 00:04:48.063
+but that would be a possibility,
+
+86
+00:04:49.200 --> 00:04:50.730
+although not a very good one.
+
+87
+00:04:50.730 --> 00:04:52.890
+So, throughout this course you will learn
+
+88
+00:04:52.890 --> 00:04:55.320
+which of these options is the best
+
+89
+00:04:55.320 --> 00:04:57.690
+simply by practicing and using them
+
+90
+00:04:57.690 --> 00:05:00.363
+in different situations over and over again.
+

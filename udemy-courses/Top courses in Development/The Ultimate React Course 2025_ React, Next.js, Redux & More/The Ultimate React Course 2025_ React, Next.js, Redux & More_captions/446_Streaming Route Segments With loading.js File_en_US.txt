@@ -1,0 +1,129 @@
+<v Jonas>Let's now go back</v>
+to the loading.js convention file
+and implement a more specific one only
+for this cabins route.
+So notice what happens when we reload this page,
+or maybe we can even reload the page right here.
+And then as we click here on cabins,
+notice that here we get this loading data indicator, right?
+So that comes from the loading.js file
+that we set up in the first section.
+So that's this one right here.
+And since we're already here,
+let's actually make it a bit nicer
+by using a spinner.
+So that is also here in the starter files.
+So we have Spinner and SpinnerMini,
+which we're gonna need a bit later.
+So let's just grab both of them since we're already here.
+And so here, let's simply render that spinner actually.
+So just gonna grab that spinner
+like this and then return it immediately.
+Okay, well, I want to use again the @ convention here.
+And so now let's see what it looks like.
+Yeah, so that's a bit better.
+So we get that loading spinner right there.
+And that is actually good enough in theory,
+but I want to show you something else.
+So I want to show you how we can have this one
+like global loading indicator with this loading.js,
+but then also having one more specific one
+only for specific routes.
+So how do you think we can do that?
+Well, maybe you can guess it.
+And the way we do it is just like
+with all these other convention files.
+So the way this works
+is that we create another loading.js,
+but close to the route on which we want to actually show it.
+So in this case, since we want a different one here
+for the cabins route, we create that loading.js right here.
+So inside the cabins page, which again, is responsible
+for the cabins route.
+And so then this loading.js will apply
+to this cabins route right here.
+And also all the sub routes.
+So just like this loading.js here also applies
+to all subroutes.
+For example, this account/profile or account/reservations.
+Since we don't have any other more specific loading.js here,
+then the global one will still apply.
+All right, but if there is one, like now here in cabins.js,
+well, then this one is gonna be the one that's shown.
+So let's do again export default function Loading.
+And well, actually, let's just grab the code from here
+'cause we still want to use a spinner.
+Now, right, but let's then
+just write some more specific text below it.
+So let's place this here inside a div.
+And so here, let's then just add some quick styling.
+So let's make this a grid items-center
+and justify-center.
+So to basically center everything in the container,
+so vertically and horizontally.
+So this is a nice trick to do that.
+So it aligns items-center
+and justify content center on a grid container.
+So then in there we just place a spinner.
+And let's do a paragraph which says loading cabin data.
+And so then again, with this cabin word right here,
+that means that it's really specific to this page.
+Just make this text a bit bigger
+and give it also the primary-200 color.
+All right, and if we reload now, then beautiful.
+You saw that there.
+So it said loading cabin data there.
+Well, we don't have any other page
+where we could now see the other one.
+But trust me, on all the other routes,
+we would now still get the original loader.
+So this one right here, okay?
+And it's important to remember
+that having a loading.js file will activate streaming.
+And this was already activated before
+because we already had one loading.js file, right?
+But in any case, just remember that this means
+that streaming is activated, which will require JavaScript
+to be enabled in the browser.
+So this website will now no longer work
+without JavaScript activated right here.
+And we can actually test that I believe
+while we're here in the console.
+We can hit Command + Shift + P or Control + Shift + P.
+And if we then write JavaScript here,
+yeah, then we get this icon here
+that JavaScript has been disabled
+and so now this should not work.
+Yeah, so now just it just renders loading cabin data
+in the beginning, but then nothing's gonna happen.
+Okay, but now let's...
+Well, let's allow that again.
+Well, that didn't really work.
+So let's do just the same as before.
+So hitting Command + Shift + P
+or Control + Shift + P on Windows probably.
+And here we are again.
+Great.
+Now let's just do this one more time
+so we can notice something here.
+Saw that?
+We couldn't see any of the content,
+even though only this data right here
+was actually fetched from the Supabase API.
+So this data right here, so basically this text
+and this heading here, they don't have anything to do
+with data fetching.
+And so actually if we think about it,
+they could already be rendered like initially,
+and we could have then the loading spinner only
+for these cabins here.
+So only for the data that is actually being fetched.
+So essentially what we want is more granular control
+over where we render the loading indicator.
+Now, for doing that, it becomes a bit more complex
+because we need a feature called suspense,
+which is a React feature
+that I might have mentioned a few times already,
+but we don't really know what suspense is and how it works.
+And so before we go use suspense, let's first learn
+what it actually is in the next video.

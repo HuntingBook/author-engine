@@ -1,0 +1,203 @@
+<v Jonas>So now that we know</v>
+exactly what server-side rendering is,
+and even implemented a very simple demo of it,
+let's start learning about a React framework
+that will allow us to use the power
+of server-side rendering in our own apps,
+so without having to do it manually.
+And of course, that framework is called Next.js.
+And as always, let's begin by understanding
+what Next.js actually is in this lecture.
+So according to Vercel, the company that's behind Next.js,
+Next.js is, "The React framework for the web."
+Now, that's a pretty bold statement,
+and so let's unpack it just a little bit.
+First of all, we can say that Next.js
+is a meta-framework built on top of React.
+So meta, because if we consider React itself a framework,
+then Next.js is a framework on top of another framework.
+And this is actually becoming quite common
+in web development these days,
+with Next being the meta-framework for view SvelteKit,
+the meta framework for Svelte, and so on.
+Now, the fact that Next.js is built on top of React
+means that, of course, we get to use all the things
+from React that we already know and love.
+So things like components, props, React hooks,
+and so on are still important in the world of Next.js.
+Now, what Next.js adds on top of all that
+is a set of conventions and best practices
+about common things that we usually always need to implement
+in any real-world application.
+So things like routing, data fetching,
+and a bunch of other stuff that we'll see in the next slide.
+Because of this, we say that the framework is opinionated,
+because these conventions are based on what the engineers
+and Vercel, who built the framework, came up with.
+So we can, for example,
+not implement routing in any way we want.
+We have to learn and follow the way things work in Next.js.
+But that's actually a great thing,
+because this way we can avoid writing
+so much boilerplate code
+and just start building our app features right away.
+Plus, having a fixed set of rules
+makes building apps as a team a lot easier,
+because if everyone knows Next.js
+and follows the same standards,
+then applications will get built faster with fewer bugs
+and with a much better developer experience.
+So in the end, as a result of all this,
+Next.js allows us to build
+complex full-stack web applications and websites with React,
+complete with data fetching
+and data mutations on the server,
+as we'll see in the next slide.
+But before that, I want to finish by mentioning
+that Next.js implements all the cutting-edge React features
+like React Server Components, Server Actions, Suspense,
+and many more that are nearly impossible for us to use
+without them being integrated into a framework.
+All these pieces are actually part
+of the React team's full-stack architecture vision,
+which again, needs to be implemented
+by some framework like Next.js,
+but it can also be some other framework like Remix.
+Now, in fact, Next.js was the first framework
+to implement React Server Components,
+and really making this awesome new feature available
+to all React developers.
+Okay, but now that we know what Next.js is,
+let's dive a bit deeper and take a look at the main things
+that Next.js actually brings to the table,
+which is what I call the four Next.js key ingredients.
+So those are, first of course, server-side rendering,
+as we've talked about before.
+And Next.js supports both dynamic and static rendering,
+which we can basically select for each route.
+Now, to navigate through the application,
+Next.js comes with a router out of the box,
+or actually, even two routers,
+as we'll see in the next slide.
+And what's special about this router
+is that routes are defined
+entirely based on file system-based conventions.
+For example, we can create a basic route in our Next.js app
+simply by creating a new folder with the route name,
+and that's it.
+No need to write any code.
+And this was really a game changer
+when Next.js was first introduced.
+There are also special file conventions
+for pages, layouts, errors, loading screens, and so on.
+And now, probably the most important part
+is that Next.js gives us the ability to fetch
+and mutate data right from the server
+by using those React Server Components
+and Server Actions that we talked about a bit earlier.
+And this is a fundamental shift from building React apps
+the way that we have done up until now,
+which was entirely on the client, right?
+So there was no access to any server whatsoever
+in all the apps that we built before.
+But again, by implementing React
+Server Components and Server Actions,
+data fetching and mutations are now possible to execute
+within a React app running on a server.
+This means there will be a few new React things to learn,
+but I think it's totally gonna be worth it.
+But anyway, finally, Next.js provides us
+with a host of optimization techniques for our apps,
+and especially for websites
+where they are particularly important.
+So this is stuff like automatic route preloading,
+image and font optimization,
+both of which bring huge performance gains
+and also tools for improving search engine optimization.
+Now, remember how I mentioned earlier
+that there are actually two routers in Next.js?
+Those are the App Router and the Pages Router.
+And these two routers
+are basically two completely different ways
+of building Next.js applications.
+They're almost like two completely separate frameworks.
+So the modern way of writing Next.js apps
+is by using the App Router,
+which became stable in 2023 in v13.4,
+and is now the recommended way of starting new projects.
+That's because this is the router
+that implements the React team's
+full-stack architecture vision
+that we have talked about a few times so far.
+So again, that's the cutting-edge React features
+like Server Components, and Actions,
+Suspense, Streaming, and so on.
+So all these are only available in the modern App Router,
+but not in the Pages Router.
+So that Pages Router is the legacy router
+that we've been using since v1 of Next.js.
+So all the way back in 2016.
+Now, even though it's the legacy router
+and is no longer recommended for new projects,
+it will still be actively maintained in the future
+and might even get some updates.
+But despite that, in this part five of the course,
+we're gonna learn the App Router from the very beginning.
+And then, at the end of part five,
+there's also a section where you're quickly gonna learn
+just the very fundamentals of the Pages Router if you want,
+in case you ever need to work on an older Next.js project.
+But anyway, while this Pages Router is a bit more simple
+and easier to learn, it comes with its drawbacks,
+which is the whole reason
+why the App Router was implemented.
+For example, things that should be easy,
+like building application-wide layouts
+are pretty confusing in the Pages Router for some reason.
+Also to fetch data,
+we need to use some Next.js-specific APIs,
+such as getStaticProps and getServerSideProps,
+which are not native React functions,
+and only work at the page level,
+not at an individual component level.
+In the App Router, on the other hand,
+we can just use the fetch function that we already know
+in order to fetch data in any server component that we want,
+which is pretty awesome, as you'll see soon.
+It's also extremely easy to implement layouts,
+error boundaries, loading states, and so on.
+And on top of that, the App Router allows
+for some pretty advanced routing patterns,
+like parallel routing and intercepting routes.
+Plus, building apps in this new paradigm
+gives us, in my opinion,
+a significantly better developer experience,
+and even user experience,
+especially because we have Server Components now,
+which makes building Next.js apps really fun.
+And I know that's a controversial thing to say,
+but this is just my opinion.
+However, not everything is great.
+So the most annoying thing about the App Router
+is without a doubt, the super aggressive caching,
+which is not only really confusing and hard to understand,
+but even worse, many times,
+does things that we actually don't want.
+Now, this will probably maybe change in the future,
+but for now, working with and around
+Next.js's caching mechanisms is a huge pain point.
+Also, I think that the learning curve for the new App Router
+is significantly steeper than in the Pages Router.
+But, well, at least you're mostly
+actually gonna be learning new React features.
+And you're also learning a more capable framework
+than what we have with the Pages Router.
+Now, okay, so there you have it.
+Now, this is not an exhaustive list
+of everything that's different
+between these two ways of writing Next.js apps,
+but I think it's mostly what you need to know.
+Everything else will be covered
+as we go through the rest of the course.
+And speaking of the rest of the course,
+let's now finally set up our very first Next.js project.

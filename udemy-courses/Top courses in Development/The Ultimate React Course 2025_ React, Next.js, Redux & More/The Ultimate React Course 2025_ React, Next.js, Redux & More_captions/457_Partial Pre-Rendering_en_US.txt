@@ -1,0 +1,132 @@
+<v Jonas>In this lecture,</v>
+let's talk about a brand new rendering strategy
+that might completely change the way
+we think about rendering Next.js applications in the future.
+So at a certain point,
+the Next.js team came to the realization
+that most pages in a website
+actually don't need to be 100% static or 100% dynamic,
+but rather a mix between these two.
+So right now, remember, we know that each route
+in a Next.js app is either static or dynamic.
+But what if it doesn't have to be that way?
+For example, imagine a website that is fully static
+except for the navigation that displays the name
+of the currently logged in user.
+So this website will be 100% dynamically rendered,
+because that username can only be known at request time.
+But that's a huge waste,
+because most of each route, except for that username,
+could be rendered statically at build time,
+and be delivered via a CDN, making the page a bit faster.
+And so this is the problem
+that partial pre-rendering solves.
+So essentially partial pre-rendering
+is a new rendering strategy
+that combines the best parts of both static
+and dynamic rendering all in the same route.
+So it's a middle ground between fully static pages
+and fully dynamic pages.
+Now it's called pre-rendering
+because that's basically the same as static,
+and partial because the pre-rendering
+only happens for a part of the page.
+But to make sense of this, let's see how it works.
+So as a first step, a fully static,
+so a pre-rendered page
+is served as fast as possible from a CDN,
+whenever a user visits the page.
+This makes the initial loading super fast,
+and we call this a shell,
+because it leaves in some holes for the dynamic content.
+So in this example, on the right hand side,
+we have these two sections of the static page,
+that need some dynamic data.
+And so those are the holes in the static shell.
+Now, in the meantime, the server starts rendering
+the dynamic content, which of course takes a bit longer
+than just sending the static shell,
+but as soon as some rendering results are available,
+the server starts streaming the dynamic parts of the page
+to the client filling the holes that we had left.
+As a result, we end up with even faster pages
+that can mostly be delivered from the edge.
+So from a CDN,
+even when there are small dynamically rendered parts
+on the page,
+this means that pages are no longer forced
+to be completely dynamically rendered
+just because one tiny part of the page
+depends on the incoming request
+or an uncashed data request.
+So in this example, we might have something
+like 80% static content
+and only 20% dynamically rendered content,
+making this a great candidate for partial pre-rendering.
+Now, how do we actually implement this in our app?
+Well, partial pre-rendering is actually
+not available in Next.js yet
+by the time I'm recording this video.
+So let me just quickly show you
+how it's gonna work once this feature
+really ships in the future.
+So as I just said, as of Next.js version 14,
+partial pre-rendering or PPR for short is not really usable
+and should not be used in production right now.
+However, in the future, in some next version,
+if you want to use partial pre-rendering,
+you'll probably have to turn it on
+in the Next.js config file.
+So this is an opt-in feature.
+Now remember how static rendering
+is the default rendering mechanism in Next.js,
+and therefore when PPR is enabled,
+Next.js will still try to statically render
+as much of each route as possible.
+And this statically rendered parts
+will then become the static shell
+that we talked about earlier.
+However, some parts of the route might be dynamic.
+For example, a component that uses the cookies function.
+Before partial pre-rendering,
+this would then make the entire route dynamic.
+But with partial pre-rendering,
+we can just place that dynamic component
+into a suspense boundary.
+So this feature actually leverages
+a react API that we already know,
+and so we don't need to learn any new APIs
+in order to use partial pre-rendering,
+which is great of course.
+Again, because we simply use a suspense to tell Next.js
+that whatever is inside the suspense.
+So within that boundary is dynamic,
+and should be therefore dynamically rendered.
+So basically this is how we define those holes
+that we talked about earlier.
+And it makes sense to use a boundary in the form of suspense
+because it basically prevents the dynamic part,
+such as reading a header
+or making a non-cached fetch request
+from spreading onto the rest of the route,
+which would make the entire route dynamic,
+which we might not want.
+So essentially the suspense boundary
+isolates the dynamic components or sub trees
+that will be dynamically rendered.
+Now, while that dynamic part is rendering,
+we can provide a static fallback
+that will be rendered immediately
+by passing it to the suspense component.
+Then once the rendering is done,
+each dynamic part will simply be inserted
+into the static shell replacing that suspense fallback
+that we had specified initially.
+And so that's how you will use partial pre-rendering
+once it becomes stable and available in Next.js,
+it's just placing dynamic components into suspenses.
+So a pretty straightforward to use feature,
+but one that will really improve performance even further.
+So make sure to check out the documentation
+in order to see if this feature might be available for you,
+and also to learn more details on how to use it in practice.

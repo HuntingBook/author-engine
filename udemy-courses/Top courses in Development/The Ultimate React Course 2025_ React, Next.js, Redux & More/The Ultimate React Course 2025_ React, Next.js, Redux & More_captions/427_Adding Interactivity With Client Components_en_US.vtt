@@ -1,0 +1,570 @@
+WEBVTT
+
+1
+00:00:01.170 --> 00:00:04.470
+<v Jonas>Let's now add some very simple interactivity</v>
+
+2
+00:00:04.470 --> 00:00:07.530
+to the application for the very first time
+
+3
+00:00:07.530 --> 00:00:11.133
+by building a counter client component.
+
+4
+00:00:12.780 --> 00:00:15.030
+So first of all, let me show you
+
+5
+00:00:15.030 --> 00:00:19.050
+that we actually really can't use React hooks here
+
+6
+00:00:19.050 --> 00:00:20.700
+in a server component.
+
+7
+00:00:20.700 --> 00:00:24.720
+So again, we know that this is a server component,
+
+8
+00:00:24.720 --> 00:00:28.950
+and so if we try it to call useState here,
+
+9
+00:00:28.950 --> 00:00:31.440
+then let's see, you're importing a component
+
+10
+00:00:31.440 --> 00:00:32.790
+that needs useState.
+
+11
+00:00:32.790 --> 00:00:34.980
+It only works in a client component.
+
+12
+00:00:34.980 --> 00:00:37.740
+But none of its parents are marked with use client.
+
+13
+00:00:37.740 --> 00:00:40.560
+So there is server component by default.
+
+14
+00:00:40.560 --> 00:00:45.197
+So exactly what we learned two lectures ago, right?
+
+15
+00:00:46.710 --> 00:00:50.490
+And so we need to get rid of this and of this.
+
+16
+00:00:50.490 --> 00:00:53.580
+So we're not allowed to even import useState
+
+17
+00:00:53.580 --> 00:00:54.720
+into this function.
+
+18
+00:00:54.720 --> 00:00:58.260
+And so let's create ourselves a new counter
+
+19
+00:00:58.260 --> 00:01:00.813
+in a new component right here.
+
+20
+00:01:01.920 --> 00:01:04.413
+So counter.js,
+
+21
+00:01:05.610 --> 00:01:10.540
+so export default function Counter.
+
+22
+00:01:15.360 --> 00:01:18.660
+So let's say [count, setCount].
+
+23
+00:01:18.660 --> 00:01:23.103
+So the very, very standard counter.
+
+24
+00:01:24.690 --> 00:01:26.580
+Let's say we start with zero.
+
+25
+00:01:26.580 --> 00:01:30.060
+And now, watch what happens as we try to import
+
+26
+00:01:30.060 --> 00:01:31.443
+that counter here.
+
+27
+00:01:33.870 --> 00:01:36.183
+So let's do this after.
+
+28
+00:01:38.520 --> 00:01:42.870
+So exactly, we get the exact same error.
+
+29
+00:01:42.870 --> 00:01:44.910
+And so that's once again
+
+30
+00:01:44.910 --> 00:01:49.650
+because by default, this is a server component.
+
+31
+00:01:49.650 --> 00:01:51.720
+So let's now use that directive
+
+32
+00:01:51.720 --> 00:01:55.230
+that we learned about earlier for the very first time.
+
+33
+00:01:55.230 --> 00:01:59.313
+So in order to declare this component as a client component.
+
+34
+00:02:00.330 --> 00:02:03.720
+So use client and that's it.
+
+35
+00:02:03.720 --> 00:02:05.613
+That will fix all our problems.
+
+36
+00:02:06.630 --> 00:02:09.120
+So now let's return a simple button here,
+
+37
+00:02:09.120 --> 00:02:13.620
+because now, we are finally able to do that.
+
+38
+00:02:13.620 --> 00:02:16.443
+So having something that has some interactivity.
+
+39
+00:02:17.490 --> 00:02:20.550
+So here, we have to current count,
+
+40
+00:02:20.550 --> 00:02:25.550
+and then just the onClick handler and setCount.
+
+41
+00:02:28.320 --> 00:02:32.163
+Then we grab the current count and add one.
+
+42
+00:02:34.050 --> 00:02:38.490
+Okay, there is that button and it works.
+
+43
+00:02:38.490 --> 00:02:40.110
+Great.
+
+44
+00:02:40.110 --> 00:02:45.110
+So we have our first interactive piece in our application.
+
+45
+00:02:46.680 --> 00:02:49.020
+And now I want to show you just like before,
+
+46
+00:02:49.020 --> 00:02:52.800
+that there is actually hydration involved here.
+
+47
+00:02:52.800 --> 00:02:55.833
+So if we load this page really slow again,
+
+48
+00:02:56.970 --> 00:02:58.863
+maybe even Slow 3G.
+
+49
+00:03:00.300 --> 00:03:04.170
+So then as we expect, the static HTML will be downloaded.
+
+50
+00:03:04.170 --> 00:03:06.960
+So then nothing works as we click here.
+
+51
+00:03:06.960 --> 00:03:08.280
+So in the background,
+
+52
+00:03:08.280 --> 00:03:10.800
+the React bundle is now being downloaded,
+
+53
+00:03:10.800 --> 00:03:12.840
+and once that kicks in,
+
+54
+00:03:12.840 --> 00:03:16.110
+then the whole page will be hydrated, meaning
+
+55
+00:03:16.110 --> 00:03:18.930
+that the event handlers will be added back
+
+56
+00:03:18.930 --> 00:03:22.110
+and all the interactivity will be added back.
+
+57
+00:03:22.110 --> 00:03:22.950
+So it's still loading,
+
+58
+00:03:22.950 --> 00:03:25.140
+so probably it's still not gonna work,
+
+59
+00:03:25.140 --> 00:03:26.730
+but at least the user is able
+
+60
+00:03:26.730 --> 00:03:30.210
+to see all this important content already.
+
+61
+00:03:30.210 --> 00:03:31.440
+So many times,
+
+62
+00:03:31.440 --> 00:03:35.640
+that's the most important thing on a webpage or a website.
+
+63
+00:03:35.640 --> 00:03:39.540
+And so then, this is actually a pretty good solution.
+
+64
+00:03:39.540 --> 00:03:42.900
+So this button doesn't work, or now actually it does work,
+
+65
+00:03:42.900 --> 00:03:44.490
+but in the beginning it didn't.
+
+66
+00:03:44.490 --> 00:03:48.120
+But yeah, again, at least the user could see
+
+67
+00:03:48.120 --> 00:03:50.610
+the most important information already.
+
+68
+00:03:50.610 --> 00:03:53.520
+And then after everything has finished loading
+
+69
+00:03:53.520 --> 00:03:56.220
+and the React bundle has been downloaded,
+
+70
+00:03:56.220 --> 00:03:58.683
+then this button became interactive.
+
+71
+00:03:59.790 --> 00:04:00.630
+Great.
+
+72
+00:04:00.630 --> 00:04:02.643
+So let's put that back.
+
+73
+00:04:03.780 --> 00:04:06.990
+And now another thing that I want to show you
+
+74
+00:04:06.990 --> 00:04:11.520
+is to cross the server client bridge with some data.
+
+75
+00:04:11.520 --> 00:04:13.590
+So as we also talked about
+
+76
+00:04:13.590 --> 00:04:18.090
+in that lecture about server components.
+
+77
+00:04:18.090 --> 00:04:20.130
+So remember how one thing
+
+78
+00:04:20.130 --> 00:04:24.630
+that we can do when we want some data on the front end
+
+79
+00:04:24.630 --> 00:04:26.640
+is to fetch it in a server component
+
+80
+00:04:26.640 --> 00:04:30.780
+and then pass it as a prop to a client component?
+
+81
+00:04:30.780 --> 00:04:33.240
+And so then these props between a server
+
+82
+00:04:33.240 --> 00:04:35.880
+and the client component basically acts
+
+83
+00:04:35.880 --> 00:04:40.050
+as a bridge over the server client boundary.
+
+84
+00:04:40.050 --> 00:04:43.510
+So let's say that here, this counter
+
+85
+00:04:45.570 --> 00:04:49.020
+actually accepts a prop of users,
+
+86
+00:04:49.020 --> 00:04:52.020
+which is not really related, but that's not the point.
+
+87
+00:04:52.020 --> 00:04:54.243
+This is all just a demo here, really.
+
+88
+00:04:57.810 --> 00:05:01.290
+So even going to delete all of this here later,
+
+89
+00:05:01.290 --> 00:05:03.243
+or actually this is called data.
+
+90
+00:05:05.400 --> 00:05:10.400
+And so now, if we are here back on our client component,
+
+91
+00:05:10.500 --> 00:05:13.260
+we can log that here.
+
+92
+00:05:13.260 --> 00:05:17.100
+So if we now log this again, so the same data.
+
+93
+00:05:17.100 --> 00:05:19.230
+This time, it's not gonna show up here,
+
+94
+00:05:19.230 --> 00:05:22.213
+but really, down here, and indeed, there it is.
+
+95
+00:05:23.850 --> 00:05:26.280
+So we're no longer logging it on the server,
+
+96
+00:05:26.280 --> 00:05:27.900
+that's why nothing is here
+
+97
+00:05:27.900 --> 00:05:32.580
+but now this exact data has actually reached
+
+98
+00:05:32.580 --> 00:05:35.433
+the client and has been locked to the console there.
+
+99
+00:05:37.980 --> 00:05:42.980
+Of course, we can also do something with that data here
+
+100
+00:05:43.170 --> 00:05:46.473
+just to make it just a bit more meaningful.
+
+101
+00:05:49.950 --> 00:05:54.950
+Let's say there are {users.length} users.
+
+102
+00:06:02.400 --> 00:06:04.200
+And so if we save this,
+
+103
+00:06:04.200 --> 00:06:06.829
+then indeed, we get there are 10 users rendered here
+
+104
+00:06:06.829 --> 00:06:11.103
+on the client with the data that was just received.
+
+105
+00:06:12.150 --> 00:06:14.700
+Now, if we set this again to slow,
+
+106
+00:06:14.700 --> 00:06:17.643
+just to show you one final thing,
+
+107
+00:06:20.280 --> 00:06:23.010
+then now it's loading the data.
+
+108
+00:06:23.010 --> 00:06:25.470
+So the interactivity is still not here,
+
+109
+00:06:25.470 --> 00:06:27.090
+but we are for some reason,
+
+110
+00:06:27.090 --> 00:06:29.880
+already seeing the output here of the component.
+
+111
+00:06:29.880 --> 00:06:32.820
+So this client component, the reason for that
+
+112
+00:06:32.820 --> 00:06:34.740
+is that on the initial render,
+
+113
+00:06:34.740 --> 00:06:37.860
+actually, all the components are first rendered
+
+114
+00:06:37.860 --> 00:06:42.660
+on the client and then sent as HTML to the client.
+
+115
+00:06:42.660 --> 00:06:44.520
+I'm not sure if I said it right,
+
+116
+00:06:44.520 --> 00:06:46.530
+but so what I wanted to say
+
+117
+00:06:46.530 --> 00:06:49.620
+is that all the components are rendered on the server,
+
+118
+00:06:49.620 --> 00:06:52.560
+on the initial render, no matter if it's a server
+
+119
+00:06:52.560 --> 00:06:54.390
+or a client component.
+
+120
+00:06:54.390 --> 00:06:55.223
+Okay?
+
+121
+00:06:55.223 --> 00:07:00.150
+So that's just a preview of one of the most important topics
+
+122
+00:07:00.150 --> 00:07:03.630
+that we're gonna learn by the end of this section,
+
+123
+00:07:03.630 --> 00:07:07.530
+which is how server side rendering actually relates
+
+124
+00:07:07.530 --> 00:07:09.600
+to React server components.
+
+125
+00:07:09.600 --> 00:07:12.370
+But here we already have the practical effect
+
+126
+00:07:13.785 --> 00:07:16.650
+that this string right here was rendered on the server,
+
+127
+00:07:16.650 --> 00:07:19.630
+and we could see it here immediately, even though
+
+128
+00:07:20.520 --> 00:07:23.970
+the React bundle, which contains this client component,
+
+129
+00:07:23.970 --> 00:07:25.683
+was still being downloaded.
+
+130
+00:07:26.670 --> 00:07:27.503
+All right?
+
+131
+00:07:27.503 --> 00:07:28.950
+So just remember that for later
+
+132
+00:07:28.950 --> 00:07:31.050
+once we talk about the relationship
+
+133
+00:07:31.050 --> 00:07:35.733
+between React server components and server side rendering.
+
+134
+00:07:36.960 --> 00:07:37.950
+Okay?
+
+135
+00:07:37.950 --> 00:07:42.330
+And that's actually all I had to show you in this lecture.
+
+136
+00:07:42.330 --> 00:07:44.100
+So this is all just an overview,
+
+137
+00:07:44.100 --> 00:07:47.400
+and we're gonna come back to this interaction between server
+
+138
+00:07:47.400 --> 00:07:49.890
+and client components many, many times
+
+139
+00:07:49.890 --> 00:07:51.600
+throughout this project.
+
+140
+00:07:51.600 --> 00:07:53.220
+So this is just a preview,
+
+141
+00:07:53.220 --> 00:07:57.330
+and so this is more than enough for this lecture right here.
+
+142
+00:07:57.330 --> 00:07:59.373
+So see you in the next one.
+
